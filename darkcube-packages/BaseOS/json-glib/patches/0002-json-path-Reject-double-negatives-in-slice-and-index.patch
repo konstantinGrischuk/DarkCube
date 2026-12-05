@@ -1,0 +1,130 @@
+From 1a9bcba66f5497ac596839513985fdb69dfe87b8 Mon Sep 17 00:00:00 2001
+From: Matthias Clasen <mclasen@redhat.com>
+Date: Wed, 4 Nov 2026 14:47:46 -0500
+Subject: [PATCH 2/4] json-path: Reject double negatives in slice and index
+ expressions
+
+The sign character is consumed manually before calling g_ascii_strtoll
+to parse the number. Since strtoll also accepts a leading '-', inputs
+like "--1" would be silently parsed as 1 instead of being rejected.
+
+Add explicit checks after each sign-consuming block to verify that a
+digit follows the '-', and report an error otherwise.
+
+Related: https://gitlab.gnome.org/GNOME/json-glib/-/issues/96
+---
+ json-glib/json-path.c  | 51 ++++++++++++++++++++++++++++++++++++++++++
+ json-glib/tests/path.c |  7 ++++++
+ 2 files changed, 58 insertions(+)
+
+diff --git a/json-glib/json-path.c b/json-glib/json-path.c
+index 522be7e..1ac4a55 100644
+--- a/json-glib/json-path.c
++++ b/json-glib/json-path.c
+@@ -488,6 +488,16 @@ json_path_compile (JsonPath    *path,
+                   {
+                     sign = -1;
+                     end_p += 1;
++
++                    if (!g_ascii_isdigit (*end_p) && *end_p != ':')
++                      {
++                        g_set_error (error, JSON_PATH_ERROR,
++                                     JSON_PATH_ERROR_INVALID_QUERY,
++                                     _("Invalid array index definition “%*s”"),
++                                     (int)(end_p - p),
++                                     p + 1);
++                        goto fail;
++                      }
+                   }
+ 
+                 /* slice with missing start */
+@@ -510,6 +520,16 @@ json_path_compile (JsonPath    *path,
+                         else
+                           sign = 1;
+ 
++                        if (sign == -1 && !g_ascii_isdigit (*end_p))
++                          {
++                            g_set_error (error, JSON_PATH_ERROR,
++                                         JSON_PATH_ERROR_INVALID_QUERY,
++                                         _("Malformed slice expression “%*s”"),
++                                         (int)(end_p - p),
++                                         p + 1);
++                            goto fail;
++                          }
++
+                         slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                         if (slice_step == 0)
+                           {
+@@ -563,6 +583,17 @@ json_path_compile (JsonPath    *path,
+                         else
+                           sign = 1;
+ 
++                        if (sign == -1 && !g_ascii_isdigit (*end_p))
++                          {
++                            g_array_unref (indices);
++                            g_set_error (error, JSON_PATH_ERROR,
++                                         JSON_PATH_ERROR_INVALID_QUERY,
++                                         _("Invalid set definition “%*s”"),
++                                         (int)(end_p - p),
++                                         p + 1);
++                            goto fail;
++                          }
++
+                         idx = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                         if (!(*end_p == ',' || *end_p == ']'))
+                           {
+@@ -600,6 +631,16 @@ json_path_compile (JsonPath    *path,
+                       {
+                         sign = -1;
+                         end_p += 1;
++
++                        if (!g_ascii_isdigit (*end_p))
++                          {
++                            g_set_error (error, JSON_PATH_ERROR,
++                                         JSON_PATH_ERROR_INVALID_QUERY,
++                                         _("Invalid slice definition “%*s”"),
++                                         (int)(end_p - p),
++                                         p + 1);
++                            goto fail;
++                          }
+                       }
+                     else
+                       sign = 1;
+@@ -619,6 +660,16 @@ json_path_compile (JsonPath    *path,
+                         else
+                           sign = 1;
+ 
++                        if (sign == -1 && !g_ascii_isdigit (*end_p))
++                          {
++                            g_set_error (error, JSON_PATH_ERROR,
++                                         JSON_PATH_ERROR_INVALID_QUERY,
++                                         _("Invalid slice definition “%*s”"),
++                                         (int)(end_p - p),
++                                         p + 1);
++                            goto fail;
++                          }
++
+                         slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                         if (slice_step == 0)
+                           {
+diff --git a/json-glib/tests/path.c b/json-glib/tests/path.c
+index 1532ae9..c9bdc24 100644
+--- a/json-glib/tests/path.c
++++ b/json-glib/tests/path.c
+@@ -107,6 +107,13 @@ static const struct {
+     FALSE,
+     JSON_PATH_ERROR_INVALID_QUERY,
+   },
++  {
++    "INVALID: Double negative in index",
++    "$.store.book[--1]",
++    NULL,
++    FALSE,
++    JSON_PATH_ERROR_INVALID_QUERY,
++  },
+   {
+     "Title of the first book in the store, using objct notation.",
+     "$.store.book[0].title",
+-- 
+2.55.0
+

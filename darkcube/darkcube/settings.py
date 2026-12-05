@@ -156,3 +156,8 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024 * 1024
 # ── структура пакетов ────────────────────────────────────────────────────
 PACKAGES_ROOT = "/home/user/PycharmProjects/DarkCube/darkcube-packages"
 PACKAGES_REPO = "/home/user/PycharmProjects/DarkCube/darkcube-packages"
+
+
+# ── наши патчи ───────────────────────────────────────────────────────────
+DARKCUBE_PATCHES_ROOT = "/home/user/PycharmProjects/DarkCube/darkcube-patches"
+OUR_PATCHES_ROOT = DARKCUBE_PATCHES_ROOT

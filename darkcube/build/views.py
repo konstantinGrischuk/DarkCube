@@ -1,74 +1,284 @@
 # -*- coding: utf-8 -*-
+"""Страница сборки: очередь, настройка окружения, запуск."""
+import os
+import subprocess
+import sys
+
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
-import django
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_http_methods
 
-from .models import BuildTask
+from repo.models import Run, store_root
 
-
-def login_view(request):
-    """Вход по системной учётной записи (PAM)."""
-    if request.user.is_authenticated:
-        return redirect("index")
-
-    error = ""
-    if request.method == "POST":
-        username = (request.POST.get("username") or "").strip()
-        password = request.POST.get("password") or ""
-
-        if not username or not password:
-            error = "Укажите логин и пароль"
-        else:
-            user = authenticate(request, username=username, password=password)
-            if user is None:
-                error = "Неверный логин или пароль"
-            else:
-                login(request, user)
-                messages.success(request, f"Добро пожаловать, {user.username}")
-                return redirect("index")
-
-    return render(request, "build/login.html", {"error": error})
+from .models import BuildRun, BuildTask
 
 
-def logout_view(request):
-    logout(request)
-    return redirect("login")
-
-
-@login_required
-def index(request):
-    """Главная страница — обзор."""
-    tasks = BuildTask.objects.all()
-    stats = {
-        "builds": tasks.count(),
-        "packages": tasks.filter(status="new").count(),
-        "built": tasks.filter(status="done").count(),
-        "patches": 0,
-    }
-    return render(request, "build/index.html", {
-        "stats": stats,
-        "django_version": django.get_version(),
-    })
+def _log_write(text):
+    """Пишет строку в общий лог панели."""
+    path = os.path.join(store_root(), "build.log")
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+    except OSError:
+        pass
 
 
 @login_required
 def build_page(request):
-    """Страница сборки."""
+    """Страница сборки: состояние, очередь, настройка."""
+    from repo import mocksetup
+
+    # состояние окружения
+    env = {
+        "mock": mocksetup.is_mock_installed(),
+        "profile": mocksetup.profile_exists(),
+        "problems": mocksetup.check_env(),
+        "disk_gb": round(mocksetup.disk_free() / 2**30, 1),
+    }
+
+    # задачи по стадиям
+    tasks = BuildTask.objects.all()[:200]
+    counts = {}
+    for t in BuildTask.objects.all().values_list("state", flat=True):
+        counts[t] = counts.get(t, 0) + 1
+
+    total = sum(counts.values())
+    built = counts.get("built", 0)
+    percent = round(100 * built / total) if total else 0
+
+    # активный прогон
+    active_run = BuildRun.objects.filter(active=True).first()
+
+    # блокировка
+    from . import worker as _w
+    lock = _w.lock_info()
+
+    # последние прогоны
+    runs = BuildRun.objects.all()[:10]
+
     return render(request, "build/build.html", {
-        "tasks": BuildTask.objects.all()[:50],
+        "env": env,
+        "tasks": tasks,
+        "counts": counts,
+        "total": total,
+        "built_count": built,
+        "percent": percent,
+        "active_run": active_run,
+        "lock": lock,
+        "runs": runs,
+        "titles": dict(BuildTask.STATE),
     })
 
 
 @login_required
-def build_start(request):
-    """Запуск задачи сборки."""
-    if request.method == "POST":
-        pkg = (request.POST.get("package") or "").strip()
-        if pkg:
-            BuildTask.objects.create(package=pkg, user=request.user.username)
-            messages.success(request, f"Задача сборки {pkg} создана")
+@require_http_methods(["POST"])
+def build_setup(request):
+    """Установка mock и создание профиля."""
+    from repo import mocksetup
+
+    act = request.POST.get("action", "")
+    logs = []
+
+    def log(msg):
+        logs.append(str(msg))
+
+    if act == "install":
+        res = mocksetup.install_mock(log=log)
+        if res.get("ok"):
+            messages.success(request, "mock установлен")
         else:
-            messages.error(request, "Укажите имя пакета")
+            messages.error(request, f"ошибка установки: {res.get('error')}")
+
+    elif act == "profile":
+        res = mocksetup.make_profile(log=log)
+        if res.get("ok"):
+            messages.success(
+                request, f"Профиль создан: {res['path']} "
+                         f"({res.get('repos', 0)} репозиториев)")
+        else:
+            messages.error(request, f"ошибка профиля: {res.get('error')}")
+
+    elif act == "remove_profile":
+        res = mocksetup.remove_profile()
+        messages.warning(request, "Профиль удалён")
+
+    elif act == "clean":
+        res = mocksetup.clean_chroots(log=log)
+        messages.success(
+            request,
+            f"Освобождено {res['freed'] / 2**20:.0f} МБ")
+
+    for line in logs:
+        _log_write(line)
+
+    return redirect("build_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def build_add_task(request):
+    """Добавляет пакет в очередь сборки."""
+    pkg = (request.POST.get("package") or "").strip()
+    component = (request.POST.get("component") or "").strip()
+    priority = int(request.POST.get("priority") or "100")
+
+    if not pkg:
+        messages.error(request, "Укажите имя пакета")
+        return redirect("build_page")
+
+    task, created = BuildTask.objects.get_or_create(
+        package=pkg, component=component,
+        defaults={"priority": priority,
+                  "user": request.user.username})
+
+    if created:
+        messages.success(request, f"{pkg} добавлен в очередь")
+    else:
+        messages.info(request, f"{pkg} уже в очереди "
+                               f"({task.get_state_display()})")
+
+    return redirect("build_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def build_add_all(request):
+    """Добавляет все распакованные пакеты в очередь."""
+    from django.conf import settings
+
+    root = getattr(settings, "PACKAGES_ROOT",
+                   "/home/user/PycharmProjects/DarkCube/darkcube-packages")
+    if not os.path.isdir(root):
+        messages.error(request, "Нет структуры пакетов")
+        return redirect("build_page")
+
+    added = skipped = 0
+    for component in sorted(os.listdir(root)):
+        comp_dir = os.path.join(root, component)
+        if not os.path.isdir(comp_dir):
+            continue
+        for pkg in sorted(os.listdir(comp_dir)):
+            pkg_dir = os.path.join(comp_dir, pkg)
+            if not os.path.isdir(pkg_dir):
+                continue
+            has_spec = any(f.endswith(".spec")
+                           for f in os.listdir(pkg_dir))
+            if not has_spec:
+                continue
+
+            _, created = BuildTask.objects.get_or_create(
+                package=pkg, component=component,
+                defaults={"priority": 100,
+                          "user": request.user.username})
+            if created:
+                added += 1
+            else:
+                skipped += 1
+
+    messages.success(
+        request,
+        f"Добавлено задач: {added}, уже было: {skipped}")
+
+    return redirect("build_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def build_task_reset(request, tid):
+    """Сбрасывает задачу в очередь."""
+    task = get_object_or_404(BuildTask, pk=tid)
+    task.state = "new"
+    task.error = ""
+    task.exit_code = 0
+    task.percent = 0
+    task.finished_at = None
+    task.save()
+    messages.success(request, f"{task.package} возвращён в очередь")
+    return redirect("build_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def build_task_delete(request, tid):
+    """Удаляет задачу."""
+    task = get_object_or_404(BuildTask, pk=tid)
+    name = task.package
+    task.delete()
+    messages.warning(request, f"{name} удалён из очереди")
+    return redirect("build_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def build_clear_done(request):
+    """Убирает завершённые задачи."""
+    n = BuildTask.objects.filter(
+        state__in=("built", "failed", "skipped")).delete()[0]
+    messages.success(request, f"Удалено завершённых: {n}")
+    return redirect("build_page")
+
+
+@login_required
+def build_progress(request):
+    """JSON с прогрессом сборки."""
+    from django.http import JsonResponse
+
+    counts = {}
+    for st in BuildTask.objects.values_list("state", flat=True):
+        counts[st] = counts.get(st, 0) + 1
+
+    active = BuildTask.objects.filter(state="building").first()
+    return JsonResponse({
+        "counts": counts,
+        "total": sum(counts.values()),
+        "active": {
+            "package": active.package,
+            "component": active.component,
+            "percent": active.percent,
+        } if active else None,
+    })
+
+@login_required
+@require_http_methods(["POST"])
+def build_run(request):
+    """Запускает сборку очереди в фоне."""
+    from . import worker
+
+    limit = int(request.POST.get("limit") or "10")
+    priority_max = int(request.POST.get("priority_max") or "1000")
+
+    queued = BuildTask.objects.filter(state="new").count()
+    if queued == 0:
+        messages.warning(request, "Очередь пуста — добавьте пакеты")
+        return redirect("build_page")
+
+    try:
+        run, pid = worker.start_background(
+            limit=limit, priority_max=priority_max,
+            user=request.user.username)
+        messages.success(
+            request,
+            "Сборка запущена: до " + str(limit) + " пакетов из "
+            + str(queued) + " в очереди (PID " + str(pid) + ")")
+    except Exception as e:
+        messages.error(request, "Не удалось запустить: " + str(e))
+
+    return redirect("build_page")
+
+@login_required
+@require_http_methods(["POST"])
+def build_unlock(request):
+    """Снимает устаревшую блокировку сборки."""
+    from . import worker
+
+    info = worker.lock_info()
+    res = worker.reset_lock(log=_log_write)
+
+    if res.get("ok"):
+        messages.success(request, "Блокировка снята: " + res.get("was", ""))
+    else:
+        messages.error(request, res.get("error", "не удалось"))
+
     return redirect("build_page")

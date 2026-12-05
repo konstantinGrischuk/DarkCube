@@ -1,0 +1,263 @@
+# -*- coding: utf-8 -*-
+"""Настройка mock: установка, профиль сборки, репозитории."""
+import glob
+import os
+import shutil
+import subprocess
+
+MOCK_DIR = "/etc/mock"
+PROFILE_NAME = "darkcube-10-x86_64"
+PROFILE_PATH = os.path.join(MOCK_DIR, PROFILE_NAME + ".cfg")
+CHROOT_TAR = "/srv/build/chroot/darkcube-10-x86_64-chroot.tar.zst"
+CHROOT_DIR = "/var/lib/mock/darkcube-10-x86_64/root"
+
+
+def store_root():
+    from .models import store_root as sr
+    return sr()
+
+
+def is_mock_installed():
+    return shutil.which("mock") is not None
+
+
+def profile_exists():
+    return os.path.isfile(PROFILE_PATH)
+
+
+def check_env():
+    """Проблемы окружения сборки."""
+    problems = []
+    if not is_mock_installed():
+        problems.append({"what": "mock", "state": "не установлен",
+                         "fix": "нажмите Установить"})
+    if not profile_exists():
+        problems.append({"what": "профиль сборки",
+                         "state": PROFILE_NAME + ".cfg отсутствует",
+                         "fix": "нажмите Создать профиль"})
+    repo_dir = os.path.join(store_root(), "trees", "darkcube",
+                            "10", "BaseOS", "x86_64", "os")
+    if not os.path.isdir(repo_dir):
+        problems.append({"what": "репозиторий BaseOS",
+                         "state": "нет собранных пакетов",
+                         "fix": "сначала соберите базовые пакеты"})
+    return problems
+
+
+def install_mock(log=print):
+    """Ставит mock через dnf."""
+    if is_mock_installed():
+        log("mock уже установлен")
+        return {"ok": True, "already": True}
+    log("устанавливаю mock...")
+    try:
+        p = subprocess.run(
+            ["dnf", "install", "-y", "mock", "rpm-build",
+             "createrepo_c", "dnf-plugins-core"],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            timeout=1800)
+        out = p.stdout.decode("utf-8", "replace")
+        log(out[-2000:])
+        if p.returncode != 0:
+            return {"ok": False, "error": out[-500:]}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "таймаут установки"}
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+    try:
+        subprocess.run(["usermod", "-a", "-G", "mock", "user"],
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       timeout=60)
+    except (subprocess.TimeoutExpired, OSError):
+        pass
+    ok = is_mock_installed()
+    log("mock установлен: " + str(ok))
+    return {"ok": ok}
+
+
+def _repo_block(rid, url):
+    """Один блок репозитория для dnf.conf."""
+    return "\n".join([
+        "[" + rid + "]",
+        "name=" + rid,
+        "baseurl=" + url,
+        "enabled=1",
+        "gpgcheck=0",
+        "skip_if_unavailable=1",
+        "",
+    ])
+
+
+def _profile_text(repos):
+    """Собирает текст профиля mock."""
+    q = chr(39)
+    q3 = q * 3
+    out = []
+
+    out.append("# DarkCube OS 10 — профиль сборки mock")
+    out.append("# Создан панелью")
+    out.append("")
+    out.append("config_opts[%sroot%s] = %s%s%s" % (q, q, q, PROFILE_NAME, q))
+    out.append("config_opts[%starget_arch%s] = %sx86_64%s" % (q, q, q, q))
+    out.append("config_opts[%slegal_host_arches%s] = (" % (q, q))
+    out.append("    %sx86_64%s, %saarch64%s, %snoarch%s, %ssrc%s)"
+               % (q, q, q, q, q, q, q, q))
+    out.append("")
+    out.append("config_opts[" + q + "chroot_setup_cmd" + q + "] = (")
+    out.append("    " + q + "install" + q + ", " + q + "bash" + q + ", " + q + "bzip2" + q + ", " + q + "coreutils" + q + ", " + q + "cpio" + q + ",")
+    out.append("    " + q + "diffutils" + q + ", " + q + "dnf" + q + ", " + q + "dnf-plugins-core" + q + ", " + q + "file" + q + ", " + q + "findutils" + q + ",")
+    out.append("    " + q + "gawk" + q + ", " + q + "grep" + q + ", " + q + "gzip" + q + ", " + q + "make" + q + ", " + q + "patch" + q + ",")
+    out.append("    " + q + "rpm-build" + q + ", " + q + "sed" + q + ", " + q + "tar" + q + ", " + q + "unzip" + q + ", " + q + "util-linux" + q + ",")
+    out.append("    " + q + "which" + q + ", " + q + "xz" + q + ", " + q + "redhat-rpm-config" + q + ")")
+    out.append("")
+    out.append("config_opts[%sreleasever%s] = %s10%s" % (q, q, q, q))
+    out.append("config_opts[%sdist%s] = %s.p10%s" % (q, q, q, q))
+    out.append("")
+    out.append("config_opts[%smacros%s] = {" % (q, q))
+    out.append("    %s%%vendor%s: %sDarkCube Project%s," % (q, q, q, q))
+    out.append("    %s%%distribution%s: %sDarkCube OS 10%s," % (q, q, q, q))
+    out.append("    %s%%dist%s: %s.p10%s," % (q, q, q, q))
+    out.append("    %s%%_vendor%s: %sdarkcube%s," % (q, q, q, q))
+    out.append("    %s%%efi_vendor%s: %sdarkcube%s," % (q, q, q, q))
+    out.append("    %s%%_topdir%s: %s/builddir/build%s," % (q, q, q, q))
+    out.append("}")
+    out.append("")
+    out.append("config_opts[%suse_bootstrap%s] = False" % (q, q))
+    out.append("config_opts[%suse_nspawn%s] = False" % (q, q))
+    out.append("")
+    out.append("config_opts[%sdnf.conf%s] = %s" % (q, q, q3))
+    out.append("[main]")
+    out.append("reposdir=/dev/null")
+    out.append("keepcache=1")
+    out.append("debuglevel=2")
+    out.append("metadata_expire=1")
+    out.append("gpgcheck=0")
+    out.append("install_weak_deps=0")
+    out.append("sslverify=0")
+    out.append("best=0")
+    out.append("assumeyes=1")
+    out.append("")
+    out.append(repos)
+    out.append(q3)
+    out.append("")
+    return "\n".join(out)
+
+def make_profile(base_urls=None, log=print):
+    """Создаёт профиль mock для сборки DarkCube."""
+    from .mockprofile import profile_text
+
+    if not os.path.isdir(MOCK_DIR):
+        try:
+            os.makedirs(MOCK_DIR, exist_ok=True)
+        except OSError as e:
+            return {"ok": False, "error": str(e)}
+
+    # наши локальные репозитории — если уже есть собранные пакеты
+    local = []
+    sr = store_root()
+    for comp in ("BaseOS", "AppStream", "CRB"):
+        d = os.path.join(sr, "trees", "darkcube", "10", comp, "x86_64", "os")
+        if os.path.isdir(d):
+            local.append(("darkcube-" + comp.lower(), "file://" + d))
+
+    cfg = profile_text(local_repos=local)
+
+    try:
+        with open(PROFILE_PATH, "w", encoding="utf-8") as f:
+            f.write(cfg)
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+
+    log("профиль создан: " + PROFILE_PATH)
+    return {"ok": True, "path": PROFILE_PATH, "repos": 3 + len(local)}
+
+def remove_profile():
+    try:
+        os.unlink(PROFILE_PATH)
+        return {"ok": True}
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+
+
+def clean_chroots(log=print):
+    total = 0
+    for d in glob.glob("/var/lib/mock/" + PROFILE_NAME + "*"):
+        try:
+            size = sum(os.path.getsize(os.path.join(dp, f))
+                       for dp, _ds, fs in os.walk(d) for f in fs)
+            shutil.rmtree(d, ignore_errors=True)
+            total += size
+            log("удалён " + d)
+        except OSError:
+            pass
+    return {"freed": total}
+
+
+def disk_free():
+    st = os.statvfs("/")
+    return st.f_bavail * st.f_frsize
+
+def chroot_ready():
+    """Готов ли chroot к работе."""
+    return os.path.isfile(os.path.join(CHROOT_DIR, "usr/bin/rpmbuild"))
+
+
+def unpack_chroot(log=print):
+    """Распаковывает готовый chroot из архива."""
+    if not os.path.isfile(CHROOT_TAR):
+        return {"ok": False, "error": "архив не найден: " + CHROOT_TAR}
+
+    if chroot_ready():
+        return {"ok": True, "already": True}
+
+    log("распаковываю chroot из " + CHROOT_TAR)
+
+    try:
+        os.makedirs(CHROOT_DIR, exist_ok=True)
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+
+    cmd = "zstd -dc " + CHROOT_TAR + " | tar -xpf - -C " + CHROOT_DIR
+    try:
+        p = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, timeout=1800)
+        out = p.stdout.decode("utf-8", "replace")
+        if p.returncode != 0:
+            log(out[-1000:])
+            return {"ok": False, "error": out[-300:]}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "таймаут распаковки"}
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+
+    # готовим точки монтирования
+    for d in ("proc", "sys", "dev", "dev/pts", "run", "tmp", "builddir"):
+        try:
+            os.makedirs(os.path.join(CHROOT_DIR, d), exist_ok=True)
+        except OSError:
+            pass
+
+    ok = chroot_ready()
+    log("chroot распакован: " + str(ok))
+    return {"ok": ok}
+
+
+def chroot_size():
+    """Размер chroot в байтах."""
+    total = 0
+    for dp, _ds, fs in os.walk(CHROOT_DIR):
+        for f in fs:
+            try:
+                total += os.path.getsize(os.path.join(dp, f))
+            except OSError:
+                pass
+    return total
+
+
+def remove_chroot():
+    """Удаляет chroot."""
+    try:
+        shutil.rmtree(CHROOT_DIR, ignore_errors=True)
+        return {"ok": True}
+    except OSError as e:
+        return {"ok": False, "error": str(e)}

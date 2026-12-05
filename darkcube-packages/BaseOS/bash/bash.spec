@@ -95,6 +95,7 @@ Patch131: bash-4.3-audit.patch
 
 # Fixes for issues found by OpenScanHub
 Patch132: bash-5.3-sast.patch
+Patch9000: darkcube-0001-distro-branding.patch
 
 BuildRequires:  gcc
 BuildRequires: texinfo bison
@@ -130,6 +131,7 @@ Requires: %{name} = %{version}-%{release}
 This package contains documentation files for %{name}.
 
 %prep
+%patch9000 -p1
 %{gpgverify} --keyring='%{SOURCE5}' --signature='%{SOURCE4}' --data='%{SOURCE0}'
 %autosetup -n %{name}-%{baseversion} -p1
 

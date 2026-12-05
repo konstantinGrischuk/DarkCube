@@ -25,14 +25,21 @@ DEFAULT_RULES = [
     ["alma_", "darkcube_"],
 ]
 
-# строки, которые не считаются брендингом
+# строки, которые не считаются брендингом и не заменяются
 SKIP_LINE = [
     re.compile(r"@[\w.-]+\."),        # email: <user@almalinux.org>
     re.compile(r"^\s*\*\s+\w{3}\s"),  # запись %changelog: * Thu Nov 12 2026
     re.compile(r"^\s*%changelog"),
     re.compile(r"^\s*#"),              # комментарий
-    re.compile(r"^\s*Patch\d*:"),      # имя патча
-    re.compile(r"^\s*Source\d*:"),     # имя исходника
+    re.compile(r"^\s*Patch\d*\s*:"),   # имя патча — нужно для сборки
+    re.compile(r"^\s*Source\d*\s*:"),  # имя исходника — нужно для скачивания
+    re.compile(r"^\s*#\s*Source\s*:"),
+    # URL репозиториев upstream — по ним качаются исходники
+    re.compile(r"https?://repo\.almalinux\.org"),
+    re.compile(r"https?://git\.almalinux\.org"),
+    re.compile(r"https?://github\.com/AlmaLinux"),
+    re.compile(r"https?://mirrors\.almalinux\.org"),
+    re.compile(r"https?://vault\.almalinux\.org"),
 ]
 
 # директивы, где замена меняет ИМЯ пакета
@@ -223,13 +230,16 @@ def check_package(pkg_name, root=None):
     return None, []
 
 
-def apply_rules(root=None, dry_run=False, include_names=True, log=print):
-    """Применяет правила замены ко всем spec-файлам.
+def apply_rules(root=None, dry_run=False, include_names=True,
+                files=True, patches=True, log=print):
+    """Применяет правила замены к спекам, файлам пакетов и патчам.
 
-    Пропускает email, %changelog, имена патчей и исходников.
-    include_names — заменять ли Name:/Requires: (переименование пакета).
+    Что делает:
+      1. spec — заменяет текст, ставит Vendor и Packager
+      2. файлы пакета — os-release, *-release, скрипты, конфиги
+      3. патчи — только брендинговые строки
 
-    Возвращает отчёт: файлов изменено, строк заменено, список файлов.
+    Пропускает email, %changelog, Source:, Patch: и URL upstream.
     """
     from django.conf import settings
 
@@ -239,23 +249,43 @@ def apply_rules(root=None, dry_run=False, include_names=True, log=print):
     root = root or getattr(settings, "PACKAGES_ROOT",
                            "/home/user/PycharmProjects/DarkCube/darkcube-packages")
     if not os.path.isdir(root):
-        return {"files": 0, "lines": 0, "list": [], "error": "нет каталога"}
+        return {"files": 0, "lines": 0, "list": [], "name_changes": 0,
+                "error": "нет каталога"}
 
     changed_files = 0
     changed_lines = 0
     file_list = []
     name_changes = 0
 
-    for dirpath, _dirs, files in os.walk(root):
-        for f in files:
-            if not f.endswith(".spec"):
+    # расширения, которые не трогаем
+    BINARY_EXT = (".tar.gz", ".tar.xz", ".tar.bz2", ".tar.zst", ".tgz",
+                  ".zip", ".jar", ".rpm", ".src.rpm", ".gz", ".xz", ".bz2",
+                  ".zst", ".gpg", ".asc", ".pub", ".key", ".crate", ".gem",
+                  ".lock", ".inv", ".png", ".jpg", ".ico", ".pdf")
+
+    for dirpath, _dirs, files_ in os.walk(root):
+        for f in files_:
+            path = os.path.join(dirpath, f)
+            low = f.lower()
+
+            is_spec = low.endswith(".spec")
+            is_patch = low.endswith((".patch", ".diff"))
+            is_binary = low.endswith(BINARY_EXT)
+
+            if is_binary:
+                continue
+            if is_patch and not patches:
+                continue
+            if not is_spec and not is_patch and not files:
+                continue
+            # пропускаем spec.upstream — эталон для сравнения
+            if low.endswith(".spec.upstream"):
                 continue
 
-            path = os.path.join(dirpath, f)
             try:
-                with open(path, encoding="utf-8", errors="replace") as fh:
+                with open(path, encoding="utf-8", errors="strict") as fh:
                     lines = fh.readlines()
-            except OSError:
+            except (OSError, UnicodeDecodeError):
                 continue
 
             modified = False
@@ -265,7 +295,7 @@ def apply_rules(root=None, dry_run=False, include_names=True, log=print):
                 if _is_skipped(line):
                     continue
 
-                is_name = _is_name_line(line)
+                is_name = is_spec and _is_name_line(line)
                 if is_name and not include_names:
                     continue
 
@@ -280,6 +310,14 @@ def apply_rules(root=None, dry_run=False, include_names=True, log=print):
                     file_lines += 1
                     if is_name:
                         name_changes += 1
+
+            # Vendor и Packager — только в spec
+            if is_spec:
+                text = "".join(lines)
+                new_text = ensure_vendor(text, prof)
+                if new_text != text:
+                    lines = new_text.splitlines(keepends=True)
+                    modified = True
 
             if modified:
                 changed_files += 1
@@ -300,7 +338,6 @@ def apply_rules(root=None, dry_run=False, include_names=True, log=print):
     return {"files": changed_files, "lines": changed_lines,
             "name_changes": name_changes, "list": file_list[:200],
             "dry_run": dry_run}
-
 
 def rename_dirs(root=None, dry_run=False, log=print):
     """Переименовывает каталоги пакетов по Name: из spec.
@@ -428,3 +465,34 @@ def full_branding(root=None, dry_run=False, push=True, log=print):
         f"пуш: {'да' if result['pushed'] else 'нет'}")
 
     return result
+
+
+def set_spec_tag(text, tag, value):
+    """Ставит или заменяет директиву в spec."""
+    pat = re.compile(r"^" + tag + r"\s*:.*$", re.M)
+    if pat.search(text):
+        return pat.sub(f"{tag}: {value}", text, count=1)
+    # вставляем после Release
+    m = re.search(r"^Release\s*:.*$", text, re.M)
+    if m:
+        return text[:m.end()] + f"\n{tag}: {value}" + text[m.end():]
+    return text
+
+
+def ensure_vendor(text, prof=None):
+    """Проставляет Vendor и Packager в spec."""
+    prof = prof or profile()
+    vendor = prof.get("vendor") or "DarkCube Project"
+    packager = f"{vendor} <packaging@darkcube.example>"
+
+    if re.search(r"^Vendor\s*:", text, re.M):
+        text = set_spec_tag(text, "Vendor", vendor)
+    if re.search(r"^Packager\s*:", text, re.M):
+        text = set_spec_tag(text, "Packager", packager)
+
+    # URL на almalinux — заменить на наш
+    if re.search(r"^URL\s*:.*almalinux", text, re.M | re.I):
+        text = re.sub(r"^URL\s*:.*$", f"URL:            {prof['url']}",
+                      text, count=1, flags=re.M)
+
+    return text

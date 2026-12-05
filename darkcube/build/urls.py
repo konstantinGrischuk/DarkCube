@@ -5,5 +5,14 @@ from . import views
 
 urlpatterns = [
     path("", views.build_page, name="build_page"),
-    path("start/", views.build_start, name="build_start"),
+    path("setup/", views.build_setup, name="build_setup"),
+    path("run/", views.build_run, name="build_run"),
+    path("unlock/", views.build_unlock, name="build_unlock"),
+    path("add/", views.build_add_task, name="build_add_task"),
+    path("add-all/", views.build_add_all, name="build_add_all"),
+    path("progress/", views.build_progress, name="build_progress"),
+    path("clear-done/", views.build_clear_done, name="build_clear_done"),
+    path("<int:tid>/reset/", views.build_task_reset, name="build_task_reset"),
+    path("<int:tid>/delete/", views.build_task_delete,
+         name="build_task_delete"),
 ]

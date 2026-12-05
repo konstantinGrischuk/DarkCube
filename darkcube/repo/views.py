@@ -746,6 +746,10 @@ def repo_unpack(request, rid):
 
 
 # ── брендинг ─────────────────────────────────────────────────────────────
+
+# ── редактор патчей ──────────────────────────────────────────────────────
+
+# ── брендинг ─────────────────────────────────────────────────────────────
 @login_required
 def branding_page(request):
     """Профиль брендинга, правила замен, проверка пакетов."""
@@ -823,13 +827,10 @@ def branding_page(request):
                     messages.warning(
                         request,
                         f"Брендинг выполнен, коммит создан, "
-                        f"но пуш не прошёл: "
-                        f"{rep.get('git', {}).get('push_error', '—')}")
+                        f"но пуш не прошёл")
                 else:
-                    messages.error(
-                        request,
-                        f"Брендинг выполнен, но коммит не создан: "
-                        f"{rep.get('git', {}).get('reason', '—')}")
+                    messages.error(request, "Брендинг выполнен, "
+                                            "но коммит не создан")
 
         if act == "publish":
             from . import gitpub
@@ -843,26 +844,7 @@ def branding_page(request):
             elif git.get("reason") == "нечего коммитить":
                 messages.info(request, "Нечего публиковать — изменений нет")
             else:
-                messages.error(
-                    request,
-                    f"Пуш не прошёл: "
-                    f"{git.get('push_error') or git.get('reason')}")
-
-        if act == "rename":
-            dry = request.POST.get("dry") == "1"
-            rep = br.rename_dirs(dry_run=dry, log=lambda m: None)
-            result = dict(rep)
-            result["rename"] = True
-
-            if dry:
-                messages.info(request,
-                              f"Переименовалось бы {rep['renamed']} каталогов")
-            else:
-                Run.objects.create(
-                    action="branding-rename",
-                    note=f"каталогов {rep['renamed']}")
-                messages.success(request,
-                                 f"Переименовано каталогов: {rep['renamed']}")
+                messages.error(request, "Пуш не прошёл")
 
         if act == "apply":
             include_names = request.POST.get("include_names") == "1"
@@ -871,7 +853,6 @@ def branding_page(request):
                                  log=lambda m: None)
             result = dict(rep)
             result["apply"] = True
-
             if dry:
                 messages.info(
                     request,
@@ -886,6 +867,21 @@ def branding_page(request):
                     f"Применено: файлов {rep['files']}, строк {rep['lines']} "
                     f"(имена {rep['name_changes']})")
 
+        if act == "rename":
+            dry = request.POST.get("dry") == "1"
+            rep = br.rename_dirs(dry_run=dry, log=lambda m: None)
+            result = dict(rep)
+            result["rename"] = True
+            if dry:
+                messages.info(request,
+                              f"Переименовалось бы {rep['renamed']} каталогов")
+            else:
+                Run.objects.create(
+                    action="branding-rename",
+                    note=f"каталогов {rep['renamed']}")
+                messages.success(request,
+                                 f"Переименовано каталогов: {rep['renamed']}")
+
     return render(request, "repo/branding.html", {
         "title": "Брендинг",
         "crumbs": [{"label": "Обзор", "url": "/"},
@@ -894,3 +890,64 @@ def branding_page(request):
         "rules_text": br.rules_text(prof),
         "result": result,
     })
+
+@login_required
+@require_http_methods(["POST"])
+def repo_to_build(request, rid):
+    """Добавляет все пакеты репозитория в очередь сборки."""
+    from build.models import BuildTask
+    from django.conf import settings
+
+    repo = get_object_or_404(Repository, pk=rid)
+    root = getattr(settings, "PACKAGES_ROOT",
+                   "/home/user/PycharmProjects/DarkCube/darkcube-packages")
+
+    # ищем каталоги пакетов этого компонента
+    comp_dir = os.path.join(root, repo.component)
+    added = skipped = 0
+
+    if os.path.isdir(comp_dir):
+        for pkg in sorted(os.listdir(comp_dir)):
+            pkg_dir = os.path.join(comp_dir, pkg)
+            if not os.path.isdir(pkg_dir):
+                continue
+            if not any(f.endswith(".spec") for f in os.listdir(pkg_dir)):
+                continue
+
+            _, created = BuildTask.objects.get_or_create(
+                package=pkg, component=repo.component,
+                defaults={"priority": 100,
+                          "user": request.user.username})
+            if created:
+                added += 1
+            else:
+                skipped += 1
+    else:
+        # запасной вариант — по именам SRPM в репозитории
+        tree = repo.tree_dir
+        if os.path.isdir(tree):
+            for f in sorted(os.listdir(tree)):
+                if not f.endswith(".src.rpm"):
+                    continue
+                pkg = f.rsplit("-", 2)[0]
+                query = BuildTask.objects.filter(
+                    package=pkg, component=repo.component)
+                if query.exists():
+                    skipped += 1
+                else:
+                    BuildTask.objects.create(
+                        package=pkg, component=repo.component,
+                        priority=100, user=request.user.username)
+                    added += 1
+
+    Run.objects.create(repo=repo, action="to-build",
+                       note=f"добавлено {added}, уже было {skipped}")
+    if added:
+        messages.success(
+            request,
+            f"{repo.url_path}: в очередь добавлено {added} пакетов")
+    else:
+        messages.info(
+            request,
+            f"{repo.url_path}: новых пакетов нет (уже {skipped} в очереди)")
+    return redirect("repo_page")

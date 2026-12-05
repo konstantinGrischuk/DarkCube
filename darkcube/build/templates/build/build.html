@@ -1,40 +1,270 @@
 {% extends "build/base.html" %}
 {% block title %}DarkCube · Сборка{% endblock %}
 {% block content %}
-<h1>Сборка</h1>
-<p class="sub">Задачи сборки пакетов DarkCube OS</p>
+<style>
+  .env-row { display: flex; align-items: center; gap: 10px;
+             padding: 7px 0; font-size: 13px;
+             border-bottom: 1px solid #1a2130; }
+  .env-row:last-child { border-bottom: none; }
+  .env-ok { color: #7ee2a8; }
+  .env-bad { color: #ff9a9a; }
+  .env-warn { color: #ffb347; }
+  .st-new { color: #8fa2c4; }
+  .st-fetched { color: #7aa7ff; }
+  .st-patched { color: #7aa7ff; }
+  .st-rebranded { color: #8fd0ff; }
+  .st-building { color: #ffb347; }
+  .st-built { color: #7ee2a8; }
+  .st-failed { color: #ff9a9a; }
+  .st-skipped { color: #7d8dab; }
+  .q-tbl td { padding: 6px 10px; }
+</style>
 
+<h1>Сборка</h1>
+<p class="sub">Очередь пакетов и окружение сборки</p>
+
+<!-- ── окружение ─────────────────────────────────────────────── -->
 <div class="card" style="margin-bottom:18px">
-  <h3 style="margin-top:0">Новая задача</h3>
-  <form method="post" action="/build/start/"
-        style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0">
-    {% csrf_token %}
-    <input class="input" name="package" placeholder="имя пакета, например bash"
-           style="flex:1;min-width:200px">
-    <button class="btn" type="submit">Собрать</button>
-  </form>
+  <div style="display:flex;justify-content:space-between;align-items:center;
+              margin-bottom:10px;flex-wrap:wrap;gap:10px">
+    <h3 style="margin:0">Окружение</h3>
+    <span class="hint" style="font-size:12px">
+      Свободно на диске: {{ env.disk_gb }} ГБ</span>
+  </div>
+
+  <div class="env-row">
+    <span style="width:180px">mock</span>
+    {% if env.mock %}
+      <span class="env-ok">установлен</span>
+    {% else %}
+      <span class="env-bad">не установлен</span>
+      <form method="post" action="/build/setup/" style="margin:0"
+            onsubmit="return confirm('Установить mock через dnf? Это займёт несколько минут.')">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="install">
+        <button class="btn" type="submit"
+                style="padding:5px 14px;font-size:12px">Установить</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div class="env-row">
+    <span style="width:180px">Профиль сборки</span>
+    {% if env.profile %}
+      <span class="env-ok">darkcube-10-x86_64.cfg</span>
+      <form method="post" action="/build/setup/" style="margin:0">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="profile">
+        <button class="btn-ghost" type="submit"
+                style="padding:3px 10px;font-size:11.5px">Пересоздать</button>
+      </form>
+      <form method="post" action="/build/setup/" style="margin:0"
+            onsubmit="return confirm('Удалить профиль?')">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="remove_profile">
+        <button class="btn-ghost" type="submit"
+                style="padding:3px 10px;font-size:11.5px;color:#ff9a9a;
+                       border-color:#3a2530">Удалить</button>
+      </form>
+    {% else %}
+      <span class="env-warn">нет</span>
+      <form method="post" action="/build/setup/" style="margin:0">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="profile">
+        <button class="btn" type="submit"
+                style="padding:5px 14px;font-size:12px">Создать профиль</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div class="env-row">
+    <span style="width:180px">Блокировка</span>
+    {% if lock.locked %}
+      <span class="{% if lock.alive %}env-warn{% else %}env-bad{% endif %}">
+        занята · PID {{ lock.pid }}
+        {% if lock.alive %}· сборка идёт{% else %}· процесс завершён{% endif %}
+      </span>
+      {% if not lock.alive %}
+      <form method="post" action="/build/unlock/" style="margin:0">
+        {% csrf_token %}
+        <button class="btn" type="submit"
+                style="padding:5px 14px;font-size:12px">Снять блокировку</button>
+      </form>
+      {% endif %}
+    {% else %}
+      <span class="env-ok">свободна</span>
+    {% endif %}
+  </div>
+
+  <div class="env-row">
+    <span style="width:180px">chroot-каталоги</span>
+    <form method="post" action="/build/setup/" style="margin:0"
+          onsubmit="return confirm('Удалить chroot-каталоги mock?')">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="clean">
+      <button class="btn-ghost" type="submit"
+              style="padding:3px 10px;font-size:11.5px">Очистить</button>
+    </form>
+  </div>
+
+  {% if env.problems %}
+  <div class="hint" style="font-size:11.5px;margin-top:10px">
+    {% for p in env.problems %}
+    <div>· <b>{{ p.what }}</b>: {{ p.state }} — {{ p.fix }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
 </div>
 
-{% if tasks %}
-<table>
-  <thead><tr><th>#</th><th>Пакет</th><th>Статус</th><th>Создана</th></tr></thead>
-  <tbody>
-  {% for t in tasks %}
-    <tr>
-      <td class="mono">{{ t.id }}</td>
-      <td class="mono">{{ t.package }}</td>
-      <td>
-        {% if t.status == 'done' %}<span class="badge ok">готово</span>
-        {% elif t.status == 'failed' %}<span class="badge crit">ошибка</span>
-        {% elif t.status == 'running' %}<span class="badge warn">идёт</span>
-        {% else %}<span class="badge">{{ t.status }}</span>{% endif %}
-      </td>
-      <td class="mono" style="font-size:11.5px">{{ t.created_at|date:"d.m.Y H:i" }}</td>
-    </tr>
-  {% endfor %}
-  </tbody>
-</table>
-{% else %}
-<p class="sub">Задач пока нет.</p>
-{% endif %}
+<!-- ── прогресс ──────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center;
+              margin-bottom:10px">
+    <h3 style="margin:0">Очередь</h3>
+    <span style="font-size:13px;color:#8fa2c4">
+      собрано <b class="st-built">{{ built_count }}</b> из
+      <b>{{ total }}</b> · {{ percent }}%</span>
+  </div>
+
+  <div class="bar" style="height:12px">
+    <div class="bar-fill" style="width:{{ percent }}%"></div>
+  </div>
+
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;
+              font-size:12px">
+    {% for st, cnt in counts.items %}
+      <span class="st-{{ st }}">{{ st }}: <b>{{ cnt }}</b></span>
+    {% endfor %}
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;
+              margin-top:16px;padding-top:16px;border-top:1px solid #1e2841">
+    <form method="post" action="/build/run/" style="margin:0"
+          onsubmit="return confirm('Запустить сборку очереди?')">
+      {% csrf_token %}
+      <div style="display:flex;gap:10px;align-items:flex-end">
+        <div style="width:110px">
+          <label>Пакетов</label>
+          <input class="input" name="limit" value="10">
+        </div>
+        <div style="width:130px">
+          <label>Приоритет до</label>
+          <input class="input" name="priority_max" value="1000">
+        </div>
+        <button class="btn" type="submit">Запустить сборку</button>
+      </div>
+    </form>
+
+    {% if active_run %}
+    <span class="hint" style="font-size:12px;color:#ffb347">
+      идёт прогон с {{ active_run.started_at|date:"H:i" }}
+      · собрано {{ active_run.built }} · ошибок {{ active_run.failed }}
+    </span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ── добавление ────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <h3 style="margin-top:0">Добавить в очередь</h3>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+    <form method="post" action="/build/add/"
+          style="display:flex;gap:10px;align-items:flex-end;margin:0">
+      {% csrf_token %}
+      <div>
+        <label>Пакет</label>
+        <input class="input" name="package" placeholder="bash"
+               style="min-width:180px">
+      </div>
+      <div>
+        <label>Компонент</label>
+        <input class="input" name="component" placeholder="BaseOS"
+               style="min-width:130px">
+      </div>
+      <div style="width:100px">
+        <label>Приоритет</label>
+        <input class="input" name="priority" value="100">
+      </div>
+      <button class="btn" type="submit">Добавить</button>
+    </form>
+
+    <form method="post" action="/build/add-all/" style="margin:0"
+          onsubmit="return confirm('Добавить все пакеты из структуры в очередь?')">
+      {% csrf_token %}
+      <button class="btn-ghost" type="submit"
+              style="padding:9px 16px;font-size:13px">Все пакеты</button>
+    </form>
+
+    <form method="post" action="/build/clear-done/" style="margin:0"
+          onsubmit="return confirm('Убрать завершённые задачи?')">
+      {% csrf_token %}
+      <button class="btn-ghost" type="submit"
+              style="padding:9px 16px;font-size:13px">Очистить завершённые</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── список задач ──────────────────────────────────────────── -->
+<div class="card">
+  <h3 style="margin-top:0">Задачи</h3>
+
+  {% if tasks %}
+  <table class="q-tbl">
+    <thead><tr><th>Пакет</th><th>Компонент</th><th style="width:110px">Стадия</th>
+               <th style="width:80px">Приоритет</th><th style="width:70px">%</th>
+               <th style="width:130px"></th></tr></thead>
+    <tbody>
+    {% for t in tasks %}
+      <tr>
+        <td class="mono" style="font-size:11.5px">{{ t.package }}</td>
+        <td style="font-size:11.5px;color:#8fa2c4">{{ t.component }}</td>
+        <td><span class="st-{{ t.state }}">{{ t.get_state_display }}</span></td>
+        <td>{{ t.priority }}</td>
+        <td>{% if t.percent %}{{ t.percent }}%{% else %}—{% endif %}</td>
+        <td style="white-space:nowrap">
+          {% if t.state != "new" %}
+          <form method="post" action="/build/{{ t.id }}/reset/"
+                style="display:inline;margin:0">
+            {% csrf_token %}
+            <button class="chk btn-like" type="submit"
+                    style="padding:3px 8px;font-size:11px">↺</button>
+          </form>
+          {% endif %}
+          <form method="post" action="/build/{{ t.id }}/delete/"
+                style="display:inline;margin:0"
+                onsubmit="return confirm('Удалить {{ t.package }}?')">
+            {% csrf_token %}
+            <button class="chk btn-like" type="submit"
+                    style="padding:3px 8px;font-size:11px;color:#ff9a9a">×</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sub" style="margin:0">
+    Очередь пуста — добавьте пакеты или нажмите «Все пакеты»
+  </p>
+  {% endif %}
+</div>
+
+<script>
+(function () {
+  function poll() {
+    fetch('/build/progress/', {credentials: 'same-origin'})
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.active) {
+          setTimeout(function () { location.reload(); }, 5000);
+          return;
+        }
+        setTimeout(poll, 8000);
+      })
+      .catch(function () { setTimeout(poll, 10000); });
+  }
+  poll();
+})();
+</script>
 {% endblock %}

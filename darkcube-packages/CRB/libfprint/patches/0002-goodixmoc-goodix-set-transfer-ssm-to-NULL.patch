@@ -1,0 +1,28 @@
+From 147ce697f1e02e28107c1229628547b2f30df3ce Mon Sep 17 00:00:00 2001
+From: Kate Hsuan <hpa@redhat.com>
+Date: Thu, 8 Jan 2026 15:51:33 +0800
+Subject: [PATCH] goodixmoc/goodix: set transfer->ssm to NULL
+
+Upstream status: RHEL-only
+
+transfer->ssm was freed when invoking fpi_ssm_mark_failed(), so assign NULL to it.
+---
+ libfprint/drivers/goodixmoc/goodix.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/libfprint/drivers/goodixmoc/goodix.c b/libfprint/drivers/goodixmoc/goodix.c
+index 976675b..ded48f5 100644
+--- a/libfprint/drivers/goodixmoc/goodix.c
++++ b/libfprint/drivers/goodixmoc/goodix.c
+@@ -172,6 +172,8 @@ fp_cmd_receive_cb (FpiUsbTransfer *transfer,
+       fpi_ssm_mark_failed (transfer->ssm,
+                            fpi_device_error_new_msg (FP_DEVICE_ERROR_PROTO,
+                                                      "Package crc read failed"));
++      /* fpi_ssm_mark_failed and fpi_ssm_mark_completed frees the transfer->ssm, so set transfer->ssm to NULL. */
++      transfer->ssm = NULL;
+     }
+ 
+   gx_proto_crc32_calc (transfer->buffer, PACKAGE_HEADER_SIZE + header.len, (uint8_t *) &crc32_calc);
+-- 
+2.52.0
+

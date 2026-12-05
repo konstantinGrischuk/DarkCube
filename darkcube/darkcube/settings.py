@@ -151,3 +151,8 @@ USE_TZ = True
 REPO_STORE_ROOT = "/srv/dcrepo-data"
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024 * 1024        # 1 ГБ
 FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024 * 1024
+
+
+# ── структура пакетов ────────────────────────────────────────────────────
+PACKAGES_ROOT = "/home/user/PycharmProjects/DarkCube/darkcube-packages"
+PACKAGES_REPO = "/home/user/PycharmProjects/DarkCube/darkcube-packages"

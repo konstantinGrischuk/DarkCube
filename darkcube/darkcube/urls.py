@@ -13,6 +13,7 @@ urlpatterns = [
     path("repo/", include("repo.urls")),
     path("admin/", admin.site.urls),
 
-    # раздача деревьев: всё остальное
-    re_path(r"^(?P<path>darkcube/.*|private/.*)$", rviews.serve_file),
+    # раздача деревьев: любой путь, который есть в хранилище.
+    # serve_file сам проверит доступ и существование файла.
+    re_path(r"^(?P<path>.+)$", rviews.serve_file),
 ]

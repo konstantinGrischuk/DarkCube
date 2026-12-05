@@ -1,0 +1,333 @@
+From 4bc575395094317eae51ca07d74bb3c9dd366bfe Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rich@annexia.org>
+Date: Wed, 28 Oct 2026 14:47:55 +0000
+Subject: [PATCH] convert: Make filesystem checks optional, default off
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Last year (https://redhat.atlassian.net/browse/RHEL-91931) we added
+filesystem checks before and after conversions.  These reject a
+conversion if the filesystem does not pass fsck (eg. e2fsck,
+xfs_repair, btrfs_scrub_full) before conversion, and then a further
+check runs after to ensure that the conversion itself didn’t corrupt
+the filesystem.
+
+After more than a year of experience with this, we found it causes
+more problems than it solves (basically it has never solved anything).
+
+ * xfs_repair sometimes consumes large amounts of RAM, causing v2v to
+   fail. This is hard to predict in advance.
+
+ * e2fsck did actually find real corruption at one customer but it was
+   on a non-FHS filesystem that was not being modified during
+   conversion.
+
+ * btrfs_scrub_full has never found anything.
+
+This commit makes the filesystem checks optional, defaulting to off.
+Use 'virt-v2v --fsck' to enable filesystem checks.
+
+If the filesystem is corrupt then conversion will still fail.  And we
+trust that the kernel we are using (always a recent kernel) will not
+be buggy and cause corruption during conversion.
+
+Thanks: Eric Sandeen
+Fixes: https://redhat.atlassian.net/browse/RHEL-294255
+(cherry picked from commit a7f39487580ff3e89b01d01d52d960bb376da705)
+---
+ convert/convert.ml               | 22 +++++++++++++---------
+ convert/convert.mli              |  1 +
+ docs/virt-v2v.pod                | 17 +++++++++++++++++
+ in-place/in_place.ml             |  6 ++++++
+ in-place/virt-v2v-in-place.pod   |  2 ++
+ inspector/inspector.ml           |  6 ++++++
+ inspector/virt-v2v-inspector.pod |  2 ++
+ tests/Makefile.am                |  2 ++
+ tests/test-fsck.sh               | 29 +++++++++++++++++++++++++++++
+ v2v/v2v.ml                       |  6 ++++++
+ 10 files changed, 84 insertions(+), 9 deletions(-)
+ create mode 100755 tests/test-fsck.sh
+
+diff --git a/convert/convert.ml b/convert/convert.ml
+index bd95fc80..862b17f4 100644
+--- a/convert/convert.ml
++++ b/convert/convert.ml
+@@ -34,6 +34,7 @@ type options = {
+   block_driver : Convert_types.block_driver_option;
+   collect : (string * string) list;
+   collect_file : string option;
++  fsck : bool;
+   keep_serial_console : bool;
+   ks : key_store;
+   memsize : int option;
+@@ -105,8 +106,10 @@ let rec convert input_disks options source =
+   inspect_decrypt g options.ks;
+ 
+   (* Check (fsck) the filesystems before conversion. *)
+-  message (f_"Checking filesystem integrity before conversion");
+-  do_fsck ~before:true g;
++  if options.fsck then (
++    message (f_"Checking filesystem integrity before conversion");
++    do_fsck ~before:true g
++  );
+ 
+   (* Detect firmware. *)
+   message (f_"Detecting if this guest uses BIOS or UEFI to boot");
+@@ -186,13 +189,14 @@ let rec convert input_disks options source =
+    * Skip this on RHEL 7 because of incompatibility issues with
+    * XFS in later kernels.
+    *)
+-  (match inspect.i_distro, inspect.i_major_version with
+-   | ("rhel" | "centos"), 7 ->
+-      ()
+-   | _ ->
+-      g#umount_all ();
+-      message (f_"Checking filesystem integrity after conversion");
+-      do_fsck g;
++  if options.fsck then (
++    match inspect.i_distro, inspect.i_major_version with
++    | ("rhel" | "centos"), 7 ->
++       ()
++    | _ ->
++       g#umount_all ();
++       message (f_"Checking filesystem integrity after conversion");
++       do_fsck g;
+   );
+ 
+   message (f_"Closing the overlay");
+diff --git a/convert/convert.mli b/convert/convert.mli
+index 8fa2b0e8..e2ec5cbf 100644
+--- a/convert/convert.mli
++++ b/convert/convert.mli
+@@ -20,6 +20,7 @@ type options = {
+   block_driver : Convert_types.block_driver_option; (** [--block-driver] *)
+   collect : (string * string) list;(** [--collect] options  *)
+   collect_file : string option;    (** [--collect-output] option *)
++  fsck : bool;                     (** [--fsck] option *)
+   keep_serial_console : bool;
+   ks : Tools_utils.key_store;      (** [--key] option *)
+   memsize : int option;            (** [--memsize] option *)
+diff --git a/docs/virt-v2v.pod b/docs/virt-v2v.pod
+index b1344592..322fe15f 100644
+--- a/docs/virt-v2v.pod
++++ b/docs/virt-v2v.pod
+@@ -272,6 +272,23 @@ Note this options only applies to keys and passphrases for encrypted
+ devices and partitions, not for passwords used to connect to remote
+ servers.
+ 
++=item B<--fsck>
++
++Enable filesystem checks before and after conversion.  If you suspect
++filesystem corruption is causing a conversion failure, or that
++conversion causes filesystem corruption, use this option.  The default
++is not to do explicit checks, but the tool will still check for
++corruption when mounting or modifying filesystems during conversion.
++
++Note even with this option enabled, the filesystems are not fixed
++(since by policy, virt-v2v does not try to fix broken guests).  Any
++corruption detected causes the conversion to fail and you have to fix
++it yourself on the source.
++
++Filesystem checks were added and defaulted to enabled in
++S<virt-v2v 2.12>.  This flag was added and the default was changed to
++off in S<virt-v2v 2.14>.
++
+ =item B<-i> B<disk> disk [disk ...]
+ 
+ Set the input method to I<disk>.
+diff --git a/in-place/in_place.ml b/in-place/in_place.ml
+index cc6e2c36..bb21c5e7 100644
+--- a/in-place/in_place.ml
++++ b/in-place/in_place.ml
+@@ -55,6 +55,8 @@ let rec main () =
+   let add_collect dir = String.split ":" dir |> List.push_back collect in
+   let collect_file = ref None in
+ 
++  let fsck = ref false in
++
+   let input_conn = ref None in
+   let input_format = ref None in
+   let input_password = ref None in
+@@ -177,6 +179,8 @@ let rec main () =
+                                     s_"Collect pre-conversion information";
+     [ L"collect-output" ],  Getopt.String ("collect-output", set_string_option_once "--collect-output" collect_file),
+                                     s_"Collect output to .tar.xz file";
++    [ L"fsck" ],     Getopt.Set fsck,
++                                    s_"Check filesystems before and after conversion";
+     [ S 'i' ],       Getopt.String (input_modes, set_input_mode),
+                                     s_"Set input mode (default: libvirt)";
+     [ M"ic" ],       Getopt.String ("uri", set_string_option_once "-ic" input_conn),
+@@ -269,6 +273,7 @@ read the man page virt-v2v-in-place(1).
+   let collect = !collect in
+   let collect_file = !collect_file in
+   let customize_ops = get_customize_ops () in
++  let fsck = !fsck in
+   let input_conn = !input_conn in
+   let input_mode = !input_mode in
+   let no_fstrim = !no_fstrim in
+@@ -339,6 +344,7 @@ read the man page virt-v2v-in-place(1).
+     Convert.block_driver = block_driver;
+     collect;
+     collect_file;
++    fsck;
+     keep_serial_console = true;
+     ks = opthandle.ks;
+     memsize;
+diff --git a/in-place/virt-v2v-in-place.pod b/in-place/virt-v2v-in-place.pod
+index b305f297..bbe8c8d9 100644
+--- a/in-place/virt-v2v-in-place.pod
++++ b/in-place/virt-v2v-in-place.pod
+@@ -172,6 +172,8 @@ ifelse(ENABLE_BLOCK_DRIVER, yes, `
+ 
+ =item B<--echo-keys>
+ 
++=item B<--fsck>
++
+ =item B<--key> ...
+ 
+ =item B<--keys-from-stdin>
+diff --git a/inspector/inspector.ml b/inspector/inspector.ml
+index 8fa78bf0..01524160 100644
+--- a/inspector/inspector.ml
++++ b/inspector/inspector.ml
+@@ -52,6 +52,8 @@ let rec main () =
+   let add_collect dir = String.split ":" dir |> List.push_back collect in
+   let collect_file = ref None in
+ 
++  let fsck = ref false in
++
+   let input_conn = ref None in
+   let input_format = ref None in
+   let input_password = ref None in
+@@ -165,6 +167,8 @@ let rec main () =
+                                     s_"Collect pre-conversion information";
+     [ L"collect-output" ],  Getopt.String ("collect-output", set_string_option_once "--collect-output" collect_file),
+                                     s_"Collect output to .tar.xz file";
++    [ L"fsck" ],     Getopt.Set fsck,
++                                    s_"Check filesystems before and after conversion";
+     [ S 'i' ],       Getopt.String (input_modes, set_input_mode),
+                                     s_"Set input mode (default: libvirt)";
+     [ M"ic" ],       Getopt.String ("uri", set_string_option_once "-ic" input_conn),
+@@ -236,6 +240,7 @@ read the man page virt-v2v-inspector(1).
+   let collect = !collect in
+   let collect_file = !collect_file in
+   let customize_ops = get_customize_ops () in
++  let fsck = !fsck in
+   let output_file = !output_file in
+   let input_conn = !input_conn in
+   let input_mode = !input_mode in
+@@ -304,6 +309,7 @@ read the man page virt-v2v-inspector(1).
+     Convert.block_driver = Convert_types.Block_driver_virtio_blk;
+     collect;
+     collect_file;
++    fsck;
+     keep_serial_console = true;
+     ks = opthandle.ks;
+     memsize;
+diff --git a/inspector/virt-v2v-inspector.pod b/inspector/virt-v2v-inspector.pod
+index c35c8779..0c17f04a 100644
+--- a/inspector/virt-v2v-inspector.pod
++++ b/inspector/virt-v2v-inspector.pod
+@@ -188,6 +188,8 @@ virt-v2v-inspector.
+ 
+ =item B<--echo-keys>
+ 
++=item B<--fsck>
++
+ =item B<--key> ...
+ 
+ =item B<--keys-from-stdin>
+diff --git a/tests/Makefile.am b/tests/Makefile.am
+index 3915ef6f..5ee99451 100644
+--- a/tests/Makefile.am
++++ b/tests/Makefile.am
+@@ -70,6 +70,7 @@ TESTS = \
+ 	test-fedora-lvm-on-luks-conversion.sh \
+ 	test-fedora-md-conversion.sh \
+ 	test-floppy.sh \
++	test-fsck.sh \
+ 	test-i-disk.sh \
+ 	test-i-disk-nbd.sh \
+ 	test-i-disk-parallel.sh \
+@@ -236,6 +237,7 @@ EXTRA_DIST += \
+ 	test-fedora-md-conversion.sh \
+ 	test-floppy.expected \
+ 	test-floppy.sh \
++	test-fsck.sh \
+ 	test-i-disk.sh \
+ 	test-i-disk-nbd.sh \
+ 	test-i-disk-parallel.sh \
+diff --git a/tests/test-fsck.sh b/tests/test-fsck.sh
+new file mode 100755
+index 00000000..ef3ebf12
+--- /dev/null
++++ b/tests/test-fsck.sh
+@@ -0,0 +1,29 @@
++#!/bin/bash -
++# libguestfs virt-v2v test script
++# Copyright (C) 2014-2025 Red Hat Inc.
++#
++# This program is free software; you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation; either version 2 of the License, or
++# (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program; if not, write to the Free Software
++# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
++
++# Test virt-v2v --fsck option.
++
++source ./functions.sh
++set -e
++set -x
++
++skip_if_skipped
++f=../test-data/phony-guests/fedora.img
++requires test -f $f
++
++$VG virt-v2v --debug-gc --fsck -i disk $f -o null
+diff --git a/v2v/v2v.ml b/v2v/v2v.ml
+index 7c3a8818..89e24037 100644
+--- a/v2v/v2v.ml
++++ b/v2v/v2v.ml
+@@ -54,6 +54,8 @@ let rec main () =
+   let add_collect dir = String.split ":" dir |> List.push_back collect in
+   let collect_file = ref None in
+ 
++  let fsck = ref false in
++
+   let input_conn = ref None in
+   let input_format = ref None in
+   let input_password = ref None in
+@@ -217,6 +219,8 @@ let rec main () =
+                                     s_"Collect pre-conversion information";
+     [ L"collect-output" ],  Getopt.String ("collect-output", set_string_option_once "--collect-output" collect_file),
+                                     s_"Collect output to .tar.xz file";
++    [ L"fsck" ],     Getopt.Set fsck,
++                                    s_"Check filesystems before and after conversion";
+     [ S 'i' ],       Getopt.String (input_modes, set_input_mode),
+       s_"Set input mode (default: libvirt)";
+     [ M"ic" ],       Getopt.String ("uri", set_string_option_once "-ic" input_conn),
+@@ -329,6 +333,7 @@ read the man page virt-v2v(1).
+   let collect = !collect in
+   let collect_file = !collect_file in
+   let customize_ops = get_customize_ops () in
++  let fsck = !fsck in
+   let input_conn = !input_conn in
+   let input_mode = !input_mode in
+   let input_transport =
+@@ -453,6 +458,7 @@ read the man page virt-v2v(1).
+     Convert.block_driver = block_driver;
+     collect;
+     collect_file;
++    fsck;
+     keep_serial_console = not remove_serial_console;
+     ks = opthandle.ks;
+     memsize;

@@ -1,0 +1,149 @@
+From 9364fb56cb7dfefdc6b6e732f4a013d4b4f6aea4 Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Sat, 12 Sep 2026 10:26:31 +0100
+Subject: [PATCH] convert: Rename type used to store --block-driver option
+
+Previously we were reusing the guestcaps type for this, but this was
+the wrong type, eg. it included "IDE" which is not a possible value
+for this option.  Use a new type with the correct values.
+
+(cherry picked from commit 0cc7118fba2fa44bee38c457536570e42f8eec67)
+---
+ convert/convert.ml         | 2 +-
+ convert/convert.mli        | 2 +-
+ convert/convert_types.ml   | 4 +++-
+ convert/convert_types.mli  | 5 ++++-
+ convert/convert_windows.ml | 6 +++---
+ in-place/in_place.ml       | 4 ++--
+ inspector/inspector.ml     | 2 +-
+ v2v/v2v.ml                 | 4 ++--
+ 8 files changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/convert/convert.ml b/convert/convert.ml
+index 05c183e7..fd143135 100644
+--- a/convert/convert.ml
++++ b/convert/convert.ml
+@@ -31,7 +31,7 @@ open Utils
+ module G = Guestfs
+ 
+ type options = {
+-  block_driver : guestcaps_block_type;
++  block_driver : Convert_types.block_driver_option;
+   collect : (string * string) list;
+   collect_file : string option;
+   keep_serial_console : bool;
+diff --git a/convert/convert.mli b/convert/convert.mli
+index 0ab82bc2..8fa2b0e8 100644
+--- a/convert/convert.mli
++++ b/convert/convert.mli
+@@ -17,7 +17,7 @@
+  *)
+ 
+ type options = {
+-  block_driver : Types.guestcaps_block_type; (** [--block-driver] option *)
++  block_driver : Convert_types.block_driver_option; (** [--block-driver] *)
+   collect : (string * string) list;(** [--collect] options  *)
+   collect_file : string option;    (** [--collect-output] option *)
+   keep_serial_console : bool;
+diff --git a/convert/convert_types.ml b/convert/convert_types.ml
+index aeb25094..9ad763b6 100644
+--- a/convert/convert_types.ml
++++ b/convert/convert_types.ml
+@@ -16,10 +16,12 @@
+  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+  *)
+ 
++type block_driver_option = Block_driver_virtio_blk | Block_driver_virtio_scsi
++
+ module type CONVERT = sig
+   val name : string
+   val convert : Guestfs.guestfs -> Types.source -> Types.inspect ->
+-                Firmware.i_firmware -> Types.guestcaps_block_type ->
++                Firmware.i_firmware -> block_driver_option ->
+                 bool -> Types.static_ip list ->
+                 Types.guestcaps
+   val post_convert : Guestfs.guestfs -> Types.inspect -> unit
+diff --git a/convert/convert_types.mli b/convert/convert_types.mli
+index b9d554e6..a3f75c35 100644
+--- a/convert/convert_types.mli
++++ b/convert/convert_types.mli
+@@ -16,12 +16,15 @@
+  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+  *)
+ 
++type block_driver_option = Block_driver_virtio_blk | Block_driver_virtio_scsi
++(* Type of the [--block-driver] option. *)
++
+ module type CONVERT = sig
+   val name : string
+   (** Module name (only used in debugging). *)
+ 
+   val convert : Guestfs.guestfs -> Types.source -> Types.inspect ->
+-                Firmware.i_firmware -> Types.guestcaps_block_type ->
++                Firmware.i_firmware -> block_driver_option ->
+                 bool -> Types.static_ip list ->
+                 Types.guestcaps
+   (** Perform the guest-specific conversion for Linux or Windows.
+diff --git a/convert/convert_windows.ml b/convert/convert_windows.ml
+index 1b8b8f08..bf6608bd 100644
+--- a/convert/convert_windows.ml
++++ b/convert/convert_windows.ml
+@@ -49,12 +49,12 @@ let convert (g : G.guestfs) source inspect i_firmware
+   let virtio_win =
+     Inject_virtio_win.from_environment g inspect.i_root Config.datadir in
+   (match block_driver with
+-   | Virtio_blk -> () (* the default, no need to do anything *)
+-   | Virtio_SCSI ->
++   | Convert_types.Block_driver_virtio_blk ->
++      () (* the default, no need to do anything *)
++   | Block_driver_virtio_scsi ->
+       let drivers = Inject_virtio_win.get_block_driver_priority virtio_win in
+       let drivers = "vioscsi" :: drivers in
+       Inject_virtio_win.set_block_driver_priority virtio_win drivers
+-   | IDE -> assert false (* not possible - but maybe ...? *)
+   );
+ 
+   (* If the Windows guest has AV installed. *)
+diff --git a/in-place/in_place.ml b/in-place/in_place.ml
+index 148d6e46..cc6e2c36 100644
+--- a/in-place/in_place.ml
++++ b/in-place/in_place.ml
+@@ -262,8 +262,8 @@ read the man page virt-v2v-in-place(1).
+   let args = List.rev !args in
+   let block_driver =
+     match !block_driver with
+-    | None | Some "virtio-blk" -> Virtio_blk
+-    | Some "virtio-scsi" -> Virtio_SCSI
++    | None | Some "virtio-blk" -> Convert_types.Block_driver_virtio_blk
++    | Some "virtio-scsi" -> Convert_types.Block_driver_virtio_scsi
+     | Some driver ->
+        error (f_"unknown block driver ‘--block-driver %s’") driver in
+   let collect = !collect in
+diff --git a/inspector/inspector.ml b/inspector/inspector.ml
+index 8c905247..8fa78bf0 100644
+--- a/inspector/inspector.ml
++++ b/inspector/inspector.ml
+@@ -301,7 +301,7 @@ read the man page virt-v2v-inspector(1).
+ 
+   (* Get the conversion options. *)
+   let conv_options = {
+-    Convert.block_driver = Virtio_blk;
++    Convert.block_driver = Convert_types.Block_driver_virtio_blk;
+     collect;
+     collect_file;
+     keep_serial_console = true;
+diff --git a/v2v/v2v.ml b/v2v/v2v.ml
+index 95db8eef..7c3a8818 100644
+--- a/v2v/v2v.ml
++++ b/v2v/v2v.ml
+@@ -322,8 +322,8 @@ read the man page virt-v2v(1).
+   let args = List.rev !args in
+   let block_driver =
+     match !block_driver with
+-    | None | Some "virtio-blk" -> Virtio_blk
+-    | Some "virtio-scsi" -> Virtio_SCSI
++    | None | Some "virtio-blk" -> Convert_types.Block_driver_virtio_blk
++    | Some "virtio-scsi" -> Convert_types.Block_driver_virtio_scsi
+     | Some driver ->
+        error (f_"unknown block driver ‘--block-driver %s’") driver in
+   let collect = !collect in

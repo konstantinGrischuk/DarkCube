@@ -1,0 +1,114 @@
+From 5fef27ced12f0f7808a7ffa1bed7af9bafd2a824 Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Wed, 14 Oct 2026 09:31:14 +0100
+Subject: [PATCH] convert: Remove duplicate module type name
+
+Previously we had nested module type names like
+'Convert_linux.Convert_linux'.  (The first part comes from the file
+name and the second part from the module declaration in the file.)
+There's no good reason for doing this, so remove the duplication.
+
+(cherry picked from commit 471086a83816bdb9309d4fef21f95adc07c48921)
+---
+ convert/convert.ml          |  4 ++--
+ convert/convert_linux.ml    | 10 +++++-----
+ convert/convert_linux.mli   | 14 ++++++++++++--
+ convert/convert_windows.ml  |  7 ++-----
+ convert/convert_windows.mli | 14 ++++++++++++--
+ 5 files changed, 33 insertions(+), 16 deletions(-)
+
+diff --git a/convert/convert.ml b/convert/convert.ml
+index fd143135..bd95fc80 100644
+--- a/convert/convert.ml
++++ b/convert/convert.ml
+@@ -135,9 +135,9 @@ let rec convert input_disks options source =
+                     | "altlinux"
+                     | "debian" | "ubuntu" | "linuxmint" | "kalilinux"
+                     | "kylin" | "neokylin" | "anolis" ) } ->
+-       (module Convert_linux.Convert_linux : Convert_types.CONVERT)
++       (module Convert_linux : Convert_types.CONVERT)
+     | { i_type = "windows" } ->
+-       (module Convert_windows.Convert_windows : Convert_types.CONVERT)
++       (module Convert_windows : Convert_types.CONVERT)
+     | _ ->
+        error (f_"virt-v2v is unable to convert this guest type (%s/%s)")
+          inspect.i_type inspect.i_distro in
+diff --git a/convert/convert_linux.ml b/convert/convert_linux.ml
+index 72220830..753a12f3 100644
+--- a/convert/convert_linux.ml
++++ b/convert/convert_linux.ml
+@@ -1473,8 +1473,8 @@ fi
+ 
+   do_convert ()
+ 
+-module Convert_linux = struct
+-  let name = "linux"
+-  let convert = convert
+-  let post_convert _ _ = ()
+-end
++(* There is no post-conversion step for Linux. *)
++let post_convert _ _ = ()
++
++(* The module name. *)
++let name = "linux"
+diff --git a/convert/convert_linux.mli b/convert/convert_linux.mli
+index dae8869e..3bcceef0 100644
+--- a/convert/convert_linux.mli
++++ b/convert/convert_linux.mli
+@@ -20,6 +20,16 @@
+ 
+     This module converts certain Enterprise Linux guests to run on
+     KVM.  RHEL, SuSE, Fedora, CentOS, OracleLinux, ALT, Debian, Ubuntu,
+-    Mint and Kali are supported by this module. *)
++    Mint and Kali are supported by this module.
+ 
+-module Convert_linux : Convert_types.CONVERT
++    The type of this module must be compatible with
++    {!Convert_types.CONVERT} *)
++
++val name : string
++
++val convert : Guestfs.guestfs -> Types.source -> Types.inspect ->
++              Firmware.i_firmware -> Convert_types.block_driver_option ->
++              bool -> Types.static_ip list ->
++              Types.guestcaps
++
++val post_convert : Guestfs.guestfs -> Types.inspect -> unit
+diff --git a/convert/convert_windows.ml b/convert/convert_windows.ml
+index bf6608bd..196b4c05 100644
+--- a/convert/convert_windows.ml
++++ b/convert/convert_windows.ml
+@@ -962,8 +962,5 @@ let post_convert (g : G.guestfs) inspect =
+   with G.Error msg ->
+     warning (f_"ntfs_chmod on %s failed: %s") path msg
+ 
+-module Convert_windows = struct
+-  let name = "windows"
+-  let convert = convert
+-  let post_convert = post_convert
+-end
++(* The module name. *)
++let name = "windows"
+diff --git a/convert/convert_windows.mli b/convert/convert_windows.mli
+index 6d4b21f8..fd184b34 100644
+--- a/convert/convert_windows.mli
++++ b/convert/convert_windows.mli
+@@ -18,6 +18,16 @@
+ 
+ (** Convert a Windows guest to run on KVM.
+ 
+-    This module converts a Windows guest to run on KVM. *)
++    This module converts a Windows guest to run on KVM.
+ 
+-module Convert_windows : Convert_types.CONVERT
++    The type of this module must be compatible with
++    {!Convert_types.CONVERT} *)
++
++val name : string
++
++val convert : Guestfs.guestfs -> Types.source -> Types.inspect ->
++              Firmware.i_firmware -> Convert_types.block_driver_option ->
++              bool -> Types.static_ip list ->
++              Types.guestcaps
++
++val post_convert : Guestfs.guestfs -> Types.inspect -> unit

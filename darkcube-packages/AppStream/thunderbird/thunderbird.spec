@@ -135,7 +135,7 @@ end}
 
 Summary:        Mozilla Thunderbird mail/newsgroup client
 Name:           thunderbird
-Version:        153.6.0
+Version:        153.8.0
 Release:        1%{?dist}.alma.1
 URL:            http://www.mozilla.org/projects/thunderbird/
 License:        MPLv1.1 or GPLv2+ or LGPLv2+
@@ -163,7 +163,7 @@ ExcludeArch:    %{ix86}
 # Link to original tarball: https://archive.mozilla.org/pub/thunderbird/releases/%%{version}%%{?pre_version}/source/thunderbird-%%{version}%%{?pre_version}.processed-source.tar.xz
 Source0:        thunderbird-%{version}%{?pre_version}%{?buildnum}.processed-source.tar.xz
 %if %{with langpacks}
-Source1:        thunderbird-langpacks-%{version}%{?pre_version}-20261029.tar.xz
+Source1:        thunderbird-langpacks-%{version}%{?pre_version}-20261123.tar.xz
 %endif
 Source2:        cbindgen-vendor.tar.xz
 Source3:        process-official-tarball
@@ -215,7 +215,6 @@ Patch109:       mozilla-bmo1789216-disable-av1.patch
 Patch110:       build-libaom.patch
 Patch111:       av1-else-condition-add.patch
 Patch112:       mozilla-bmo2085342-icu-big-endian.patch
-Patch113:       expat-285.patch
 
 # ML-DSA support
 # https://phabricator.services.mozilla.com/D262395
@@ -256,6 +255,10 @@ Patch153:       firefox-nss-addon-hack.patch
 # ARM run-time patch
 Patch154:       rhbz-1354671.patch
 
+# Security fixes
+Patch400:       expat-cve-2026-115506.diff
+Patch401:       expat-cve-2026-118370.diff
+Patch402:       expat-cve-2026-117610.diff
 # ---- Security patches ----
 
 # BUILD REQURES/REQUIRES
@@ -1079,7 +1082,11 @@ echo "--------------------------------------------"
 %endif
 
 # ---- Security patches ----
-%patch -P113 -p1 -b .expat-285
+pushd parser/expat
+%patch -P400 -p0 -b .expat-cve-2026-115506
+%patch -P401 -p0 -b .expat-cve-2026-118370
+%patch -P402 -p1 -b .expat-cve-2026-117610
+popd
 
 %{__rm} -f .mozconfig
 %{__cp} %{SOURCE10} .mozconfig
@@ -1389,13 +1396,6 @@ MOZ_SMP_FLAGS=-j4
 [ "$RPM_BUILD_NCPUS" -ge 8 ] && MOZ_SMP_FLAGS=-j8
 [ "$RPM_BUILD_NCPUS" -ge 16 ] && MOZ_SMP_FLAGS=-j12
 
-# Workaround for OOM when building on rhel8/aarch64
-%ifarch aarch64
-%if 0%{?rhel} == 8
-MOZ_SMP_FLAGS=-j8
-%endif
-%endif
-
 echo "mk_add_options MOZ_MAKE_FLAGS=\"$MOZ_SMP_FLAGS\"" >> .mozconfig
 echo "mk_add_options MOZ_SERVICES_SYNC=1" >> .mozconfig
 echo "export STRIP=/bin/true" >> .mozconfig
@@ -1667,8 +1667,14 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 #===============================================================================
 
 %changelog
-* Tue Nov 03 2026 Eduard Abdullin <eabdullin@almalinux.org> - 153.6.0-1.alma.1
+* Wed Dec 02 2026 Eduard Abdullin <eabdullin@almalinux.org> - 153.8.0-1.alma.1
 - AlmaLinux changes
+
+* Mon Nov 23 2026 Jan Horak <jhorak@redhat.com> - 153.8.0-1
+- Update to 153.8.0 ESR
+
+* Wed Nov 11 2026 Jan Horak <jhorak@redhat.com> - 153.7.0-1
+- Update to 153.7.0 ESR
 
 * Thu Oct 29 2026 Jan Horak <jhorak@redhat.com> - 153.6.0-1
 - Update to 153.6.0 ESR

@@ -1,19 +1,19 @@
-Summary: AlmaLinux Testing repository configuration
-Name:    almalinux-release-testing
+Summary: DarkCube Testing repository configuration
+Name:    darkcube-release-testing
 Version: 10
 Release: 2%{?dist}
 License: GPLv2
-URL:     https://almalinux.org/
+URL:     https://darkcube.org/
 Source0: almalinux-testing.repo
 
-Requires: almalinux-gpg-keys
-Provides: almalinux-release-testing = 10
+Requires: darkcube-gpg-keys
+Provides: darkcube-release-testing = 10
 
 %description
-DNF configuration for AlmaLinux Testing repo
+DNF configuration for DarkCube Testing repo
 
 %install
-install -D -m 644 %{SOURCE0} %{buildroot}%{_sysconfdir}/yum.repos.d/almalinux-testing.repo
+install -D -m 644 %{SOURCE0} %{buildroot}%{_sysconfdir}/yum.repos.d/darkcube-testing.repo
 
 %ifarch x86_64_v2
 sed -i "s/\$basearch/x86_64_v2/g" %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
@@ -22,7 +22,7 @@ sed -i '/^mirrorlist=/ s|$|?arch=x86_64_v2|g' %{buildroot}%{_sysconfdir}/yum.rep
 
 %files
 %defattr(-,root,root)
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-testing.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-testing.repo
 
 %changelog
 * Thu Apr 30 2026 Jonathan Wright <jonathan@almalinux.org> - 10-2

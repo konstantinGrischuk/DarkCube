@@ -793,6 +793,28 @@ def branding_page(request):
                 f"Проверено {result['checked']} спеков: "
                 f"чисто {result['clean']}, с остатками {result['dirty']}")
 
+        if act == "apply":
+            include_names = request.POST.get("include_names") == "1"
+            dry = request.POST.get("dry") == "1"
+            rep = br.apply_rules(dry_run=dry, include_names=include_names,
+                                 log=lambda m: None)
+            result = dict(rep)
+            result["apply"] = True
+
+            if dry:
+                messages.info(
+                    request,
+                    f"Пробный прогон: изменилось бы {rep['files']} файлов, "
+                    f"{rep['lines']} строк")
+            else:
+                Run.objects.create(
+                    action="branding-apply",
+                    note=f"файлов {rep['files']}, строк {rep['lines']}")
+                messages.success(
+                    request,
+                    f"Применено: файлов {rep['files']}, строк {rep['lines']} "
+                    f"(имена {rep['name_changes']})")
+
     return render(request, "repo/branding.html", {
         "title": "Брендинг",
         "crumbs": [{"label": "Обзор", "url": "/"},

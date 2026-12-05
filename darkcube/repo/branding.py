@@ -22,6 +22,32 @@ DEFAULT_RULES = [
     ["Alma Linux", "DarkCube"],
 ]
 
+# строки, которые не считаются брендингом
+SKIP_LINE = [
+    re.compile(r"@[\w.-]+\."),        # email: <user@almalinux.org>
+    re.compile(r"^\s*\*\s+\w{3}\s"),  # запись %changelog: * Thu Nov 12 2026
+    re.compile(r"^\s*%changelog"),
+    re.compile(r"^\s*#"),              # комментарий
+    re.compile(r"^\s*Patch\d*:"),      # имя патча
+    re.compile(r"^\s*Source\d*:"),     # имя исходника
+]
+
+# директивы, где замена меняет ИМЯ пакета
+NAME_DIRECTIVES = re.compile(
+    r"^\s*(Name|Provides|Obsoletes|Conflicts|Requires|BuildRequires)\s*:",
+    re.I)
+
+
+def _is_skipped(line):
+    """True, если строку не надо считать брендингом."""
+    return any(rx.search(line) for rx in SKIP_LINE)
+
+
+def _is_name_line(line):
+    """True, если строка задаёт имя пакета или зависимость."""
+    return bool(NAME_DIRECTIVES.match(line))
+
+
 # где хранится профиль
 def _profile_path():
     from .models import store_root
@@ -103,8 +129,9 @@ def rules_text(prof=None):
 def check_spec(spec_path, prof=None):
     """Ищет остатки upstream-строк в spec-файле.
 
-    Возвращает список найденных вхождений:
-    [(номер строки, строка, какое правило сработало)]
+    Возвращает список находок:
+    [(номер строки, текст, найденное слово, класс)]
+    класс: "text" — обычный текст, "name" — имя пакета или зависимость.
     """
     prof = prof or profile()
     found = []
@@ -118,28 +145,29 @@ def check_spec(spec_path, prof=None):
         return found
 
     for i, line in enumerate(lines, 1):
+        if _is_skipped(line):
+            continue
+
+        kind = "name" if _is_name_line(line) else "text"
+
         for a, b in prof["rules"]:
-            # ищем исходное слово, но не наше (DarkCube)
             if a in line and b not in line:
-                found.append((i, line.rstrip()[:120], a))
+                found.append((i, line.rstrip()[:140], a, kind))
                 break
     return found
 
-
 def scan_packages(root=None, limit=0):
-    """Проверяет все spec-файлы в структуре пакетов.
-
-    Возвращает отчёт: сколько проверено, сколько с остатками.
-    """
-    from .models import store_root
+    """Проверяет все spec-файлы в структуре пакетов."""
     from django.conf import settings
 
     root = root or getattr(settings, "PACKAGES_ROOT",
                            "/home/user/PycharmProjects/DarkCube/darkcube-packages")
     if not os.path.isdir(root):
-        return {"checked": 0, "clean": 0, "dirty": 0, "files": []}
+        return {"checked": 0, "clean": 0, "dirty": 0, "files": [],
+                "text_hits": 0, "name_hits": 0}
 
     checked = clean = dirty = 0
+    text_hits = name_hits = 0
     dirty_files = []
 
     for dirpath, _dirs, files in os.walk(root):
@@ -153,19 +181,25 @@ def scan_packages(root=None, limit=0):
             found = check_spec(path)
             if found:
                 dirty += 1
-                if len(dirty_files) < 50:
+                t = sum(1 for x in found if x[3] == "text")
+                n = sum(1 for x in found if x[3] == "name")
+                text_hits += t
+                name_hits += n
+                if len(dirty_files) < 100:
                     rel = os.path.relpath(path, root)
                     dirty_files.append({
                         "path": rel,
                         "hits": len(found),
+                        "text": t,
+                        "name": n,
                         "sample": found[0],
                     })
             else:
                 clean += 1
 
     return {"checked": checked, "clean": clean, "dirty": dirty,
-            "files": dirty_files}
-
+            "files": dirty_files, "text_hits": text_hits,
+            "name_hits": name_hits}
 
 def check_package(pkg_name, root=None):
     """Проверяет один пакет по имени."""
@@ -184,3 +218,82 @@ def check_package(pkg_name, root=None):
                 path = os.path.join(dirpath, f)
                 return path, check_spec(path)
     return None, []
+
+
+def apply_rules(root=None, dry_run=False, include_names=True, log=print):
+    """Применяет правила замены ко всем spec-файлам.
+
+    Пропускает email, %changelog, имена патчей и исходников.
+    include_names — заменять ли Name:/Requires: (переименование пакета).
+
+    Возвращает отчёт: файлов изменено, строк заменено, список файлов.
+    """
+    from django.conf import settings
+
+    prof = profile()
+    rules = prof["rules"]
+
+    root = root or getattr(settings, "PACKAGES_ROOT",
+                           "/home/user/PycharmProjects/DarkCube/darkcube-packages")
+    if not os.path.isdir(root):
+        return {"files": 0, "lines": 0, "list": [], "error": "нет каталога"}
+
+    changed_files = 0
+    changed_lines = 0
+    file_list = []
+    name_changes = 0
+
+    for dirpath, _dirs, files in os.walk(root):
+        for f in files:
+            if not f.endswith(".spec"):
+                continue
+
+            path = os.path.join(dirpath, f)
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    lines = fh.readlines()
+            except OSError:
+                continue
+
+            modified = False
+            file_lines = 0
+
+            for idx, line in enumerate(lines):
+                if _is_skipped(line):
+                    continue
+
+                is_name = _is_name_line(line)
+                if is_name and not include_names:
+                    continue
+
+                new_line = line
+                for a, b in rules:
+                    if a in new_line and b not in new_line:
+                        new_line = new_line.replace(a, b)
+
+                if new_line != line:
+                    lines[idx] = new_line
+                    modified = True
+                    file_lines += 1
+                    if is_name:
+                        name_changes += 1
+
+            if modified:
+                changed_files += 1
+                changed_lines += file_lines
+                rel = os.path.relpath(path, root)
+                file_list.append({"path": rel, "lines": file_lines})
+
+                if not dry_run:
+                    try:
+                        with open(path, "w", encoding="utf-8") as fh:
+                            fh.writelines(lines)
+                    except OSError as e:
+                        log(f"  не записан {rel}: {e}")
+
+    log(f"файлов изменено: {changed_files}, строк: {changed_lines}, "
+        f"из них имена: {name_changes}")
+
+    return {"files": changed_files, "lines": changed_lines,
+            "name_changes": name_changes, "list": file_list[:200],
+            "dry_run": dry_run}

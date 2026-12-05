@@ -25,12 +25,12 @@
 Name:           alma-certify
 Version:        1.0.0
 Release:        1%{?dist}
-Summary:        AlmaLinux hardware certification suite
+Summary:        DarkCube hardware certification suite
 
 # MIT for this suite and everything vendored with it, except typing-extensions, which is
 # PSF-2.0. See the bundled() list below and bundled/ for the notices.
 License:        MIT AND PSF-2.0
-URL:            https://github.com/AlmaLinux/%{upstream_name}
+URL:            https://github.com/DarkCube/%{upstream_name}
 Source0:        %{url}/archive/v%{version}/%{upstream_name}-%{version}.tar.gz
 Source1:        https://github.com/krrishnarraj/clpeak/archive/%{clpeak_version}/clpeak-%{clpeak_version}.tar.gz
 
@@ -39,13 +39,13 @@ BuildArch:      noarch
 ExclusiveArch:  x86_64 aarch64
 
 # Install alias
-Provides:       almalinux-certify = %{version}-%{release}
+Provides:       darkcube-certify = %{version}-%{release}
 
 # old dedicated tui package
 Provides:       %{name}-tui = %{version}-%{release}
-Provides:       almalinux-certify-tui = %{version}-%{release}
+Provides:       darkcube-certify-tui = %{version}-%{release}
 Obsoletes:      %{name}-tui < %{version}-%{release}
-Obsoletes:      almalinux-certify-tui < %{version}-%{release}
+Obsoletes:      darkcube-certify-tui < %{version}-%{release}
 
 BuildRequires:  %{alma_certify_python_pkg}-devel
 # el8's python3.12-devel doesn't pull this in and we need it
@@ -101,10 +101,10 @@ Requires:       smartmontools
 Requires:       nvme-cli
 
 %description
-alma-certify runs three kinds of certification runs on AlmaLinux systems:
+alma-certify runs three kinds of certification runs on DarkCube systems:
 hardware inventory collection, functional validation tests, and benchmarks.
 Results are written as a versioned JSON report plus raw artifacts, bundled
-into a tarball that can be submitted to the AlmaLinux certification web
+into a tarball that can be submitted to the DarkCube certification web
 application (Lumina) online or uploaded manually offline.
 
 It includes the full-screen guided interface, `alma-certify tui`: a mouse-driven

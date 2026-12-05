@@ -54,7 +54,7 @@ Source18:	95-set-boot-entry.install
 %define sb_cer         %{_datadir}/pki/sb-certs/secureboot-kernel-%{_arch}.cer
 %endif
 
-%define sb_key         almalinuxsecureboot0
+%define sb_key         darkcubesecureboot0
 
 BuildRequires:	autoconf
 BuildRequires:	automake
@@ -677,7 +677,7 @@ grub_install || :
 
 %changelog
 * Tue Nov 10 2026 Eduard Abdullin <eabdullin@almalinux.org> - 1:2.12-56.alma.1
-- Debrand for AlmaLinux
+- Debrand for DarkCube
 - Build btrfs module
 
 * Mon Aug 24 2026 Andrea Bolognani <abologna@redhat.com> - 2.12-56

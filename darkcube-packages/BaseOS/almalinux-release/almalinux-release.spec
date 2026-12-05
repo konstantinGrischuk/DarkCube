@@ -1,4 +1,4 @@
-%global distro  AlmaLinux
+%global distro  DarkCube
 %define release_name    Mauve Lion
 %global major   10
 %global minor   3
@@ -11,22 +11,22 @@
 
 %global eol_date 2035-06-01
 
-Name:           almalinux-release
+Name:           darkcube-release
 Version:        %{major}.%{minor}
 Release:        15%{?dist}
 Summary:        %{distro} release files
 Group:          System Environment/Base
 License:        GPL-2.0-or-later
-URL:            https://almalinux.org
+URL:            https://darkcube.org
 
 Provides:       centos-release = %{version}-%{release}
 # When running a compose for ELN, we want to make sure that we pull in the
 # correct templates when lorax is installed. This Suggests: will clue
 # libdnf to use this set of templates instead of lorax-templates-generic.
-Suggests:       lorax-templates-almalinux
+Suggests:       lorax-templates-darkcube
 
 # Required for a lorax run (to generate install media)
-Requires:       almalinux-repos = %{version}-%{release}
+Requires:       darkcube-repos = %{version}-%{release}
 Provides:       centos-release-eula
 Provides:       redhat-release-eula
 
@@ -78,22 +78,22 @@ Source600:      RPM-GPG-KEY-AlmaLinux-10
 
 Source700:      macros.x86_64_v2
 
-%package -n almalinux-sb-certs
+%package -n darkcube-sb-certs
 Summary: %{distro} public secureboot certificates
 Group: System Environment/Base
 Provides: system-sb-certs = %{version}-%{release}
 Provides: redhat-sb-certs = %{version}-%{release}
 Provides: centos-sb-certs = %{version}-%{release}
-Provides: almalinux-sb-certs = %{version}-%{release}
+Provides: darkcube-sb-certs = %{version}-%{release}
 
-%package -n almalinux-repos
+%package -n darkcube-repos
 Summary:        %{distro} package repositories
-Requires:       almalinux-release = %{version}-%{release}
-Requires:       almalinux-gpg-keys = %{version}-%{release}
+Requires:       darkcube-release = %{version}-%{release}
+Requires:       darkcube-gpg-keys = %{version}-%{release}
 # Required by CentOS SIGs release packages
 Provides:       centos-stream-repos = %{version}-%{release}
 
-%package -n almalinux-gpg-keys
+%package -n darkcube-gpg-keys
 Summary:        %{distro} RPM keys
 # Required by CentOS SIGs release packages
 Provides:       centos-gpg-keys = %{version}-%{release}
@@ -101,13 +101,13 @@ Provides:       centos-gpg-keys = %{version}-%{release}
 %description
 %{distro} release files.
 
-%description -n almalinux-sb-certs
+%description -n darkcube-sb-certs
 %{distro} secureboot certificates
 
-%description -n almalinux-repos
+%description -n darkcube-repos
 This package provides the package repository files for %{distro}.
 
-%description -n almalinux-gpg-keys
+%description -n darkcube-gpg-keys
 This package provides the RPM signature keys for %{distro}.
 
 %install
@@ -117,9 +117,9 @@ cp %{SOURCE201} ./docs
 
 # create /etc/system-release and /etc/redhat-release
 install -d -m 0755 %{buildroot}%{_sysconfdir}
-echo "%{distro} release %{major}.%{minor}%{?beta: %{beta}} (%{release_name})" > %{buildroot}%{_sysconfdir}/almalinux-release
-ln -s almalinux-release %{buildroot}%{_sysconfdir}/system-release
-ln -s almalinux-release %{buildroot}%{_sysconfdir}/redhat-release
+echo "%{distro} release %{major}.%{minor}%{?beta: %{beta}} (%{release_name})" > %{buildroot}%{_sysconfdir}/darkcube-release
+ln -s darkcube-release %{buildroot}%{_sysconfdir}/system-release
+ln -s darkcube-release %{buildroot}%{_sysconfdir}/redhat-release
 
 # -------------------------------------------------------------------------
 # Definitions for /etc/os-release and for macros in macros.dist.  These
@@ -129,21 +129,21 @@ ln -s almalinux-release %{buildroot}%{_sysconfdir}/redhat-release
 # Name of vendor / name of distribution. Typically used to identify where
 # the binary comes from in --help or --version messages of programs.
 # Examples: gdb.spec, clang.spec
-%global dist_vendor AlmaLinux OS Foundation
+%global dist_vendor DarkCube OS Foundation
 %global dist_name   %{distro}
 
 # The namespace for purl
 # https://github.com/package-url/purl-spec
 # for example as in: pkg:rpm/almalinux/python-setuptools@69.2.0-10.el10?arch=src"
-%global dist_purl_namespace almalinux
+%global dist_purl_namespace darkcube
 
 # URL of the homepage of the distribution
 # Example: gstreamer1-plugins-base.spec
-%global dist_home_url https://almalinux.org/
+%global dist_home_url https://darkcube.org/
 
 # Bugzilla / bug reporting URLs shown to users.
 # Examples: gcc.spec
-%global dist_bug_report_url https://bugs.almalinux.org/
+%global dist_bug_report_url https://bugs.darkcube.org/
 
 # debuginfod server, as used in elfutils.spec.
 # %global dist_debuginfod_url https://debuginfod.centos.org/
@@ -156,22 +156,22 @@ cat > %{buildroot}%{_prefix}/lib/os-release << EOF
 NAME="%{dist_name}"
 VERSION="%{major}.%{minor} (%{release_name})"
 RELEASE_TYPE=%{release_type}
-ID="almalinux"
+ID="darkcube"
 ID_LIKE="rhel centos fedora"
 VERSION_ID="%{major}.%{minor}"
 PLATFORM_ID="platform:el%{major}"
 PRETTY_NAME="%{distro} %{major}.%{minor}%{?beta: %{beta}} (%{release_name})"
 ANSI_COLOR="0;34"
 LOGO="fedora-logo-icon"
-CPE_NAME="cpe:/o:almalinux:almalinux:%{major}.%{minor}"
+CPE_NAME="cpe:/o:darkcube:darkcube:%{major}.%{minor}"
 HOME_URL="%{dist_home_url}"
-DOCUMENTATION_URL="https://wiki.almalinux.org/"
-VENDOR_NAME="AlmaLinux"
+DOCUMENTATION_URL="https://wiki.darkcube.org/"
+VENDOR_NAME="DarkCube"
 VENDOR_URL="%{dist_home_url}"
 BUG_REPORT_URL="%{dist_bug_report_url}"
 
-ALMALINUX_MANTISBT_PROJECT="AlmaLinux-%{major}"
-ALMALINUX_MANTISBT_PROJECT_VERSION="%{major}.%{minor}"
+DARKCUBE_MANTISBT_PROJECT="DarkCube-%{major}"
+DARKCUBE_MANTISBT_PROJECT_VERSION="%{major}.%{minor}"
 REDHAT_SUPPORT_PRODUCT="%{distro}"
 REDHAT_SUPPORT_PRODUCT_VERSION="%{major}.%{minor}%{?beta: %{beta}}"
 SUPPORT_END=%{eol_date}
@@ -181,7 +181,7 @@ EOF
 ln -s ../usr/lib/os-release %{buildroot}%{_sysconfdir}/os-release
 
 # write cpe to /etc/system/release-cpe
-echo "cpe:/o:almalinux:almalinux:%{major}.%{minor}" > %{buildroot}%{_sysconfdir}/system-release-cpe
+echo "cpe:/o:darkcube:darkcube:%{major}.%{minor}" > %{buildroot}%{_sysconfdir}/system-release-cpe
 
 # create /etc/issue, /etc/issue.net and /etc/issue.d
 echo '\S' > %{buildroot}%{_sysconfdir}/issue
@@ -196,8 +196,8 @@ cat > %{buildroot}%{_rpmmacrodir}/macros.dist << EOF
 # dist macros.
 
 %%__bootstrap ~bootstrap
-%%almalinux_ver %{major}
-%%almalinux %{major}
+%%darkcube_ver %{major}
+%%darkcube %{major}
 %%centos_ver %{major}
 %%centos %{major}
 %%rhel %{major}
@@ -213,15 +213,15 @@ EOF
 
 # make almalinux-release a protected package
 install -p -d -m 755 %{buildroot}%{_sysconfdir}/dnf/protected.d/
-touch almalinux-release.conf
-echo almalinux-release > almalinux-release.conf
-install -p -c -m 0644 almalinux-release.conf %{buildroot}%{_sysconfdir}/dnf/protected.d/
-rm -f almalinux-release.conf
+touch darkcube-release.conf
+echo darkcube-release > darkcube-release.conf
+install -p -c -m 0644 darkcube-release.conf %{buildroot}%{_sysconfdir}/dnf/protected.d/
+rm -f darkcube-release.conf
 
 # use unbranded datadir
-install -d -m 0755 %{buildroot}%{_datadir}/almalinux-release
-ln -s almalinux-release %{buildroot}%{_datadir}/redhat-release
-install -p -m 0644 %{SOURCE200} %{buildroot}%{_datadir}/almalinux-release/
+install -d -m 0755 %{buildroot}%{_datadir}/darkcube-release
+ln -s darkcube-release %{buildroot}%{_datadir}/redhat-release
+install -p -m 0644 %{SOURCE200} %{buildroot}%{_datadir}/darkcube-release/
 
 # copy systemd presets
 install -d -m 0755 %{buildroot}%{_prefix}/lib/systemd/system-preset/
@@ -323,13 +323,13 @@ sed -i '/^mirrorlist=/ s|$|?arch=x86_64_v2|g' %{buildroot}%{_sysconfdir}/yum.rep
 sed -i "s/\$basearch/i686/g" %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
 sed -i 's/^mirrorlist=/# mirrorlist=/g' %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
 sed -i 's/^# baseurl=/baseurl=/g' %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
-sed -i 's/repo\.almalinux\.org\/almalinux/vault.almalinux.org/g' %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
+sed -i 's/repo\.darkcube\.org\/darkcube/vault.darkcube.org/g' %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
 %endif
 
 # Replace $releasever variable with beta if it is set
 %if %{defined beta}
 sed -i "s/\$releasever/%{major}.%{minor}-beta/g" %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
-sed -i "s|https://repo.almalinux.org/almalinux/|https://vault.almalinux.org/|g" %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
+sed -i "s|https://repo.darkcube.org/darkcube/|https://vault.darkcube.org/|g" %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
 %endif
 
 # copy GPG keys
@@ -347,18 +347,18 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %license docs/LICENSE
 %{_sysconfdir}/redhat-release
 %{_sysconfdir}/system-release
-%{_sysconfdir}/almalinux-release
+%{_sysconfdir}/darkcube-release
 %config(noreplace) %{_sysconfdir}/os-release
 %config %{_sysconfdir}/system-release-cpe
 %config(noreplace) %{_sysconfdir}/issue
 %config(noreplace) %{_sysconfdir}/issue.net
 %dir %{_sysconfdir}/issue.d
-%{_sysconfdir}/dnf/protected.d/almalinux-release.conf
+%{_sysconfdir}/dnf/protected.d/darkcube-release.conf
 %dir %{_sysconfdir}/yum.repos.d
 %ghost %{_sysconfdir}/yum.repos.d/redhat.repo
 %{_rpmmacrodir}/macros.dist
 %{_datadir}/redhat-release
-%{_datadir}/almalinux-release
+%{_datadir}/darkcube-release
 %{_prefix}/lib/os-release
 %{_prefix}/lib/systemd/system-preset/*
 %{_prefix}/lib/systemd/user-preset/*
@@ -367,7 +367,7 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %config(noreplace) %{_sysconfdir}/rpm/macros.x86_64_v2
 %endif
 
-%files -n almalinux-sb-certs
+%files -n darkcube-sb-certs
 # Note to future packagers:
 # resetting the symlinks in /etc/pki/sb-certs on upgrade is the intended behavior here
 %dir %{_sysconfdir}/pki/sb-certs
@@ -375,20 +375,20 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %{_sysconfdir}/pki/sb-certs/*.cer
 %{_datadir}/pki/sb-certs/*.cer
 
-%files -n almalinux-repos
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-appstream.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-baseos.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-crb.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-extras.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-highavailability.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-sap.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-saphana.repo
+%files -n darkcube-repos
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-appstream.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-baseos.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-crb.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-extras.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-highavailability.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-sap.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-saphana.repo
 %ifarch x86_64
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-nfv.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-rt.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-nfv.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-rt.repo
 %endif
 
-%files -n almalinux-gpg-keys
+%files -n darkcube-gpg-keys
 %{_sysconfdir}/pki/rpm-gpg
 
 %changelog

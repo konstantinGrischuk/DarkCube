@@ -1,10 +1,10 @@
-Name:           almalinux-bookmarks
+Name:           darkcube-bookmarks
 Version:        10
 Release:        1%{?dist}
-Summary:        AlmaLinux bookmarks
+Summary:        DarkCube bookmarks
 Group:          Applications/Internet
 License:        GFDL
-URL:            http://www.almalinux.org
+URL:            http://www.darkcube.org
 Source0:        default-bookmarks.html
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:      noarch
@@ -12,7 +12,7 @@ Provides:       system-bookmarks
 
 
 %description
-This package contains the default bookmarks for AlmaLinux
+This package contains the default bookmarks for DarkCube
 
 %prep
 
@@ -35,4 +35,4 @@ install -p -m 644 %{SOURCE0} $RPM_BUILD_ROOT%{_datadir}/bookmarks
 
 %changelog
 * Fri Aug 09 2024 Andrew Lukoshko <alukoshko@almalinux.org> - 10-1
-- Initial release for AlmaLinux 10
+- Initial release for DarkCube 10

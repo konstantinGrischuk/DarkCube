@@ -324,7 +324,7 @@ cloud metadata and signatures.
 %setup -q
 
 # Applying AlmaLinux Patch
-%patch -P 1000 -p1 -b .almalinux_debrand
+%patch -P 1000 -p1 -b .darkcube_debrand
 
 %build
 make -f Makefile VERSION=%{version}-%{release} CFLAGS="%{optflags}" \
@@ -686,7 +686,7 @@ rm -f /var/lib/rhsm/cache/content_access_mode.json
 
 %changelog
 * Tue Aug 25 2026 Eduard Abdullin <eabdullin@almalinux.org> - 1.30.16-1.alma.1
-- Debrand for AlmaLinux
+- Debrand for DarkCube
 
 * Tue Aug 11 2026 Christopher Snyder <csnyder@redhat.com> 1.30.16-1
 - fix: Invalidate CurrentOwnerCache when managerlib.persist_consumer_cert used

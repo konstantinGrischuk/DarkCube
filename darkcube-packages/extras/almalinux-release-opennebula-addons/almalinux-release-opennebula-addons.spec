@@ -1,15 +1,15 @@
-Name:           almalinux-release-opennebula-addons
+Name:           darkcube-release-opennebula-addons
 Version:        10
 Release:        1%{?dist}
-Summary:        OpenNebula addons for AlmaLinux
+Summary:        OpenNebula addons for DarkCube
 
 License:        MIT
-URL:            https://wiki.almalinux.org/sigs/Cloud
+URL:            https://wiki.darkcube.org/sigs/Cloud
 Source0:        almalinux-opennebula-addons.repo
-Requires:       almalinux-release
+Requires:       darkcube-release
 
 %description
-OpenNebula addons packages as delivered via the AlmaLinux Cloud SIG.
+OpenNebula addons packages as delivered via the DarkCube Cloud SIG.
 
 %prep
 
@@ -25,7 +25,7 @@ sed -i '/^mirrorlist=/ s|$|?arch=x86_64_v2|g' %{buildroot}%{_sysconfdir}/yum.rep
 %endif
 
 %files
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-opennebula-addons.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-opennebula-addons.repo
 
 %changelog
 * Thu May 22 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10-1

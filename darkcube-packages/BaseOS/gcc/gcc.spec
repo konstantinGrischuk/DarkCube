@@ -1330,7 +1330,7 @@ CC="$CC" CXX="$CXX" CFLAGS="$OPT_FLAGS" \
 	--target nvptx-none --enable-as-accelerator-for=%{gcc_target_platform} \
 	--enable-languages=c,c++,fortran,lto \
 	--prefix=%{_prefix} --mandir=%{_mandir} --infodir=%{_infodir} \
-	--with-bugurl=http://bugs.almalinux.org/ \
+	--with-bugurl=http://bugs.darkcube.org/ \
 	--enable-checking=release --with-system-zlib \
 	--with-gcc-major-version-only --without-isl
 make %{?_smp_mflags}
@@ -1366,7 +1366,7 @@ CC="$CC" CXX="$CXX" CFLAGS="$OPT_FLAGS" \
 	--target amdgcn-amdhsa --enable-as-accelerator-for=%{gcc_target_platform} \
 	--enable-languages=c,c++,fortran,lto \
 	--prefix=%{_prefix} --mandir=%{_mandir} --infodir=%{_infodir} \
-	--with-bugurl=http://bugs.almalinux.org/ \
+	--with-bugurl=http://bugs.darkcube.org/ \
 	--enable-checking=release --with-system-zlib \
 	--with-gcc-major-version-only --without-isl --disable-libquadmath
 make %{?_smp_mflags}
@@ -1448,7 +1448,7 @@ offloadtgts=${offloadtgts:+${offloadtgts},}amdgcn-amdhsa
 # used in the cross builds.
 CONFIGURE_OPTS_BASE="\
 	--prefix=%{_prefix} --mandir=%{_mandir} --infodir=%{_infodir} \
-	--with-bugurl=http://bugs.almalinux.org/ \
+	--with-bugurl=http://bugs.darkcube.org/ \
 	--enable-shared --enable-threads=posix --enable-checking=release \
 	--with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions \
 	--enable-gnu-unique-object --enable-linker-build-id --with-gcc-major-version-only \
@@ -4586,7 +4586,7 @@ end
 
 %changelog
 * Thu Nov 12 2026 Eduard Abdullin <eabdullin@almalinux.org> - 14.4.1-5.alma.3
-- Change to almalinux bugtracker
+- Change to darkcube bugtracker
 - Set --with-arch_64=x86-64-v2 on v2 arch
 - Fix sysroot packages for i686 architecture
 

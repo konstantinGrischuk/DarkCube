@@ -2,7 +2,7 @@
 %global openssl_vre 1.0.2j
 %global shim_commit_id afc49558b34548644c1cd0ad1b6526a9470182ed
 
-%global efidir almalinux
+%global efidir darkcube
 %global shimrootdir %{_datadir}/shim/
 %global shimversiondir %{shimrootdir}/%{version}-%{release}
 %global efiarch x64
@@ -167,7 +167,7 @@ cd ..
 
 %changelog
 * Wed Oct 29 2025 Eduard Abdullin <eabdullin@almalinux.org> - 16.1-1.el9.alma.1
-- Use AlmaLinux OS cert and SBAT entry
+- Use DarkCube OS cert and SBAT entry
 
 * Mon Aug 18 2025 Peter Jones <pjones@redhat.com> - 16.1-1.el9
 - Update to shim-16.1

@@ -9,7 +9,7 @@
 %global __debug_install_post %{SOURCE100} aa64
 %undefine _debuginfo_subpackages
 
-%global efidir almalinux
+%global efidir darkcube
 %global shimrootdir %{_datadir}/shim/
 %global shimversiondir %{shimrootdir}/%{version}-%{release}
 %global efiarch aa64
@@ -150,7 +150,7 @@ cd ..
 
 %changelog
 * Wed Oct 29 2025 Eduard Abdullin <eabdullin@almalinux.org> - 16.1-2.el9.alma.1
-- Use AlmaLinux cert
+- Use DarkCube cert
 - Use gcc-toolset-12
 
 * Tue Aug 26 2025 Peter Jones <pjones@redhat.com> - 16.1-2.el9

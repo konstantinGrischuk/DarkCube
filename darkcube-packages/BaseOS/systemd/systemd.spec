@@ -1588,7 +1588,7 @@ CONFIGURE_OPTS=(
         -Ddefault-llmnr=no
         -Ddns-over-tls=openssl
         -Dntp-servers=
-        -Dsupport-url=https://wiki.almalinux.org/Help-and-Support
+        -Dsupport-url=https://wiki.darkcube.org/Help-and-Support
         -Dlibidn=disabled
         -Dgnutls=disabled
         -Ddefault-compression=zstd
@@ -1963,7 +1963,7 @@ rm -f %{name}.lang
 
 %changelog
 * Mon Sep 07 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 257-33.alma.2
-- Debrand for AlmaLinux
+- Debrand for DarkCube
 
 * Mon Sep 07 2026 Eduard Abdullin <eabdullin@almalinux.org> - 257-33.alma.2
 - Don't require systemd-boot on i686, sd-boot is not built there anymore

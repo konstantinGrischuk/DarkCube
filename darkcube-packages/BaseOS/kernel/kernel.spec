@@ -1496,11 +1496,11 @@ Summary: gcov graph and source files for coverage data collection.\
 
 %if %{with_kernel_abi_stablelists}
 %package -n %{package_name}-abi-stablelists
-Summary: The AlmaLinux kernel ABI symbol stablelists
+Summary: The DarkCube kernel ABI symbol stablelists
 BuildArch: noarch
 AutoReqProv: no
 %description -n %{package_name}-abi-stablelists
-The kABI package contains information pertaining to the AlmaLinux
+The kABI package contains information pertaining to the DarkCube
 kernel ABI, including lists of kernel symbols that are needed by
 external Linux kernel modules, and a yum plugin to aid enforcement.
 %endif
@@ -1511,7 +1511,7 @@ Summary: The baseline dataset for kABI verification using DWARF data
 Group: System Environment/Kernel
 AutoReqProv: no
 %description kernel-kabidw-base-internal
-The package contains data describing the current ABI of the AlmaLinux
+The package contains data describing the current ABI of the DarkCube
 kernel, suitable for the kabi-dw tool.
 %endif
 
@@ -1608,7 +1608,7 @@ Supplements: (%{name}-selftests-internal-present and %{name}-uname-r = %{KVERREL
 AutoReq: no\
 AutoProv: yes\
 %description %{?1:%{1}-}modules-internal\
-This package provides kernel modules for the %{?2:%{2} }kernel package for AlmaLinux internal usage.\
+This package provides kernel modules for the %{?2:%{2} }kernel package for DarkCube internal usage.\
 %{nil}
 
 #
@@ -1771,7 +1771,7 @@ Requires: %{name}%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?
 AutoReq: no\
 AutoProv: yes\
 %description %{?1:%{1}-}modules-partner\
-This package provides kernel modules for the %{?2:%{2} }kernel package for AlmaLinux partners usage.\
+This package provides kernel modules for the %{?2:%{2} }kernel package for DarkCube partners usage.\
 %{nil}
 
 # Now, each variant package.
@@ -2202,8 +2202,8 @@ openssl x509 -inform der -in %{SOURCE101} -out rhelkpatch1.pem
 openssl x509 -inform der -in %{SOURCE102} -out nvidiagpuoot001.pem
 openssl x509 -inform der -in %{SOURCE107} -out nvidiajetsonsoc.pem
 openssl x509 -inform der -in %{SOURCE108} -out nvidiabfdpu.pem
-openssl x509 -inform der -in %{SOURCE109} -out almalinuxnvidia.pem
-cat rheldup3.pem rhelkpatch1.pem nvidiagpuoot001.pem nvidiajetsonsoc.pem nvidiabfdpu.pem almalinuxnvidia.pem > ../certs/rhel.pem
+openssl x509 -inform der -in %{SOURCE109} -out darkcubenvidia.pem
+cat rheldup3.pem rhelkpatch1.pem nvidiagpuoot001.pem nvidiajetsonsoc.pem nvidiabfdpu.pem darkcubenvidia.pem > ../certs/rhel.pem
 # rhelkeys
 %endif
 %if %{signkernel}
@@ -2229,7 +2229,7 @@ done
 %if 0%{?rhel}
 %{log_msg "Adjust FIPS module name for RHEL"}
 for i in *.config; do
-  sed -i 's/CONFIG_CRYPTO_FIPS_NAME=.*/CONFIG_CRYPTO_FIPS_NAME="AlmaLinux %{rhel} - Kernel Cryptographic API"/' $i
+  sed -i 's/CONFIG_CRYPTO_FIPS_NAME=.*/CONFIG_CRYPTO_FIPS_NAME="DarkCube %{rhel} - Kernel Cryptographic API"/' $i
 done
 %endif
 
@@ -2513,7 +2513,7 @@ BuildKernel() {
         basename "$1" .cer
     }
 
-    pesign_name_0=almalinuxsecureboot0
+    pesign_name_0=darkcubesecureboot0
     %{log_msg "kernel signing: secureboot_key_0=%{secureboot_key_0} pesign_name_0=$pesign_name_0"}
 
     %ifarch x86_64 aarch64
@@ -2946,7 +2946,7 @@ BuildKernel() {
 
 %if %{signkernel}
         %{log_msg "Sign the EFI UKI kernel"}
-        pesign_name_uki_0=almalinuxsecureboot0
+        pesign_name_uki_0=darkcubesecureboot0
         %{log_msg "UKI signing: secureboot_key_uki_0=%{secureboot_key_uki_0} pesign_name_uki_0=$pesign_name_uki_0"}
         %pesign -s -i $KernelUnifiedImage -o $KernelUnifiedImage.signed -a %{secureboot_ca_0} -c %{secureboot_key_uki_0} -n $pesign_name_uki_0
         if [ ! -s $KernelUnifiedImage.signed ]; then
@@ -4697,8 +4697,8 @@ fi\
 #
 %changelog
 * Wed Oct 14 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.9.1
-- Debrand for AlmaLinux OS
-- Use AlmaLinux OS secure boot cert
+- Debrand for DarkCube OS
+- Use DarkCube OS secure boot cert
 
 * Wed Oct 14 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.9.1
 - Enable Btrfs support for all kernel variants

@@ -1,5 +1,5 @@
-%global efi_vendor almalinux
-%global efidir almalinux
+%global efi_vendor darkcube
+%global efidir darkcube
 %global efi_esp_dir /boot/efi/EFI/%{efidir}
 
 Name:		shim
@@ -120,7 +120,7 @@ install -m 0644 %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}/dnf/protected.d/
 
 * Tue Jul 08 2025 Eduard Abdullin <eabdullin@almalinux.org> - 15.8-5.alma.1
 - Add SB for aarch64
-- AlmaLinux changes
+- DarkCube changes
 
 * Wed Jul 2 2025 Nicolas Frayer <nfrayer@redhat.com> - 15.8-5
 - First build for Centos Stream 10

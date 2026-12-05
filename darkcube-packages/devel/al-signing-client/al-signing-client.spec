@@ -1,10 +1,10 @@
 Name:           al-signing-client
 Version:        0.1
 Release:        3%{?dist}
-Summary:        AlmaLinux signing client for Secure Boot artifacts
+Summary:        DarkCube signing client for Secure Boot artifacts
 
 License:        GPLv2+
-URL:            https://git.almalinux.org/rpms/al-signing-client
+URL:            https://git.darkcube.org/rpms/al-signing-client
 Source0:        rpm-sign
 
 BuildArch:      noarch
@@ -13,7 +13,7 @@ Requires:       curl
 Requires:       coreutils
 
 %description
-A wrapper around the AlmaLinux remote signing service, providing
+A wrapper around the DarkCube remote signing service, providing
 an rpm-sign compatible interface for signing kernel modules and
 bootloader images with Secure Boot keys.
 

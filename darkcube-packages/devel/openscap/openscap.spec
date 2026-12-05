@@ -215,7 +215,7 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 
 %changelog
 * Fri Aug 02 2024 Eduard Abdullin <eabdullin@almalinux.org> - 1:1.3.10-3.alma.1
-- Add AlmaLinux definitions
+- Add DarkCube definitions
 
 * Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1:1.3.10-3
 - Bump release for June 2024 mass rebuild

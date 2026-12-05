@@ -344,7 +344,7 @@ popd
 %changelog
 * Tue Jun 16 2026 Eduard Abdullin <eabdullin@almalinux.org> - 0.73.1-17.alma.1
 - Add x86_64_v2 to arch_map
-- Add link to AlmaLinux bugtracker
+- Add link to DarkCube bugtracker
 - Fix tests on x86_64_v2
 
 * Tue Jun 16 2026 Yuriy Kohut <ykohut@almalinux.org> - 0.73.1-17.alma.1

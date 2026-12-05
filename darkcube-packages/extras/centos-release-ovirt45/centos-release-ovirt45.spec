@@ -46,7 +46,7 @@ cp %{SOURCE1} .
 cp %{SOURCE3} .
 
 # If not on CentOS Stream, use EL10 builds
-%if "%{dist_name}" != "CentOS Stream" && "%{dist_name}" != "AlmaLinux Kitten"
+%if "%{dist_name}" != "CentOS Stream" && "%{dist_name}" != "DarkCube Kitten"
 sed -i 's/\$stream/\$releasever/g' CentOS-oVirt-4.5.repo
 sed -i 's/CentOS Stream/Enterprise Linux/g' CentOS-oVirt-4.5.repo
 sed -i 's/\$stream/\$releasever/g' CentOS-oVirt-4.5-testing.repo

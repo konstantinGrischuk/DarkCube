@@ -85,6 +85,31 @@
     </form>
   </div>
 
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+              margin-top:14px;padding-top:14px;border-top:1px solid #1e2841">
+    <form method="post" style="margin:0">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="apply">
+      <input type="hidden" name="dry" value="1">
+      <input type="hidden" name="include_names" value="1">
+      <button class="btn-ghost" type="submit"
+              style="padding:9px 16px;font-size:13px">Пробный прогон</button>
+    </form>
+
+    <form method="post" style="margin:0"
+          onsubmit="return confirm('Заменить AlmaLinux на DarkCube во всех спеках?')">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="apply">
+      <input type="hidden" name="include_names" value="1">
+      <button class="btn" type="submit"
+              style="padding:9px 16px;font-size:13px">Применить правила</button>
+    </form>
+
+    <span class="hint" style="font-size:11.5px">
+      Заменяет в спеках, пропуская email, %changelog и имена патчей
+    </span>
+  </div>
+
   {% if result %}
     {% if result.scan %}
       <div style="margin-top:16px">
@@ -92,15 +117,21 @@
           Проверено <b>{{ result.checked }}</b> спеков:
           <span class="scan-ok">чисто {{ result.clean }}</span>,
           <span class="scan-bad">с остатками {{ result.dirty }}</span>
+          <span class="hint" style="font-size:12px;margin-left:10px">
+            вхождений: текст {{ result.text_hits }}, имена {{ result.name_hits }}
+          </span>
         </div>
         {% if result.files %}
         <table>
-          <thead><tr><th>Пакет</th><th>Вхождений</th><th>Пример</th></tr></thead>
+          <thead><tr><th>Пакет</th><th title="обычный текст: Summary, description">Текст</th>
+                     <th title="имя пакета или зависимость">Имя</th>
+                     <th>Пример</th></tr></thead>
           <tbody>
           {% for f in result.files %}
             <tr>
               <td class="mono" style="font-size:11.5px">{{ f.path }}</td>
-              <td>{{ f.hits }}</td>
+              <td>{% if f.text %}<span class="scan-ok">{{ f.text }}</span>{% else %}—{% endif %}</td>
+              <td>{% if f.name %}<span class="scan-bad">{{ f.name }}</span>{% else %}—{% endif %}</td>
               <td class="hit">
                 <span class="hit-line">стр. {{ f.sample.0 }}:</span>
                 {{ f.sample.1 }}
@@ -110,6 +141,40 @@
           {% endfor %}
           </tbody>
         </table>
+        {% endif %}
+      </div>
+
+    {% elif result.apply %}
+      <div style="margin-top:16px">
+        <div style="font-size:14px;margin-bottom:8px">
+          {% if result.dry_run %}
+            <span class="scan-ok">Пробный прогон</span> —
+            изменилось бы <b>{{ result.files }}</b> файлов,
+            <b>{{ result.lines }}</b> строк
+          {% else %}
+            <span class="scan-ok">Применено</span> —
+            изменено <b>{{ result.files }}</b> файлов,
+            <b>{{ result.lines }}</b> строк
+          {% endif %}
+          <span class="hint" style="font-size:12px;margin-left:10px">
+            из них имена: {{ result.name_changes }}
+          </span>
+        </div>
+
+        {% if result.list %}
+        <table>
+          <thead><tr><th>Файл</th><th style="width:100px">Строк</th></tr></thead>
+          <tbody>
+          {% for f in result.list %}
+            <tr>
+              <td class="mono" style="font-size:11.5px">{{ f.path }}</td>
+              <td>{{ f.lines }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="hint">Нечего менять — все спеки чистые</div>
         {% endif %}
       </div>
 
@@ -127,13 +192,16 @@
           </div>
           <table>
             <thead><tr><th style="width:60px">Строка</th>
-                       <th>Содержимое</th><th>Слово</th></tr></thead>
+                       <th>Содержимое</th><th>Слово</th>
+                       <th style="width:90px">Класс</th></tr></thead>
             <tbody>
-            {% for line_no, text, word in result.found %}
+            {% for line_no, text, word, kind in result.found %}
               <tr>
                 <td class="mono">{{ line_no }}</td>
                 <td class="hit">{{ text }}</td>
                 <td class="hit-word">{{ word }}</td>
+                <td>{% if kind == "name" %}<span class="scan-bad">имя</span>
+                    {% else %}<span class="scan-ok">текст</span>{% endif %}</td>
               </tr>
             {% endfor %}
             </tbody>

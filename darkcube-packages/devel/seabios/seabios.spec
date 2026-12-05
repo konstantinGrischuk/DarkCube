@@ -30,7 +30,7 @@ BuildRequires: python3
 
 ExclusiveArch: x86_64
 
-%if 0%{?almalinux} > 9
+%if 0%{?darkcube} > 9
 ExclusiveArch: x86_64 %{power64}
 %endif
 

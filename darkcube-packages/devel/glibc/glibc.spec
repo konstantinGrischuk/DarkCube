@@ -2370,7 +2370,7 @@ update_gconv_modules_cache ()
 %changelog
 * Fri Jul 31 2026 Eduard Abdullin <eabdullin@almalinux.org> - 2.39-133.alma.1
 - Overwrite target for x86_64_v2
-- Update patch-git.lua to handle AlmaLinux branches correctly
+- Update patch-git.lua to handle DarkCube branches correctly
 
 %{lua:patchgit.changelog()}
 * Tue Aug 26 2025 Arjun Shankar <arjun@redhat.com> - 2.39-59

@@ -74,8 +74,8 @@ and newer models of GPU hardware.
 
 %prep
 # let's make sure we don't publish unsigned builds, that would be bad
-%if "%{modsign_os}" != "almalinux-nvidia-signing"
-%{error:modsign_os macro not set to almalinux-nvidia-signing, exiting}
+%if "%{modsign_os}" != "darkcube-nvidia-signing"
+%{error:modsign_os macro not set to darkcube-nvidia-signing, exiting}
 %endif
 
 %autosetup -n open-gpu-kernel-modules-%{version} -S git_am

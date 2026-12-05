@@ -1,6 +1,6 @@
 # -*- rpm-spec -*-
 
-%if 0%{?rhel} >= 9 && !0%{?almalinux}
+%if 0%{?rhel} >= 9 && !0%{?darkcube}
 %global with_govirt 0
 %global with_spice 0
 %else
@@ -90,7 +90,7 @@ the display, and libvirt for looking up VNC/SPICE server details.
 
 %changelog
 * Tue Dec 10 2024 Eduard Abdullin <eabdullin@almalinux.org> - 11.0-10.alma.1
-- Enable SPICE on AlmaLinux
+- Enable SPICE on DarkCube
 
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 11.0-10
 - Bump release for October 2024 mass rebuild:

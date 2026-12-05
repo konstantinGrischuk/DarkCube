@@ -495,7 +495,7 @@ popd
 %changelog
 * Wed Aug 19 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.20.0-28.alma.1
 - Add x86_64_v2 to _BASEARCH_MAP
-- Add link to AlmaLinux bugtracker
+- Add link to DarkCube bugtracker
 
 * Thu Aug 14 2026 Fellipe Henrique <fpedrosaj@redhat.com> - 4.20.0-28
 - updateinfo: change documentation, adding more information summar, list and info

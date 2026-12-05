@@ -1,0 +1,60 @@
+--- a/support/kubevirt/lib/python3.12/site-packages/certifi/core.py
++++ b/support/kubevirt/lib/python3.12/site-packages/certifi/core.py
+@@ -7,6 +7,8 @@
+ import sys
+ import atexit
+ 
++RHEL_CA_CERTS = "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
++
+ def exit_cacert_ctx() -> None:
+     _CACERT_CTX.__exit__(None, None, None)  # type: ignore[union-attr]
+ 
+@@ -16,7 +18,7 @@
+     from importlib.resources import as_file, files
+ 
+     _CACERT_CTX = None
+-    _CACERT_PATH = None
++    _CACERT_PATH = RHEL_CA_CERTS
+ 
+     def where() -> str:
+         # This is slightly terrible, but we want to delay extracting the file
+@@ -44,14 +46,15 @@
+         return _CACERT_PATH
+ 
+     def contents() -> str:
+-        return files("certifi").joinpath("cacert.pem").read_text(encoding="ascii")
++        with open(where(), encoding="utf-8") as data:
++            return data.read()
+ 
+ elif sys.version_info >= (3, 7):
+ 
+     from importlib.resources import path as get_path, read_text
+ 
+     _CACERT_CTX = None
+-    _CACERT_PATH = None
++    _CACERT_PATH = RHEL_CA_CERTS
+ 
+     def where() -> str:
+         # This is slightly terrible, but we want to delay extracting the
+@@ -80,7 +83,8 @@
+         return _CACERT_PATH
+ 
+     def contents() -> str:
+-        return read_text("certifi", "cacert.pem", encoding="ascii")
++        with open(where(), encoding="utf-8") as data:
++            return data.read()
+ 
+ else:
+     import os
+@@ -106,9 +110,7 @@
+     # If we don't have importlib.resources, then we will just do the old logic
+     # of assuming we're on the filesystem and munge the path directly.
+     def where() -> str:
+-        f = os.path.dirname(__file__)
+-
+-        return os.path.join(f, "cacert.pem")
++        return RHEL_CA_CERTS
+ 
+     def contents() -> str:
+-        return read_text("certifi", "cacert.pem", encoding="ascii")
++        return read_text("certifi", "cacert.pem", encoding="utf-8")

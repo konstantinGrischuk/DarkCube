@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Eduard Abdullin <eabdullin@almalinux.org>
+Date: Thu, 13 Mar 2026 12:00:00 +0000
+Subject: [PATCH] Fix build.sh to recognize AlmaLinux as RHEL-compatible
+
+build.sh only handles centos, rhel, and fedora.
+On AlmaLinux (ID=almalinux), it falls into the default case which echoes
+an undefined $def_app_server variable (empty string), causing cmake to
+receive an empty APP_SERVER and fail with:
+  CMake Error at base/CMakeLists.txt (add_subdirectory):
+    add_subdirectory called with incorrect number of arguments
+---
+ build.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/build.sh b/build.sh
+--- a/build.sh
++++ b/build.sh
+@@ -192,6 +192,10 @@
+              distro="rhel"
+              ver=$VERSION_ID
+              ;;
++         "almalinux")
++             distro="rhel"
++             ver=$VERSION_ID
++             ;;
+          *)
+              echo $def_app_server 
+              return
+-- 
+2.43.0

@@ -1,0 +1,33 @@
+diff -up firefox-153.0/dom/cache/CacheStorage.cpp.rhbz-71999-fips-youtube firefox-153.0/dom/cache/CacheStorage.cpp
+--- firefox-153.0/dom/cache/CacheStorage.cpp.rhbz-71999-fips-youtube	2026-07-01 15:07:36.000000000 +0200
++++ firefox-153.0/dom/cache/CacheStorage.cpp	2026-07-03 15:59:38.917820929 +0200
+@@ -35,6 +35,7 @@
+ #include "nsIGlobalObject.h"
+ #include "nsMixedContentBlocker.h"
+ #include "nsURLParsers.h"
++#include "pk11pub.h"
+ 
+ namespace mozilla::dom::cache {
+ 
+@@ -580,7 +581,7 @@ bool CacheStorage::HasStorageAccess(UseC
+     if (!principal->IsSystemPrincipal() &&
+         principal->GetPrivateBrowsingId() !=
+             nsIScriptSecurityManager::DEFAULT_PRIVATE_BROWSING_ID &&
+-        !StaticPrefs::dom_cache_privateBrowsing_enabled()) {
++        (!StaticPrefs::dom_cache_privateBrowsing_enabled() || PK11_IsFIPS())) {
+       return false;
+     }
+   }
+diff -up firefox-153.0/dom/indexedDB/ActorsParent.cpp.rhbz-71999-fips-youtube firefox-153.0/dom/indexedDB/ActorsParent.cpp
+--- firefox-153.0/dom/indexedDB/ActorsParent.cpp.rhbz-71999-fips-youtube	2026-07-01 15:07:36.000000000 +0200
++++ firefox-153.0/dom/indexedDB/ActorsParent.cpp	2026-07-03 15:57:19.216082639 +0200
+@@ -15124,7 +15124,8 @@ nsresult FactoryOp::Open() {
+     mEnforcingQuota = mPersistenceType != PERSISTENCE_TYPE_PERSISTENT;
+ 
+     if (mOriginMetadata.mIsPrivate) {
+-      if (StaticPrefs::dom_indexedDB_privateBrowsing_enabled()) {
++      if (StaticPrefs::dom_indexedDB_privateBrowsing_enabled() &&
++          !PK11_IsFIPS()) {
+         // Explicitly disallow moz-extension urls from using the encrypted
+         // indexedDB storage mode when the caller is an extension (see Bug
+         // 1841806).

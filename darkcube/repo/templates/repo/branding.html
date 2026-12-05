@@ -1,0 +1,196 @@
+{% extends "build/base.html" %}
+{% block title %}DarkCube · Брендинг{% endblock %}
+{% block content %}
+<style>
+  .brand-field { margin-bottom: 12px; }
+  .brand-field label { display: block; font-size: 11.5px; color: #8fa2c4;
+                       margin-bottom: 4px; text-transform: uppercase;
+                       letter-spacing: .5px; }
+  .brand-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hit { font-family: monospace; font-size: 11.5px; }
+  .hit-line { color: #7d8dab; }
+  .hit-word { color: #ffb347; font-weight: 600; }
+  .scan-ok { color: #7ee2a8; }
+  .scan-bad { color: #ff9a9a; }
+</style>
+
+<h1>Брендинг</h1>
+<p class="sub">
+  Профиль дистрибутива, правила замен и проверка того, что строки upstream
+  не остались в спецификациях пакетов.
+</p>
+
+<!-- ── профиль ───────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <h3 style="margin-top:0">Профиль</h3>
+
+  <div class="brand-row" style="font-size:13px;line-height:1.9">
+    <div style="min-width:200px"><span class="hint">Название</span><br>
+      <b>{{ profile.name }}</b></div>
+    <div style="min-width:200px"><span class="hint">Vendor</span><br>
+      <b>{{ profile.vendor }}</b></div>
+    <div style="min-width:200px"><span class="hint">URL</span><br>
+      <b class="mono">{{ profile.url }}</b></div>
+    <div style="min-width:100px"><span class="hint">Тег</span><br>
+      <b class="mono">{{ profile.tag }}</b></div>
+    <div style="min-width:160px"><span class="hint">Slug</span><br>
+      <b class="mono">{{ profile.slug }}</b></div>
+  </div>
+
+  <div class="hint" style="font-size:11.5px;margin-top:10px">
+    Хэш профиля: <span class="mono">{{ profile.sha256|slice:":32" }}…</span>
+    · правил: {{ profile.rules_count }}
+  </div>
+</div>
+
+<!-- ── правила ───────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <h3 style="margin-top:0">Правила замен</h3>
+  <table>
+    <thead><tr><th style="width:45%">Заменяется</th><th>На</th></tr></thead>
+    <tbody>
+    {% for pair in profile.rules %}
+      <tr>
+        <td class="mono" style="color:#ffb347">{{ pair.0 }}</td>
+        <td class="mono" style="color:#7ee2a8">{{ pair.1 }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="2">правил нет</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- ── проверка ──────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <h3 style="margin-top:0">Проверка остатков</h3>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+    <form method="post" style="display:flex;gap:10px;align-items:flex-end;margin:0">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="check">
+      <div>
+        <label>Проверить пакет</label>
+        <input class="input" name="package" placeholder="bash"
+               style="min-width:200px">
+      </div>
+      <button class="btn" type="submit">Проверить</button>
+    </form>
+
+    <form method="post" style="margin:0">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="scan">
+      <button class="btn-ghost" type="submit"
+              style="padding:9px 16px;font-size:13px">Проверить все спеки</button>
+    </form>
+  </div>
+
+  {% if result %}
+    {% if result.scan %}
+      <div style="margin-top:16px">
+        <div style="font-size:14px;margin-bottom:8px">
+          Проверено <b>{{ result.checked }}</b> спеков:
+          <span class="scan-ok">чисто {{ result.clean }}</span>,
+          <span class="scan-bad">с остатками {{ result.dirty }}</span>
+        </div>
+        {% if result.files %}
+        <table>
+          <thead><tr><th>Пакет</th><th>Вхождений</th><th>Пример</th></tr></thead>
+          <tbody>
+          {% for f in result.files %}
+            <tr>
+              <td class="mono" style="font-size:11.5px">{{ f.path }}</td>
+              <td>{{ f.hits }}</td>
+              <td class="hit">
+                <span class="hit-line">стр. {{ f.sample.0 }}:</span>
+                {{ f.sample.1 }}
+                <span class="hit-word">← {{ f.sample.2 }}</span>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+    {% elif result.package %}
+      <div style="margin-top:16px">
+        <div style="font-size:14px;margin-bottom:8px">
+          Пакет <b class="mono">{{ result.package }}</b>
+          {% if result.path %}
+            · <span class="mono" style="font-size:11.5px">{{ result.path }}</span>
+          {% endif %}
+        </div>
+        {% if result.found %}
+          <div class="scan-bad" style="margin-bottom:8px">
+            Остатков: {{ result.found|length }}
+          </div>
+          <table>
+            <thead><tr><th style="width:60px">Строка</th>
+                       <th>Содержимое</th><th>Слово</th></tr></thead>
+            <tbody>
+            {% for line_no, text, word in result.found %}
+              <tr>
+                <td class="mono">{{ line_no }}</td>
+                <td class="hit">{{ text }}</td>
+                <td class="hit-word">{{ word }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        {% elif result.path %}
+          <div class="scan-ok">Чисто — строк upstream не найдено</div>
+        {% else %}
+          <div class="hint">Пакет не найден в структуре darkcube-packages</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+<!-- ── изменение профиля ─────────────────────────────────────── -->
+<div class="card">
+  <details>
+    <summary style="cursor:pointer;font-size:13px;color:#8fa2c4">
+      Изменить профиль и правила
+    </summary>
+
+    <form method="post" style="margin-top:16px">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="save">
+
+      <div class="brand-row">
+        <div class="brand-field" style="flex:1;min-width:180px">
+          <label>Название</label>
+          <input class="input" name="name" value="{{ profile.name }}">
+        </div>
+        <div class="brand-field" style="flex:1;min-width:180px">
+          <label>Vendor</label>
+          <input class="input" name="vendor" value="{{ profile.vendor }}">
+        </div>
+        <div class="brand-field" style="flex:1;min-width:180px">
+          <label>URL</label>
+          <input class="input mono" name="url" value="{{ profile.url }}">
+        </div>
+        <div class="brand-field" style="width:110px">
+          <label>Тег</label>
+          <input class="input mono" name="tag" value="{{ profile.tag }}">
+        </div>
+        <div class="brand-field" style="width:150px">
+          <label>Slug</label>
+          <input class="input mono" name="slug" value="{{ profile.slug }}">
+        </div>
+      </div>
+
+      <div class="brand-field">
+        <label>Правила замен — по одному на строку: что =&gt; на что</label>
+        <textarea class="input" name="rules" rows="10"
+                  style="font-family:monospace;font-size:12.5px;resize:vertical"
+        >{{ rules_text }}</textarea>
+      </div>
+
+      <button class="btn" type="submit">Сохранить профиль</button>
+    </form>
+  </details>
+</div>
+{% endblock %}

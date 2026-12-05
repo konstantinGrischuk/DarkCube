@@ -743,3 +743,61 @@ def repo_unpack(request, rid):
         f"Распаковка {repo.url_path} запущена в фоне "
         f"(компонент {component})")
     return redirect("repo_page")
+
+
+# ── брендинг ─────────────────────────────────────────────────────────────
+@login_required
+def branding_page(request):
+    """Профиль брендинга, правила замен, проверка пакетов."""
+    from . import branding as br
+
+    prof = br.profile()
+    result = None
+
+    if request.method == "POST":
+        act = request.POST.get("action", "")
+
+        if act == "save":
+            prof = br.save_profile(
+                request.POST.get("name"),
+                request.POST.get("vendor"),
+                request.POST.get("url"),
+                request.POST.get("tag"),
+                request.POST.get("slug"),
+                br.parse_rules(request.POST.get("rules") or ""))
+            Run.objects.create(action="branding-save",
+                               note=f"профиль {prof['slug']} "
+                                    f"({prof['rules_count']} правил)")
+            messages.success(request, f"Профиль сохранён: "
+                                      f"{prof['rules_count']} правил, "
+                                      f"хэш {prof['sha256'][:12]}…")
+            return redirect("branding_page")
+
+        if act == "check":
+            pkg = (request.POST.get("package") or "").strip()
+            path, found = br.check_package(pkg)
+            result = {"package": pkg, "path": path, "found": found}
+            if path is None:
+                messages.warning(request, f"Пакет {pkg} не найден в структуре")
+            elif found:
+                messages.warning(request,
+                                 f"{pkg}: остатков {len(found)}")
+            else:
+                messages.success(request, f"{pkg}: чисто")
+
+        if act == "scan":
+            result = br.scan_packages()
+            result["scan"] = True
+            messages.success(
+                request,
+                f"Проверено {result['checked']} спеков: "
+                f"чисто {result['clean']}, с остатками {result['dirty']}")
+
+    return render(request, "repo/branding.html", {
+        "title": "Брендинг",
+        "crumbs": [{"label": "Обзор", "url": "/"},
+                   {"label": "Брендинг"}],
+        "profile": prof,
+        "rules_text": br.rules_text(prof),
+        "result": result,
+    })

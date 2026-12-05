@@ -1,0 +1,16 @@
+--- a/tools/yelp-build.in
++++ b/tools/yelp-build.in
+@@ -147,7 +147,12 @@
+
+     def resolve(self, uri, id, context):
+         if os.path.exists(uri):
+-            return self.resolve_filename(uri, context)
++            realpath = os.path.realpath(uri)
++            if realpath.startswith(self.srcdir) or any(
++                realpath.startswith(os.path.realpath(p) + '/') for p in self.path
++            ):
++                return self.resolve_filename(uri, context)
++            return None
+         if uri.startswith(self.srcdir):
+             ref = uri[len(self.srcdir):]
+         else:

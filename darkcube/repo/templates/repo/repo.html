@@ -1,0 +1,385 @@
+{% extends "build/base.html" %}
+{% block title %}DarkCube · Репозитории{% endblock %}
+{% block content %}
+<style>
+  .act { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+  .chk {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px 4px 7px; border-radius: 7px;
+    border: 1px solid #24304a; background: rgba(255,255,255,.03);
+    font-size: 11.5px; color: #9db0cf; cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+    user-select: none;
+  }
+  .chk:hover { background: rgba(255,255,255,.07); border-color: #33415f; color: #dfe8ff; }
+  .chk input { width: 13px; height: 13px; margin: 0; cursor: pointer;
+               accent-color: #2f6bff; }
+  .chk.on { background: rgba(47,107,255,.16); border-color: rgba(47,107,255,.4);
+            color: #dfe8ff; }
+  .chk.del { color: #ff9a9a; border-color: #3a2530; }
+  .chk.del:hover { background: rgba(180,60,60,.16); border-color: #5a2a2a; }
+  .chk.del input { accent-color: #c0392b; }
+  .btn-like { border: 1px solid #24304a; background: rgba(255,255,255,.03);
+              font-family: inherit; font-size: 11.5px; color: #9db0cf; }
+  .btn-like:hover { background: rgba(255,255,255,.07); border-color: #33415f;
+                    color: #dfe8ff; }
+  .ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pbar { height: 12px; border-radius: 6px; overflow: hidden;
+          background: #1a2130; border: 1px solid rgba(255,255,255,.08); }
+  .pbar div { height: 100%; background: linear-gradient(90deg,#3f7d5a,#5fbf8a);
+              transition: width .4s ease; }
+  .syncrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+             font-size: 12px; margin-top: 8px; }
+</style>
+
+<h1>Репозитории</h1>
+<p class="sub">Хранилище с дедупликацией: сырьё приватно, готовые пакеты открыты</p>
+
+<div class="grid" style="margin-bottom:22px">
+  <div class="card"><h3>Уникальных файлов</h3>
+    <div class="num">{{ stats.blobs }}</div>
+    <div class="hint">{{ stats.blob_bytes|filesizeformat }} содержимого</div></div>
+  <div class="card"><h3>Ссылок в деревьях</h3>
+    <div class="num">{{ stats.tree_files }}</div>
+    <div class="hint">{{ stats.tree_bytes|filesizeformat }} если копировать</div></div>
+  <div class="card"><h3>Экономия</h3>
+    <div class="num">{{ stats.saved_pct }}%</div>
+    <div class="hint">{{ stats.saved_bytes|filesizeformat }} не дублируется</div></div>
+  <div class="card"><h3>Занято на диске</h3>
+    <div class="num">{{ stats.disk_total|filesizeformat }}</div>
+    <div class="hint">{{ stats.disk_inodes }} файлов из {{ stats.disk_files }} ссылок</div></div>
+</div>
+
+<!-- ── управление ────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center;
+              flex-wrap:wrap;gap:12px;margin-bottom:12px">
+    <h3 style="margin:0">Управление</h3>
+    <div class="ctl">
+      <form method="post" action="/repo/sync-all/" style="margin:0"
+            onsubmit="return confirm('Скачать все недостающие SRPM во всех компонентах?')">
+        {% csrf_token %}
+        <input type="hidden" name="workers" value="4">
+        <button class="btn" type="submit"
+                style="padding:6px 14px;font-size:12.5px">Скачать все компоненты</button>
+      </form>
+      <form method="post" action="/repo/gc/" style="margin:0"
+            onsubmit="return confirm('Удалить мусор из хранилища?')">
+        {% csrf_token %}
+        <button class="btn-ghost" type="submit"
+                style="padding:6px 14px;font-size:12.5px">Сборка мусора</button>
+      </form>
+      <form method="post" action="/repo/cancel/" style="margin:0">
+        {% csrf_token %}
+        <button class="btn-ghost" type="submit"
+                style="padding:6px 14px;font-size:12.5px;color:#ff9a9a;
+                       border-color:#3a2530">Остановить</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="syncBox" style="display:none">
+    <div class="pbar"><div id="syncBar" style="width:0%"></div></div>
+    <div class="syncrow">
+      <span id="syncText" style="color:#9db0cf">—</span>
+      <span id="syncPct" style="color:#7ee2a8;font-weight:600">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── добавить по URL ───────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <h3 style="margin-top:0">Скачать из внешнего репозитория</h3>
+
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <button type="button" class="btn-ghost" id="tabRpm" onclick="setMode('rpm')"
+            style="padding:7px 16px;font-size:12.5px">Бинарные RPM</button>
+    <button type="button" class="btn-ghost" id="tabSrpm" onclick="setMode('srpm')"
+            style="padding:7px 16px;font-size:12.5px">Исходники SRPM</button>
+  </div>
+
+  <!-- RPM -->
+  <form method="post" action="/repo/sync/" id="formRpm"
+        style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0">
+    {% csrf_token %}
+    <div style="flex:2;min-width:300px">
+      <label>Адрес репозитория с repodata</label>
+      <input class="input" name="url"
+             placeholder="https://mirror.yandex.ru/almalinux/10.3/BaseOS/x86_64/os">
+    </div>
+    <div style="flex:1;min-width:200px">
+      <label>Путь в хранилище</label>
+      <input class="input" name="url_path"
+             placeholder="darkcube/10/BaseOS/x86_64">
+    </div>
+    <div style="width:140px">
+      <label>Доступ</label>
+      <select class="input" name="visibility">
+        <option value="public">открытый</option>
+        <option value="private">приватный</option>
+      </select>
+    </div>
+    <button class="btn" type="submit">Скачать все</button>
+  </form>
+
+  <!-- SRPM -->
+  <form method="post" action="/repo/sync-srpm/" id="formSrpm"
+        style="display:none;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0">
+    {% csrf_token %}
+    <div style="flex:2;min-width:300px">
+      <label>Каталог с SRPM (Vault, без repodata)</label>
+      <input class="input" name="url"
+             placeholder="https://vault.almalinux.org/10.3/BaseOS/Source/Packages/">
+    </div>
+    <div style="flex:1;min-width:200px">
+      <label>Путь в хранилище</label>
+      <input class="input" name="url_path"
+             placeholder="private/srpm/almalinux/10.3/BaseOS">
+    </div>
+    <div style="width:140px">
+      <label>Доступ</label>
+      <select class="input" name="visibility">
+        <option value="private">приватный</option>
+        <option value="public">открытый</option>
+      </select>
+    </div>
+    <div style="width:110px">
+      <label>Потоков</label>
+      <input class="input" name="workers" value="6">
+    </div>
+    <button class="btn" type="submit">Скачать недостающие</button>
+  </form>
+
+  <div class="hint" style="font-size:11px;margin-top:10px">
+    <b>RPM</b> — репозиторий с <span class="mono">repodata</span> (repo.almalinux.org, mirror.yandex.ru).<br>
+    <b>SRPM</b> — каталог исходников в Vault; качаются только те, которых ещё нет в хранилище.<br>
+    Скачивание идёт в фоне, пакеты проверяются по sha256 и дедуплицируются.
+  </div>
+</div>
+
+<script>
+function setMode(mode) {
+  var rpm = document.getElementById('formRpm');
+  var srpm = document.getElementById('formSrpm');
+  var tabRpm = document.getElementById('tabRpm');
+  var tabSrpm = document.getElementById('tabSrpm');
+  if (mode === 'srpm') {
+    rpm.style.display = 'none';
+    srpm.style.display = 'flex';
+    tabSrpm.className = 'btn';
+    tabRpm.className = 'btn-ghost';
+  } else {
+    rpm.style.display = 'flex';
+    srpm.style.display = 'none';
+    tabRpm.className = 'btn';
+    tabSrpm.className = 'btn-ghost';
+  }
+}
+setMode('srpm');
+</script>
+
+<!-- ── публичные ─────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h3 style="margin:0">Открытые</h3>
+    <span class="badge ok">доступны без входа</span>
+  </div>
+  {% if public %}
+  <table>
+    <thead><tr><th>Путь</th><th>Файлов</th><th>Объём</th><th>Обновлён</th>
+               <th style="text-align:right">Действия</th></tr></thead>
+    <tbody>
+    {% for r in public %}
+      <tr>
+        <td class="mono"><a href="/{{ r.url_path }}/">{{ r.url_path }}</a>
+          {% if r.upstream %}<div class="hint" style="font-size:10px">{{ r.upstream|truncatechars:52 }}</div>{% endif %}</td>
+        <td class="cnt-files" data-repo="{{ r.id }}">{{ r.files }}</td>
+        <td class="cnt-size" data-repo="{{ r.id }}">{{ r.size_total|filesizeformat }}</td>
+        <td class="mono" style="font-size:11px">{{ r.updated|date:"d.m H:i" }}</td>
+        <td><div class="act">
+          <form method="post" action="/repo/{{ r.id }}/toggle/" style="margin:0">
+            {% csrf_token %}
+            <label class="chk on" title="Снять — перенести в приватный">
+              <input type="checkbox" checked onchange="this.form.submit()">
+              приватный</label>
+          </form>
+          <form method="post" action="/repo/{{ r.id }}/force/" style="margin:0"
+                onsubmit="return confirm('Скачать {{ r.url_path }} заново?')">
+            {% csrf_token %}
+            <button class="chk btn-like" type="submit"
+                    title="Докачать недостающие файлы из источника">⟳ докачать</button>
+          </form>
+          <form method="post" action="/repo/{{ r.id }}/reindex/" style="margin:0">
+            {% csrf_token %}
+            <button class="chk btn-like" type="submit" title="Пересчитать файлы на диске">
+              ⟲ учёт</button>
+          </form>
+          <form method="post" action="/repo/{{ r.id }}/delete/" style="margin:0"
+                onsubmit="return confirm('Удалить {{ r.url_path }}?')">
+            {% csrf_token %}
+            <label class="chk del" title="Отметить — удалить">
+              <input type="checkbox" onchange="this.form.submit()">
+              удалить</label>
+          </form>
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sub" style="margin:0">Открытых репозиториев нет</p>
+  {% endif %}
+</div>
+
+<!-- ── приватные ─────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h3 style="margin:0">Приватные</h3>
+    <span class="badge warn">только для вошедших</span>
+  </div>
+  {% if private %}
+  <table>
+    <thead><tr><th>Путь</th><th>Файлов</th><th>Объём</th><th>Обновлён</th>
+               <th style="text-align:right">Действия</th></tr></thead>
+    <tbody>
+    {% for r in private %}
+      <tr>
+        <td class="mono"><a href="/{{ r.url_path }}/">{{ r.url_path }}</a>
+          {% if r.upstream %}<div class="hint" style="font-size:10px">{{ r.upstream|truncatechars:52 }}</div>{% endif %}</td>
+        <td class="cnt-files" data-repo="{{ r.id }}">{{ r.files }}</td>
+        <td class="cnt-size" data-repo="{{ r.id }}">{{ r.size_total|filesizeformat }}</td>
+        <td class="mono" style="font-size:11px">{{ r.updated|date:"d.m H:i" }}</td>
+        <td><div class="act">
+          <form method="post" action="/repo/{{ r.id }}/toggle/" style="margin:0">
+            {% csrf_token %}
+            <label class="chk" title="Отметить — перенести в открытый">
+              <input type="checkbox" onchange="this.form.submit()">
+              приватный</label>
+          </form>
+          <form method="post" action="/repo/{{ r.id }}/force/" style="margin:0"
+                onsubmit="return confirm('Скачать {{ r.url_path }} заново?')">
+            {% csrf_token %}
+            <button class="chk btn-like" type="submit"
+                    title="Докачать недостающие файлы из источника">⟳ докачать</button>
+          </form>
+          <form method="post" action="/repo/{{ r.id }}/reindex/" style="margin:0">
+            {% csrf_token %}
+            <button class="chk btn-like" type="submit" title="Пересчитать файлы на диске">
+              ⟲ учёт</button>
+          </form>
+          <form method="post" action="/repo/{{ r.id }}/delete/" style="margin:0"
+                onsubmit="return confirm('Удалить {{ r.url_path }}?')">
+            {% csrf_token %}
+            <label class="chk del" title="Отметить — удалить">
+              <input type="checkbox" onchange="this.form.submit()">
+              удалить</label>
+          </form>
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sub" style="margin:0">Приватных репозиториев нет</p>
+  {% endif %}
+</div>
+
+<!-- ── операции ──────────────────────────────────────────────── -->
+<div class="card">
+  <h3 style="margin-top:0">Последние операции</h3>
+  {% if runs %}
+  <table>
+    <thead><tr><th>Когда</th><th>Действие</th><th>Репозиторий</th>
+               <th>Новых</th><th>Повтор</th><th>Примечание</th></tr></thead>
+    <tbody>
+    {% for r in runs %}
+      <tr>
+        <td class="mono" style="font-size:11px">{{ r.ts|date:"d.m H:i:s" }}</td>
+        <td><span class="badge">{{ r.action }}</span></td>
+        <td class="mono" style="font-size:11.5px">{{ r.repo.url_path|default:"—"|truncatechars:38 }}</td>
+        <td>{% if r.added %}{{ r.added }}{% else %}—{% endif %}</td>
+        <td>{% if r.reused %}{{ r.reused }}{% else %}—{% endif %}</td>
+        <td style="font-size:11.5px">{{ r.note|truncatechars:56 }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="sub" style="margin:0">Операций ещё не было</p>
+  {% endif %}
+</div>
+
+<div class="hint" style="font-size:11.5px;margin-top:16px">
+  Хранилище: <span class="mono">{{ store_root }}</span>
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('syncBox');
+  var bar = document.getElementById('syncBar');
+  var txt = document.getElementById('syncText');
+  var pct = document.getElementById('syncPct');
+
+  function humanSize(bytes) {
+    if (!bytes) return '0 байт';
+    var units = ['байт', 'КБ', 'МБ', 'ГБ', 'ТБ'];
+    var i = 0, v = bytes;
+    while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+    return (i === 0 ? v : v.toFixed(1)) + ' ' + units[i];
+  }
+
+  function updateCounts(path, files, bytes) {
+    // находим ячейки нужного репозитория по data-repo
+    var rows = document.querySelectorAll('[data-repo]');
+    for (var i = 0; i < rows.length; i++) {
+      var cell = rows[i];
+      var link = cell.parentNode.querySelector('a');
+      if (!link) continue;
+      var href = link.getAttribute('href') || '';
+      if (href.replace(/\//g, '') !== path.replace(/\//g, '')) continue;
+
+      if (cell.classList.contains('cnt-files')) {
+        cell.textContent = files;
+      } else if (cell.classList.contains('cnt-size')) {
+        cell.textContent = humanSize(bytes);
+      }
+    }
+  }
+
+  function poll() {
+    fetch('/repo/progress/', {credentials: 'same-origin'})
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var jobs = d.jobs || {};
+        var keys = Object.keys(jobs);
+        if (!keys.length) {
+          if (box.style.display !== 'none') {
+            setTimeout(function () { location.reload(); }, 1200);
+          }
+          return;
+        }
+        var j = jobs[keys[0]];
+        var total = j.total || 0;
+        var done = j.done || 0;
+        var p = total ? Math.floor(done * 100 / total) : 0;
+
+        box.style.display = 'block';
+        bar.style.width = p + '%';
+        pct.textContent = p + '%';
+        txt.textContent = keys[0] + ' · ' + done + '/' + total +
+                          ' · ок ' + (j.ok || 0) + ' · ошибок ' + (j.fail || 0);
+
+        // живые счётчики файлов и объёма
+        if (j.files !== undefined) {
+          updateCounts(key, j.files, j.bytes);
+        }
+
+        setTimeout(poll, 2000);
+      })
+      .catch(function () { setTimeout(poll, 4000); });
+  }
+
+  poll();
+})();
+</script>
+{% endblock %}

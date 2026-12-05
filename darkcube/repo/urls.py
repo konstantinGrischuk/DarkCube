@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+from django.urls import path, re_path
+
+from . import views
+
+urlpatterns = [
+    # управление
+    path("", views.repo_page, name="repo_page"),
+    path("add/", views.repo_add, name="repo_add"),
+    path("<int:rid>/delete/", views.repo_delete, name="repo_delete"),
+    path("<int:rid>/toggle/", views.repo_toggle, name="repo_toggle"),
+    path("<int:rid>/force/", views.repo_force_sync, name="repo_force_sync"),
+    path("<int:rid>/reindex/", views.repo_reindex, name="repo_reindex"),
+    path("gc/", views.repo_gc, name="repo_gc"),
+    path("sync/", views.repo_sync, name="repo_sync"),
+    path("sync-srpm/", views.repo_sync_srpm, name="repo_sync_srpm"),
+    path("sync-all/", views.repo_sync_all, name="repo_sync_all"),
+    path("cancel/", views.repo_cancel, name="repo_cancel"),
+    path("progress/", views.repo_progress, name="repo_progress"),
+
+    # API
+    path("api/status", views.api_status, name="repo_api_status"),
+    path("api/repos", views.api_repos, name="repo_api_repos"),
+    path("api/runs", views.api_runs, name="repo_api_runs"),
+]

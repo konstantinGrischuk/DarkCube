@@ -1,0 +1,595 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}DarkCube{% endblock %}</title>
+<style>
+:root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 15% -10%, #1b2a4a 0%, #0c1220 55%, #070a12 100%);
+      color: #e6ebf5; min-height: 100vh;
+    }
+    a { color: #9db8ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top {
+      display: flex; align-items: center; gap: 18px; padding: 16px 28px;
+      border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(8,12,22,.6);
+      backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10;
+    }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #2f6bff, #7a3cff); font-weight: 800; font-size: 15px;
+    }
+    .brand-name { font-weight: 700; letter-spacing: -.2px; }
+    nav { display: flex; gap: 6px; margin-left: 14px; flex-wrap: wrap; }
+    nav a {
+      padding: 8px 14px; border-radius: 9px; font-size: 14px; color: #b9c6e0;
+      border: 1px solid transparent;
+    }
+    nav a:hover { background: rgba(255,255,255,.06); text-decoration: none; }
+    /* ── поля ввода ─────────────────────────────────────────── */
+    .input, input[type=text], input[type=password], input[type=url],
+    input[type=number], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      background: #0e1523;
+      border: 1px solid #24304a;
+      border-radius: 8px;
+      color: #dfe8ff;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .12s, box-shadow .12s;
+      box-sizing: border-box;
+    }
+    .input:hover, input[type=text]:hover, input[type=password]:hover,
+    input[type=url]:hover, input[type=number]:hover, select:hover,
+    textarea:hover { border-color: #33415f; }
+    .input:focus, input[type=text]:focus, input[type=password]:focus,
+    input[type=url]:focus, input[type=number]:focus, select:focus,
+    textarea:focus {
+      border-color: #3d6aa8;
+      box-shadow: 0 0 0 3px rgba(61,106,168,.18);
+    }
+    .input::placeholder, input::placeholder, textarea::placeholder {
+      color: #5a6b8a;
+    }
+    select.input, select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #7d8dab 50%),
+                        linear-gradient(135deg, #7d8dab 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+    label {
+      display: block;
+      font-size: 11.5px;
+      color: #8fa2c4;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      font-weight: 600;
+    }
+    label .input, label input, label select { margin-top: 6px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) { .form-row { grid-template-columns: 1fr; } }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    /* ── меню пользователя ──────────────────────────────────── */
+    .user-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 10px 5px 6px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid #24304a;
+      border-radius: 999px;
+      color: #dfe8ff; font-size: 13px; cursor: pointer;
+      transition: background .12s, border-color .12s;
+    }
+    .user-btn:hover { background: rgba(255,255,255,.08); border-color: #33415f; }
+    .user-avatar {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, #2f6bff, #2246c4);
+      color: #fff; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .user-avatar.lg { width: 34px; height: 34px; font-size: 15px; }
+    .user-name { font-weight: 600; }
+    .user-caret { color: #7d8dab; font-size: 10px; margin-left: 2px; }
+
+    .user-drop {
+      display: none;
+      position: absolute; right: 0; top: calc(100% + 8px);
+      min-width: 232px;
+      background: #111a2b;
+      border: 1px solid #24304a;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.55);
+      padding: 8px;
+      z-index: 100;
+    }
+    .user-drop.open { display: block; }
+    .user-drop-head {
+      display: flex; gap: 10px; align-items: center;
+      padding: 8px 10px 10px;
+    }
+    .user-drop-name { color: #dfe8ff; font-weight: 600; font-size: 13.5px; }
+    .user-drop-role { color: #6f7f9c; font-size: 10.5px; margin-top: 2px; }
+    .user-drop-sep {
+      height: 1px; background: #1e2841; margin: 6px 4px;
+    }
+    .user-item {
+      display: block;
+      padding: 8px 11px;
+      border-radius: 7px;
+      color: #b9c6e0; font-size: 13px;
+      text-decoration: none;
+      background: none; border: none;
+      cursor: pointer; font-family: inherit;
+      transition: background .1s, color .1s;
+    }
+    .user-item:hover { background: rgba(47,107,255,.16); color: #dfe8ff; }
+    .user-item.on { background: rgba(47,107,255,.2); color: #dfe8ff; }
+    .user-item.danger { color: #ff9a9a; }
+    .user-item.danger:hover { background: rgba(180,60,60,.2); color: #ffb9b9; }
+
+    /* ── прогресс ───────────────────────────────────────────── */
+    .bar {
+      height: 10px;
+      background: #0e1523;
+      border: 1px solid #24304a;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2f6bff, #4d8dff);
+      border-radius: 999px;
+      transition: width .4s ease;
+      min-width: 2px;
+    }
+    .bar-fill.live {
+      background-image: linear-gradient(90deg, #2f6bff, #4d8dff, #2f6bff);
+      background-size: 200% 100%;
+      animation: barslide 1.6s linear infinite;
+    }
+    @keyframes barslide {
+      from { background-position: 0 0; }
+      to   { background-position: -200% 0; }
+    }
+
+    .dl-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .dl-bar {
+      height: 3px; background: #16203a; border-radius: 99px; overflow: hidden;
+    }
+    .dl-bar-fill {
+      height: 100%; background: #4d8dff; border-radius: 99px;
+      transition: width .3s ease;
+    }
+    .dl-size { color: #7d8dab; font-size: 10.5px; white-space: nowrap; }
+    .dl-pct { color: #4d8dff; font-size: 10.5px; width: 34px; text-align: right; }
+
+    .dl-list { display: flex; flex-direction: column; gap: 4px; }
+    .dl-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 9px;
+      background: #0e1523;
+      border-radius: 7px;
+      font-size: 11.5px;
+    }
+    .dl-name { color: #b9c6e0; flex: 1; overflow: hidden;
+               text-overflow: ellipsis; white-space: nowrap; }
+    .dl-state { color: #6f7f9c; font-size: 10.5px; }
+    .dl-spin {
+      width: 10px; height: 10px; flex-shrink: 0;
+      border: 2px solid #2a3d5c;
+      border-top-color: #4d8dff;
+      border-radius: 50%;
+      animation: dspin .8s linear infinite;
+    }
+    @keyframes dspin { to { transform: rotate(360deg); } }
+
+    /* ── таблица источников ─────────────────────────────────── */
+    .src-table td { vertical-align: top; padding: 10px 8px; }
+    .src-table tr.row-edit { background: rgba(61,106,168,.12); }
+    .url-link {
+      display: block;
+      color: #7fb0ff;
+      font-size: 10.5px;
+      line-height: 1.45;
+      word-break: break-all;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(127,176,255,.35);
+      padding-bottom: 1px;
+    }
+    .url-link:hover { color: #a8c8ff; border-bottom-color: #a8c8ff; }
+
+    .comp-list { display: flex; flex-direction: column; gap: 2px; }
+    .comp-item {
+      font-size: 10.5px; color: #b9c6e0;
+      padding: 1px 0;
+      white-space: nowrap;
+    }
+
+    .src-actions { display: flex; flex-direction: column; gap: 4px; }
+    .btn-mini { padding: 3px 8px; font-size: 10.5px; width: 100%; text-align: center; }
+    .btn-mini.danger { color: #ff9a9a; border-color: #5a2a2a; }
+
+    .nav-sep {
+      width: 1px; align-self: stretch; margin: 6px 10px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,.18), transparent);
+    }
+    nav a.active { background: rgba(47,107,255,.18); border-color: rgba(47,107,255,.35); color: #dfe8ff; }
+
+    /* ── шаги-стрелки (process timeline) ───────────────────────────── */
+    .stepper { display: flex; align-items: center; overflow-x: auto; padding: 2px 0 2px 4px;
+               scrollbar-width: none; }
+    .stepper::-webkit-scrollbar { display: none; }
+    .stepper a {
+      position: relative; display: flex; align-items: center; gap: 7px;
+      height: 30px; padding: 0 20px 0 24px; margin-left: -7px;
+      font-size: 12.5px; font-weight: 500; white-space: nowrap; text-decoration: none;
+      color: #9fb0cf;
+      background: linear-gradient(180deg, #202a3d 0%, #161d2b 55%, #131a26 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -2px 6px rgba(0,0,0,.35);
+      clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%,
+                         calc(100% - 13px) 100%, 0 100%, 13px 50%);
+      transition: background .15s, color .15s;
+    }
+    .stepper a:first-child {
+      margin-left: 0; padding-left: 18px;
+      clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%,
+                         calc(100% - 13px) 100%, 0 100%);
+    }
+    .stepper a:hover { color: #dfe8ff; background: linear-gradient(180deg,#28344b,#1a2232); }
+    .stepper a.active {
+      color: #fff;
+      background: linear-gradient(180deg, #4d7bff 0%, #2f5ae0 55%, #2246c4 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 10px rgba(47,107,255,.35);
+    }
+    .stepper .num {
+      display: flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; border-radius: 50%; flex: 0 0 17px;
+      font-size: 10px; font-weight: 700;
+      background: rgba(255,255,255,.10); color: #cfdbff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .stepper a.active .num { background: #fff; color: #2246c4; }
+    nav a.home { font-size: 12.5px; }
+    nav a.util { font-size: 12px; color: #7d8dab; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 28px 60px; }
+    h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.4px; }
+    .sub { color: #8fa2c4; margin: 0 0 22px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card {
+      background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .9px; color: #8fa2c4; }
+    .card .num { font-size: 26px; font-weight: 700; }
+    .card .hint { font-size: 12px; color: #7d8dab; margin-top: 4px; }
+    .big-card {
+      display: block; text-decoration: none; color: inherit; padding: 22px;
+      border-radius: 16px; border: 1px solid rgba(47,107,255,.3);
+      background: linear-gradient(160deg, rgba(47,107,255,.16), rgba(122,60,255,.10));
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .big-card:hover { transform: translateY(-2px); border-color: rgba(47,107,255,.6); text-decoration: none; }
+    .big-card .t { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .big-card .d { color: #a8b8d6; font-size: 13px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; padding: 10px 12px; color: #8fa2c4; font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,.12); text-transform: uppercase;
+      font-size: 11px; letter-spacing: .7px; white-space: nowrap;
+    }
+    td { padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: top; }
+    tr:hover td { background: rgba(255,255,255,.03); }
+    .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12px; }
+    .inp {
+      width: 100%; padding: 9px 11px; border-radius: 9px; font-size: 14px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14);
+      color: #e6ebf5; outline: none;
+    }
+    .inp:focus { border-color: rgba(47,107,255,.6); }
+    .btn {
+      padding: 9px 16px; border-radius: 9px; font-size: 14px; cursor: pointer;
+      background: linear-gradient(135deg, #2f6bff, #6d3cff); border: 0; color: #fff;
+      font-weight: 600;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-ghost {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+      color: #cfd8ea; padding: 8px 14px; border-radius: 9px; font-size: 13px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px;
+      background: rgba(47,107,255,.16); border: 1px solid rgba(47,107,255,.3); color: #9db8ff;
+    }
+    .badge.warn { background: rgba(255,170,60,.14); border-color: rgba(255,170,60,.35); color: #ffc97a; }
+    .badge.crit { background: rgba(255,80,80,.14); border-color: rgba(255,80,80,.35); color: #ff9d9d; }
+    .badge.ok { background: rgba(60,200,120,.14); border-color: rgba(60,200,120,.35); color: #8ee6b4; }
+    .msgs { margin-bottom: 18px; display: grid; gap: 8px; }
+    .msg { padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+    .msg.success { background: rgba(60,200,120,.12); border: 1px solid rgba(60,200,120,.3); }
+    .msg.error { background: rgba(255,80,80,.12); border: 1px solid rgba(255,80,80,.3); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+    .field { display: grid; gap: 5px; min-width: 180px; }
+    .field label { font-size: 12px; color: #8fa2c4; }
+    .pager { margin-top: 18px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pager a, .pager span { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); font-size: 13px; }
+    .pager .cur { background: rgba(47,107,255,.2); border-color: rgba(47,107,255,.4); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  
+    .logbox {
+      height: 62vh; overflow: auto; padding: 12px 14px;
+      background: rgba(0,0,0,.42); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+    }
+    .logline { padding: 1px 0; }
+    .logline:hover { background: rgba(255,255,255,.04); }
+    .l-err  { color: #ff9d9d; }
+    .l-warn { color: #ffc97a; }
+    .l-ok   { color: #8ee6b4; }
+
+    .patchbox {
+      background: rgba(0,0,0,.42); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 10px 0; font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 12px; line-height: 1.55; overflow: auto; max-height: 68vh;
+    }
+    .patchline { padding: 0 14px; white-space: pre; }
+    .d-add  { background: rgba(60,200,120,.10); color: #9be8bc; }
+    .d-del  { background: rgba(255,80,80,.10);  color: #ffb0b0; }
+    .d-hunk { background: rgba(47,107,255,.12); color: #9db8ff; }
+    .d-file, .d-head { color: #ffc97a; }
+
+    .slide { margin-bottom: 16px; border-radius: 12px;
+             background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.09); }
+    .slide > summary { cursor: pointer; padding: 12px 16px; font-weight: 600;
+                       font-size: 14px; color: #cfe0ff; list-style: none; }
+    .slide > summary::-webkit-details-marker { display: none; }
+    .slide > summary::before { content: "▸ "; color: #7d8dab; }
+    .slide[open] > summary::before { content: "▾ "; }
+    .slide[open] > summary { border-bottom: 1px solid rgba(255,255,255,.07); }
+    .slide .card { border: none; background: transparent; margin: 0 !important; padding: 14px 16px; }
+/* ── шаги-стрелки ─────────────────────────────────────────── */
+.stepper { display: flex; align-items: center; overflow-x: auto; padding: 2px 0 2px 4px;
+           scrollbar-width: none; }
+.stepper::-webkit-scrollbar { display: none; }
+.stepper a {
+  position: relative; display: flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 20px 0 24px; margin-left: -7px;
+  font-size: 12.5px; font-weight: 500; white-space: nowrap; text-decoration: none;
+  color: #9fb0cf;
+  background: linear-gradient(180deg, #202a3d 0%, #161d2b 55%, #131a26 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -2px 6px rgba(0,0,0,.35);
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%,
+                     calc(100% - 13px) 100%, 0 100%, 13px 50%);
+  transition: background .15s, color .15s;
+}
+.stepper a:first-child {
+  margin-left: 0; padding-left: 18px;
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%,
+                     calc(100% - 13px) 100%, 0 100%);
+}
+.stepper a:hover { color: #dfe8ff; background: linear-gradient(180deg,#28344b,#1a2232); }
+.stepper a.active {
+  color: #fff;
+  background: linear-gradient(180deg, #4d7bff 0%, #2f5ae0 55%, #2246c4 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 10px rgba(47,107,255,.35);
+}
+.stepper .num {
+  display: flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px; border-radius: 50%; flex: 0 0 17px;
+  font-size: 10px; font-weight: 700;
+  background: rgba(255,255,255,.10); color: #cfdbff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+}
+.stepper a.active .num { background: #fff; color: #2246c4; }
+
+/* ── меню пользователя ────────────────────────────────────── */
+.user-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 6px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid #24304a;
+  border-radius: 999px;
+  color: #dfe8ff; font-size: 13px; cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.user-btn:hover { background: rgba(255,255,255,.08); border-color: #33415f; }
+.user-avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: linear-gradient(135deg, #2f6bff, #2246c4);
+  color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.user-avatar.lg { width: 34px; height: 34px; font-size: 15px; }
+.user-name { font-weight: 600; }
+.user-caret { color: #7d8dab; font-size: 10px; margin-left: 2px; }
+
+.user-drop {
+  display: none;
+  position: absolute; right: 0; top: calc(100% + 8px);
+  min-width: 232px;
+  background: #111a2b;
+  border: 1px solid #24304a;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.55);
+  padding: 8px;
+  z-index: 100;
+}
+.user-drop.open { display: block; }
+.user-drop-head {
+  display: flex; gap: 10px; align-items: center;
+  padding: 8px 10px 10px;
+}
+.user-drop-name { color: #dfe8ff; font-weight: 600; font-size: 13.5px; }
+.user-drop-role { color: #6f7f9c; font-size: 10.5px; margin-top: 2px; }
+.user-drop-sep { height: 1px; background: #1e2841; margin: 6px 4px; }
+.user-item {
+  display: block;
+  padding: 8px 11px;
+  border-radius: 7px;
+  color: #b9c6e0; font-size: 13px;
+  text-decoration: none;
+  background: none; border: none;
+  cursor: pointer; font-family: inherit;
+  transition: background .1s, color .1s;
+}
+.user-item:hover { background: rgba(47,107,255,.16); color: #dfe8ff; }
+.user-item.on { background: rgba(47,107,255,.2); color: #dfe8ff; }
+.user-item.danger { color: #ff9a9a; }
+.user-item.danger:hover { background: rgba(180,60,60,.2); color: #ffb9b9; }
+
+/* ── страница входа ───────────────────────────────────────── */
+.login-wrap {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(100vh - 80px); padding: 30px 20px;
+}
+.login-card {
+  width: 100%; max-width: 400px; padding: 32px 30px;
+  background: rgba(14,21,35,.85); border: 1px solid #24304a;
+  border-radius: 16px; box-shadow: 0 18px 60px rgba(0,0,0,.45);
+  backdrop-filter: blur(10px);
+}
+.login-card h1 { font-size: 22px; margin: 0 0 6px; }
+.login-card .sub { margin: 0 0 22px; }
+.login-card .field { margin-bottom: 16px; }
+.login-card .btn { width: 100%; padding: 11px; font-size: 14px; }
+.login-err {
+  margin: 0 0 16px; padding: 10px 12px; border-radius: 8px;
+  background: rgba(168,59,59,.15); border: 1px solid #5a2a2a;
+  color: #ff9b9b; font-size: 12.5px;
+}
+
+/* ── хлебные крошки ───────────────────────────────────────── */
+.crumbs { font-size: 12px; color: #7d8dab; margin: 6px 0 2px; }
+.crumbs a { color: #8fa2c4; }
+.crumbs .sep { color: #3d4b66; }
+
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">DC</div>
+  <div class="brand-name">DarkCube <span style="color:#8A2BE2">OS</span></div>
+
+  {% if user.is_authenticated %}
+  <div class="stepper">
+    <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+      <span class="num">1</span><span class="lbl">Обзор</span>
+    </a>
+    <a href="/build/" class="{% if '/build' in request.path %}active{% endif %}">
+      <span class="num">2</span><span class="lbl">Сборка</span>
+    </a>
+    <a href="/repo/" class="{% if '/repo' in request.path or '/darkcube/' in request.path or '/private/' in request.path %}active{% endif %}">
+      <span class="num">3</span><span class="lbl">Репозиторий</span>
+    </a>
+  </div>
+
+  <div class="user-menu" style="margin-left:auto;position:relative">
+    <button type="button" class="user-btn" id="userBtn">
+      <span class="user-avatar">{{ user.username|slice:":1"|upper }}</span>
+      <span class="user-name">{{ user.username }}</span>
+      <span class="user-caret">▾</span>
+    </button>
+
+    <div class="user-drop" id="userDrop">
+      <div class="user-drop-head">
+        <span class="user-avatar lg">{{ user.username|slice:":1"|upper }}</span>
+        <div>
+          <div class="user-drop-name">{{ user.username }}</div>
+          <div class="user-drop-role">по системной учётной записи</div>
+        </div>
+      </div>
+
+      <div class="user-drop-sep"></div>
+
+      <a href="/" class="user-item {% if request.path == '/' %}on{% endif %}">
+        Обзор</a>
+      <a href="/build/" class="user-item {% if '/build' in request.path %}on{% endif %}">
+        Сборка</a>
+      <a href="/repo/" class="user-item {% if '/repo' in request.path %}on{% endif %}">
+        Репозитории</a>
+      <a href="/admin/" class="user-item">Админка</a>
+
+      <div class="user-drop-sep"></div>
+
+      <form method="post" action="/logout/" style="margin:0">
+        {% csrf_token %}
+        <button type="submit" class="user-item danger"
+                style="width:100%;text-align:left">Выйти</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="wrap">
+{% if crumbs %}
+<div class="crumbs">
+  {% for c in crumbs %}
+    {% if c.url %}<a href="{{ c.url }}">{{ c.label }}</a>
+    {% else %}<span style="color:#b9c6e0">{{ c.label }}</span>{% endif %}
+    {% if not forloop.last %}<span class="sep"> › </span>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if messages %}
+<div class="msgs">
+  {% for m in messages %}
+  <div class="msg {% if m.tags %}{{ m.tags }}{% endif %}">{{ m }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('userBtn');
+  var drop = document.getElementById('userDrop');
+  if (!btn || !drop) return;
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    drop.classList.toggle('open');
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!drop.contains(e.target) && e.target !== btn) {
+      drop.classList.remove('open');
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { drop.classList.remove('open'); }
+  });
+})();
+</script>
+</body>
+</html>

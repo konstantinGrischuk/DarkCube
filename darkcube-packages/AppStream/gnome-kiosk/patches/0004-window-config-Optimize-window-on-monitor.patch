@@ -1,0 +1,126 @@
+From 83ff0487addbae20519cdc16e9864458b64f69fb Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Wed, 24 Sep 2025 14:15:11 +0200
+Subject: [PATCH 04/12] window-config: Optimize window on monitor
+
+The current implementation searches the entire configuration file to
+determine if a window is set on a specific monitor.
+
+That works for initial placement, yet if we are to repeatedly check
+for that option, that might prove costly, searching constantly for
+the connector name we already checked.
+
+To optimize that search, store the windows set to be on a specific
+monitor, along with the connector name, in a hash table and search that
+hash table to find the specified output name.
+
+This is still preparation work for the next commit, no functional change
+intended.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/75>
+(cherry picked from commit 149e43f52f9d57341cfb307fded104f2e82a376c)
+---
+ compositor/kiosk-window-config.c | 38 +++++++++++++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 5 deletions(-)
+
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index cfcde44..a15584c 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -36,6 +36,8 @@ struct _KioskWindowConfig
+ 
+         /* Strong references */
+         GKeyFile           *config_key_file;
++        /* <MetaWindow * window, const char *output_name> */
++        GHashTable         *windows_on_monitors;
+         /* Set of <MetaWindow * window> */
+         GHashTable         *window_initial_config;
+ };
+@@ -150,6 +152,8 @@ kiosk_window_config_constructed (GObject *object)
+         g_set_weak_pointer (&self->monitor_manager, meta_backend_get_monitor_manager (self->backend));
+         self->window_initial_config = g_hash_table_new (g_direct_hash, g_direct_equal);
+ 
++        self->windows_on_monitors = g_hash_table_new_full (NULL, NULL, NULL, g_free);
++
+         g_signal_connect (self->display,
+                           "window-created",
+                           G_CALLBACK (kiosk_window_config_on_window_created),
+@@ -189,6 +193,7 @@ kiosk_window_config_finalize (GObject *object)
+         KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (object);
+ 
+         g_clear_pointer (&self->config_key_file, g_key_file_free);
++        g_clear_pointer (&self->windows_on_monitors, g_hash_table_unref);
+         g_clear_pointer (&self->window_initial_config, g_hash_table_destroy);
+ 
+         G_OBJECT_CLASS (kiosk_window_config_parent_class)->finalize (object);
+@@ -594,18 +599,31 @@ kiosk_window_config_wants_window_above (KioskWindowConfig *self,
+         return TRUE;
+ }
+ 
++static const char *
++kiosk_window_config_get_connector_for_window (KioskWindowConfig *self,
++                                              MetaWindow        *window)
++{
++        char *output_name = NULL;
++
++        if (!kiosk_window_config_get_string_for_window (self,
++                                                        window,
++                                                        "set-on-monitor",
++                                                        &output_name))
++                return NULL;
++
++        return output_name;
++}
++
+ static gboolean
+ kiosk_window_config_wants_window_on_monitor (KioskWindowConfig *self,
+                                              MetaWindow        *window,
+                                              int               *monitor)
+ {
+-        g_autofree gchar *output_name = NULL;
++        const char *output_name;
+         int m;
+ 
+-        if (!kiosk_window_config_get_string_for_window (self,
+-                                                        window,
+-                                                        "set-on-monitor",
+-                                                        &output_name))
++        output_name = g_hash_table_lookup (self->windows_on_monitors, window);
++        if (!output_name)
+                 return FALSE;
+ 
+         m = meta_monitor_manager_get_monitor_for_connector (self->monitor_manager,
+@@ -794,6 +812,8 @@ kiosk_window_config_on_window_unmanaged (MetaWindow *window,
+                                               G_CALLBACK (kiosk_window_config_on_window_unmanaged),
+                                               self);
+ 
++        g_hash_table_remove (self->windows_on_monitors, window);
++
+         kiosk_window_config_unset_initial (self, window);
+ }
+ 
+@@ -803,6 +823,7 @@ kiosk_window_config_on_window_created (MetaDisplay *display,
+                                        gpointer     user_data)
+ {
+         KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
++        const char *output_name;
+ 
+         g_signal_connect (window,
+                           "configure",
+@@ -814,6 +835,13 @@ kiosk_window_config_on_window_created (MetaDisplay *display,
+                           G_CALLBACK (kiosk_window_config_on_window_unmanaged),
+                           self);
+ 
++        output_name = kiosk_window_config_get_connector_for_window (self, window);
++        if (output_name) {
++                g_debug ("KioskWindowConfig: Window %s is set on monitor %s",
++                         meta_window_get_description (window), output_name);
++                g_hash_table_insert (self->windows_on_monitors, window, g_strdup (output_name));
++        }
++
+         kiosk_window_config_set_initial (self, window);
+ }
+ 
+-- 
+2.53.0
+

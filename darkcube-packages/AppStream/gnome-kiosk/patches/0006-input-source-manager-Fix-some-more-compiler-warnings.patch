@@ -1,0 +1,79 @@
+From 8fc5dc209cfd38d7435ea7d84ad95f802a49311f Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Thu, 18 Dec 2025 15:06:57 +0100
+Subject: [PATCH 6/6] input-source-manager: Fix some more compiler warnings
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ | compositor/kiosk-input-sources-manager.c:
+ |  In function ‘sync_all_input_sources_to_dbus_service’:
+ | compositor/kiosk-input-sources-manager.c:446:24:
+ |  error: declaration of ‘i’ shadows a previous local
+ |   446 |                 size_t i;
+ |       |                        ^
+ | compositor/kiosk-input-sources-manager.c:435:16:
+ |  note: shadowed declaration is here
+ |   435 |         size_t i;
+ |       |                ^
+
+This is potentially a serious issue as it's reusing the same variable
+index for the inner loop. Fix this by using a different variable name
+for the index of each loop.
+
+ | compositor/kiosk-input-sources-manager.c: At top level:
+ | compositor/kiosk-input-sources-manager.c:830:1: error:
+ |  no previous prototype for ‘kiosk_input_sources_manager_set_input_sources_from_system_configuration’
+ |   830 | kiosk_input_sources_manager_set_input_sources_from_system_configuration (KioskInputSourcesManager *self)
+ |       | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This is just a matter of having that function declared static within the
+source.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/112>
+(cherry picked from commit 26bcd12fa07a4e9ebc1faa679d6e001522cde673)
+---
+ compositor/kiosk-input-sources-manager.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/compositor/kiosk-input-sources-manager.c b/compositor/kiosk-input-sources-manager.c
+index 8a30623..45be96a 100644
+--- a/compositor/kiosk-input-sources-manager.c
++++ b/compositor/kiosk-input-sources-manager.c
+@@ -445,7 +445,7 @@ sync_all_input_sources_to_dbus_service (KioskInputSourcesManager *self)
+                 const char *backend_type;
+                 const char *backend_id;
+                 g_auto (GStrv) layouts = NULL;
+-                size_t i;
++                size_t j;
+ 
+                 input_engine_name = kiosk_input_source_group_get_input_engine (input_source_group);
+ 
+@@ -471,13 +471,13 @@ sync_all_input_sources_to_dbus_service (KioskInputSourcesManager *self)
+                 layouts = kiosk_input_source_group_get_layouts (input_source_group);
+ 
+                 backend_type = "xkb";
+-                for (i = 0; layouts[i] != NULL; i++) {
++                for (j = 0; layouts[j] != NULL; j++) {
+                         char *object_path_name = NULL;
+                         const char *short_name = NULL;
+                         const char *full_name = NULL;
+                         gboolean layout_info_found;
+ 
+-                        backend_id = layouts[i];
++                        backend_id = layouts[j];
+ 
+                         layout_info_found = gnome_xkb_info_get_layout_info (self->xkb_info,
+                                                                             backend_id,
+@@ -834,7 +834,7 @@ kiosk_input_sources_manager_add_input_engine (KioskInputSourcesManager *self,
+ }
+ 
+ 
+-gboolean
++static gboolean
+ kiosk_input_sources_manager_set_input_sources_from_system_configuration (KioskInputSourcesManager *self)
+ {
+         g_autofree char *localed_name_owner = NULL;
+-- 
+2.53.0
+

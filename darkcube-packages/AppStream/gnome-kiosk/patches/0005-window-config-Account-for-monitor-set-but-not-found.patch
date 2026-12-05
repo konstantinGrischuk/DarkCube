@@ -1,0 +1,82 @@
+From cb620aaeb1b64feabf1938a33580040aa9c76c00 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Wed, 24 Sep 2025 15:02:19 +0200
+Subject: [PATCH 05/12] window-config: Account for monitor set but not found
+
+For now, if a monitor is specified but not found, it the same as if no
+monitor was set.
+
+Yet, if we want to lock a window to a given monitor, we need to
+distinguish between no monitor being specified and a monitor being
+specified but not found (like for example, after the monitor has
+vanished).
+
+No functional change at this point.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/75>
+(cherry picked from commit 04016f95be5d8d047fc5f3a1f6529fb1aded7875)
+---
+ compositor/kiosk-window-config.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index a15584c..6ac622a 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -50,6 +50,13 @@ enum
+ };
+ static GParamSpec *props[N_PROPS] = { NULL, };
+ 
++typedef enum
++{
++        MONITOR_NOT_SET = 0,
++        MONITOR_NOT_FOUND,
++        MONITOR_FOUND,
++} KioskWindowConfigMonitor;
++
+ G_DEFINE_TYPE (KioskWindowConfig, kiosk_window_config, G_TYPE_OBJECT)
+ 
+ static gboolean
+@@ -614,7 +621,7 @@ kiosk_window_config_get_connector_for_window (KioskWindowConfig *self,
+         return output_name;
+ }
+ 
+-static gboolean
++static KioskWindowConfigMonitor
+ kiosk_window_config_wants_window_on_monitor (KioskWindowConfig *self,
+                                              MetaWindow        *window,
+                                              int               *monitor)
+@@ -624,18 +631,18 @@ kiosk_window_config_wants_window_on_monitor (KioskWindowConfig *self,
+ 
+         output_name = g_hash_table_lookup (self->windows_on_monitors, window);
+         if (!output_name)
+-                return FALSE;
++                return MONITOR_NOT_SET;
+ 
+         m = meta_monitor_manager_get_monitor_for_connector (self->monitor_manager,
+                                                             output_name);
+         if (m < 0) {
+                 g_warning ("Could not find monitor named \"%s\"", output_name);
+-                return FALSE;
++                return MONITOR_NOT_FOUND;
+         }
+ 
+         *monitor = m;
+ 
+-        return TRUE;
++        return MONITOR_FOUND;
+ }
+ 
+ static gboolean
+@@ -875,7 +882,7 @@ kiosk_window_config_apply_initial_config (KioskWindowConfig *kiosk_window_config
+                 }
+         }
+ 
+-        if (kiosk_window_config_wants_window_on_monitor (kiosk_window_config, window, &monitor)) {
++        if (kiosk_window_config_wants_window_on_monitor (kiosk_window_config, window, &monitor) == MONITOR_FOUND) {
+                 g_debug ("KioskWindowConfig: Moving window to monitor %i", monitor);
+                 meta_window_move_to_monitor (window, monitor);
+         }
+-- 
+2.53.0
+

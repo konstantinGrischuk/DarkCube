@@ -1,0 +1,53 @@
+From e6761051343d2c5d61b6fd7b93bfb73ec8b5c97d Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Sebastian=20Dr=C3=B6ge?= <sebastian@centricular.com>
+Date: Thu, 25 Jun 2026 11:47:44 +0300
+Subject: [PATCH] dtlsconnection: Allocate large enough buffer for the peer
+ certificate subject DN
+
+Fix provided by Clouditera Security.
+
+Fixes https://gitlab.freedesktop.org/gstreamer/gstreamer/-/work_items/5172
+
+Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/12053>
+---
+ .../ext/dtls/gstdtlsconnection.c              | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/subprojects/gst-plugins-bad/ext/dtls/gstdtlsconnection.c b/subprojects/gst-plugins-bad/ext/dtls/gstdtlsconnection.c
+index eaf77c34e6..4fc7b29b9a 100644
+--- a/subprojects/gst-plugins-bad/ext/dtls/gstdtlsconnection.c
++++ b/subprojects/gst-plugins-bad/ext/dtls/gstdtlsconnection.c
+@@ -1114,16 +1114,29 @@ openssl_verify_callback (int preverify_ok, X509_STORE_CTX * x509_ctx)
+   } else {
+     bio = BIO_new (BIO_s_mem ());
+     if (bio) {
+-      gchar buffer[2048];
+       gint len;
++      gint read_len;
+ 
+       len =
+           X509_NAME_print_ex (bio,
+           X509_get_subject_name (X509_STORE_CTX_get0_cert (x509_ctx)), 1,
+           XN_FLAG_MULTILINE);
+-      BIO_read (bio, buffer, len);
+-      buffer[len] = '\0';
+-      GST_DEBUG_OBJECT (self, "Peer certificate received:\n%s", buffer);
++
++      if (len > 0) {
++        gchar *buffer;
++
++        buffer = g_new (gchar, (gsize) len + 1);
++        read_len = BIO_read (bio, buffer, len);
++        if (read_len > 0) {
++          buffer[read_len] = '\0';
++          GST_DEBUG_OBJECT (self, "Peer certificate received:\n%s", buffer);
++        } else {
++          GST_DEBUG_OBJECT (self, "failed to read certificate subject");
++        }
++        g_free (buffer);
++      } else {
++        GST_DEBUG_OBJECT (self, "failed to read certificate subject");
++      }
+       BIO_free (bio);
+     } else {
+       GST_DEBUG_OBJECT (self, "failed to create certificate print membio");

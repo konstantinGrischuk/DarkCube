@@ -1,0 +1,465 @@
+From b075219fed465463006eac8450985e2542abcf97 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Tue, 9 Dec 2025 18:04:44 +0100
+Subject: [PATCH] magnifier: Add a magnifier for accessibility
+
+Add the ability to zoom in the screen for accessibility purpose.
+
+The magnifier in GNOME Kiosk uses the same settings as the rest of the
+GNOME platform for setting the magnifying factor and enabling /
+disabling the screen magnifier, namely:
+
+ * org.gnome.desktop.a11y.applications screen-magnifier-enabled
+ * org.gnome.desktop.a11y.magnifier mag-factor
+
+That allows the screen magnifier to be enabled using the keyboard
+shortcuts (defaults to <Alt><Super>[8]) and the zoom factor controlled
+with the regular keyboard shortcuts (defaults to <Alt><Super>[=] to zoom
+in and <Alt><Super>[-] to zoom out) with the "mediakeys" plugin from the
+GNOME settings daemon.
+
+The screen magnifier can also be enabled from the GNOME Kiosk
+accessibility panel.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/106>
+(cherry picked from commit 4a5278e675bbdcd276a7284efb87c09ac9495a12)
+---
+ CONFIG.md                                     |  15 +
+ accessibility-panel/accessibility-panel.py.in |   7 +
+ compositor/kiosk-compositor.c                 |   5 +
+ compositor/kiosk-magnifier.c                  | 296 ++++++++++++++++++
+ compositor/kiosk-magnifier.h                  |  18 ++
+ meson.build                                   |   1 +
+ 6 files changed, 342 insertions(+)
+ create mode 100644 compositor/kiosk-magnifier.c
+ create mode 100644 compositor/kiosk-magnifier.h
+
+diff --git a/CONFIG.md b/CONFIG.md
+index e27f1cf..ef55f10 100644
+--- a/CONFIG.md
++++ b/CONFIG.md
+@@ -53,6 +53,21 @@ gsettings set org.gnome.desktop.a11y.keyboard bouncekeys-enable true
+ ```sh
+ gsettings set org.gnome.desktop.a11y.keyboard mousekeys-enable true
+ ```
++
++## Screen Magnifier
++
++Enable screen magnification:
++
++```sh
++gsettings set org.gnome.desktop.a11y.applications screen-magnifier-enabled true
++```
++
++The magnification factor can be adjusted with:
++
++```sh
++gsettings set org.gnome.desktop.a11y.magnifier mag-factor 2.0
++```
++
+ # Configuration file
+ 
+ GNOME Kiosk takes a configuration file to specify the windows configuration at start-up.
+diff --git a/accessibility-panel/accessibility-panel.py.in b/accessibility-panel/accessibility-panel.py.in
+index bed5026..59d77ed 100755
+--- a/accessibility-panel/accessibility-panel.py.in
++++ b/accessibility-panel/accessibility-panel.py.in
+@@ -121,6 +121,13 @@ class AccessibilityPanel(Gtk.ApplicationWindow):
+ 
+         # Define accessibility features with their properties
+         features = [
++            {
++                'label': _('Enable Screen Magnifier'),
++                'description': _('Zoom in on the screen'),
++                'schema': 'a11y_apps',
++                'key': 'screen-magnifier-enabled',
++                'name': 'screen_magnifier'
++            },
+             {
+                 'label': _('Enable Screen Reader'),
+                 'description': _('Announces screen content and controls'),
+diff --git a/compositor/kiosk-compositor.c b/compositor/kiosk-compositor.c
+index 3cd59ba..f95ab8b 100644
+--- a/compositor/kiosk-compositor.c
++++ b/compositor/kiosk-compositor.c
+@@ -19,6 +19,7 @@
+ #include <meta/util.h>
+ #include <meta/meta-window-config.h>
+ #include <meta/meta-window-group.h>
++#include <meta/meta-cursor-tracker.h>
+ 
+ #include <systemd/sd-daemon.h>
+ 
+@@ -33,6 +34,7 @@
+ #include "kiosk-shell-introspect-service.h"
+ #include "kiosk-shell-screenshot-service.h"
+ #include "kiosk-window-config.h"
++#include "kiosk-magnifier.h"
+ 
+ #include "org.gnome.DisplayManager.Manager.h"
+ 
+@@ -61,6 +63,7 @@ struct _KioskCompositor
+         KioskShellScreenshotService *screenshot_service;
+         KioskWindowConfig           *kiosk_window_config;
+         KioskShellService           *shell_service;
++        KioskMagnifier              *magnifier;
+         GSettings                   *interface_settings;
+ };
+ 
+@@ -92,6 +95,7 @@ kiosk_compositor_dispose (GObject *object)
+         g_clear_object (&self->app_system);
+         g_clear_object (&self->tracker);
+         g_clear_object (&self->kiosk_window_config);
++        g_clear_object (&self->magnifier);
+         g_clear_object (&self->introspect_service);
+         g_clear_object (&self->screenshot_service);
+         g_clear_object (&self->shell_service);
+@@ -276,6 +280,7 @@ kiosk_compositor_start (MetaPlugin *plugin)
+         self->app_system = kiosk_app_system_new (self);
+         self->tracker = kiosk_window_tracker_new (self, self->app_system);
+         self->kiosk_window_config = kiosk_window_config_new (self);
++        self->magnifier = kiosk_magnifier_new (self);
+         self->introspect_service = kiosk_shell_introspect_service_new (self);
+         kiosk_shell_introspect_service_start (self->introspect_service, &error);
+         self->screenshot_service = kiosk_shell_screenshot_service_new (self);
+diff --git a/compositor/kiosk-magnifier.c b/compositor/kiosk-magnifier.c
+new file mode 100644
+index 0000000..71d85c3
+--- /dev/null
++++ b/compositor/kiosk-magnifier.c
+@@ -0,0 +1,296 @@
++#include "config.h"
++#include "kiosk-magnifier.h"
++
++#include <clutter/clutter.h>
++
++#include <meta/display.h>
++#include <meta/meta-context.h>
++#include <meta/meta-backend.h>
++#include <meta/meta-cursor-tracker.h>
++
++#include "kiosk-compositor.h"
++
++#define KIOSK_A11Y_APPLICATIONS_SCHEMA "org.gnome.desktop.a11y.applications"
++#define KIOSK_A11Y_MAGNIFIER_ENABLED "screen-magnifier-enabled"
++
++#define KIOSK_A11Y_MAGNIFIER_SCHEMA "org.gnome.desktop.a11y.magnifier"
++#define KIOSK_A11Y_MAGNIFIER_MAG_FACTOR "mag-factor"
++
++struct _KioskMagnifier
++{
++        GObject            parent;
++
++        /* weak references */
++        KioskCompositor   *compositor;
++        MetaDisplay       *display;
++        MetaContext       *context;
++        MetaBackend       *backend;
++        MetaCursorTracker *cursor_tracker;
++        ClutterActor      *stage;
++
++        /* strong references */
++        GSettings         *a11y_applications_settings;
++        GSettings         *a11y_magnifier_settings;
++
++        /* state */
++        gboolean           enabled;
++        double             mag_factor;
++        gulong             cursor_moved_handler_id;
++};
++
++enum
++{
++        PROP_COMPOSITOR = 1,
++        NUMBER_OF_PROPERTIES
++};
++static GParamSpec *kiosk_magnifier_properties[NUMBER_OF_PROPERTIES] = { NULL, };
++
++G_DEFINE_TYPE (KioskMagnifier, kiosk_magnifier, G_TYPE_OBJECT)
++
++static void kiosk_magnifier_set_property (GObject      *object,
++                                          guint         property_id,
++                                          const GValue *value,
++                                          GParamSpec   *param_spec);
++static void kiosk_magnifier_get_property (GObject    *object,
++                                          guint       property_id,
++                                          GValue     *value,
++                                          GParamSpec *param_spec);
++
++static void kiosk_magnifier_constructed (GObject *object);
++static void kiosk_magnifier_dispose (GObject *object);
++
++static void
++kiosk_magnifier_apply_zoom (KioskMagnifier *self)
++{
++        graphene_matrix_t modelview;
++        graphene_matrix_t transform;
++        graphene_point_t cursor_position;
++        float factor = (float) self->mag_factor;
++
++        meta_cursor_tracker_get_pointer (self->cursor_tracker, &cursor_position, NULL);
++
++        graphene_matrix_init_identity (&modelview);
++        graphene_matrix_scale (&modelview, factor, factor, 1.0);
++
++        graphene_matrix_init_translate (&transform,
++                                        &GRAPHENE_POINT3D_INIT (cursor_position.x * (1.0f - factor),
++                                                                cursor_position.y * (1.0f - factor),
++                                                                0.0f));
++        graphene_matrix_multiply (&modelview, &transform, &modelview);
++
++        clutter_actor_set_child_transform (self->stage, &modelview);
++}
++
++static void
++kiosk_magnifier_reset_zoom (KioskMagnifier *self)
++{
++        graphene_matrix_t identity;
++
++        g_debug ("KioskMagnifier: Resetting zoom to default");
++
++        graphene_matrix_init_identity (&identity);
++        clutter_actor_set_child_transform (self->stage, &identity);
++}
++
++static void
++on_cursor_moved (KioskMagnifier *self)
++{
++        kiosk_magnifier_apply_zoom (self);
++}
++
++static void
++kiosk_magnifier_connect_cursor_tracking (KioskMagnifier *self)
++{
++        if (self->cursor_moved_handler_id != 0)
++                return;
++
++        g_debug ("KioskMagnifier: Connecting to cursor tracking");
++
++        self->cursor_moved_handler_id =
++                g_signal_connect_object (G_OBJECT (self->cursor_tracker),
++                                         "position-invalidated",
++                                         G_CALLBACK (on_cursor_moved),
++                                         self,
++                                         G_CONNECT_SWAPPED);
++
++        kiosk_magnifier_apply_zoom (self);
++}
++
++static void
++kiosk_magnifier_disconnect_cursor_tracking (KioskMagnifier *self)
++{
++        g_debug ("KioskMagnifier: Disconnecting from cursor tracking");
++
++        g_clear_signal_handler (&self->cursor_moved_handler_id, self->cursor_tracker);
++}
++
++static void
++kiosk_magnifier_update_state (KioskMagnifier *self)
++{
++        gboolean was_enabled = self->enabled;
++
++        self->enabled = g_settings_get_boolean (self->a11y_applications_settings,
++                                                KIOSK_A11Y_MAGNIFIER_ENABLED);
++        self->mag_factor = g_settings_get_double (self->a11y_magnifier_settings,
++                                                  KIOSK_A11Y_MAGNIFIER_MAG_FACTOR);
++
++        g_debug ("KioskMagnifier: Magnifier enabled: %s, factor: %f",
++                 self->enabled ? "yes" : "no", self->mag_factor);
++
++        if (self->enabled)
++                kiosk_magnifier_connect_cursor_tracking (self);
++        else
++                kiosk_magnifier_disconnect_cursor_tracking (self);
++
++        if (was_enabled && !self->enabled)
++                kiosk_magnifier_reset_zoom (self);
++}
++
++static void
++on_magnifier_enabled_changed (KioskMagnifier *self)
++{
++        g_debug ("KioskMagnifier: Magnifier enabled setting changed");
++
++        kiosk_magnifier_update_state (self);
++}
++
++static void
++on_mag_factor_changed (KioskMagnifier *self)
++{
++        g_debug ("KioskMagnifier: Magnification factor setting changed");
++
++        self->mag_factor = g_settings_get_double (self->a11y_magnifier_settings,
++                                                  KIOSK_A11Y_MAGNIFIER_MAG_FACTOR);
++
++        if (self->enabled)
++                kiosk_magnifier_apply_zoom (self);
++}
++
++static void
++kiosk_magnifier_class_init (KioskMagnifierClass *magnifier_class)
++{
++        GObjectClass *object_class = G_OBJECT_CLASS (magnifier_class);
++
++        object_class->constructed = kiosk_magnifier_constructed;
++        object_class->set_property = kiosk_magnifier_set_property;
++        object_class->get_property = kiosk_magnifier_get_property;
++        object_class->dispose = kiosk_magnifier_dispose;
++
++        kiosk_magnifier_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
++                                                                           NULL,
++                                                                           NULL,
++                                                                           KIOSK_TYPE_COMPOSITOR,
++                                                                           G_PARAM_CONSTRUCT_ONLY
++                                                                           | G_PARAM_WRITABLE
++                                                                           | G_PARAM_STATIC_NAME
++                                                                           | G_PARAM_STATIC_NICK
++                                                                           | G_PARAM_STATIC_BLURB);
++        g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_magnifier_properties);
++}
++
++static void
++kiosk_magnifier_set_property (GObject      *object,
++                              guint         property_id,
++                              const GValue *value,
++                              GParamSpec   *param_spec)
++{
++        KioskMagnifier *self = KIOSK_MAGNIFIER (object);
++
++        switch (property_id) {
++        case PROP_COMPOSITOR:
++                g_set_weak_pointer (&self->compositor, g_value_get_object (value));
++                break;
++
++        default:
++                G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, param_spec);
++                break;
++        }
++}
++
++static void
++kiosk_magnifier_get_property (GObject       *object,
++                              guint          property_id,
++                              GValue *value  G_GNUC_UNUSED,
++                              GParamSpec    *param_spec)
++{
++        switch (property_id) {
++        default:
++                G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, param_spec);
++                break;
++        }
++}
++
++static void
++kiosk_magnifier_dispose (GObject *object)
++{
++        KioskMagnifier *self = KIOSK_MAGNIFIER (object);
++
++        kiosk_magnifier_disconnect_cursor_tracking (self);
++
++        g_clear_object (&self->a11y_applications_settings);
++        g_clear_object (&self->a11y_magnifier_settings);
++
++        g_clear_weak_pointer (&self->context);
++        g_clear_weak_pointer (&self->backend);
++        g_clear_weak_pointer (&self->stage);
++        g_clear_weak_pointer (&self->display);
++        g_clear_weak_pointer (&self->cursor_tracker);
++        g_clear_weak_pointer (&self->compositor);
++
++        G_OBJECT_CLASS (kiosk_magnifier_parent_class)->dispose (object);
++}
++
++static void
++kiosk_magnifier_constructed (GObject *object)
++{
++        KioskMagnifier *self = KIOSK_MAGNIFIER (object);
++        MetaDisplay *display = meta_plugin_get_display (META_PLUGIN (self->compositor));
++        MetaCompositor *compositor = meta_display_get_compositor (display);
++
++        G_OBJECT_CLASS (kiosk_magnifier_parent_class)->constructed (object);
++
++        g_set_weak_pointer (&self->display, display);
++        g_set_weak_pointer (&self->context, meta_display_get_context (self->display));
++        g_set_weak_pointer (&self->backend, meta_context_get_backend (self->context));
++        g_set_weak_pointer (&self->stage, CLUTTER_ACTOR (meta_compositor_get_stage (compositor)));
++        g_set_weak_pointer (&self->cursor_tracker, meta_backend_get_cursor_tracker (self->backend));
++
++        self->a11y_applications_settings = g_settings_new (KIOSK_A11Y_APPLICATIONS_SCHEMA);
++        self->a11y_magnifier_settings = g_settings_new (KIOSK_A11Y_MAGNIFIER_SCHEMA);
++
++        g_signal_connect_object (G_OBJECT (self->a11y_applications_settings),
++                                 "changed::" KIOSK_A11Y_MAGNIFIER_ENABLED,
++                                 G_CALLBACK (on_magnifier_enabled_changed),
++                                 self,
++                                 G_CONNECT_SWAPPED);
++
++        g_signal_connect_object (G_OBJECT (self->a11y_magnifier_settings),
++                                 "changed::" KIOSK_A11Y_MAGNIFIER_MAG_FACTOR,
++                                 G_CALLBACK (on_mag_factor_changed),
++                                 self,
++                                 G_CONNECT_SWAPPED);
++
++        kiosk_magnifier_update_state (self);
++}
++
++static void
++kiosk_magnifier_init (KioskMagnifier *self)
++{
++        g_debug ("KioskMagnifier: Initializing");
++
++        self->enabled = FALSE;
++        self->mag_factor = 1.0;
++        self->cursor_moved_handler_id = 0;
++}
++
++KioskMagnifier *
++kiosk_magnifier_new (KioskCompositor *compositor)
++{
++        GObject *object;
++
++        object = g_object_new (KIOSK_TYPE_MAGNIFIER,
++                               "compositor", compositor,
++                               NULL);
++
++        return KIOSK_MAGNIFIER (object);
++}
+diff --git a/compositor/kiosk-magnifier.h b/compositor/kiosk-magnifier.h
+new file mode 100644
+index 0000000..efe9b96
+--- /dev/null
++++ b/compositor/kiosk-magnifier.h
+@@ -0,0 +1,18 @@
++#pragma once
++
++#include <glib-object.h>
++
++typedef struct _KioskCompositor KioskCompositor;
++
++G_BEGIN_DECLS
++
++#define KIOSK_TYPE_MAGNIFIER (kiosk_magnifier_get_type ())
++
++G_DECLARE_FINAL_TYPE (KioskMagnifier,
++                      kiosk_magnifier,
++                      KIOSK, MAGNIFIER,
++                      GObject);
++
++KioskMagnifier *kiosk_magnifier_new (KioskCompositor *compositor);
++
++G_END_DECLS
+diff --git a/meson.build b/meson.build
+index dfb5b71..f26e5d1 100644
+--- a/meson.build
++++ b/meson.build
+@@ -166,6 +166,7 @@ compositor_sources += 'compositor/kiosk-shell-introspect-service.c'
+ compositor_sources += 'compositor/kiosk-shell-screenshot-service.c'
+ compositor_sources += 'compositor/kiosk-window-config.c'
+ compositor_sources += 'compositor/kiosk-screenshot.c'
++compositor_sources += 'compositor/kiosk-magnifier.c'
+ 
+ if mutter_have_x11
+         compositor_sources += 'compositor/kiosk-x-keyboard-manager.c'
+-- 
+2.53.0
+

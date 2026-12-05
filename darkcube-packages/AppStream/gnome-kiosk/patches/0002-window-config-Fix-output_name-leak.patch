@@ -1,0 +1,32 @@
+From 5ec3efe6fa0be7ddb993d504d288ff1887f313c6 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Tue, 18 Aug 2026 11:21:29 +0200
+Subject: [PATCH 2/2] window-config: Fix output_name leak
+
+Found by a static code analyzer, the variable "output_name" going out of
+scope leaks the storage it points to.
+
+Fix that by using a g_autofree().
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/150>
+(cherry picked from commit ed6b1b8ff29658184f318f8ff9737ef8b2ca8ee9)
+---
+ compositor/kiosk-window-config.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index 857df0e..586fe81 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -1372,7 +1372,7 @@ kiosk_window_config_on_window_created (MetaDisplay *display,
+                                        gpointer     user_data)
+ {
+         KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
+-        const char *output_name;
++        g_autofree const char *output_name = NULL;
+         MtkRectangle lock_area;
+         gboolean lock_on_monitor;
+         gboolean lock_on_monitor_area;
+-- 
+2.55.0
+

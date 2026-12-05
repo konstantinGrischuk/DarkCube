@@ -1,0 +1,236 @@
+From 62c06d1b2d7d7f966c3d866eb27507dcd74939b8 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Wed, 14 Jan 2026 11:18:11 +0100
+Subject: [PATCH 07/12] monitor-constraint: Add MetaExternalContraint for
+ monitors
+
+Add an implementation of the MetaExternalConstraint interface that we
+shall use to constrain window move, size and location on a monitor in
+the following commit.
+
+No functional change yet.
+
+See-also: https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/4692
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/75>
+(cherry picked from commit d8547865902bc4940796464059cc203dc931e9e4)
+---
+ compositor/kiosk-monitor-constraint.c | 144 ++++++++++++++++++++++++++
+ compositor/kiosk-monitor-constraint.h |  16 +++
+ compositor/kiosk-window-config.c      |   1 +
+ compositor/kiosk-window-config.h      |   1 +
+ meson.build                           |   1 +
+ 5 files changed, 163 insertions(+)
+ create mode 100644 compositor/kiosk-monitor-constraint.c
+ create mode 100644 compositor/kiosk-monitor-constraint.h
+
+diff --git a/compositor/kiosk-monitor-constraint.c b/compositor/kiosk-monitor-constraint.c
+new file mode 100644
+index 0000000..8adba23
+--- /dev/null
++++ b/compositor/kiosk-monitor-constraint.c
+@@ -0,0 +1,144 @@
++#include "config.h"
++
++#include "kiosk-monitor-constraint.h"
++#include "kiosk-compositor.h"
++#include "kiosk-window-config.h"
++
++#include <meta/meta-external-constraint.h>
++
++struct _KioskMonitorConstraint
++{
++        GObject            parent;
++
++        /* Weak references */
++        KioskCompositor   *compositor;
++        KioskWindowConfig *config;
++};
++
++enum
++{
++        PROP_0,
++        PROP_COMPOSITOR,
++        N_PROPS
++};
++static GParamSpec *props[N_PROPS] = { NULL, };
++
++static gboolean
++kiosk_monitor_constraint_constrain (MetaExternalConstraint     *constraint,
++                                    MetaWindow                 *window,
++                                    MetaExternalConstraintInfo *info);
++
++static void kiosk_monitor_constraint_iface_init (MetaExternalConstraintInterface *iface);
++
++G_DEFINE_TYPE_WITH_CODE (KioskMonitorConstraint, kiosk_monitor_constraint, G_TYPE_OBJECT,
++                         G_IMPLEMENT_INTERFACE (META_TYPE_EXTERNAL_CONSTRAINT,
++                                                kiosk_monitor_constraint_iface_init))
++
++static void
++kiosk_monitor_constraint_dispose (GObject *object)
++{
++        KioskMonitorConstraint *self = KIOSK_MONITOR_CONSTRAINT (object);
++
++        g_clear_weak_pointer (&self->compositor);
++        g_clear_weak_pointer (&self->config);
++
++        G_OBJECT_CLASS (kiosk_monitor_constraint_parent_class)->dispose (object);
++}
++
++static void
++kiosk_monitor_constraint_iface_init (MetaExternalConstraintInterface *iface)
++{
++        iface->constrain = kiosk_monitor_constraint_constrain;
++}
++
++static void
++kiosk_monitor_constraint_set_property (GObject      *object,
++                                       guint         property_id,
++                                       const GValue *value,
++                                       GParamSpec   *param_spec)
++{
++        KioskMonitorConstraint *self = KIOSK_MONITOR_CONSTRAINT (object);
++
++        switch (property_id) {
++        case PROP_COMPOSITOR:
++                g_set_weak_pointer (&self->compositor, g_value_get_object (value));
++                break;
++        default:
++                G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id,
++                                                   param_spec);
++                break;
++        }
++}
++
++static void
++kiosk_monitor_constraint_get_property (GObject    *object,
++                                       guint       property_id,
++                                       GValue     *value,
++                                       GParamSpec *param_spec)
++{
++        KioskMonitorConstraint *self = KIOSK_MONITOR_CONSTRAINT (object);
++
++        switch (property_id) {
++        case PROP_COMPOSITOR:
++                g_value_set_object (value, self->compositor);
++                break;
++        default:
++                G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id,
++                                                   param_spec);
++                break;
++        }
++}
++
++static void
++kiosk_monitor_constraint_constructed (GObject *object)
++{
++        KioskMonitorConstraint *self = KIOSK_MONITOR_CONSTRAINT (object);
++
++        G_OBJECT_CLASS (kiosk_monitor_constraint_parent_class)->constructed (object);
++
++        g_set_weak_pointer (&self->config, kiosk_compositor_get_window_config (self->compositor));
++}
++
++static void
++kiosk_monitor_constraint_class_init (KioskMonitorConstraintClass *klass)
++{
++        GObjectClass *object_class = G_OBJECT_CLASS (klass);
++
++        object_class->set_property = kiosk_monitor_constraint_set_property;
++        object_class->get_property = kiosk_monitor_constraint_get_property;
++        object_class->constructed = kiosk_monitor_constraint_constructed;
++        object_class->dispose = kiosk_monitor_constraint_dispose;
++
++        props[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
++                                                      NULL,
++                                                      NULL,
++                                                      KIOSK_TYPE_COMPOSITOR,
++                                                      G_PARAM_CONSTRUCT_ONLY
++                                                      | G_PARAM_READWRITE
++                                                      | G_PARAM_STATIC_NAME
++                                                      | G_PARAM_STATIC_NICK
++                                                      | G_PARAM_STATIC_BLURB);
++
++        g_object_class_install_properties (object_class, N_PROPS, props);
++}
++
++static void
++kiosk_monitor_constraint_init (KioskMonitorConstraint *self)
++{
++}
++
++static gboolean
++kiosk_monitor_constraint_constrain (MetaExternalConstraint     *constraint,
++                                    MetaWindow                 *window,
++                                    MetaExternalConstraintInfo *info)
++{
++        return TRUE;
++}
++
++KioskMonitorConstraint *
++kiosk_monitor_constraint_new (KioskCompositor *compositor)
++{
++        return g_object_new (KIOSK_TYPE_MONITOR_CONSTRAINT,
++                             "compositor", compositor,
++                             NULL);
++}
+diff --git a/compositor/kiosk-monitor-constraint.h b/compositor/kiosk-monitor-constraint.h
+new file mode 100644
+index 0000000..fba9c5c
+--- /dev/null
++++ b/compositor/kiosk-monitor-constraint.h
+@@ -0,0 +1,16 @@
++#pragma once
++
++#include <glib-object.h>
++#include <meta/meta-external-constraint.h>
++
++G_BEGIN_DECLS
++
++typedef struct _KioskCompositor KioskCompositor;
++
++#define KIOSK_TYPE_MONITOR_CONSTRAINT (kiosk_monitor_constraint_get_type ())
++G_DECLARE_FINAL_TYPE (KioskMonitorConstraint, kiosk_monitor_constraint,
++                      KIOSK, MONITOR_CONSTRAINT, GObject)
++
++KioskMonitorConstraint *kiosk_monitor_constraint_new (KioskCompositor * compositor);
++
++G_END_DECLS
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index 6ac622a..630cdd6 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -5,6 +5,7 @@
+ 
+ #include "kiosk-compositor.h"
+ #include "kiosk-window-config.h"
++#include "kiosk-monitor-constraint.h"
+ 
+ #include <meta/display.h>
+ #include <meta/meta-backend.h>
+diff --git a/compositor/kiosk-window-config.h b/compositor/kiosk-window-config.h
+index 6658afb..11a8524 100644
+--- a/compositor/kiosk-window-config.h
++++ b/compositor/kiosk-window-config.h
+@@ -5,6 +5,7 @@
+ 
+ #include <meta/window.h>
+ #include <meta/meta-window-config.h>
++#include <meta/meta-external-constraint.h>
+ 
+ G_BEGIN_DECLS
+ 
+diff --git a/meson.build b/meson.build
+index f26e5d1..edf1c19 100644
+--- a/meson.build
++++ b/meson.build
+@@ -165,6 +165,7 @@ compositor_sources += 'compositor/kiosk-shell-service.c'
+ compositor_sources += 'compositor/kiosk-shell-introspect-service.c'
+ compositor_sources += 'compositor/kiosk-shell-screenshot-service.c'
+ compositor_sources += 'compositor/kiosk-window-config.c'
++compositor_sources += 'compositor/kiosk-monitor-constraint.c'
+ compositor_sources += 'compositor/kiosk-screenshot.c'
+ compositor_sources += 'compositor/kiosk-magnifier.c'
+ 
+-- 
+2.53.0
+

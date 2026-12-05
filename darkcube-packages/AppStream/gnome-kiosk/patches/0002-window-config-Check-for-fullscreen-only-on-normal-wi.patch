@@ -1,0 +1,47 @@
+From 068608f2b199d98b477c61dcff8944ba6505f63d Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Wed, 11 Feb 2026 11:19:35 +0100
+Subject: [PATCH 2/7] window-config: Check for fullscreen only on normal
+ windows
+
+When a new window is mapped initially, GNOME Kiosk will try to guess
+whether that window should be fullscreen (unless of course, this is
+explicitly requested in the configuration file).
+
+To do that, it checks every window in the list to see if it's already
+mapped the size of the monitor.
+
+The list it uses for checking the existing windows is based on the
+META_TAB_LIST_NORMAL_ALL MetaTabList filter which includes all windows.
+
+That logic is defeated with apps such as xwaylandvideobridge which map a
+window the size of the monitor, but won't show anything on screen. As
+xwaylandvideobridge gets started automatically, the first actual window
+won't end up being fullscreen as expected.
+
+To avoid that issue, restrict the MetaTabList to a stricter bare
+META_TAB_LIST_NORMAL list, which excludes windows which are not
+focusable or who skip the taskbar.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/128>
+(cherry picked from commit 8769adbdf280c0cc83e76ce9f472cab72e7e2563)
+---
+ compositor/kiosk-window-config.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index 88fa91a..5fa9da6 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -490,7 +490,7 @@ kiosk_window_config_wants_window_fullscreen (KioskWindowConfig *self,
+                 return FALSE;
+         }
+ 
+-        windows = meta_display_get_tab_list (self->display, META_TAB_LIST_NORMAL_ALL, NULL);
++        windows = meta_display_get_tab_list (self->display, META_TAB_LIST_NORMAL, NULL);
+ 
+         for (node = windows; node != NULL; node = node->next) {
+                 MetaWindow *existing_window = node->data;
+-- 
+2.53.0
+

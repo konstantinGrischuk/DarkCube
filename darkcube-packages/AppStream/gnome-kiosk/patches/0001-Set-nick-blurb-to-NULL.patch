@@ -1,0 +1,373 @@
+From b1a126aa9d925de1380a12f176ff26637359cc2a Mon Sep 17 00:00:00 2001
+From: Bilal Elmoussaoui <belmouss@redhat.com>
+Date: Tue, 14 Apr 2026 18:47:54 +0200
+Subject: [PATCH 01/17] Set nick/blurb to NULL
+
+As nothing uses them anyways.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/140>
+(cherry picked from commit b58192372644e0f52a8fd0d13010ef6d7549ce27)
+---
+ compositor/kiosk-app-system.c               |  9 ++-----
+ compositor/kiosk-app.c                      | 27 ++++++---------------
+ compositor/kiosk-automount-manager.c        |  9 ++-----
+ compositor/kiosk-backgrounds.c              |  9 ++-----
+ compositor/kiosk-input-engine-manager.c     | 25 +++++--------------
+ compositor/kiosk-input-source-group.c       | 18 +++-----------
+ compositor/kiosk-input-sources-manager.c    |  9 ++-----
+ compositor/kiosk-screenshot.c               |  9 ++-----
+ compositor/kiosk-service.c                  |  9 ++-----
+ compositor/kiosk-shell-introspect-service.c |  9 ++-----
+ compositor/kiosk-shell-service.c            |  9 ++-----
+ compositor/kiosk-window-tracker.c           | 24 +++++-------------
+ 12 files changed, 40 insertions(+), 126 deletions(-)
+
+diff --git a/compositor/kiosk-app-system.c b/compositor/kiosk-app-system.c
+index fff7732..84f0bce 100644
+--- a/compositor/kiosk-app-system.c
++++ b/compositor/kiosk-app-system.c
+@@ -104,14 +104,9 @@ kiosk_app_system_class_init (KioskAppSystemClass *klass)
+                                                    KIOSK_TYPE_APP);
+ 
+         props[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                      "compositor",
+-                                                      "compositor",
++                                                      NULL, NULL,
+                                                       KIOSK_TYPE_COMPOSITOR,
+-                                                      G_PARAM_CONSTRUCT_ONLY
+-                                                      | G_PARAM_WRITABLE
+-                                                      | G_PARAM_STATIC_NAME |
+-                                                      G_PARAM_STATIC_NICK |
+-                                                      G_PARAM_STATIC_BLURB);
++                                                      G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (gobject_class, N_PROPS, props);
+ }
+ 
+diff --git a/compositor/kiosk-app.c b/compositor/kiosk-app.c
+index 5b19e4e..7ce5088 100644
+--- a/compositor/kiosk-app.c
++++ b/compositor/kiosk-app.c
+@@ -643,14 +643,9 @@ kiosk_app_class_init (KioskAppClass *klass)
+                                                            0);
+ 
+         props[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                      "compositor",
+-                                                      "compositor",
++                                                      NULL, NULL,
+                                                       KIOSK_TYPE_COMPOSITOR,
+-                                                      G_PARAM_CONSTRUCT_ONLY
+-                                                      | G_PARAM_WRITABLE
+-                                                      | G_PARAM_STATIC_NAME |
+-                                                      G_PARAM_STATIC_NICK |
+-                                                      G_PARAM_STATIC_BLURB);
++                                                      G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         /**
+          * KioskApp:state:
+          *
+@@ -659,11 +654,10 @@ kiosk_app_class_init (KioskAppClass *klass)
+          */
+         props[PROP_STATE] =
+                 g_param_spec_enum ("state",
+-                                   "State",
+-                                   "Application state",
++                                   NULL, NULL,
+                                    KIOSK_TYPE_APP_STATE,
+                                    KIOSK_APP_STATE_STOPPED,
+-                                   G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
++                                   G_PARAM_READABLE | G_PARAM_STATIC_NAME);
+ 
+         /**
+          * KioskApp:id:
+@@ -673,11 +667,9 @@ kiosk_app_class_init (KioskAppClass *klass)
+          */
+         props[PROP_ID] =
+                 g_param_spec_string ("id",
+-                                     "Application id",
+-                                     "The desktop file id of this KioskApp",
++                                     NULL, NULL,
+                                      NULL,
+-                                     G_PARAM_READABLE |
+-                                     G_PARAM_STATIC_STRINGS);
++                                     G_PARAM_READABLE | G_PARAM_STATIC_NAME);
+ 
+         /**
+          * KioskApp:app-info:
+@@ -686,12 +678,9 @@ kiosk_app_class_init (KioskAppClass *klass)
+          */
+         props[PROP_APP_INFO] =
+                 g_param_spec_object ("app-info",
+-                                     "DesktopAppInfo",
+-                                     "The DesktopAppInfo associated with this app",
++                                     NULL, NULL,
+                                      G_TYPE_DESKTOP_APP_INFO,
+-                                     G_PARAM_READWRITE |
+-                                     G_PARAM_CONSTRUCT_ONLY |
+-                                     G_PARAM_STATIC_STRINGS);
++                                     G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_NAME);
+ 
+         g_object_class_install_properties (gobject_class, N_PROPS, props);
+ }
+diff --git a/compositor/kiosk-automount-manager.c b/compositor/kiosk-automount-manager.c
+index 15742b5..9eba509 100644
+--- a/compositor/kiosk-automount-manager.c
++++ b/compositor/kiosk-automount-manager.c
+@@ -73,14 +73,9 @@ kiosk_automount_manager_class_init (KioskAutomountManagerClass *automount_manage
+         object_class->dispose = kiosk_automount_manager_dispose;
+ 
+         kiosk_automount_manager_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                                                   "compositor",
+-                                                                                   "compositor",
++                                                                                   NULL, NULL,
+                                                                                    KIOSK_TYPE_COMPOSITOR,
+-                                                                                   G_PARAM_CONSTRUCT_ONLY
+-                                                                                   | G_PARAM_WRITABLE
+-                                                                                   | G_PARAM_STATIC_NAME
+-                                                                                   | G_PARAM_STATIC_NICK
+-                                                                                   | G_PARAM_STATIC_BLURB);
++                                                                                   G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_automount_manager_properties);
+ }
+ 
+diff --git a/compositor/kiosk-backgrounds.c b/compositor/kiosk-backgrounds.c
+index 2636e62..d451229 100644
+--- a/compositor/kiosk-backgrounds.c
++++ b/compositor/kiosk-backgrounds.c
+@@ -83,14 +83,9 @@ kiosk_backgrounds_class_init (KioskBackgroundsClass *backgrounds_class)
+         object_class->dispose = kiosk_backgrounds_dispose;
+ 
+         kiosk_backgrounds_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                                             "compositor",
+-                                                                             "compositor",
++                                                                             NULL, NULL,
+                                                                              KIOSK_TYPE_COMPOSITOR,
+-                                                                             G_PARAM_CONSTRUCT_ONLY
+-                                                                             | G_PARAM_WRITABLE
+-                                                                             | G_PARAM_STATIC_NAME
+-                                                                             | G_PARAM_STATIC_NICK
+-                                                                             | G_PARAM_STATIC_BLURB);
++                                                                             G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_backgrounds_properties);
+ }
+ 
+diff --git a/compositor/kiosk-input-engine-manager.c b/compositor/kiosk-input-engine-manager.c
+index de96e04..07a90df 100644
+--- a/compositor/kiosk-input-engine-manager.c
++++ b/compositor/kiosk-input-engine-manager.c
+@@ -86,31 +86,18 @@ kiosk_input_engine_manager_class_init (KioskInputEngineManagerClass *input_engin
+         object_class->dispose = kiosk_input_engine_manager_dispose;
+ 
+         kiosk_input_engine_manager_properties[PROP_INPUT_SOURCES_MANAGER] = g_param_spec_object ("input-sources-manager",
+-                                                                                                 "input-sources-manager",
+-                                                                                                 "input-sources-manager",
++                                                                                                 NULL, NULL,
+                                                                                                  KIOSK_TYPE_INPUT_SOURCES_MANAGER,
+-                                                                                                 G_PARAM_CONSTRUCT_ONLY
+-                                                                                                 | G_PARAM_WRITABLE
+-                                                                                                 | G_PARAM_STATIC_NAME
+-                                                                                                 | G_PARAM_STATIC_NICK
+-                                                                                                 | G_PARAM_STATIC_BLURB);
++                                                                                                 G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         kiosk_input_engine_manager_properties[PROP_IS_LOADED] = g_param_spec_boolean ("is-loaded",
+-                                                                                      "is-loaded",
+-                                                                                      "is-loaded",
++                                                                                      NULL, NULL,
+                                                                                       FALSE,
+-                                                                                      G_PARAM_READABLE
+-                                                                                      | G_PARAM_STATIC_NAME
+-                                                                                      | G_PARAM_STATIC_NICK
+-                                                                                      | G_PARAM_STATIC_BLURB);
++                                                                                      G_PARAM_READABLE | G_PARAM_STATIC_NAME);
+ 
+         kiosk_input_engine_manager_properties[PROP_ACTIVE_ENGINE] = g_param_spec_string ("active-engine",
+-                                                                                         "active-engine",
+-                                                                                         "active-engine",
++                                                                                         NULL, NULL,
+                                                                                          NULL,
+-                                                                                         G_PARAM_READABLE
+-                                                                                         | G_PARAM_STATIC_NAME
+-                                                                                         | G_PARAM_STATIC_NICK
+-                                                                                         | G_PARAM_STATIC_BLURB);
++                                                                                         G_PARAM_READABLE | G_PARAM_STATIC_NAME);
+ 
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_input_engine_manager_properties);
+ }
+diff --git a/compositor/kiosk-input-source-group.c b/compositor/kiosk-input-source-group.c
+index d58ae7c..e3a4f13 100644
+--- a/compositor/kiosk-input-source-group.c
++++ b/compositor/kiosk-input-source-group.c
+@@ -546,23 +546,13 @@ kiosk_input_source_group_class_init (KioskInputSourceGroupClass *input_sources_c
+         object_class->dispose = kiosk_input_source_group_dispose;
+ 
+         kiosk_input_source_group_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                                                    "compositor",
+-                                                                                    "compositor",
++                                                                                    NULL, NULL,
+                                                                                     KIOSK_TYPE_COMPOSITOR,
+-                                                                                    G_PARAM_CONSTRUCT_ONLY
+-                                                                                    | G_PARAM_WRITABLE
+-                                                                                    | G_PARAM_STATIC_NAME
+-                                                                                    | G_PARAM_STATIC_NICK
+-                                                                                    | G_PARAM_STATIC_BLURB);
++                                                                                    G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         kiosk_input_source_group_properties[PROP_INPUT_SOURCES_MANAGER] = g_param_spec_object ("input-sources-manager",
+-                                                                                               "input-sources-manager",
+-                                                                                               "input-sources-manager",
++                                                                                               NULL, NULL,
+                                                                                                KIOSK_TYPE_INPUT_SOURCES_MANAGER,
+-                                                                                               G_PARAM_CONSTRUCT_ONLY
+-                                                                                               | G_PARAM_WRITABLE
+-                                                                                               | G_PARAM_STATIC_NAME
+-                                                                                               | G_PARAM_STATIC_NICK
+-                                                                                               | G_PARAM_STATIC_BLURB);
++                                                                                               G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+ 
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_input_source_group_properties);
+ }
+diff --git a/compositor/kiosk-input-sources-manager.c b/compositor/kiosk-input-sources-manager.c
+index 24d3d6b..b8fce37 100644
+--- a/compositor/kiosk-input-sources-manager.c
++++ b/compositor/kiosk-input-sources-manager.c
+@@ -121,14 +121,9 @@ kiosk_input_sources_manager_class_init (KioskInputSourcesManagerClass *input_sou
+         object_class->dispose = kiosk_input_sources_manager_dispose;
+ 
+         kiosk_input_sources_manager_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                                                       "compositor",
+-                                                                                       "compositor",
++                                                                                       NULL, NULL,
+                                                                                        KIOSK_TYPE_COMPOSITOR,
+-                                                                                       G_PARAM_CONSTRUCT_ONLY
+-                                                                                       | G_PARAM_WRITABLE
+-                                                                                       | G_PARAM_STATIC_NAME
+-                                                                                       | G_PARAM_STATIC_NICK
+-                                                                                       | G_PARAM_STATIC_BLURB);
++                                                                                       G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_input_sources_manager_properties);
+ }
+ 
+diff --git a/compositor/kiosk-screenshot.c b/compositor/kiosk-screenshot.c
+index 22cf3d8..1fb0dcd 100644
+--- a/compositor/kiosk-screenshot.c
++++ b/compositor/kiosk-screenshot.c
+@@ -158,14 +158,9 @@ kiosk_screenshot_class_init (KioskScreenshotClass *screenshot_class)
+         object_class->dispose = kiosk_screenshot_dispose;
+ 
+         kiosk_screenshot_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                                            "compositor",
+-                                                                            "compositor",
++                                                                            NULL, NULL,
+                                                                             KIOSK_TYPE_COMPOSITOR,
+-                                                                            G_PARAM_CONSTRUCT_ONLY
+-                                                                            | G_PARAM_WRITABLE
+-                                                                            | G_PARAM_STATIC_NAME
+-                                                                            | G_PARAM_STATIC_NICK
+-                                                                            | G_PARAM_STATIC_BLURB);
++                                                                            G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_screenshot_properties);
+ 
+         signals[SCREENSHOT_TAKEN] =
+diff --git a/compositor/kiosk-service.c b/compositor/kiosk-service.c
+index 9b1995d..6faa564 100644
+--- a/compositor/kiosk-service.c
++++ b/compositor/kiosk-service.c
+@@ -75,14 +75,9 @@ kiosk_service_class_init (KioskServiceClass *service_class)
+         object_class->dispose = kiosk_service_dispose;
+ 
+         kiosk_service_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                                         "compositor",
+-                                                                         "compositor",
++                                                                         NULL, NULL,
+                                                                          KIOSK_TYPE_COMPOSITOR,
+-                                                                         G_PARAM_CONSTRUCT_ONLY
+-                                                                         | G_PARAM_WRITABLE
+-                                                                         | G_PARAM_STATIC_NAME
+-                                                                         | G_PARAM_STATIC_NICK
+-                                                                         | G_PARAM_STATIC_BLURB);
++                                                                         G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_service_properties);
+ }
+ 
+diff --git a/compositor/kiosk-shell-introspect-service.c b/compositor/kiosk-shell-introspect-service.c
+index 93c6371..c26c6ab 100644
+--- a/compositor/kiosk-shell-introspect-service.c
++++ b/compositor/kiosk-shell-introspect-service.c
+@@ -96,14 +96,9 @@ kiosk_shell_introspect_service_class_init (KioskShellIntrospectServiceClass *she
+ 
+         kiosk_shell_introspect_service_properties[PROP_COMPOSITOR] =
+                 g_param_spec_object ("compositor",
+-                                     "compositor",
+-                                     "compositor",
++                                     NULL, NULL,
+                                      KIOSK_TYPE_COMPOSITOR,
+-                                     G_PARAM_CONSTRUCT_ONLY
+-                                     | G_PARAM_WRITABLE
+-                                     | G_PARAM_STATIC_NAME
+-                                     | G_PARAM_STATIC_NICK
+-                                     | G_PARAM_STATIC_BLURB);
++                                     G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (object_class,
+                                            NUMBER_OF_PROPERTIES,
+                                            kiosk_shell_introspect_service_properties);
+diff --git a/compositor/kiosk-shell-service.c b/compositor/kiosk-shell-service.c
+index 4f21ae2..c284f19 100644
+--- a/compositor/kiosk-shell-service.c
++++ b/compositor/kiosk-shell-service.c
+@@ -65,14 +65,9 @@ kiosk_shell_service_class_init (KioskShellServiceClass *shell_service_class)
+         object_class->dispose = kiosk_shell_service_dispose;
+ 
+         kiosk_shell_service_properties[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                                               "compositor",
+-                                                                               "compositor",
++                                                                               NULL, NULL,
+                                                                                KIOSK_TYPE_COMPOSITOR,
+-                                                                               G_PARAM_CONSTRUCT_ONLY
+-                                                                               | G_PARAM_WRITABLE
+-                                                                               | G_PARAM_STATIC_NAME
+-                                                                               | G_PARAM_STATIC_NICK
+-                                                                               | G_PARAM_STATIC_BLURB);
++                                                                               G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         g_object_class_install_properties (object_class, NUMBER_OF_PROPERTIES, kiosk_shell_service_properties);
+ }
+ 
+diff --git a/compositor/kiosk-window-tracker.c b/compositor/kiosk-window-tracker.c
+index baa4746..cdd8a0d 100644
+--- a/compositor/kiosk-window-tracker.c
++++ b/compositor/kiosk-window-tracker.c
+@@ -138,29 +138,17 @@ kiosk_window_tracker_class_init (KioskWindowTrackerClass *klass)
+                               0);
+ 
+         props[PROP_APP_SYSTEM] = g_param_spec_object ("app-system",
+-                                                      "App System",
+-                                                      "Application system",
++                                                      NULL, NULL,
+                                                       KIOSK_TYPE_APP_SYSTEM,
+-                                                      G_PARAM_CONSTRUCT_ONLY
+-                                                      | G_PARAM_WRITABLE
+-                                                      | G_PARAM_STATIC_NAME
+-                                                      | G_PARAM_STATIC_NICK
+-                                                      | G_PARAM_STATIC_BLURB);
++                                                      G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         props[PROP_COMPOSITOR] = g_param_spec_object ("compositor",
+-                                                      "compositor",
+-                                                      "compositor",
++                                                      NULL, NULL,
+                                                       KIOSK_TYPE_COMPOSITOR,
+-                                                      G_PARAM_CONSTRUCT_ONLY
+-                                                      | G_PARAM_WRITABLE
+-                                                      | G_PARAM_STATIC_NAME
+-                                                      | G_PARAM_STATIC_NICK
+-                                                      | G_PARAM_STATIC_BLURB);
++                                                      G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_NAME);
+         props[PROP_FOCUSED_APP] = g_param_spec_object ("focused-app",
+-                                                       "Focused App",
+-                                                       "Focused application",
++                                                       NULL, NULL,
+                                                        KIOSK_TYPE_APP,
+-                                                       G_PARAM_READABLE
+-                                                       | G_PARAM_STATIC_STRINGS);
++                                                       G_PARAM_READABLE | G_PARAM_STATIC_NAME);
+ 
+         g_object_class_install_properties (gobject_class, N_PROPS, props);
+ }
+-- 
+2.55.0
+

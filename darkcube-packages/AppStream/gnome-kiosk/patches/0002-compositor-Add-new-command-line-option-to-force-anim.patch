@@ -1,0 +1,96 @@
+From 614ad53c10ef7ad4cb8c3d812e4356bfb320e930 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Tue, 10 Feb 2026 17:43:59 +0100
+Subject: [PATCH 2/3] compositor: Add new command line option to force
+ animations
+
+Similar to what gnome-shell does, this adds a new command line option
+"--force-animations" to enable animations even if disabled in the
+settings.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/129>
+(cherry picked from commit 32fc0ceb5a58d52a0ef3d8ab27063f0ae5ccae46)
+---
+ compositor/kiosk-compositor.c |  4 ++++
+ compositor/main.c             | 13 +++++++++++++
+ compositor/main.h             |  9 +++++++++
+ 3 files changed, 26 insertions(+)
+ create mode 100644 compositor/main.h
+
+diff --git a/compositor/kiosk-compositor.c b/compositor/kiosk-compositor.c
+index 5336c49..9f027d9 100644
+--- a/compositor/kiosk-compositor.c
++++ b/compositor/kiosk-compositor.c
+@@ -35,6 +35,7 @@
+ #include "kiosk-shell-screenshot-service.h"
+ #include "kiosk-window-config.h"
+ #include "kiosk-magnifier.h"
++#include "main.h"
+ 
+ #include "org.gnome.DisplayManager.Manager.h"
+ 
+@@ -631,5 +632,8 @@ kiosk_compositor_are_animations_enabled (KioskCompositor *self)
+ {
+         g_return_val_if_fail (KIOSK_IS_COMPOSITOR (self), FALSE);
+ 
++        if (are_animations_forced ())
++                return TRUE;
++
+         return self->animations_enabled;
+ }
+diff --git a/compositor/main.c b/compositor/main.c
+index adc748d..0e2e036 100644
+--- a/compositor/main.c
++++ b/compositor/main.c
+@@ -13,6 +13,7 @@
+ #include "kiosk-compositor.h"
+ 
+ static char **argv_ignored = NULL;
++static gboolean force_animations = FALSE;
+ 
+ static void
+ command_exited_cb (GPid      command_pid,
+@@ -77,6 +78,12 @@ static GOptionEntry
+                 N_ ("Print version"),
+                 NULL
+         },
++        {
++                "force-animations", 0, G_OPTION_FLAG_NONE, G_OPTION_ARG_NONE,
++                &force_animations,
++                N_ ("Force animations to be enabled"),
++                NULL
++        },
+         {
+                 G_OPTION_REMAINING,
+                 .arg = G_OPTION_ARG_STRING_ARRAY,
+@@ -86,6 +93,12 @@ static GOptionEntry
+         { NULL }
+ };
+ 
++gboolean
++are_animations_forced (void)
++{
++        return force_animations;
++}
++
+ static void
+ set_working_directory (void)
+ {
+diff --git a/compositor/main.h b/compositor/main.h
+new file mode 100644
+index 0000000..6c23b78
+--- /dev/null
++++ b/compositor/main.h
+@@ -0,0 +1,9 @@
++#pragma once
++
++#include <glib.h>
++
++G_BEGIN_DECLS
++
++gboolean are_animations_forced (void);
++
++G_END_DECLS
+-- 
+2.53.0
+

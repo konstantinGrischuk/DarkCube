@@ -1,0 +1,116 @@
+--- a/libstdc++-v3/src/nonshared20/format-inst.cc
++++ b/libstdc++-v3/src/nonshared20/format-inst.cc
+@@ -25,26 +25,54 @@
+ #include "../c++20/format-inst.cc"
+ #if defined(__x86_64__) || defined(__aarch64__) || defined(__powerpc64__)
+ asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEaSEOS4_");
++/* Only emitted from the x86-64-v3 ISA level up; at v2 the compiler inlines
++   it away and the bare .hidden would leave an undefined hidden symbol in
++   libstdc++_nonshared140.a.  */
++#if !defined(__x86_64__) || defined(__AVX2__)
+ asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE22__resize_and_overwriteIZNKSt8__format14__formatter_fpIwE11_M_localizeESt17basic_string_viewIwS2_EciRKSt6localeEUlPwmE_EEvmT_");
++#endif
++#elif defined(__i386__)
++asm (".hidden _ZNSt8__detail18__to_chars_10_implIyEEvPcjT_");
+ #else
+ asm (".hidden _ZNSt8__detail18__to_chars_10_implImEEvPcjT_");
+ #endif
+ #if defined(__x86_64__)
++/* Only emitted from the x86-64-v3 ISA level up; at v2 the compiler inlines
++   it away and the bare .hidden would leave an undefined hidden symbol in
++   libstdc++_nonshared140.a.  */
++#if defined(__AVX2__)
+ asm (".hidden _ZNSt8__format15__parse_integerIwEESt4pairItPKT_ES4_S4_");
++#endif
+ asm (".hidden _ZNSt8__detail13__to_chars_16ImEESt15to_chars_resultPcS2_T_");
+ //asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE22__resize_and_overwriteIZNKSt8__format14__formatter_fpIwE11_M_localizeESt17basic_string_viewIwS2_EcRKSt6localeEUlPwmE_EEvmT_");
+ asm (".hidden _ZNSt8__detail13__to_chars_16IjEESt15to_chars_resultPcS2_T_");
++/* Only emitted from the x86-64-v3 ISA level up; at v2 the compiler inlines
++   it away and the bare .hidden would leave an undefined hidden symbol in
++   libstdc++_nonshared140.a.  */
++#if defined(__AVX2__)
+ asm (".hidden _ZNKSt8__format15__formatter_strIcE6formatINS_10_Sink_iterIcEEEET_St17basic_string_viewIcSt11char_traitsIcEERSt20basic_format_contextIS5_cE");
+ asm (".hidden _ZNKSt8__format15__formatter_strIwE6formatINS_10_Sink_iterIwEEEET_St17basic_string_viewIwSt11char_traitsIwEERSt20basic_format_contextIS5_wE");
+ #endif
++#endif
+ asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv");
++#if defined(__i386__)
++asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_replace_coldEPcjPKcjj");
++asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEj");
++asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEjjPKcj");
++#else
+ asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_replace_coldEPcmPKcmm");
+ asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm");
+ asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm");
++#endif
+ asm (".hidden _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc");
+ asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE10_M_disposeEv");
++#if defined(__i386__)
++asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE15_M_replace_coldEPwjPKwjj");
++asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE9_M_mutateEjjPKwj");
++#else
+ asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE15_M_replace_coldEPwmPKwmm");
+ asm (".hidden _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE9_M_mutateEmmPKwm");
++#endif
+ asm (".hidden _ZNKSt8__format5_SinkIwE13_M_discardingEv");
+ asm (".hidden _ZNKSt8__format5_SinkIcE13_M_discardingEv");
+ asm (".hidden _ZNKSt8__format13_Padding_sinkINS_10_Sink_iterIcEEcE13_M_discardingEv");
+@@ -178,8 +206,11 @@
+ asm (".hidden _ZNKSt8__format15__formatter_intIwE13_M_format_intINS_10_Sink_iterIwEEEENSt20basic_format_contextIT_wE8iteratorESt17basic_string_viewIwSt11char_traitsIwEEjRS7_");
+ asm (".hidden _ZNSt8__format22__write_padded_as_specIwNS_10_Sink_iterIwEEEET0_St17basic_string_viewINSt13type_identityIT_E4typeESt11char_traitsIS8_EEjRSt20basic_format_contextIS3_S6_ERKNS_5_SpecIS6_EENS_6_AlignE");
+ asm (".hidden _ZNSt8__format10__truncateIcEEjRSt17basic_string_viewIT_St11char_traitsIS2_EEj");
+-asm (".hidden _ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIwEEwEE8_M_visitIZNS1_19_Formatting_scannerIS3_wE13_M_format_argEjEUlRT_E_EEDcOS9_NS1_6_Arg_tE");
+-asm (".hidden _ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE8_M_visitIZNS1_19_Formatting_scannerIS3_cE13_M_format_argEjEUlRT_E_EEDcOS9_NS1_6_Arg_tE");
++/* RH dropped the trailing __format::_Arg_t parameter from this lambda on
++   the LP64 side in 16.2.1 but never regenerated the ILP32 branch, so
++   mirror the change here -- otherwise both manglings are stale on i686.  */
++asm (".hidden _ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIwEEwEE8_M_visitIZNS1_19_Formatting_scannerIS3_wE13_M_format_argEjEUlRT_E_EEDcOS9_");
++asm (".hidden _ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE8_M_visitIZNS1_19_Formatting_scannerIS3_cE13_M_format_argEjEUlRT_E_EEDcOS9_");
+ asm (".hidden _ZNSt8__format13_Padding_sinkINS_10_Sink_iterIcEEcE10_M_reserveEj");
+ asm (".hidden _ZNSt8__format13_Padding_sinkINS_10_Sink_iterIcEEcE7_M_bumpEj");
+ asm (".hidden _ZNSt8__format13_Padding_sinkINS_10_Sink_iterIwEEwE10_M_reserveEj");
+--- a/libstdc++-v3/src/nonshared20/clock.cc
++++ b/libstdc++-v3/src/nonshared20/clock.cc
+@@ -33,7 +33,11 @@
+ #ifndef __i386__
+ //asm (".hidden _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv");
+ #endif
+-#if defined(__i386__) || (defined(__powerpc__) && !defined(__powerpc64__))
++/* Not emitted on i686 as of 16.2.1: RH narrowed the LP64 side of this from
++   #else to #ifdef __x86_64__ but left the ILP32 side alone, and their compat
++   test only links the %{gcc_target_platform} archive, so the stale i386 entry
++   never shows up in their own build.  */
++#if defined(__powerpc__) && !defined(__powerpc64__)
+ asm (".hidden _ZNSt6chrono8__detail22__get_leap_second_infoENS_10time_pointINS_3_V212system_clockENS_8durationIxSt5ratioILx1ELx1EEEEEEb");
+ #endif
+ #ifdef __x86_64__
+--- a/libstdc++-v3/src/nonshared20/tzdb140.cc
++++ b/libstdc++-v3/src/nonshared20/tzdb140.cc
+@@ -25,15 +25,27 @@
+ asm (".hidden _ZNKSt5ctypeIcE8do_widenEc");
+ asm (".hidden _ZNKSt6chrono4tzdb11locate_zoneESt17basic_string_viewIcSt11char_traitsIcEE");
+ asm (".hidden _ZNKSt6chrono4tzdb12current_zoneEv");
++/* chrono::seconds is duration<long> on LP64 but duration<long long> on
++   ILP32; cf. __get_leap_second_info in nonshared20/clock.cc, which RH does
++   spell out both ways.  */
++#if defined(__i386__)
++asm (".hidden _ZNKSt6chrono9time_zone15_M_get_sys_infoENS_10time_pointINS_3_V212system_clockENS_8durationIxSt5ratioILx1ELx1EEEEEE");
++asm (".hidden _ZNKSt6chrono9time_zone17_M_get_local_infoENS_10time_pointINS_7local_tENS_8durationIxSt5ratioILx1ELx1EEEEEE");
++#else
+ asm (".hidden _ZNKSt6chrono9time_zone15_M_get_sys_infoENS_10time_pointINS_3_V212system_clockENS_8durationIlSt5ratioILl1ELl1EEEEEE");
+ asm (".hidden _ZNKSt6chrono9time_zone17_M_get_local_infoENS_10time_pointINS_7local_tENS_8durationIlSt5ratioILl1ELl1EEEEEE");
++#endif
+ asm (".hidden _ZNKSt6chrono9tzdb_list14const_iteratordeEv");
+ asm (".hidden _ZNKSt6chrono9tzdb_list5beginEv");
+ asm (".hidden _ZNKSt6chrono9tzdb_list5frontEv");
+ asm (".hidden _ZNSt15_Sp_counted_ptrIDnLN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv");
+ asm (".hidden _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv");
+ asm (".hidden _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv");
++/* Not emitted on i386, where RH guards this symbol with #ifndef __i386__ in
++   every other nonshared source.  */
++#ifndef __i386__
+ asm (".hidden _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv");
++#endif
+ asm (".hidden _ZNSt6chrono11locate_zoneESt17basic_string_viewIcSt11char_traitsIcEE");
+ asm (".hidden _ZNSt6chrono11reload_tzdbEv");
+ asm (".hidden _ZNSt6chrono12current_zoneEv");

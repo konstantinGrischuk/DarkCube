@@ -1,0 +1,766 @@
+From a90dbc09c2e1d0e278d7264ef745c2b1a9fd4b2d Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Thu, 5 Nov 2026 10:28:50 +0000
+Subject: [PATCH] common: update submodule
+
+  Alejandro Bonilla (1):
+        mldrivers: make perl-Bootloader failures non-fatal
+
+  Andrija Panic (1):
+        mlcustomize/firstboot: bound the retries of a Windows script that exits 249
+
+  Nijin Ashok (1):
+        mldrivers: treat kernel-uek-debug-core as a debug kernel
+
+  Richard W.M. Jones (10):
+        mlcustomize: Add generated files
+        options: Add --key ...:error selector
+        mlcustomize/inject_virtio_win.ml: Rename IDE to Emulated
+        mlcustomize/inject_virtio_win.mli: Add comment about "Emulated" option
+        mlcustomize/inject_virtio_win.ml: Rename add_guestor.. to add_storage_driver
+        mlcustomize: Update generated files
+        mlcustomize/SELinux_relabel.mli: Use ocamldoc not perlpod
+        mlcustomize: Update generated code for --selinux-relabel-fhs
+        mlcustomize: Implement --selinux-relabel-fhs
+        mlcustomize: Add a method to get the driverdir
+
+  Surya Gupta (4):
+        inject_virtio_win: log SHA256 of injected virtio-win files
+        Fix misleading firstboot log when script fails
+        windows: use case_sensitive_path when creating Drivers/VirtIO directory
+        mlcustomize/firstboot: quote ImagePath in firstboot service
+---
+ common | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Submodule common 84083f6f2..a3dbc347b:
+diff --git a/common/mlcustomize/SELinux_relabel.ml b/common/mlcustomize/SELinux_relabel.ml
+index 08c05600b..655ea46d8 100644
+--- a/common/mlcustomize/SELinux_relabel.ml
++++ b/common/mlcustomize/SELinux_relabel.ml
+@@ -1,5 +1,5 @@
+ (* virt-customize
+- * Copyright (C) 2016-2025 Red Hat Inc.
++ * Copyright (C) 2016-2026 Red Hat Inc.
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License as published by
+@@ -28,13 +28,24 @@ module G = Guestfs
+  * [libguestfs.git/daemon/selinux.ml].
+  *)
+ 
+-let rec relabel ?(at_boot = false) ?(excludes = []) (g : G.guestfs) =
++(* Updated to FHS 3.0 (June 3, 2015)
++ * https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html
++ * "/" is handled explicitly in is_FHS function.
++ *)
++let fhs_paths = [
++  "/bin"; "/boot"; "/dev"; "/etc"; "/home"; "/lib"; "/lib32"; "/lib64";
++  "/media"; "/mnt"; "/opt"; "/root"; "/run"; "/sbin"; "/srv"; "/tmp";
++  "/usr"; "/var";
++]
++
++let rec relabel ?(at_boot = false) ?(excludes = []) ?(fhs = false)
++          (g : G.guestfs) =
+   (* Is the guest using SELinux?  (Otherwise this is a no-op). *)
+   if is_selinux_guest g then (
+     if not at_boot then (
+       try
+         (* Try to relabel during customization/conversion. *)
+-        use_setfiles g excludes;
++        use_setfiles g excludes fhs;
+         (* That worked, so we don't need to autorelabel. *)
+         g#rm_f "/.autorelabel"
+       with Failure _ ->
+@@ -54,7 +65,7 @@ and is_selinux_guest g =
+   g#is_file ~followsymlinks:true "/usr/sbin/load_policy" &&
+   g#is_file ~followsymlinks:true "/etc/selinux/config"
+ 
+-and use_setfiles g excludes =
++and use_setfiles g excludes fhs =
+   (* Is setfiles / SELinux relabelling functionality available? *)
+   if not (g#feature_available [| "selinuxrelabel" |]) then
+     failwith "no selinux relabel feature";
+@@ -120,20 +131,31 @@ and use_setfiles g excludes =
+     g#copy_attributes ~all:true old_specfile specfile
+   );
+ 
+-  (* Get the list of mountpoints, since setfiles does not cross
+-   * filesystems (RHEL-108174).
++  (* Get the sorted list of mountpoints, since setfiles does
++   * not cross filesystems (RHEL-108174).
+    *)
+-  let mps = g#mountpoints () |>
+-            List.map snd |>       (* the list of directories *)
+-            List.sort compare |>  (* sort them for consistency *)
+-            Array.of_list in
+-
+-  (* Excludes is actually a string array, not string list. *)
+-  let excludes = Array.of_list excludes in
++  let mps = g#mountpoints () |> List.map snd |> List.sort compare in
++  let mps = if fhs then List.filter (is_FHS g) mps else mps in
+ 
+   (* Relabel everything. *)
++  let excludes = Array.of_list excludes in
++  let mps = Array.of_list mps in
+   g#setfiles ~excludes specfile mps
+ 
++(* The dir parameter comes from g#mountpoints which only returns
++ * directory names that exist in their canonical form.  Thus we do
++ * not need to call realpath or check for directories here.
++ *)
++and is_FHS g dir =
++  let r =
++    dir = "/" ||
++    List.exists ((=) dir) fhs_paths ||
++    List.exists (fun p ->
++        let prefix = sprintf "%s/" p in
++        String.starts_with ~prefix dir) fhs_paths in
++  debug "is_FHS: %S => %s" dir (if r then "accepted" else "rejected");
++  r
++
+ and touch_autorelabel g =
+   let path = "/.autorelabel" in
+   g#touch path;
+diff --git a/common/mlcustomize/SELinux_relabel.mli b/common/mlcustomize/SELinux_relabel.mli
+index eaee76c26..90dabda93 100644
+--- a/common/mlcustomize/SELinux_relabel.mli
++++ b/common/mlcustomize/SELinux_relabel.mli
+@@ -1,5 +1,5 @@
+ (* virt-customize
+- * Copyright (C) 2016 Red Hat Inc.
++ * Copyright (C) 2016-2026 Red Hat Inc.
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License as published by
+@@ -18,7 +18,7 @@
+ 
+ (** SELinux-relabel the filesystem. *)
+ 
+-val relabel : ?at_boot : bool -> ?excludes : string list ->
++val relabel : ?at_boot : bool -> ?excludes : string list -> ?fhs : bool ->
+               Guestfs.guestfs -> unit
+ (** Relabel the mounted guestfs filesystem using the current SELinux
+     policy that applies to the guest.
+@@ -28,10 +28,13 @@ val relabel : ?at_boot : bool -> ?excludes : string list ->
+     The required parameter is the guestfs handle.
+ 
+     Optional [?at_boot] (if true) defers labelling to boot
+-    (I<--selinux-relabel-at-boot>).
++    ([--selinux-relabel-at-boot]).
+ 
+     Optional [?excludes] is a list of directories that may be excluded
+-    (by passing I<--selinux-relabel-exclude> one or more times).
++    (by passing [--selinux-relabel-exclude] one or more times).
++
++    Optional [?fhs] (if true) relabels only in FHS mountpoints
++    ([--selinux-relabel-fhs]).
+ 
+     In case relabelling is not possible (since it is an optional
+     feature which requires the setfiles(8) program), instead we
+diff --git a/common/mlcustomize/customize-options.pod b/common/mlcustomize/customize-options.pod
+index cd3cb8b9e..27745ee16 100644
+--- a/common/mlcustomize/customize-options.pod
++++ b/common/mlcustomize/customize-options.pod
+@@ -401,6 +401,14 @@ The disadvantages are:
+ 
+ =item *
+ 
++It is very difficult to know when this option can be safely used.
++Other common options such as I<--install> may conflict with it.
++Especially with systemd-based distributions, because of bugs in
++systemd, this option may not work at all
++(L<https://bugzilla.redhat.com/show_bug.cgi?id=2021835>).
++
++=item *
++
+ The guest will take I<much> longer to boot up and become ready
+ the first time it boots.
+ 
+@@ -414,7 +422,7 @@ SELinux relabelling problems cannot be detected during conversion.
+ 
+ =back
+ 
+-If in doubt, do not use this option.
++B<If in doubt, do not use this option>.
+ 
+ =item B<--selinux-relabel-exclude> DIR
+ 
+@@ -427,11 +435,35 @@ inside these directories during customization will have incorrect
+ SELinux labels, leading to potential failures later, so you must
+ be sure that the directories do not need relabelling.
+ 
+-If in doubt, do not use this option.
++B<If in doubt, do not use this option>.
+ 
+ You can pass the option multiple times, eg.
+ I<--selinux-relabel-exclude=/foo> I<--selinux-relabel-exclude=/bar>
+ 
++=item B<--selinux-relabel-fhs>
++
++This option lets you only relabel in
++Linux Filesystem Hierarchy Standard (FHS) mountpoints
++(L<https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard>).
++
++Specifically this means that a separate mountpoint which
++does not match a directory from the FHS is ignored.  For
++example if F</etc/fstab> contained:
++
++ /dev/sdb /database xfs defaults 0 0
++
++then F</database> would not be relabelled since that directory
++is not one listed in the FHS.
++
++This option only works at the fstab mountpoint level.  If
++F</> was the only mountpoint then everything underneath would
++still be relabelled even if not an FHS directory.
++
++Use this option with care, since incorrectly labelled files
++even outside the FHS may cause the guest to fail to boot.
++
++The default is to relabel the whole filesystem.
++
+ =item B<--ssh-inject> USER[:SELECTOR]
+ 
+ Inject an ssh key so the given C<USER> will be able to log in over
+diff --git a/common/mlcustomize/customize-synopsis.pod b/common/mlcustomize/customize-synopsis.pod
+index 2484b317a..1e1ad28a0 100644
+--- a/common/mlcustomize/customize-synopsis.pod
++++ b/common/mlcustomize/customize-synopsis.pod
+@@ -14,5 +14,5 @@
+     [--truncate-recursive PATH] [--uninstall PKG,PKG..] [--update]
+     [--upload FILE:DEST] [--write FILE:CONTENT] [--no-logfile]
+     [--password-crypto md5|sha256|sha512] [--no-selinux-relabel]
+-    [--selinux-relabel] [--selinux-relabel-exclude DIR]
+-    [--selinux-relabel-at-boot]
++    [--selinux-relabel] [--selinux-relabel-at-boot]
++    [--selinux-relabel-exclude DIR] [--selinux-relabel-fhs]
+diff --git a/common/mlcustomize/customize_cmdline.ml b/common/mlcustomize/customize_cmdline.ml
+index 7a79f5468..9c6898db0 100644
+--- a/common/mlcustomize/customize_cmdline.ml
++++ b/common/mlcustomize/customize_cmdline.ml
+@@ -115,10 +115,12 @@ and flags = {
+       (* --no-selinux-relabel *)
+   selinux_relabel_ignored : bool;
+       (* --selinux-relabel *)
+-  selinux_relabel_excludes : string list;
+-      (* --selinux-relabel-exclude *)
+   selinux_relabel_at_boot : bool;
+       (* --selinux-relabel-at-boot *)
++  selinux_relabel_excludes : string list;
++      (* --selinux-relabel-exclude *)
++  selinux_relabel_fhs : bool;
++      (* --selinux-relabel-fhs *)
+ }
+ 
+ type argspec = Getopt.keys * Getopt.spec * Getopt.doc
+@@ -129,8 +131,9 @@ let rec argspec ?(v2v = false) () =
+   let password_crypto = ref None in
+   let no_selinux_relabel = ref false in
+   let selinux_relabel_ignored = ref false in
+-  let selinux_relabel_excludes = ref [] in
+   let selinux_relabel_at_boot = ref false in
++  let selinux_relabel_excludes = ref [] in
++  let selinux_relabel_fhs = ref false in
+ 
+   let rec get_ops () = {
+     ops = List.rev !ops;
+@@ -141,8 +144,9 @@ let rec argspec ?(v2v = false) () =
+     password_crypto = !password_crypto;
+     no_selinux_relabel = !no_selinux_relabel;
+     selinux_relabel_ignored = !selinux_relabel_ignored;
+-    selinux_relabel_excludes = !selinux_relabel_excludes;
+     selinux_relabel_at_boot = !selinux_relabel_at_boot;
++    selinux_relabel_excludes = !selinux_relabel_excludes;
++    selinux_relabel_fhs = !selinux_relabel_fhs;
+   }
+   in
+ 
+@@ -496,6 +500,12 @@ let rec argspec ?(v2v = false) () =
+       s_"Compatibility option doing nothing"
+     ),
+     None, "This is a compatibility option that does nothing.", false;
++    (
++      [ L"selinux-relabel-at-boot" ],
++      Getopt.Set selinux_relabel_at_boot,
++      s_"Defer SELinux relabelling until boot"
++    ),
++    None, "This advanced option lets you defer\nSELinux relabelling until the first time the guest boots\nafter conversion.\n\nThe advantage of doing this is that conversion is quicker\nand uses less memory.\n\nThe disadvantages are:\n\n=over 4\n\n=item *\n\nIt is very difficult to know when this option can be safely used.\nOther common options such as I<--install> may conflict with it.\nEspecially with systemd-based distributions, because of bugs in\nsystemd, this option may not work at all\n(L<https://bugzilla.redhat.com/show_bug.cgi?id=2021835>).\n\n=item *\n\nThe guest will take I<much> longer to boot up and become ready\nthe first time it boots.\n\n=item *\n\nThe guest will reboot at least once.\n\n=item *\n\nSELinux relabelling problems cannot be detected during conversion.\n\n=back\n\nB<If in doubt, do not use this option>.", false;
+     (
+       [ L"selinux-relabel-exclude" ],
+       Getopt.String (
+@@ -504,13 +514,13 @@ let rec argspec ?(v2v = false) () =
+       ),
+       s_"Exclude directories from SELinux relabelling"
+     ),
+-    Some "DIR", "Exclude directories from being relabelled.\n\nThis advanced option lets you list directories in the guest which\nshould not be relabelled, even when SELinux relabelling is\nenabled.  Use this carefully, as any changes that are made\ninside these directories during customization will have incorrect\nSELinux labels, leading to potential failures later, so you must\nbe sure that the directories do not need relabelling.\n\nIf in doubt, do not use this option.\n\nYou can pass the option multiple times, eg.\nI<--selinux-relabel-exclude=/foo> I<--selinux-relabel-exclude=/bar>", false;
++    Some "DIR", "Exclude directories from being relabelled.\n\nThis advanced option lets you list directories in the guest which\nshould not be relabelled, even when SELinux relabelling is\nenabled.  Use this carefully, as any changes that are made\ninside these directories during customization will have incorrect\nSELinux labels, leading to potential failures later, so you must\nbe sure that the directories do not need relabelling.\n\nB<If in doubt, do not use this option>.\n\nYou can pass the option multiple times, eg.\nI<--selinux-relabel-exclude=/foo> I<--selinux-relabel-exclude=/bar>", false;
+     (
+-      [ L"selinux-relabel-at-boot" ],
+-      Getopt.Set selinux_relabel_at_boot,
+-      s_"Defer SELinux relabelling until boot"
++      [ L"selinux-relabel-fhs" ],
++      Getopt.Set selinux_relabel_fhs,
++      s_"Only relabel FHS directories"
+     ),
+-    None, "This advanced option lets you defer\nSELinux relabelling until the first time the guest boots\nafter conversion.\n\nThe advantage of doing this is that conversion is quicker\nand uses less memory.\n\nThe disadvantages are:\n\n=over 4\n\n=item *\n\nThe guest will take I<much> longer to boot up and become ready\nthe first time it boots.\n\n=item *\n\nThe guest will reboot at least once.\n\n=item *\n\nSELinux relabelling problems cannot be detected during conversion.\n\n=back\n\nIf in doubt, do not use this option.", false;
++    None, "This option lets you only relabel in\nLinux Filesystem Hierarchy Standard (FHS) mountpoints\n(L<https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard>).\n\nSpecifically this means that a separate mountpoint which\ndoes not match a directory from the FHS is ignored.  For\nexample if F</etc/fstab> contained:\n\n /dev/sdb /database xfs defaults 0 0\n\nthen F</database> would not be relabelled since that directory\nis not one listed in the FHS.\n\nThis option only works at the fstab mountpoint level.  If\nF</> was the only mountpoint then everything underneath would\nstill be relabelled even if not an FHS directory.\n\nUse this option with care, since incorrectly labelled files\neven outside the FHS may cause the guest to fail to boot.\n\nThe default is to relabel the whole filesystem.", false;
+   ]
+   and customize_read_from_file filename =
+     let forbidden_commands = [
+diff --git a/common/mlcustomize/customize_cmdline.mli b/common/mlcustomize/customize_cmdline.mli
+index 7770d5d45..56bb2ae68 100644
+--- a/common/mlcustomize/customize_cmdline.mli
++++ b/common/mlcustomize/customize_cmdline.mli
+@@ -107,10 +107,12 @@ and flags = {
+       (* --no-selinux-relabel *)
+   selinux_relabel_ignored : bool;
+       (* --selinux-relabel *)
+-  selinux_relabel_excludes : string list;
+-      (* --selinux-relabel-exclude *)
+   selinux_relabel_at_boot : bool;
+       (* --selinux-relabel-at-boot *)
++  selinux_relabel_excludes : string list;
++      (* --selinux-relabel-exclude *)
++  selinux_relabel_fhs : bool;
++      (* --selinux-relabel-fhs *)
+ }
+ 
+ type argspec = Getopt.keys * Getopt.spec * Getopt.doc
+diff --git a/common/mlcustomize/customize_run.ml b/common/mlcustomize/customize_run.ml
+index 73585a53c..1442864a6 100644
+--- a/common/mlcustomize/customize_run.ml
++++ b/common/mlcustomize/customize_run.ml
+@@ -1,5 +1,5 @@
+ (* virt-customize
+- * Copyright (C) 2014 Red Hat Inc.
++ * Copyright (C) 2014-2026 Red Hat Inc.
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License as published by
+@@ -361,12 +361,14 @@ let run (g : G.guestfs) root (ops : ops) =
+ 
+   if not ops.flags.no_selinux_relabel then (
+     let at_boot = ops.flags.selinux_relabel_at_boot in
+-    if not at_boot then
+-      message (f_"SELinux relabelling")
+-    else
+-      message (f_"SELinux relabelling deferred to first boot");
+     let excludes = ops.flags.selinux_relabel_excludes in
+-    SELinux_relabel.relabel ~at_boot ~excludes g
++    let fhs = ops.flags.selinux_relabel_fhs in
++    (match at_boot, fhs with
++     | false, false -> message (f_"SELinux relabelling")
++     | false, true -> message (f_"SELinux relabelling only FHS")
++     | true, _ -> message (f_"SELinux relabelling deferred to first boot")
++    );
++    SELinux_relabel.relabel ~at_boot ~excludes ~fhs g
+   );
+ 
+   (* Clean up the log file:
+diff --git a/common/mlcustomize/firstboot.ml b/common/mlcustomize/firstboot.ml
+index 74342be8e..ede3f7f52 100644
+--- a/common/mlcustomize/firstboot.ml
++++ b/common/mlcustomize/firstboot.ml
+@@ -314,11 +314,28 @@ for %%%%f in ("%%scripts%%"\*.bat) do (
+   echo .... exit code !elvl!
+   popd
+ 
+-  if !elvl! NEQ 249 (
+-    echo Script succeeded, moving to scripts-done
+-    move "%%%%f" "%%scripts_done%%"
++  if !elvl! EQU 249 (
++    rem Exit code 249 asks for a retry on the next boot.  Bound the
++    rem retries: a script that fails the same way every time would
++    rem otherwise reboot the guest forever and block every later
++    rem script.  The attempt count lives next to the script.
++    set /a tries=1
++    if exist "%%%%f.tries" (
++      set /p tries=<"%%%%f.tries"
++      set /a tries+=1
++    )
++    if !tries! GEQ 3 (
++      echo Script finished with exit code 249 on attempt !tries!, giving up and moving to scripts-done
++      del "%%%%f.tries"
++      move "%%%%f" "%%scripts_done%%"
++    ) else (
++      echo Script finished with exit code 249, retrying on next boot ^(attempt !tries!^)
++      (echo !tries!)>"%%%%f.tries"
++    )
+   ) else (
+-    echo Script failed, will retry on next boot
++    echo Script finished with exit code !elvl!, moving to scripts-done
++    if exist "%%%%f.tries" del "%%%%f.tries"
++    move "%%%%f" "%%scripts_done%%"
+   )
+ 
+   rem Reboot the computer only if exit code indicates.
+@@ -362,7 +379,7 @@ echo uninstalling firstboot service
+             "Start", REG_DWORD 0x2_l;
+             "ErrorControl", REG_DWORD 0x1_l;
+             "ImagePath",
+-            REG_SZ (sprintf "%s\\%s -s firstboot" firstboot_dir_win srvany);
++            REG_SZ (sprintf "\"%s\\%s\" -s firstboot" firstboot_dir_win srvany);
+             "DisplayName", REG_SZ "Virt tools firstboot service";
+             "ObjectName", REG_SZ "LocalSystem" ];
+ 
+diff --git a/common/mlcustomize/inject_virtio_win.ml b/common/mlcustomize/inject_virtio_win.ml
+index c61d79726..9f4cc19ad 100644
+--- a/common/mlcustomize/inject_virtio_win.ml
++++ b/common/mlcustomize/inject_virtio_win.ml
+@@ -63,7 +63,7 @@ and dir_t = {
+   dir_path : string;
+ }
+ 
+-type block_type = Virtio_blk | Virtio_SCSI | IDE
++type block_type = Virtio_blk | Virtio_SCSI | Emulated
+ and net_type = Virtio_net | E1000 | RTL8139
+ and machine_type = I440FX | Q35 | Virt
+ 
+@@ -154,11 +154,17 @@ let viostor_modern_pciid = "VEN_1AF4&DEV_1042&REV_01"
+ let vioscsi_legacy_pciid = "VEN_1AF4&DEV_1004&REV_00"
+ let vioscsi_modern_pciid = "VEN_1AF4&DEV_1048&REV_01"
+ 
++let make_virtio_driverdir (g : Guestfs.guestfs) systemroot =
++  let driverdir =
++    sprintf "%s/Drivers" systemroot
++    |> g#case_sensitive_path
++    |> sprintf "%s/VirtIO" in
++  g#mkdir_p driverdir;
++  driverdir
++
+ let rec inject_virtio_win_drivers ({ g } as t) reg =
+   (* Copy the virtio drivers to the guest. *)
+-  let driverdir =
+-    sprintf "%s/Drivers/VirtIO" t.inspection.i_windows_systemroot in
+-  g#mkdir_p driverdir;
++  let driverdir = make_virtio_driverdir g t.inspection.i_windows_systemroot in
+ 
+   (* XXX Inelegant hack copied originally from [Convert_windows].
+    * We should be able to work this into the code properly later.
+@@ -190,7 +196,7 @@ let rec inject_virtio_win_drivers ({ g } as t) reg =
+               t.inspection.i_arch
+               t.inspection.i_product_variant t.inspection.i_osinfo
+               (path_of_virtio_win t.virtio_win);
+-      { block_driver = IDE; net_driver = RTL8139;
++      { block_driver = Emulated; net_driver = RTL8139;
+         virtio_rng = false; virtio_balloon = false;
+         isa_pvpanic = false; virtio_socket = false;
+         machine; virtio_1_0 = true; }
+@@ -212,7 +218,7 @@ let rec inject_virtio_win_drivers ({ g } as t) reg =
+         warning (f_"there is no virtio block device driver for this version of Windows (%d.%d %s).  virt-v2v looks for this driver in %s\n\nThe guest will be configured to use a slower emulated device.")
+                 t.inspection.i_major_version t.inspection.i_minor_version
+                 t.inspection.i_arch (path_of_virtio_win t.virtio_win);
+-        IDE
++        Emulated
+ 
+       | Some driver_name ->
+         (* Block driver needs tweaks to allow booting;
+@@ -228,8 +234,8 @@ let rec inject_virtio_win_drivers ({ g } as t) reg =
+           | _ -> Virtio_blk, viostor_legacy_pciid, viostor_modern_pciid
+         in
+         g#cp source target;
+-        add_guestor_to_registry t reg driver_name legacy_pciid;
+-        add_guestor_to_registry t reg driver_name modern_pciid;
++        add_storage_driver_to_registry t reg driver_name legacy_pciid;
++        add_storage_driver_to_registry t reg driver_name modern_pciid;
+         installed_block_type in
+ 
+     (* Can we install the virtio-net driver? *)
+@@ -291,9 +297,7 @@ and inject_qemu_ga ({ g; root } as t) =
+ 
+ and inject_blnsvr ({ g; root } as t) =
+   (* Copy the files to the guest. *)
+-  let driverdir =
+-    sprintf "%s/Drivers/VirtIO" t.inspection.i_windows_systemroot in
+-  g#mkdir_p driverdir;
++  let driverdir = make_virtio_driverdir g t.inspection.i_windows_systemroot in
+ 
+   let files = copy_blnsvr t driverdir in
+   match files with
+@@ -306,7 +310,7 @@ and inject_blnsvr ({ g; root } as t) =
+      configure_blnsvr t driverdir blnsvr;
+      true
+ 
+-and add_guestor_to_registry t ((g, root) as reg) drv_name drv_pciid =
++and add_storage_driver_to_registry t ((g, root) as reg) drv_name drv_pciid =
+   let ddb_node = g#hivex_node_get_child root "DriverDatabase" in
+ 
+   let regedits =
+@@ -431,6 +435,8 @@ and copy_from_virtio_win ({ g } as t) srcdir destdir filter missing =
+                   source target;
+ 
+             g#write target (read_whole_file source);
++            debug "windows: injected '%s' sha256=%s"
++              target_name (g#checksum "sha256" target);
+             List.push_front target_name ret
+           )
+       ) paths
+@@ -455,6 +461,8 @@ and copy_from_virtio_win ({ g } as t) srcdir destdir filter missing =
+               iso_path path target;
+ 
+             g#write target (g2#read_file source);
++            debug "windows: injected '%s' sha256=%s"
++              target_name (g#checksum "sha256" target);
+             List.push_front target_name ret
+           )
+       ) paths;
+@@ -623,3 +631,6 @@ and configure_blnsvr t driverdir blnsvr =
+                      echo Installing %s\n\
+                      \"%s\\%s\" -i\n" blnsvr driverdir blnsvr in
+   Firstboot.add_firstboot_script t.g t.root "install-blnsvr" cmd
++
++and get_driverdir t =
++  make_virtio_driverdir t.g t.inspection.i_windows_systemroot
+diff --git a/common/mlcustomize/inject_virtio_win.mli b/common/mlcustomize/inject_virtio_win.mli
+index 6f13bb269..602520022 100644
+--- a/common/mlcustomize/inject_virtio_win.mli
++++ b/common/mlcustomize/inject_virtio_win.mli
+@@ -20,8 +20,16 @@
+ 
+ type t (** Handle *)
+ 
+-type block_type = Virtio_blk | Virtio_SCSI | IDE
++type block_type = Virtio_blk | Virtio_SCSI | Emulated
++(* XXX Instead of "Emulated" we should return whether the guest has
++ * SATA or NVMe drivers installed.  (NVMe for newer Windows).
++ * This would allow virt-v2v to make a more intelligent selection
++ * of what emulated device to use, improving performance.  At the
++ * moment it just assumes SATA everywhere.
++ *)
++
+ and net_type = Virtio_net | E1000 | RTL8139
++
+ and machine_type = I440FX | Q35 | Virt
+ 
+ type virtio_win_installed = {
+@@ -92,3 +100,9 @@ val inject_blnsvr : t -> bool
+     the server by running [blnsvr -i].
+ 
+     Returns [true] iff we were able to inject the Balloon Server. *)
++
++val get_driverdir : t -> string
++(** Return the libguestfs path where drivers get installed, usually
++    something like ["/Windows/system32/Drivers/VirtIO"].
++    [guestfs_case_sensitive_path] has been called already and the
++    directory exists. *)
+diff --git a/common/mlcustomize/v2v-customize-options.pod b/common/mlcustomize/v2v-customize-options.pod
+index c91c14915..27a52dcd2 100644
+--- a/common/mlcustomize/v2v-customize-options.pod
++++ b/common/mlcustomize/v2v-customize-options.pod
+@@ -347,6 +347,14 @@ The disadvantages are:
+ 
+ =item *
+ 
++It is very difficult to know when this option can be safely used.
++Other common options such as I<--install> may conflict with it.
++Especially with systemd-based distributions, because of bugs in
++systemd, this option may not work at all
++(L<https://bugzilla.redhat.com/show_bug.cgi?id=2021835>).
++
++=item *
++
+ The guest will take I<much> longer to boot up and become ready
+ the first time it boots.
+ 
+@@ -360,7 +368,7 @@ SELinux relabelling problems cannot be detected during conversion.
+ 
+ =back
+ 
+-If in doubt, do not use this option.
++B<If in doubt, do not use this option>.
+ 
+ =item B<--selinux-relabel-exclude> DIR
+ 
+@@ -373,11 +381,35 @@ inside these directories during customization will have incorrect
+ SELinux labels, leading to potential failures later, so you must
+ be sure that the directories do not need relabelling.
+ 
+-If in doubt, do not use this option.
++B<If in doubt, do not use this option>.
+ 
+ You can pass the option multiple times, eg.
+ I<--selinux-relabel-exclude=/foo> I<--selinux-relabel-exclude=/bar>
+ 
++=item B<--selinux-relabel-fhs>
++
++This option lets you only relabel in
++Linux Filesystem Hierarchy Standard (FHS) mountpoints
++(L<https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard>).
++
++Specifically this means that a separate mountpoint which
++does not match a directory from the FHS is ignored.  For
++example if F</etc/fstab> contained:
++
++ /dev/sdb /database xfs defaults 0 0
++
++then F</database> would not be relabelled since that directory
++is not one listed in the FHS.
++
++This option only works at the fstab mountpoint level.  If
++F</> was the only mountpoint then everything underneath would
++still be relabelled even if not an FHS directory.
++
++Use this option with care, since incorrectly labelled files
++even outside the FHS may cause the guest to fail to boot.
++
++The default is to relabel the whole filesystem.
++
+ =item B<--ssh-inject> USER[:SELECTOR]
+ 
+ Inject an ssh key so the given C<USER> will be able to log in over
+diff --git a/common/mlcustomize/v2v-customize-synopsis.pod b/common/mlcustomize/v2v-customize-synopsis.pod
+index 04d02024e..e0a49f2dc 100644
+--- a/common/mlcustomize/v2v-customize-synopsis.pod
++++ b/common/mlcustomize/v2v-customize-synopsis.pod
+@@ -12,5 +12,5 @@
+     [--truncate-recursive PATH] [--uninstall PKG,PKG..] [--update]
+     [--upload FILE:DEST] [--write FILE:CONTENT] [--no-logfile]
+     [--password-crypto md5|sha256|sha512] [--no-selinux-relabel]
+-    [--selinux-relabel] [--selinux-relabel-exclude DIR]
+-    [--selinux-relabel-at-boot]
++    [--selinux-relabel] [--selinux-relabel-at-boot]
++    [--selinux-relabel-exclude DIR] [--selinux-relabel-fhs]
+diff --git a/common/mldrivers/linux_bootloaders.ml b/common/mldrivers/linux_bootloaders.ml
+index 4b3e68041..ee6bb243a 100644
+--- a/common/mldrivers/linux_bootloaders.ml
++++ b/common/mldrivers/linux_bootloaders.ml
+@@ -259,10 +259,18 @@ object (self)
+                     die 'no $default->{image}' # should never happen
+                   }
+                " |] in
+-          let res = g#command cmd in
+-          (match res with
+-           | "NODEFAULTSECTION" -> None
+-           | _ -> Some res)
++          (* perl-Bootloader on recent SUSE guests (e.g. SLES 15 SP5)
++           * can fail here when run in the appliance; fall back to
++           * enumerating kernels below instead of aborting. *)
++          (try
++             let res = g#command cmd in
++             (match res with
++              | "NODEFAULTSECTION" -> None
++              | _ -> Some res)
++           with G.Error msg ->
++             warning (f_"could not get the default kernel using Perl \
++                         Bootloader::Tools, ignoring: %s") msg;
++             None)
+         | MethodNone ->
+           None in
+       match res with
+@@ -298,7 +306,10 @@ object (self)
+             my $newdefault = $section->{name};
+             SetGlobals(default, \"$newdefault\");
+           " vmlinuz |] in
+-      ignore (g#command cmd)
++      (try ignore (g#command cmd)
++       with G.Error msg ->
++         warning (f_"could not set the default kernel using Perl \
++                     Bootloader::Tools, ignoring: %s") msg)
+     | MethodNone -> ()
+ 
+   method private grub2_update_console ~remove () =
+diff --git a/common/mldrivers/linux_kernels.ml b/common/mldrivers/linux_kernels.ml
+index ea00ed6e3..e1b02bff5 100644
+--- a/common/mldrivers/linux_kernels.ml
++++ b/common/mldrivers/linux_kernels.ml
+@@ -279,7 +279,7 @@ let detect_kernels (g : G.guestfs) root bootloader apps =
+             * a debug kernel.
+             *)
+            let is_debug =
+-             String.ends_with "-debug" app.G.app2_name ||
++             String.find app.G.app2_name "-debug" >= 0 ||
+              String.ends_with "-dbg" app.G.app2_name in
+ 
+            Some {
+diff --git a/common/mltools/tools_utils-c.c b/common/mltools/tools_utils-c.c
+index 21f7469aa..e9abc5c93 100644
+--- a/common/mltools/tools_utils-c.c
++++ b/common/mltools/tools_utils-c.c
+@@ -84,6 +84,9 @@ guestfs_int_mllib_inspect_decrypt (value gv, value gpv, value keysv)
+       case 0:  /* KeyClevis */
+         key.type = key_clevis;
+         break;
++      case 1:  /* KeyError */
++        key.type = key_error;
++        break;
+       default:
+         abort ();
+       }
+diff --git a/common/mltools/tools_utils.ml b/common/mltools/tools_utils.ml
+index b1938b5db..bd0d513a7 100644
+--- a/common/mltools/tools_utils.ml
++++ b/common/mltools/tools_utils.ml
+@@ -35,6 +35,7 @@ and key_store_key =
+   | KeyString of string
+   | KeyFileName of string
+   | KeyClevis
++  | KeyError
+ 
+ external c_inspect_decrypt : Guestfs.t -> int64 -> (string * key_store_key) list -> unit = "guestfs_int_mllib_inspect_decrypt"
+ external c_set_echo_keys : unit -> unit = "guestfs_int_mllib_set_echo_keys" [@@noalloc]
+@@ -416,6 +417,10 @@ let create_standard_options argspec ?anon_fun ?(key_opts = false)
+         error (f_"selector '%s': too many fields") arg
+       | [ device; "clevis" ] ->
+          List.push_back ks.keys (device, KeyClevis)
++      |  _ :: "error" :: _ :: _ ->
++        error (f_"selector '%s': too many fields") arg
++      | [ device; "error" ] ->
++         List.push_back ks.keys (device, KeyError)
+       | _ ->
+          error (f_"selector '%s': invalid TYPE") arg
+     in
+diff --git a/common/options/key-option.pod b/common/options/key-option.pod
+index 1470d8630..8986c028f 100644
+--- a/common/options/key-option.pod
++++ b/common/options/key-option.pod
+@@ -38,4 +38,14 @@ information on network-bound disk encryption (NBDE).
+ Note that if any such option is present on the command line, QEMU user
+ networking will be automatically enabled for the libguestfs appliance.
+ 
++=item B<--key> NAMEB<:error>
++
++=item B<--key> UUIDB<:error>
++
++=item B<--key> B<all:error>
++
++Any encrypted device matching will cause an error.
++S<I<--key all:error>> can be used to reject any disk image that
++contains an encrypted partition.
++
+ =back
+diff --git a/common/options/keys.c b/common/options/keys.c
+index 432e26dc8..890b61a34 100644
+--- a/common/options/keys.c
++++ b/common/options/keys.c
+@@ -224,6 +224,10 @@ get_keys (struct key_store *ks, const char *device, const char *uuid,
+         match->passphrase = NULL;
+         ++match;
+         break;
++      case key_error:
++        error (EXIT_FAILURE, 0, _("encrypted device %s "
++                                  "matched --key ...:error"),
++               device);
+       }
+     }
+   }
+@@ -466,6 +470,7 @@ free_key_store (struct key_store *ks)
+       free (key->file.name);
+       break;
+     case key_clevis:
++    case key_error:
+       /* nothing */
+       break;
+     }
+diff --git a/common/options/options.h b/common/options/options.h
+index 26ec45126..c5cd8d991 100644
+--- a/common/options/options.h
++++ b/common/options/options.h
+@@ -118,6 +118,7 @@ struct key_store_key {
+     key_string,             /* key specified as string */
+     key_file,               /* key stored in a file */
+     key_clevis,             /* key reconstructed with Clevis+Tang */
++    key_error,              /* no key, error out if matches */
+   } type;
+   union {
+     struct {

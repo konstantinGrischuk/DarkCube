@@ -1,0 +1,149 @@
+From 1c6e9f4bf8151601681b4bd197fcd84167b25ba1 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Thu, 12 Feb 2026 11:37:29 +0100
+Subject: [PATCH 7/7] window-config: Ensure initial window state, size and
+ position
+
+The initial window configuration, using Mutter's MetaWindowConfig from
+the configure signal may not be applied or is racy, as Wayland clients
+may update their buffer size or even change their state using the
+xdg_toplevel protocol before the window is mapped on screen.
+
+As a result, the specified size, position or fullscreen state might be
+ignored.
+
+To avoid that issue, make sure the specified size, location and the
+fullscreen state get applied on the initial mapping if the initial
+configuration wasn't applied already.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/99>
+(cherry picked from commit 4f2793915e8ec814f9ba0bb2ad35242bd96e751f)
+---
+ compositor/kiosk-window-config.c | 105 +++++++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index 09b7d9c..7de3e0f 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -730,12 +730,117 @@ kiosk_window_config_update_window (KioskWindowConfig *kiosk_window_config,
+         }
+ }
+ 
++static void
++kiosk_window_config_on_window_configure_initial (KioskWindowConfig *self,
++                                                 MetaWindow        *window,
++                                                 MetaWindowConfig  *window_config)
++{
++        gboolean fullscreen;
++
++        g_debug ("KioskWindowConfig: configure window: %s", meta_window_get_description (window));
++
++        fullscreen = kiosk_window_config_wants_window_fullscreen (self, window);
++        meta_window_config_set_is_fullscreen (window_config, fullscreen);
++        kiosk_window_config_update_window (self,
++                                           window,
++                                           window_config);
++}
++
++static void
++kiosk_window_config_ensure_window_state (KioskWindowConfig *kiosk_window_config,
++                                         MetaWindow        *window,
++                                         MetaWindowConfig  *window_config)
++{
++        gboolean want_fullscreen;
++
++        want_fullscreen = meta_window_config_get_is_fullscreen (window_config);
++        if (want_fullscreen == meta_window_is_fullscreen (window)) {
++                g_debug ("KioskWindowConfig: Window '%s' state is already %s",
++                         meta_window_get_description (window),
++                         want_fullscreen ? "fullscreen" : "un-fullscreen");
++                return;
++        }
++
++        if (want_fullscreen) {
++                if (kiosk_window_config_can_make_fullscreen (window)) {
++                        meta_window_make_fullscreen (window);
++                        g_debug ("KioskWindowConfig: Made window '%s' fullscreen",
++                                 meta_window_get_description (window));
++                } else {
++                        g_debug ("KioskWindowConfig: Cannot make window '%s' fullscreen",
++                                 meta_window_get_description (window));
++                }
++        } else {
++                meta_window_unmake_fullscreen (window);
++                g_debug ("KioskWindowConfig: Made window '%s' un-fullscreen",
++                         meta_window_get_description (window));
++        }
++}
++
++static void
++kiosk_window_config_ensure_window_size_and_position (KioskWindowConfig *kiosk_window_config,
++                                                     MetaWindow        *window,
++                                                     MetaWindowConfig  *window_config)
++{
++        MtkRectangle config_rect;
++        MtkRectangle frame_rect;
++
++        config_rect = meta_window_config_get_rect (window_config);
++        meta_window_get_frame_rect (window, &frame_rect);
++
++        if (mtk_rectangle_equal (&config_rect, &frame_rect)) {
++                g_debug ("KioskWindowConfig: Window '%s' already at (%i,%i) [%ix%i]",
++                         meta_window_get_description (window),
++                         config_rect.x, config_rect.y, config_rect.width, config_rect.height);
++                return;
++        }
++
++        meta_window_move_resize_frame (window, FALSE, config_rect.x, config_rect.y, config_rect.width, config_rect.height);
++        g_debug ("KioskWindowConfig: Fixed window '%s' size and position to (%i,%i) [%ix%i]",
++                 meta_window_get_description (window),
++                 config_rect.x, config_rect.y, config_rect.width, config_rect.height);
++}
++
++static MetaWindowConfig *
++kiosk_window_config_create_from_window (MetaWindow *window)
++{
++        MetaWindowConfig *window_config;
++        MtkRectangle rect;
++        gboolean is_fullscreen;
++
++        window_config = meta_window_config_new ();
++
++        meta_window_get_frame_rect (window, &rect);
++        meta_window_config_set_rect (window_config, rect);
++
++        is_fullscreen = meta_window_is_fullscreen (window);
++        meta_window_config_set_is_fullscreen (window_config, is_fullscreen);
++
++        return window_config;
++}
++
+ void
+ kiosk_window_config_apply_initial_config (KioskWindowConfig *kiosk_window_config,
+                                           MetaWindow        *window)
+ {
+         int monitor;
+         MetaWindowType window_type;
++        g_autoptr (MetaWindowConfig) temp_config = NULL;
++
++        /* If the initial config was not applied on configure, apply it now! */
++        if (kiosk_window_config_is_initial (kiosk_window_config, window)) {
++                temp_config = kiosk_window_config_create_from_window (window);
++                kiosk_window_config_on_window_configure_initial (kiosk_window_config,
++                                                                 window,
++                                                                 temp_config);
++                kiosk_window_config_ensure_window_size_and_position (kiosk_window_config,
++                                                                     window,
++                                                                     temp_config);
++                kiosk_window_config_ensure_window_state (kiosk_window_config,
++                                                         window,
++                                                         temp_config);
++                kiosk_window_config_unset_initial (kiosk_window_config, window);
++        }
+ 
+         if (!meta_window_is_fullscreen (window)) {
+                 if (kiosk_window_config_wants_window_above (kiosk_window_config, window)) {
+-- 
+2.53.0
+

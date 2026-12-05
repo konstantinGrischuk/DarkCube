@@ -1,0 +1,59 @@
+Replace ASSERT_HOST around LSTM model Load with graceful error
+handling.
+
+The upstream 5.3.4 code wraps the LSTM model Load call in
+ASSERT_HOST:
+
+    ASSERT_HOST(lstm_recognizer_->Load(...));
+
+ASSERT_HOST treats a failed load as an impossible condition and
+terminates the process via abort() (SIGABRT, exit 134).
+
+Before the CVE-2026-{88048,88049} patches and the upstream
+CVE-2026-73066 fix, this was effectively dead code: a corrupted
+traineddata file would load "successfully" with wrong dimensions
+and crash later during OCR (heap OOB write), or fail to read the
+expected bytes and hit a different error path.  The CVE patches add
+proper validation to the LSTM deserialization chain
+(FullyConnected::DeSerialize, LSTM::DeSerialize,
+Convolve::DeSerialize, Reconfig::DeSerialize,
+Plumbing::DeSerialize) that correctly returns false on malformed
+input.  This makes Load() reliably return false for crafted
+traineddata — which then hits the ASSERT_HOST and crashes the
+process.
+
+The crash is a controlled assertion abort (not exploitable), so the
+CVE patches DO prevent the heap OOB writes they target.  But the
+abort is a denial-of-service: any user or service processing
+untrusted traineddata files will have their tesseract process killed
+instead of receiving a clean error.
+
+This patch replaces the ASSERT_HOST with a proper if-check that
+deletes the failed recognizer, logs an error, and returns false from
+init_tesseract_lang_data.  The caller (init_tesseract_internal)
+already checks this return value and propagates the failure to
+TessBaseAPI::Init, which returns -1 to the application.
+
+Affects all LSTM CVE integration tests.  Without this patch, all
+crash with exit 134 despite having correct validation logic.
+---
+ src/ccmain/tessedit.cpp | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/ccmain/tessedit.cpp b/src/ccmain/tessedit.cpp
+--- a/src/ccmain/tessedit.cpp
++++ b/src/ccmain/tessedit.cpp
+@@ -170,6 +170,12 @@ bool Tesseract::init_tesseract_lang_data(const std::string &arg0,
+     if (mgr->IsComponentAvailable(TESSDATA_LSTM)) {
+       lstm_recognizer_ = new LSTMRecognizer(language_data_path_prefix.c_str());
+-      ASSERT_HOST(lstm_recognizer_->Load(this->params(), lstm_use_matrix ? language : "", mgr));
++      if (!lstm_recognizer_->Load(this->params(), lstm_use_matrix ? language : "", mgr)) {
++        delete lstm_recognizer_;
++        lstm_recognizer_ = nullptr;
++        tprintf("Error: Failed to load the LSTM model for language '%s'\n",
++                language.c_str());
++        return false;
++      }
+     } else {
+       tprintf("Error: LSTM requested, but not present!! Loading tesseract.\n");
+       tessedit_ocr_engine_mode.set_value(OEM_TESSERACT_ONLY);

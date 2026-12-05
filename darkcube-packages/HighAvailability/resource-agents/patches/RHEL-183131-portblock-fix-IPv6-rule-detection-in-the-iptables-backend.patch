@@ -1,0 +1,75 @@
+From 81386a499106053f658aad336865cc36f67ab168 Mon Sep 17 00:00:00 2001
+From: Yusuf Yildiz <yusuf@upforge.at>
+Date: Fri, 5 Jun 2026 12:42:42 +0200
+Subject: [PATCH] portblock: fix IPv6 rule detection in the iptables backend
+
+active_grep_pat() hardcoded the IPv4 "anywhere" address 0.0.0.0/0 when
+building the regex used to detect existing DROP/REJECT rules from
+"iptables -L" output. ip6tables prints ::/0 in the source/destination
+"anywhere" column, so for an IPv6 service IP the grep never matched an
+existing rule and chain_isactive() always reported the rule as absent.
+
+Because rule handling is gated on that detection, an IPv6 OCF_RESKEY_ip
+caused:
+
+  - "unblock start" to never remove the DROP rule (DoIptables() sees the
+    rule as already absent and skips the -D), so the port stayed blocked
+    after the protected service was up;
+  - "block stop" to likewise leave the DROP rule behind;
+  - monitor/status to always report inactive;
+  - duplicate rules to potentially accumulate across restarts.
+
+"block start" appeared to work only because IptablesBLOCK() inserts the
+rule when detection reports it absent, which masked the problem.
+
+Select the "anywhere" literal with a case on $ip_family (::/0 for
+ip6tables, 0.0.0.0/0 otherwise), matching the family-aware handling the
+nft backend already had.
+
+A second variant of the same detection failure remained: the "opt" column
+("--") is printed by legacy iptables but omitted by nft-backed ip6tables,
+so the mandatory "--" in the regex still failed to match on those builds
+and the DROP rule was again never removed on unblock. Make the opt column
+optional so the pattern matches both legacy iptables (prints "--") and
+nft-backed ip6tables (omits it); IPv4 with legacy "--" is unchanged.
+
+Tested on a 3-node AlmaLinux 9.7 cluster (iptables/ip6tables v1.8.10,
+nf_tables) driving an IPv6 service IP end-to-end through LINSTOR Gateway
+kernel NFS (portblock action=block + action=unblock): the DROP rule is now
+inserted on block and removed on unblock with no leftover rule, monitor
+reports correctly, and the IPv4 path is unchanged.
+
+Co-authored-by: Claude <noreply@anthropic.com>
+Signed-off-by: Yusuf Yildiz <yusuf@upforge.at>
+---
+ heartbeat/portblock | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/heartbeat/portblock b/heartbeat/portblock
+index 8fef3beec8..f922ee0db6 100755
+--- a/heartbeat/portblock
++++ b/heartbeat/portblock
+@@ -323,7 +323,10 @@ END
+ active_grep_pat()
+ {
+   w="[ 	][ 	]*"
+-  any="0\\.0\\.0\\.0/0"
++  case $ip_family in
++    ip6) any="::/0" ;;
++    *)   any="0\\.0\\.0\\.0/0" ;;
++  esac
+   src=$any dst=$3
+   if [ "$4" = "s" ]; then
+     local src=$3
+@@ -346,9 +349,9 @@ active_grep_pat()
+     fi
+   else
+     if [ "$method" = "DROP" ]; then
+-      echo "^DROP${w}${prot}${w}--${w}${src}${w}${dst}${w}multiport${w}${4}ports${w}${2}$"
++      echo "^DROP${w}${prot}${w}\(--${w}\)\?${src}${w}${dst}${w}multiport${w}${4}ports${w}${2}$"
+     else
+-      echo "^REJECT${w}${prot}${w}--${w}${src}${w}${dst}${w}multiport${w}${4}ports${w}${2}${w}ctstate${w}NEW,RELATED,ESTABLISHED${w}reject-with${w}tcp-reset$"
++      echo "^REJECT${w}${prot}${w}\(--${w}\)\?${src}${w}${dst}${w}multiport${w}${4}ports${w}${2}${w}ctstate${w}NEW,RELATED,ESTABLISHED${w}reject-with${w}tcp-reset$"
+     fi
+   fi
+ }

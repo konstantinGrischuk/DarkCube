@@ -1,0 +1,79 @@
+diff -up firefox-153.0/gfx/2d/DrawTargetSkia.cpp.mozilla-bmo1504834-part1 firefox-153.0/gfx/2d/DrawTargetSkia.cpp
+--- firefox-153.0/gfx/2d/DrawTargetSkia.cpp.mozilla-bmo1504834-part1	2026-07-01 15:07:39.000000000 +0200
++++ firefox-153.0/gfx/2d/DrawTargetSkia.cpp	2026-07-07 12:32:16.533613962 +0200
+@@ -175,8 +175,8 @@ static IntRect CalculateSurfaceBounds(co
+ }
+ 
+ static const int kARGBAlphaOffset =
+-    SurfaceFormat::A8R8G8B8_UINT32 == SurfaceFormat::B8G8R8A8 ? 3 : 0;
+-
++    0;  // Skia is always BGRA SurfaceFormat::A8R8G8B8_UINT32 ==
++        // SurfaceFormat::B8G8R8A8 ? 3 : 0;
+ static bool VerifyRGBXFormat(uint8_t* aData, const IntSize& aSize,
+                              const int32_t aStride, SurfaceFormat aFormat) {
+   if (aFormat != SurfaceFormat::B8G8R8X8 || aSize.IsEmpty()) {
+diff -up firefox-153.0/gfx/2d/Types.h.mozilla-bmo1504834-part1 firefox-153.0/gfx/2d/Types.h
+--- firefox-153.0/gfx/2d/Types.h.mozilla-bmo1504834-part1	2026-07-01 15:07:39.000000000 +0200
++++ firefox-153.0/gfx/2d/Types.h	2026-07-07 12:33:58.543616701 +0200
+@@ -109,12 +109,8 @@ enum class SurfaceFormat : int8_t {
+   // The following values are endian-independent synonyms. The _UINT32 suffix
+   // indicates that the name reflects the layout when viewed as a uint32_t
+   // value.
+-  A8R8G8B8_UINT32 = std::endian::native == std::endian::little
+-                        ? B8G8R8A8
+-                        : A8R8G8B8,  // 0xAARRGGBB
+-  X8R8G8B8_UINT32 = std::endian::native == std::endian::little
+-                        ? B8G8R8X8
+-                        : X8R8G8B8,  // 0x00RRGGBB
++  A8R8G8B8_UINT32 = B8G8R8A8,  // 0xAARRGGBB
++  X8R8G8B8_UINT32 = B8G8R8X8,  // 0x00RRGGBB
+ 
+   // The following values are OS and endian-independent synonyms.
+   //
+diff -up firefox-153.0/gfx/skia/skia/modules/skcms/skcms.cc.mozilla-bmo1504834-part1 firefox-153.0/gfx/skia/skia/modules/skcms/skcms.cc
+--- firefox-153.0/gfx/skia/skia/modules/skcms/skcms.cc.mozilla-bmo1504834-part1	2026-07-01 15:07:39.000000000 +0200
++++ firefox-153.0/gfx/skia/skia/modules/skcms/skcms.cc	2026-07-07 12:32:16.535419917 +0200
+@@ -31,6 +31,8 @@
+         #include <avx512fintrin.h>
+         #include <avx512dqintrin.h>
+     #endif
++#else
++    #define SKCMS_PORTABLE
+ #endif
+ 
+ using namespace skcms_private;
+@@ -379,20 +381,28 @@ enum {
+ static uint16_t read_big_u16(const uint8_t* ptr) {
+     uint16_t be;
+     memcpy(&be, ptr, sizeof(be));
+-#if defined(_MSC_VER)
+-    return _byteswap_ushort(be);
++#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++    return be;
+ #else
+-    return __builtin_bswap16(be);
++    #if defined(_MSC_VER)
++     return _byteswap_ushort(be);
++    #else
++     return __builtin_bswap16(be);
++    #endif
+ #endif
+ }
+ 
+ static uint32_t read_big_u32(const uint8_t* ptr) {
+     uint32_t be;
+     memcpy(&be, ptr, sizeof(be));
+-#if defined(_MSC_VER)
+-    return _byteswap_ulong(be);
++#if __BYTE_ORDER == __ORDER_BIG_ENDIAN__
++    return be;
+ #else
+-    return __builtin_bswap32(be);
++    #if defined(_MSC_VER)
++     return _byteswap_ulong(be);
++    #else
++     return __builtin_bswap32(be);
++    #endif
+ #endif
+ }
+ 

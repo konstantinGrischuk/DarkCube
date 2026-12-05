@@ -1,0 +1,247 @@
+diff --git a/netwerk/protocol/http/WebTransportCertificateVerifier.cpp b/netwerk/protocol/http/WebTransportCertificateVerifier.cpp
+index 07d4c57004..ec2448080d 100644
+--- a/netwerk/protocol/http/WebTransportCertificateVerifier.cpp
++++ b/netwerk/protocol/http/WebTransportCertificateVerifier.cpp
+@@ -52,6 +52,10 @@ class ServerCertHashesTrustDomain : public mozilla::pkix::TrustDomain {
+       mozilla::pkix::Input signature,
+       mozilla::pkix::Input subjectPublicKeyInfo) override;
+ 
++  virtual mozilla::pkix::Result VerifyMLDSASignedData(
++      mozilla::pkix::Input data, mozilla::pkix::Input signature,
++      mozilla::pkix::Input subjectPublicKeyInfo) override;
++
+   virtual mozilla::pkix::Result DigestBuf(
+       mozilla::pkix::Input item, mozilla::pkix::DigestAlgorithm digestAlg,
+       /*out*/ uint8_t* digestBuf, size_t digestBufLen) override;
+@@ -145,6 +149,14 @@ mozilla::pkix::Result ServerCertHashesTrustDomain::VerifyECDSASignedData(
+   return mozilla::pkix::Result::FATAL_ERROR_LIBRARY_FAILURE;
+ }
+ 
++mozilla::pkix::Result ServerCertHashesTrustDomain::VerifyMLDSASignedData(
++    mozilla::pkix::Input data, mozilla::pkix::Input signature,
++    mozilla::pkix::Input subjectPublicKeyInfo) {
++  MOZ_ASSERT_UNREACHABLE("not expecting this to be called");
++
++  return mozilla::pkix::Result::FATAL_ERROR_LIBRARY_FAILURE;
++}
++
+ mozilla::pkix::Result ServerCertHashesTrustDomain::DigestBuf(
+     mozilla::pkix::Input item, mozilla::pkix::DigestAlgorithm digestAlg,
+     /*out*/ uint8_t* digestBuf, size_t digestBufLen) {
+diff --git a/security/certverifier/CertVerifier.cpp b/security/certverifier/CertVerifier.cpp
+index 199505ed65..7e05936e5b 100644
+--- a/security/certverifier/CertVerifier.cpp
++++ b/security/certverifier/CertVerifier.cpp
+@@ -5,6 +5,7 @@
+ #include "CertVerifier.h"
+ 
+ #include <stdint.h>
++#include <optional>
+ 
+ #include "AppTrustDomain.h"
+ #include "CTKnownLogs.h"
+@@ -1010,7 +1011,7 @@ Result CertVerifier::VerifySSLServerCert(
+ void HashSignatureParams(pkix::Input data, pkix::Input signature,
+                          pkix::Input subjectPublicKeyInfo,
+                          pkix::der::PublicKeyAlgorithm publicKeyAlgorithm,
+-                         pkix::DigestAlgorithm digestAlgorithm,
++                         std::optional<pkix::DigestAlgorithm> digestAlgorithm,
+                          /*out*/ Maybe<nsTArray<uint8_t>>& sha512Hash) {
+   sha512Hash.reset();
+   Digest digest;
+@@ -1048,10 +1049,14 @@ void HashSignatureParams(pkix::Input data, pkix::Input signature,
+                         sizeof(publicKeyAlgorithm)))) {
+     return;
+   }
+-  if (NS_FAILED(
+-          digest.Update(reinterpret_cast<const uint8_t*>(&digestAlgorithm),
+-                        sizeof(digestAlgorithm)))) {
+-    return;
++  // There is no fallback digest algorithm when it's empty.
++  // Check that digestAlgorithm actually contains a value.
++  if (digestAlgorithm) {
++    pkix::DigestAlgorithm value = digestAlgorithm.value();
++    if (NS_FAILED(digest.Update(reinterpret_cast<const uint8_t*>(&value),
++                                sizeof(value)))) {
++      return;
++    }
+   }
+   nsTArray<uint8_t> result;
+   if (NS_FAILED(digest.End(result))) {
+@@ -1064,10 +1069,17 @@ Result VerifySignedDataWithCache(
+     der::PublicKeyAlgorithm publicKeyAlg,
+     mozilla::glean::impl::DenominatorMetric telemetryDenominator,
+     mozilla::glean::impl::NumeratorMetric telemetryNumerator, Input data,
+-    DigestAlgorithm digestAlgorithm, Input signature,
++    std::optional<DigestAlgorithm> digestAlgorithm, Input signature,
+     Input subjectPublicKeyInfo, SignatureCache* signatureCache, void* pinArg) {
+   telemetryDenominator.Add(1);
+   Maybe<nsTArray<uint8_t>> sha512Hash;
++
++  // Currently, it is only acceptable for `digestAlgorithm` to be null when the
++  // public key algorithm is pure ML-DSA. Fail immediately otherwise.
++  if ((publicKeyAlg != der::PublicKeyAlgorithm::MLDSA) && !digestAlgorithm) {
++    return Result::ERROR_INVALID_ALGORITHM;
++  }
++
+   HashSignatureParams(data, signature, subjectPublicKeyInfo, publicKeyAlg,
+                       digestAlgorithm, sha512Hash);
+   // If hashing the signature parameters succeeded, see if this signature is in
+@@ -1080,16 +1092,23 @@ Result VerifySignedDataWithCache(
+   Result result;
+   switch (publicKeyAlg) {
+     case der::PublicKeyAlgorithm::ECDSA:
+-      result = VerifyECDSASignedDataNSS(data, digestAlgorithm, signature,
+-                                        subjectPublicKeyInfo, pinArg);
++      result =
++          VerifyECDSASignedDataNSS(data, digestAlgorithm.value(), signature,
++                                   subjectPublicKeyInfo, pinArg);
+       break;
+     case der::PublicKeyAlgorithm::RSA_PKCS1:
+-      result = VerifyRSAPKCS1SignedDataNSS(data, digestAlgorithm, signature,
+-                                           subjectPublicKeyInfo, pinArg);
++      result =
++          VerifyRSAPKCS1SignedDataNSS(data, digestAlgorithm.value(), signature,
++                                      subjectPublicKeyInfo, pinArg);
+       break;
+     case der::PublicKeyAlgorithm::RSA_PSS:
+-      result = VerifyRSAPSSSignedDataNSS(data, digestAlgorithm, signature,
+-                                         subjectPublicKeyInfo, pinArg);
++      result =
++          VerifyRSAPSSSignedDataNSS(data, digestAlgorithm.value(), signature,
++                                    subjectPublicKeyInfo, pinArg);
++      break;
++    case der::PublicKeyAlgorithm::MLDSA:
++      result = VerifyMLDSASignedDataNSS(data, signature, subjectPublicKeyInfo,
++                                        pinArg);
+       break;
+     default:
+       MOZ_ASSERT_UNREACHABLE("unhandled public key algorithm");
+diff --git a/security/certverifier/CertVerifier.h b/security/certverifier/CertVerifier.h
+index 16247b423a..c41c0a9880 100644
+--- a/security/certverifier/CertVerifier.h
++++ b/security/certverifier/CertVerifier.h
+@@ -324,7 +324,8 @@ mozilla::pkix::Result VerifySignedDataWithCache(
+     mozilla::pkix::der::PublicKeyAlgorithm publicKeyAlg,
+     mozilla::glean::impl::DenominatorMetric telemetryDenominator,
+     mozilla::glean::impl::NumeratorMetric telemetryNumerator,
+-    mozilla::pkix::Input data, mozilla::pkix::DigestAlgorithm digestAlgorithm,
++    mozilla::pkix::Input data,
++    std::optional<mozilla::pkix::DigestAlgorithm> digestAlgorithm,
+     mozilla::pkix::Input signature, mozilla::pkix::Input subjectPublicKeyInfo,
+     SignatureCache* signatureCache, void* pinArg);
+ 
+diff --git a/security/certverifier/NSSCertDBTrustDomain.cpp b/security/certverifier/NSSCertDBTrustDomain.cpp
+index 82bc1dca1b..6e2d272a09 100644
+--- a/security/certverifier/NSSCertDBTrustDomain.cpp
++++ b/security/certverifier/NSSCertDBTrustDomain.cpp
+@@ -1473,6 +1473,15 @@ Result NSSCertDBTrustDomain::VerifyECDSASignedData(
+       signature, subjectPublicKeyInfo, mSignatureCache, mPinArg);
+ }
+ 
++Result NSSCertDBTrustDomain::VerifyMLDSASignedData(Input data, Input signature,
++                                                   Input subjectPublicKeyInfo) {
++  return VerifySignedDataWithCache(
++      der::PublicKeyAlgorithm::MLDSA,
++      mozilla::glean::cert_signature_cache::total,
++      mozilla::glean::cert_signature_cache::hits, data, std::nullopt, signature,
++      subjectPublicKeyInfo, mSignatureCache, mPinArg);
++}
++
+ Result NSSCertDBTrustDomain::CheckValidityIsAcceptable(
+     Time notBefore, Time notAfter, EndEntityOrCA endEntityOrCA,
+     KeyPurposeId keyPurpose) {
+diff --git a/security/certverifier/NSSCertDBTrustDomain.h b/security/certverifier/NSSCertDBTrustDomain.h
+index 9dae495395..49e7ae5a68 100644
+--- a/security/certverifier/NSSCertDBTrustDomain.h
++++ b/security/certverifier/NSSCertDBTrustDomain.h
+@@ -175,6 +175,10 @@ class NSSCertDBTrustDomain : public mozilla::pkix::TrustDomain {
+       mozilla::pkix::Input signature,
+       mozilla::pkix::Input subjectPublicKeyInfo) override;
+ 
++  virtual Result VerifyMLDSASignedData(
++      mozilla::pkix::Input data, mozilla::pkix::Input signature,
++      mozilla::pkix::Input subjectPublicKeyInfo) override;
++
+   virtual Result DigestBuf(mozilla::pkix::Input item,
+                            mozilla::pkix::DigestAlgorithm digestAlg,
+                            /*out*/ uint8_t* digestBuf,
+diff --git a/security/ct/CTLogVerifier.cpp b/security/ct/CTLogVerifier.cpp
+index 1bac31f6ea..9a68e92f1f 100644
+--- a/security/ct/CTLogVerifier.cpp
++++ b/security/ct/CTLogVerifier.cpp
+@@ -96,6 +96,10 @@ class SignatureParamsTrustDomain final : public TrustDomain {
+     return pkix::Result::FATAL_ERROR_LIBRARY_FAILURE;
+   }
+ 
++  pkix::Result VerifyMLDSASignedData(Input, Input, Input) override {
++    return pkix::Result::FATAL_ERROR_LIBRARY_FAILURE;
++  }
++
+   pkix::Result CheckValidityIsAcceptable(Time, Time, EndEntityOrCA,
+                                          KeyPurposeId) override {
+     return pkix::Result::FATAL_ERROR_LIBRARY_FAILURE;
+diff --git a/security/ct/tests/gtest/CTTestUtils.cpp b/security/ct/tests/gtest/CTTestUtils.cpp
+index 0df2d1e5f0..e679807c0a 100644
+--- a/security/ct/tests/gtest/CTTestUtils.cpp
++++ b/security/ct/tests/gtest/CTTestUtils.cpp
+@@ -804,6 +804,12 @@ class OCSPExtensionTrustDomain : public TrustDomain {
+                                      subjectPublicKeyInfo, nullptr);
+   }
+ 
++  pkix::Result VerifyMLDSASignedData(Input data, Input signature,
++                                     Input subjectPublicKeyInfo) override {
++    return VerifyMLDSASignedDataNSS(data, signature, subjectPublicKeyInfo,
++                                    nullptr);
++  }
++
+   pkix::Result CheckValidityIsAcceptable(Time, Time, EndEntityOrCA,
+                                          KeyPurposeId) override {
+     ADD_FAILURE();
+diff --git a/security/manager/ssl/AppTrustDomain.cpp b/security/manager/ssl/AppTrustDomain.cpp
+index 7c30bf9a07..4458311352 100644
+--- a/security/manager/ssl/AppTrustDomain.cpp
++++ b/security/manager/ssl/AppTrustDomain.cpp
+@@ -317,6 +317,12 @@ pkix::Result AppTrustDomain::VerifyECDSASignedData(
+                                   subjectPublicKeyInfo, nullptr);
+ }
+ 
++pkix::Result AppTrustDomain::VerifyMLDSASignedData(Input data, Input signature,
++                                                   Input subjectPublicKeyInfo) {
++  return VerifyMLDSASignedDataNSS(data, signature, subjectPublicKeyInfo,
++                                  nullptr);
++}
++
+ pkix::Result AppTrustDomain::CheckValidityIsAcceptable(
+     Time /*notBefore*/, Time /*notAfter*/, EndEntityOrCA /*endEntityOrCA*/,
+     KeyPurposeId /*keyPurpose*/) {
+diff --git a/security/manager/ssl/AppTrustDomain.h b/security/manager/ssl/AppTrustDomain.h
+index 5d697213aa..84670d8d14 100644
+--- a/security/manager/ssl/AppTrustDomain.h
++++ b/security/manager/ssl/AppTrustDomain.h
+@@ -74,6 +74,9 @@ class AppTrustDomain final : public mozilla::pkix::TrustDomain {
+                            mozilla::pkix::DigestAlgorithm digestAlg,
+                            /*out*/ uint8_t* digestBuf,
+                            size_t digestBufLen) override;
++  virtual Result VerifyMLDSASignedData(
++      mozilla::pkix::Input data, mozilla::pkix::Input signature,
++      mozilla::pkix::Input subjectPublicKeyInfo) override;
+ 
+  private:
+   nsTArray<Span<const uint8_t>> mTrustedRoots;
+diff --git a/security/manager/ssl/TLSClientAuthCertSelection.cpp b/security/manager/ssl/TLSClientAuthCertSelection.cpp
+index 50bb10e941..e9bf1eebc4 100644
+--- a/security/manager/ssl/TLSClientAuthCertSelection.cpp
++++ b/security/manager/ssl/TLSClientAuthCertSelection.cpp
+@@ -225,6 +225,11 @@ class ClientAuthCertNonverifyingTrustDomain final : public TrustDomain {
+       pkix::Input subjectPublicKeyInfo) override {
+     return pkix::Success;
+   }
++  virtual mozilla::pkix::Result VerifyMLDSASignedData(
++      pkix::Input data, pkix::Input signature,
++      pkix::Input subjectPublicKeyInfo) override {
++    return pkix::Success;
++  }
+   virtual mozilla::pkix::Result CheckValidityIsAcceptable(
+       pkix::Time notBefore, pkix::Time notAfter,
+       pkix::EndEntityOrCA endEntityOrCA,

@@ -287,6 +287,9 @@ def build_one(task, run=None):
 
     if not _ensure_chroot():
         _log("chroot не готов — mock создаст его сам")
+    else:
+        # ставим недостающие зависимости сборки
+        ensure_builddeps(srpm)
 
     out_dir = os.path.join(BUILD_ROOT, "rpms", task.package)
     shutil.rmtree(out_dir, ignore_errors=True)
@@ -335,11 +338,20 @@ def build_one(task, run=None):
     if not rpms:
         rpms = collect_rpms(task.package, out_dir)
 
+    # пересобранный SRPM (p10) — приоритет над исходным el10
+    built_srpm = None
+    if os.path.isdir(out_dir):
+        for f in sorted(os.listdir(out_dir)):
+            if f.endswith(".src.rpm"):
+                built_srpm = os.path.join(out_dir, f)
+                break
+
     task.finished_at = timezone.now()
     task.exit_code = rc
 
     if rc == 0 and rpms:
-        published = _publish(rpms, srpm, task.component)
+        published = _publish(rpms, built_srpm or srpm,
+                             task.component)
         task.state = "built"
         task.percent = 100
         task.rpm_files = "\n".join(os.path.basename(r) for r in rpms)
@@ -370,6 +382,9 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print):
         else:
             msg = "не удалось получить блокировку"
         log(msg)
+        if run_id:
+            BuildRun.objects.filter(pk=run_id).update(
+                active=False, finished_at=timezone.now())
         return {"ok": False, "error": msg}
 
     built = failed = 0
@@ -403,6 +418,10 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print):
 
 
 def start_background(limit=10, priority_max=1000, user=""):
+    # закрываем висящие прогоны от прошлых запусков
+    BuildRun.objects.filter(active=True).update(
+        active=False, finished_at=timezone.now())
+
     run = BuildRun.objects.create(
         mode="once", limit_count=limit, priority_max=priority_max,
         user=user, active=True)
@@ -481,3 +500,82 @@ def _git_publish(packages_url):
     except Exception as e:
         _log("git ошибка: " + str(e))
         return {"ok": False, "error": str(e)}
+
+def _srpm_buildrequires(srpm):
+    """Читает BuildRequires из SRPM."""
+    try:
+        p = subprocess.run(
+            ["rpm", "-qp", "--requires", srpm],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, timeout=120)
+        if p.returncode != 0:
+            return []
+        reqs = []
+        for line in p.stdout.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            # пропускаем rpmlib и файловые зависимости
+            if line.startswith("rpmlib(") or line.startswith("/"):
+                continue
+            # убираем версии: pkg >= 1.0 → pkg
+            name = re.split(r"[\s<>=]", line)[0]
+            if name and name not in reqs:
+                reqs.append(name)
+        return reqs
+    except (subprocess.TimeoutExpired, OSError):
+        return []
+
+
+def ensure_builddeps(srpm, log=None):
+    """Ставит в chroot пакеты, которых не хватает для сборки."""
+    from repo import mocksetup
+
+    log = log or _log
+    reqs = _srpm_buildrequires(srpm)
+    if not reqs:
+        return {"ok": True, "installed": 0, "missing": []}
+
+    chroot = mocksetup.CHROOT_DIR
+    if not os.path.isdir(chroot):
+        return {"ok": False, "error": "chroot не распакован"}
+
+    # что уже стоит
+    try:
+        p = subprocess.run(
+            ["rpm", "--root=" + chroot, "-qa", "--qf", "%{NAME}\n"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, timeout=300)
+        installed = set(p.stdout.split())
+    except (subprocess.TimeoutExpired, OSError) as e:
+        return {"ok": False, "error": str(e)}
+
+    # чего не хватает
+    missing = [r for r in reqs if r not in installed]
+    if not missing:
+        log("зависимости сборки на месте (" + str(len(reqs)) + ")")
+        return {"ok": True, "installed": 0, "missing": []}
+
+    log("не хватает для сборки: " + " ".join(missing[:8]))
+
+    # ставим через dnf в chroot (нужен root — через sudo)
+    cmd = ["sudo", "-n", "/usr/bin/dnf", "install", "-y",
+           "--installroot=" + chroot, "--releasever=10",
+           "--setopt=install_weak_deps=0",
+           "--setopt=tsflags=nocontexts"] + missing
+
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True,
+                           timeout=3600)
+        if p.returncode != 0:
+            tail = p.stdout[-800:] if p.stdout else ""
+            log("ошибка установки зависимостей: " + tail)
+            return {"ok": False, "error": tail, "missing": missing}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "таймаут установки"}
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+
+    log("установлено зависимостей: " + str(len(missing)))
+    return {"ok": True, "installed": len(missing), "missing": missing}

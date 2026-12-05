@@ -1,0 +1,66 @@
+From a07362ae933a83845410a8ac7cfc46f41ad6a237 Mon Sep 17 00:00:00 2001
+From: Takuma IMAMURA <209989118+hyperfinitism@users.noreply.github.com>
+Date: Tue, 3 Feb 2026 18:43:01 +0900
+Subject: [PATCH 15/30] fix(checkquote): fix off-by-one in PCR digest list
+ handling
+
+parse_selection_data_from_selection_string() now updates
+TPML_DIGEST.count correctly and rolls over to a new list only after
+8 digests, resolving failures with 8+ PCRs in the -f/-l path.
+
+Fixes: #3542
+
+Signed-off-by: Takuma IMAMURA <209989118+hyperfinitism@users.noreply.github.com>
+---
+ tools/misc/tpm2_checkquote.c | 30 ++++++++++++------------------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
+
+diff --git a/tools/misc/tpm2_checkquote.c b/tools/misc/tpm2_checkquote.c
+index 259d9c62..1264a9a3 100644
+--- a/tools/misc/tpm2_checkquote.c
++++ b/tools/misc/tpm2_checkquote.c
+@@ -308,29 +308,23 @@ static bool parse_selection_data_from_selection_string(FILE *pcr_input,
+                 /*
+                  * Read the digest at a selected PCR index.
+                  */
+-                pcrs->pcr_values[digest_list_count].digests[pcrs->pcr_values[
+-                    digest_list_count].count].size = read_size;
+-                read_count = fread(pcrs->pcr_values[digest_list_count].digests[
+-                    pcrs->pcr_values[digest_list_count].count].buffer,
++                if (pcrs->pcr_values[digest_list_count].count == 8) {
++                    ++digest_list_count;
++                    if (digest_list_count >= TPM2_MAX_PCRS) {
++                        LOG_ERR("Maximum count for allowed digest lists reached.");
++                        return false;
++                    }
++                }
++                UINT32 digest_index = pcrs->pcr_values[digest_list_count].count;
++                pcrs->pcr_values[digest_list_count].digests[digest_index].size = read_size;
++                read_count = fread(
++                    pcrs->pcr_values[digest_list_count].digests[digest_index].buffer,
+                     read_size, 1, pcr_input);
+                 if (read_count != 1) {
+                     LOG_ERR("Failed to read PCR digests from file");
+                     return false;
+                 }
+-                /*
+-                 * Ensure we don't overrun the allowed digest count in a
+-                 * TPML_DIGEST.
+-                 */
+-                if (pcrs->pcr_values[digest_list_count].count == 7) {
+-                    digest_list_count++;
+-                } else {
+-                    /*
+-                     * Ensure we populate the digest in a new list if we
+-                     * exhausted the digest count in the current TPML_DIGEST
+-                     * instance.
+-                     */
+-                    pcrs->pcr_values[digest_list_count].count++;
+-                }
++                pcrs->pcr_values[digest_list_count].count++;
+             }
+         }
+     }
+-- 
+2.54.0
+

@@ -1,0 +1,37 @@
+From 09cc3b776849fba9d37487bfbc7ae4d725805b0c Mon Sep 17 00:00:00 2001
+From: Juergen Repp <juergen_repp@web.de>
+Date: Sun, 8 Mar 2026 15:59:20 +0100
+Subject: [PATCH 27/30] tpm2_util: add some checks to
+ tpm2_safe_read_from_stdin.
+
+* Prevent garbage in stdin buffer.
+* Add check whether input is empty.
+
+Signed-off-by: Juergen Repp <juergen_repp@web.de>
+---
+ lib/tpm2_util.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/lib/tpm2_util.c b/lib/tpm2_util.c
+index 4a79cfa3..d4b46c95 100644
+--- a/lib/tpm2_util.c
++++ b/lib/tpm2_util.c
+@@ -1021,6 +1021,15 @@ bool tpm2_safe_read_from_stdin(int length, char *data) {
+     size_t end = strcspn(data, "\r\n");
+     data[end] = '\0';
+ 
++    /* clear fget buffer */
++    if (strlen(data) == (size_t)length - 1) {
++        int c;
++        while ((c = getchar()) != '\n' && c != EOF);
++    }
++    /* Return false if input is empty */
++    if (data[0] == '\0') {
++        return false;
++    }
+     return true;
+ }
+ 
+-- 
+2.54.0
+

@@ -1,0 +1,554 @@
+From 8f4079ab9bd4589dae651d2e4d4e9868cb85e2d0 Mon Sep 17 00:00:00 2001
+From: eabdullin <ed.abdullin.1@gmail.com>
+Date: Fri, 6 Dec 2024 09:44:47 +0300
+Subject: [PATCH] Added AlmaLinux change identifier
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+When modifying a package in AlmaLinux relative to upstream, we do not increment the package’s version/release number. Instead, we use almalinux.{almalinux_release_number}.
+Therefore, the ability to identify AlmaLinux-specific changes was added, using the comment "AlmaLinux change: ".
+If this comment is used, the base release number of the package remains unchanged, but the suffix almalinux.{almalinux_release_number} is appended.
+The almalinux_release_number counter increments with each AlmaLinux-specific change to the package and resets upon version/release updates of the package.
+---
+ rpmautospec/changelog.py                      |   2 +
+ rpmautospec/magic_comments.py                 |   7 +-
+ rpmautospec/pkg_history.py                    |  78 ++++-
+ rpmautospec/subcommands/process_distgit.py    |   9 +-
+ .../subcommands/test_process_distgit.py       |   3 +-
+ tests/rpmautospec/test_almalinux_release.py   | 296 ++++++++++++++++++
+ tests/rpmautospec/test_magic_comments.py      |   1 +
+ 7 files changed, 391 insertions(+), 5 deletions(-)
+ create mode 100644 tests/rpmautospec/test_almalinux_release.py
+
+diff --git a/rpmautospec/changelog.py b/rpmautospec/changelog.py
+index 51190d6..4b595ff 100644
+--- a/rpmautospec/changelog.py
++++ b/rpmautospec/changelog.py
+@@ -126,6 +126,8 @@ class ChangelogEntry(dict):
+             changelog_evr = f" - {entry_info['epoch-version']}"
+             if entry_info["release-complete"]:
+                 changelog_evr += f"-{entry_info['release-complete']}"
++            if "almalinux-release-complete" in entry_info and entry_info["almalinux-release-complete"]:
++                changelog_evr += f".{entry_info['almalinux-release-complete']}"
+         else:
+             changelog_evr = ""
+         changelog_header = f"* {changelog_date} {entry_info['authorblurb']}{changelog_evr}"
+diff --git a/rpmautospec/magic_comments.py b/rpmautospec/magic_comments.py
+index d56086e..4c1c06c 100644
+--- a/rpmautospec/magic_comments.py
++++ b/rpmautospec/magic_comments.py
+@@ -3,19 +3,24 @@ from typing import NamedTuple
+ 
+ magic_comment_re = re.compile(r"^\s*\[(?P<magic>.*)\]\s*$")
+ skip_changelog_re = re.compile(r"\s*skip\s+changelog\s*")
++is_almalinux_re = re.compile(r"almalinux\s+change", re.IGNORECASE)
+ bump_release_re = re.compile(r"\s*bump\s+release\s*(?::\s*)?(?P<bump_value>\d+)\s*")
+ 
+ 
+ class MagicCommentResult(NamedTuple):
+     skip_changelog: bool
++    is_almalinux: bool
+     bump_release: int
+ 
+ 
+ def parse_magic_comments(message: str) -> MagicCommentResult:
+     skip_changelog = False
++    is_almalinux = False
+     bump_release = 0
+ 
+     for line in message.split("\n"):
++        if is_almalinux_re.match(line):
++            is_almalinux = True
+         if l_match := magic_comment_re.match(line):
+             for part in l_match.group("magic").split(","):
+                 if skip_changelog_re.match(part):
+@@ -23,4 +28,4 @@ def parse_magic_comments(message: str) -> MagicCommentResult:
+                 if br_match := bump_release_re.match(part):
+                     bump_release = max(bump_release, int(br_match.group("bump_value")))
+ 
+-    return MagicCommentResult(skip_changelog=skip_changelog, bump_release=bump_release)
++    return MagicCommentResult(skip_changelog=skip_changelog, bump_release=bump_release, is_almalinux=is_almalinux)
+diff --git a/rpmautospec/pkg_history.py b/rpmautospec/pkg_history.py
+index 719cc55..2a30fba 100644
+--- a/rpmautospec/pkg_history.py
++++ b/rpmautospec/pkg_history.py
+@@ -305,13 +305,68 @@ class PkgHistoryProcessor:
+         )
+         release_number = max(parent_release_numbers, default=0)
+ 
+-        if self.specfile.name in commit.tree:
++        if (
++            self.specfile.name in commit.tree
++            and (
++                not commit_result["magic-comment-result"].is_almalinux
++            )
++        ):
+             release_number += 1
++        elif self.specfile.name in commit.tree:
++            # An AlmaLinux commit leaves the upstream release number alone, but
++            # the first release of a version is 1, never 0.
++            release_number = max(release_number, 1)
+ 
+         release_number = max(release_number, commit_result["magic-comment-result"].bump_release)
+ 
+         commit_result["release-number"] = release_number
+ 
++        is_almalinux_commit = (
++            commit_result["magic-comment-result"].is_almalinux
++        )
++
++        if is_almalinux_commit:
++            log.debug("\tHas AlmaLinux changes")
++
++            parent_almalinux_release_numbers = tuple(
++                (
++                    res.get("almalinux-release-number", 0)
++                    if res and (
++                        epoch_version is None or res["epoch-version"] is None or epoch_version == res["epoch-version"]
++                    )
++                    else 0
++                )
++                for res in parent_results
++            )
++            almalinux_release_number = max(parent_almalinux_release_numbers, default=0)
++
++            if commit_result["magic-comment-result"].is_almalinux:
++                almalinux_release_number += 1
++
++            # Release numbers of the parents the AlmaLinux counter is
++            # inherited from. If this commit sits on a newer upstream
++            # release than any of them, the counter starts over at 1.
++            alma_parent_release_numbers = tuple(
++                res.get("release-number", 0)
++                for res in parent_results
++                if res and res.get("almalinux-release-number", 0)
++            )
++            if (
++                alma_parent_release_numbers
++                and release_number > max(alma_parent_release_numbers)
++            ):
++                almalinux_release_number = 1
++            elif epoch_version != commit_verflags.get("epoch-version"):
++                almalinux_release_number = 1
++
++            commit_result["almalinux-release-number"] = almalinux_release_number
++            almalinux_release_number_with_base = almalinux_release_number + base - 1
++            commit_result["almalinux-release-complete"] = f"alma.{almalinux_release_number_with_base}"
++            log.debug("\talmalinux_release_number: %s", almalinux_release_number)
++        else:
++            commit_result["almalinux-release-number"] = 0
++            commit_result["almalinux-release-complete"] = ""
++
+         log.debug("\trelease_number: %s", release_number)
+ 
+         prerel_str = "0." if prerelease else ""
+@@ -376,6 +431,10 @@ class PkgHistoryProcessor:
+                 # care. If it didn't change, we don't know how to continue and need to flag that.
+                 merge_unresolvable = not changelog_changed
+ 
++        if merge_unresolvable and commit.message.lower().startswith("almalinux changes:"):
++            merge_unresolvable = False
++            parent_to_follow = commit.parents[1]
++
+         our_child_must_continue = (
+             not (changelog_changed and changelog_blob or merge_unresolvable) and child_must_continue
+         )
+@@ -402,6 +461,7 @@ class PkgHistoryProcessor:
+                 "commitlog": commit.message,
+                 "epoch-version": commit_result["epoch-version"],
+                 "release-complete": commit_result["release-complete"],
++                "almalinux-release-complete": commit_result["almalinux-release-complete"]
+             }
+         )
+ 
+@@ -444,6 +504,9 @@ class PkgHistoryProcessor:
+ 
+             log.debug("\tskip_for_changelog: %s", skip_for_changelog)
+ 
++            if skip_for_changelog and commit.message.lower().startswith("almalinux changes:"):
++                skip_for_changelog = False
++
+             changelog_entry["skip"] = skip_for_changelog
+ 
+             if not skip_for_changelog:
+@@ -759,6 +822,19 @@ class PkgHistoryProcessor:
+                 f"{prerel_str}{release_number_with_base}{tag_string}"
+             )
+ 
++            # Carry the AlmaLinux counter of the last commit over, so that the
++            # preview for a dirty worktree doesn't silently lose the suffix.
++            if head_result and epoch_version == head_result.get("epoch-version"):
++                worktree_result["almalinux-release-number"] = head_result.get(
++                    "almalinux-release-number", 0
++                )
++                worktree_result["almalinux-release-complete"] = head_result.get(
++                    "almalinux-release-complete", ""
++                )
++            else:
++                worktree_result["almalinux-release-number"] = 0
++                worktree_result["almalinux-release-complete"] = ""
++
+             # Mimic the bottom half of the changelog visitor for a generic entry
+             if not self.specfile.exists():
+                 changelog = ()
+diff --git a/rpmautospec/subcommands/process_distgit.py b/rpmautospec/subcommands/process_distgit.py
+index e70c1e2..a09b19d 100644
+--- a/rpmautospec/subcommands/process_distgit.py
++++ b/rpmautospec/subcommands/process_distgit.py
+@@ -24,7 +24,7 @@ AUTORELEASE_TEMPLATE = """
+     release_number = {autorelease_number:d};
+     base_release_number = tonumber(rpm.expand("%{{?-b*}}%{{!?-b:1}}"));
+     print(release_number + base_release_number - 1);
+-}}%{{?-e:.%{{-e*}}}}%{{?-s:.%{{-s*}}}}%{{!?-n:%{{?dist}}}}"""  # noqa: E501
++}}%{{?-e:.%{{-e*}}}}%{{?-s:.%{{-s*}}}}%{{!?-n:%{{?dist}}}}{almalinux_suffix}"""  # noqa: E501
+ 
+ 
+ def do_process_distgit(
+@@ -92,9 +92,14 @@ def do_process_distgit(
+         # Process the spec file into a temporary file...
+         used_features = []
+ 
++        almalinux_suffix = ""
++        if result.get("almalinux-release-complete", False):
++            almalinux_suffix = f'.{result["almalinux-release-complete"]}'
++
+         if features.has_autorelease:
+             autorelease_blurb_if_needed = AUTORELEASE_TEMPLATE.format(
+-                autorelease_number=autorelease_number
++                autorelease_number=autorelease_number,
++                almalinux_suffix=almalinux_suffix
+             )
+             used_features.append("autorelease")
+         else:
+diff --git a/tests/rpmautospec/subcommands/test_process_distgit.py b/tests/rpmautospec/subcommands/test_process_distgit.py
+index 29b0606..3a3510e 100644
+--- a/tests/rpmautospec/subcommands/test_process_distgit.py
++++ b/tests/rpmautospec/subcommands/test_process_distgit.py
+@@ -89,7 +89,8 @@ def fuzz_spec_file(
+         new_spec_file_path.open("w", encoding="utf-8") as new,
+     ):
+         if is_processed:
+-            autorelease_blurb = process_distgit.AUTORELEASE_TEMPLATE.format(autorelease_number=15)
++            almalinux_suffix = ""
++            autorelease_blurb = process_distgit.AUTORELEASE_TEMPLATE.format(autorelease_number=15, almalinux_suffix=almalinux_suffix)
+             print(
+                 process_distgit.RPMAUTOSPEC_TEMPLATE.format(
+                     version=__version__,
+diff --git a/tests/rpmautospec/test_almalinux_release.py b/tests/rpmautospec/test_almalinux_release.py
+new file mode 100644
+index 0000000..95f2391
+--- /dev/null
++++ b/tests/rpmautospec/test_almalinux_release.py
+@@ -0,0 +1,296 @@
++"""Tests for the AlmaLinux release counter.
++
++AlmaLinux carries changes on top of the upstream distribution without touching
++the upstream release number: a commit whose log starts with "AlmaLinux change"
++leaves ``Release`` alone and appends ``.alma.N`` instead. ``N`` counts the
++AlmaLinux commits made on top of one upstream release and starts over whenever
++the package moves to a new upstream version or release.
++
++These tests cover the whole feature: detection of AlmaLinux commits, how the
++counter is incremented and reset, and how it surfaces in the changelog and in
++the processed spec file.
++"""
++
++from pathlib import Path
++
++import pytest
++
++from rpmautospec.magic_comments import parse_magic_comments
++from rpmautospec.pkg_history import PkgHistoryProcessor
++from rpmautospec.subcommands.process_distgit import do_process_distgit
++
++from ..common import SPEC_FILE_TEMPLATE, create_commit
++
++ALMA_LOG = "AlmaLinux changes: Use AlmaLinux branding"
++UPSTREAM_LOG = "Fix the thing"
++
++
++def write_spec(specfile: Path, *, version: str = "1.0", release: str = "%autorelease") -> None:
++    """Write a spec file using %autorelease/%autochangelog."""
++    specfile.write_text(
++        SPEC_FILE_TEMPLATE.format(
++            version=f"Version: {version}",
++            release=f"Release: {release}",
++            prep="%prep",
++            changelog="%changelog\n%autochangelog",
++        )
++    )
++
++
++@pytest.fixture
++def processor(repo):
++    processor = PkgHistoryProcessor(repo.workdir)
++    processor.repo = repo
++    return processor
++
++
++def release_of(processor, head=None) -> tuple:
++    """Return the (release, AlmaLinux suffix) pair the processor computes."""
++    result = processor.run(head, visitors=(processor.release_number_visitor,))
++    return result["release-complete"], result["almalinux-release-complete"]
++
++
++class TestMagicComment:
++    """Detection of AlmaLinux commits in commit logs."""
++
++    @pytest.mark.parametrize(
++        "commitlog, expected",
++        (
++            pytest.param("AlmaLinux change: Rebrand", True, id="singular"),
++            pytest.param("AlmaLinux changes: Rebrand", True, id="plural"),
++            pytest.param("almalinux    change: Rebrand", True, id="lowercase-and-spaces"),
++            pytest.param("Rebrand\n\nAlmaLinux change: in the body", True, id="in-body"),
++            pytest.param("Update to 1.0", False, id="upstream-commit"),
++            pytest.param("Not an AlmaLinux change", False, id="not-at-start-of-line"),
++            pytest.param("  AlmaLinux change: indented", False, id="indented"),
++        ),
++    )
++    def test_is_almalinux(self, commitlog, expected):
++        assert parse_magic_comments(commitlog).is_almalinux is expected
++
++    def test_combined_with_other_magic_comments(self):
++        result = parse_magic_comments(
++            "AlmaLinux change: Rebrand\n\n[skip changelog, bump release: 5]"
++        )
++        assert result.is_almalinux is True
++        assert result.skip_changelog is True
++        assert result.bump_release == 5
++
++
++@pytest.mark.repo_config(add_commit=False)
++class TestAlmaLinuxReleaseNumber:
++    """How the counter is computed while walking the commit history."""
++
++    def test_without_almalinux_commits(self, repo, processor):
++        """A plain upstream history carries no AlmaLinux suffix."""
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=UPSTREAM_LOG)
++
++        assert release_of(processor) == ("2", "")
++
++    def test_first_almalinux_commit(self, repo, processor):
++        """The first AlmaLinux commit gets .alma.1 and keeps the release."""
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=ALMA_LOG)
++
++        assert release_of(processor) == ("1", "alma.1")
++
++    def test_successive_almalinux_commits(self, repo, processor):
++        """Further AlmaLinux commits on the same upstream release count up."""
++        specfile = Path(repo.workdir) / "test.spec"
++
++        for expected in ("alma.1", "alma.2", "alma.3"):
++            write_spec(specfile)
++            create_commit(repo, message=ALMA_LOG)
++            assert release_of(processor) == ("1", expected)
++
++    def test_upstream_commit_after_almalinux_commit(self, repo, processor):
++        """An upstream commit bumps the release and drops the suffix."""
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=ALMA_LOG)
++        assert release_of(processor) == ("1", "alma.1")
++
++        write_spec(specfile)
++        create_commit(repo, message=UPSTREAM_LOG)
++        assert release_of(processor) == ("2", "")
++
++    def test_reset_on_version_bump(self, repo, processor):
++        """A new upstream version restarts the counter."""
++        specfile = Path(repo.workdir) / "test.spec"
++
++        for _ in range(2):
++            write_spec(specfile)
++            create_commit(repo, message=ALMA_LOG)
++        assert release_of(processor) == ("1", "alma.2")
++
++        write_spec(specfile, version="2.0")
++        create_commit(repo, message=ALMA_LOG)
++        assert release_of(processor) == ("1", "alma.1")
++
++    def test_reset_on_upstream_release_bump(self, repo, processor):
++        """A new upstream release restarts the counter.
++
++        This mimics how AlmaLinux dist-git is maintained: the AlmaLinux branch
++        merges every new upstream commit and re-applies the AlmaLinux changes on
++        top of it. Each of those merges lands on a higher upstream release, so
++        the counter has to start over at 1 instead of drifting upwards.
++        """
++        specfile = Path(repo.workdir) / "test.spec"
++
++        # Branch off for the AlmaLinux changes, then apply them.
++        upstream_tip = repo.head.target
++        repo.create_branch("almalinux", repo[upstream_tip])
++        repo.checkout("refs/heads/almalinux")
++        write_spec(specfile)
++        alma_tip = create_commit(repo, message=ALMA_LOG)["oid"]
++        assert release_of(processor, repo[alma_tip]) == ("1", "alma.1")
++
++        for expected_release in ("2", "3", "4"):
++            # An upstream commit bumps the upstream release …
++            repo.checkout("refs/heads/rawhide")
++            write_spec(specfile)
++            upstream_tip = create_commit(repo, message=UPSTREAM_LOG)["oid"]
++
++            # … and the AlmaLinux branch merges it and re-applies its changes.
++            repo.checkout("refs/heads/almalinux")
++            write_spec(specfile)
++            alma_tip = create_commit(repo, message=ALMA_LOG, parents=[alma_tip, upstream_tip])[
++                "oid"
++            ]
++
++            assert release_of(processor, repo[alma_tip]) == (expected_release, "alma.1")
++
++    def test_counts_up_between_upstream_releases(self, repo, processor):
++        """Two AlmaLinux commits on one upstream release still count up."""
++        specfile = Path(repo.workdir) / "test.spec"
++
++        upstream_tip = repo.head.target
++        repo.create_branch("almalinux", repo[upstream_tip])
++        repo.checkout("refs/heads/almalinux")
++        write_spec(specfile)
++        alma_tip = create_commit(repo, message=ALMA_LOG)["oid"]
++
++        repo.checkout("refs/heads/rawhide")
++        write_spec(specfile)
++        upstream_tip = create_commit(repo, message=UPSTREAM_LOG)["oid"]
++
++        repo.checkout("refs/heads/almalinux")
++        write_spec(specfile)
++        alma_tip = create_commit(repo, message=ALMA_LOG, parents=[alma_tip, upstream_tip])["oid"]
++        assert release_of(processor, repo[alma_tip]) == ("2", "alma.1")
++
++        write_spec(specfile)
++        alma_tip = create_commit(repo, message=ALMA_LOG)["oid"]
++        assert release_of(processor, repo[alma_tip]) == ("2", "alma.2")
++
++    def test_uncommitted_changes_keep_the_suffix(self, repo, processor):
++        """The preview for a dirty worktree carries the counter over."""
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=ALMA_LOG)
++        assert release_of(processor) == ("1", "alma.1")
++
++        specfile.write_text(specfile.read_text() + "\n# uncommitted\n")
++        assert release_of(processor) == ("2", "alma.1")
++
++
++@pytest.mark.repo_config(add_commit=False)
++class TestAlmaLinuxChangelog:
++    """How the counter surfaces in the generated changelog."""
++
++    @staticmethod
++    def first_entry(processor) -> str:
++        result = processor.run(
++            visitors=(processor.release_number_visitor, processor.changelog_visitor)
++        )
++        return result["changelog"][0].format()
++
++    def test_entry_carries_the_suffix(self, repo, processor):
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=ALMA_LOG)
++
++        assert " - 1.0-1.alma.1\n" in self.first_entry(processor)
++
++    def test_entry_without_almalinux_commit(self, repo, processor):
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=UPSTREAM_LOG)
++
++        entry = self.first_entry(processor)
++        assert " - 1.0-2\n" in entry
++        assert ".alma." not in entry
++
++
++@pytest.mark.repo_config(add_commit=False)
++class TestProcessDistgit:
++    """The suffix has to end up in the processed spec file."""
++
++    @staticmethod
++    def process(repo, tmp_path) -> str:
++        target = tmp_path / "processed.spec"
++        do_process_distgit(Path(repo.workdir) / "test.spec", target)
++        return target.read_text()
++
++    def test_suffix_in_autorelease_definition(self, repo, tmp_path):
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=ALMA_LOG)
++
++        processed = self.process(repo, tmp_path)
++        assert "%{!?-n:%{?dist}}.alma.1\n" in processed
++        assert "release_number = 1;\n" in processed
++
++    def test_no_suffix_without_almalinux_commit(self, repo, tmp_path):
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=UPSTREAM_LOG)
++
++        processed = self.process(repo, tmp_path)
++        assert "%{!?-n:%{?dist}}\n" in processed
++        assert ".alma." not in processed
++
++    def test_release_evaluates_with_suffix(self, repo, tmp_path):
++        """The processed spec has to produce a well-formed release."""
++        rpm = pytest.importorskip("rpm")
++
++        specfile = Path(repo.workdir) / "test.spec"
++
++        write_spec(specfile)
++        create_commit(repo, message=ALMA_LOG)
++        create_commit(repo, message=ALMA_LOG)
++
++        target = tmp_path / "processed.spec"
++        do_process_distgit(specfile, target)
++
++        rpm.addMacro("dist", ".el10")
++        try:
++            spec = rpm.spec(str(target))
++        finally:
++            rpm.delMacro("dist")
++
++        assert spec.sourceHeader["release"] == "1.el10.alma.2"
++
++
++@pytest.mark.repo_config(add_commit=False)
++def test_processor_reports_the_number_and_the_suffix(repo, processor):
++    """Both the raw counter and the formatted suffix are exposed."""
++    specfile = Path(repo.workdir) / "test.spec"
++
++    write_spec(specfile)
++    create_commit(repo, message=ALMA_LOG)
++
++    result = processor.run(visitors=(processor.release_number_visitor,))
++    assert result["almalinux-release-number"] == 1
++    assert result["almalinux-release-complete"] == "alma.1"
+diff --git a/tests/rpmautospec/test_magic_comments.py b/tests/rpmautospec/test_magic_comments.py
+index 2801cd7..7a8b7f5 100644
+--- a/tests/rpmautospec/test_magic_comments.py
++++ b/tests/rpmautospec/test_magic_comments.py
+@@ -26,6 +26,7 @@ def _read_commitlog_magic_comments_testdata():
+                 MagicCommentResult(
+                     skip_changelog=d.get("skip_changelog", False),
+                     bump_release=d.get("bump_release", 0),
++                    is_almalinux=False,
+                 ),
+                 id=f"commit-{variant}",
+             )
+-- 
+2.51.0
+

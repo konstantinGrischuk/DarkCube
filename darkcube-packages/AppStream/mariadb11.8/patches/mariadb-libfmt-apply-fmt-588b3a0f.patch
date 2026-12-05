@@ -1,0 +1,28 @@
+AlmaLinux: apply upstream fmt commit 588b3a0f to the bundled fmt 12.2.0
+
+fmt 12.2.0 uses ~ on carrier_uint in format_hexfloat<long double>, but its
+uint128 fallback (used where there is no native __int128, i.e. i686) has no
+operator~, so sql/item_strfunc.cc fails to build on i686. fmt fixed this
+upstream in 588b3a0f "Fix fallback uint128 bitwise not (#4813)"
+(https://github.com/fmtlib/fmt/commit/588b3a0f8f6a8bcf2a959cae882d5b2703e86737),
+which is not in any fmt release yet (12.2.0, 12.2.1).
+
+The bundled fmt zip is unpacked by CMake ExternalProject during %build, so
+the upstream patch (shipped unchanged as a Source) is applied in its
+PATCH_COMMAND step. MariaDB has no equivalent upstream; this glue is
+AlmaLinux-only and applies on top of mariadb-libfmt.patch (Patch13).
+Drop it once the bundled fmt contains 588b3a0f.
+
+--- a/cmake/libfmt.cmake
++++ b/cmake/libfmt.cmake
+@@ -20,6 +20,10 @@
+   ELSE()
+     SET(source URL file:///${dir}/fmt-12.2.0.zip
+                URL_MD5 6083253772ad29e73a4d5920be08918e)
++    # AlmaLinux: fmt 12.2.0 lacks operator~ on its uint128 fallback (no native
++    # __int128 on i686); apply upstream fmt commit 588b3a0f after unpacking
++    LIST(APPEND source PATCH_COMMAND patch -p1 --fuzz=0 -i
++         "${dir}/fmt-588b3a0f-fix-fallback-uint128-bitwise-not.patch")
+   ENDIF()
+ 
+   ExternalProject_Add(

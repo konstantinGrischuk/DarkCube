@@ -1,0 +1,196 @@
+From 3db89470b23a44daffac8036826e1db4a7d71561 Mon Sep 17 00:00:00 2001
+From: Andrew Lukoshko <alukoshko@almalinux.org>
+Date: Tue, 3 Nov 2026 17:19:19 +0100
+Subject: [PATCH] Script: save and restore buffer end around nested script runs
+
+The ABI-safe version of the script buffer overrun protection keeps
+the end of the script output buffer in a process-global variable
+(ngx_http_script_engine_end, and ngx_stream_script_engine_end with
+ngx_stream_script_engine_status for stream).  It assumed that script
+engines are never nested.
+
+This is not true: a variable handler may itself evaluate a complex
+value while an outer script engine is running.  For example, with
+
+    map $uri $cache_key {
+        volatile;
+        default "$scheme://$host$uri$is_args$args";
+    }
+
+    location / {
+        set $key $cache_key;
+    }
+
+the "set" copy code re-evaluates the volatile map, which calls
+ngx_http_complex_value() and overwrites the global end pointer with
+the end of the inner buffer.  The outer copy code then checks the
+outer buffer position against the inner buffer end, and fails with
+"no buffer space in script copy" and 500 whenever the inner buffer
+happens to be allocated below the outer one.
+
+ngx_http_complex_value() and ngx_http_script_run() (and the stream
+counterparts) now save the previous global end pointer (and stream
+status) before running the value codes and restore it afterwards,
+so nested evaluation behaves as with the per-engine "end" field
+used upstream.
+---
+ src/http/ngx_http_script.c     | 19 +++++++++++++++++++
+ src/stream/ngx_stream_script.c | 33 ++++++++++++++++++++++++++++++++-
+ 2 files changed, 51 insertions(+), 1 deletion(-)
+
+diff --git a/src/http/ngx_http_script.c b/src/http/ngx_http_script.c
+index 58f682c..858aad3 100644
+--- a/src/http/ngx_http_script.c
++++ b/src/http/ngx_http_script.c
+@@ -61,6 +61,7 @@ ngx_http_complex_value(ngx_http_request_t *r, ngx_http_complex_value_t *val,
+     ngx_str_t *value)
+ {
+     size_t                        len;
++    u_char                       *end;
+     ngx_http_script_code_pt       code;
+     ngx_http_script_len_code_pt   lcode;
+     ngx_http_script_engine_t      e;
+@@ -94,6 +95,15 @@ ngx_http_complex_value(ngx_http_request_t *r, ngx_http_complex_value_t *val,
+     e.ip = val->values;
+     e.pos = value->data;
+     e.buf = *value;
++
++    /*
++     * ngx_http_complex_value() may be called while another script engine
++     * is running, e.g. from a variable handler such as a volatile map
++     * evaluated by a "set" directive; save the outer engine's buffer end
++     * and restore it afterwards
++     */
++
++    end = ngx_http_script_engine_end;
+     ngx_http_script_engine_end = value->data + len;
+ 
+     while (*(uintptr_t *) e.ip) {
+@@ -101,6 +111,8 @@ ngx_http_complex_value(ngx_http_request_t *r, ngx_http_complex_value_t *val,
+         code((ngx_http_script_engine_t *) &e);
+     }
+ 
++    ngx_http_script_engine_end = end;
++
+     if (e.status) {
+         return NGX_ERROR;
+     }
+@@ -624,6 +636,7 @@ ngx_http_script_run(ngx_http_request_t *r, ngx_str_t *value,
+     void *code_lengths, size_t len, void *code_values)
+ {
+     size_t                        n;
++    u_char                       *end;
+     ngx_uint_t                    i;
+     ngx_http_script_code_pt       code;
+     ngx_http_script_len_code_pt   lcode;
+@@ -661,6 +674,10 @@ ngx_http_script_run(ngx_http_request_t *r, ngx_str_t *value,
+ 
+     e.ip = code_values;
+     e.pos = value->data;
++
++    /* may be nested in another engine, see ngx_http_complex_value() */
++
++    end = ngx_http_script_engine_end;
+     ngx_http_script_engine_end = value->data + n;
+ 
+     while (*(uintptr_t *) e.ip) {
+@@ -668,6 +685,8 @@ ngx_http_script_run(ngx_http_request_t *r, ngx_str_t *value,
+         code((ngx_http_script_engine_t *) &e);
+     }
+ 
++    ngx_http_script_engine_end = end;
++
+     if (e.status) {
+         return NULL;
+     }
+diff --git a/src/stream/ngx_stream_script.c b/src/stream/ngx_stream_script.c
+index ffc83b3..08ee690 100644
+--- a/src/stream/ngx_stream_script.c
++++ b/src/stream/ngx_stream_script.c
+@@ -63,6 +63,8 @@ ngx_stream_complex_value(ngx_stream_session_t *s,
+     ngx_stream_complex_value_t *val, ngx_str_t *value)
+ {
+     size_t                         len;
++    u_char                        *end;
++    ngx_int_t                      status;
+     ngx_stream_script_code_pt      code;
+     ngx_stream_script_engine_t     e;
+     ngx_stream_script_len_code_pt  lcode;
+@@ -95,19 +97,35 @@ ngx_stream_complex_value(ngx_stream_session_t *s,
+ 
+     e.ip = val->values;
+     e.pos = value->data;
++    e.buf = *value;
++
++    /*
++     * ngx_stream_complex_value() may be called while another script engine
++     * is running, e.g. from a variable handler such as a volatile map
++     * evaluated by a "set" directive; save the outer engine's buffer end
++     * and status and restore them afterwards
++     */
++
++    end = ngx_stream_script_engine_end;
++    status = ngx_stream_script_engine_status;
++
+     ngx_stream_script_engine_status = 0;
+     ngx_stream_script_engine_end = value->data + len;
+-    e.buf = *value;
+ 
+     while (*(uintptr_t *) e.ip) {
+         code = *(ngx_stream_script_code_pt *) e.ip;
+         code((ngx_stream_script_engine_t *) &e);
+     }
+ 
++    ngx_stream_script_engine_end = end;
++
+     if (ngx_stream_script_engine_status) {
++        ngx_stream_script_engine_status = status;
+         return NGX_ERROR;
+     }
+ 
++    ngx_stream_script_engine_status = status;
++
+     value->data = e.buf.data;
+     value->len = e.pos - e.buf.data;
+ 
+@@ -502,6 +520,8 @@ ngx_stream_script_run(ngx_stream_session_t *s, ngx_str_t *value,
+     void *code_lengths, size_t len, void *code_values)
+ {
+     size_t                          n;
++    u_char                         *end;
++    ngx_int_t                       status;
+     ngx_uint_t                      i;
+     ngx_stream_script_code_pt       code;
+     ngx_stream_script_engine_t      e;
+@@ -539,6 +559,12 @@ ngx_stream_script_run(ngx_stream_session_t *s, ngx_str_t *value,
+ 
+     e.ip = code_values;
+     e.pos = value->data;
++
++    /* may be nested in another engine, see ngx_stream_complex_value() */
++
++    end = ngx_stream_script_engine_end;
++    status = ngx_stream_script_engine_status;
++
+     ngx_stream_script_engine_status = 0;
+     ngx_stream_script_engine_end = value->data + n;
+ 
+@@ -547,10 +573,15 @@ ngx_stream_script_run(ngx_stream_session_t *s, ngx_str_t *value,
+         code((ngx_stream_script_engine_t *) &e);
+     }
+ 
++    ngx_stream_script_engine_end = end;
++
+     if (ngx_stream_script_engine_status) {
++        ngx_stream_script_engine_status = status;
+         return NULL;
+     }
+ 
++    ngx_stream_script_engine_status = status;
++
+     value->len = e.pos + len - value->data;
+ 
+     return e.pos;
+-- 
+2.54.0 (Apple Git-157)
+

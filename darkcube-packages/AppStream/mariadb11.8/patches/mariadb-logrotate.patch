@@ -1,0 +1,32 @@
+Adjust the 'mariadb.logrotate.sh' script in several ways:
+
+* Use the correct log file pathname for Red Hat installations.
+
+* Remove Debian specific code
+  for the very unlikely, but possible scenario
+  in which the debian config file would exist.
+
+diff -Naur mariadb-11.8.9/support-files/mariadb.logrotate.sh mariadb-11.8.9_patched/support-files/mariadb.logrotate.sh
+--- mariadb-11.8.9/support-files/mariadb.logrotate.sh	2026-08-19 11:35:43.000000000 +0200
++++ mariadb-11.8.9_patched/support-files/mariadb.logrotate.sh	2026-09-02 15:16:45.850763763 +0200
+@@ -6,7 +6,7 @@
+ # Read https://mariadb.com/docs/server/server-management/server-monitoring-logs/error-log to learn more about logging and
+ # https://mariadb.com/docs/server/server-management/server-monitoring-logs/rotating-logs-on-unix-and-linux about rotating logs.
+ 
+-@localstatedir@/mysqld.log @localstatedir@/mariadb.log @logdir@/*.log {
++@LOG_LOCATION@ {
+ 
+   # Depends on a mysql@localhost unix_socket authenticated user with RELOAD privilege
+   @su_user@
+@@ -45,11 +45,6 @@
+   # has thanks to the default use of Unix socket authentication for the 'mysql'
+   # (or root on Debian) account used everywhere since MariaDB 10.4.
+   postrotate
+-    if test -r /etc/mysql/debian.cnf
+-    then
+-      EXTRAPARAM='--defaults-file=/etc/mysql/debian.cnf'
+-    fi
+-
+     if test -x @bindir@/mariadb-admin
+     then
+       @bindir@/mariadb-admin $EXTRAPARAM --local flush-error-log \

@@ -1,0 +1,52 @@
+From 5661d27c7db13e5dc957d7caf85f1f1b1ca9d687 Mon Sep 17 00:00:00 2001
+From: Michal Schmidt <mschmidt@redhat.com>
+Date: Thu, 18 Jun 2026 13:32:45 +0200
+Subject: [PATCH] idpf: only assign num refillqs if allocation was successful
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-132835
+
+commit b5e5797e3cd1fd1561b212b2b94f8865d07f2890
+Author: Joshua Hay <joshua.a.hay@intel.com>
+Date:   Fri Mar 6 18:12:47 2026 -0800
+
+    idpf: only assign num refillqs if allocation was successful
+
+    As reported by AI review [1], if the refillqs allocation fails, refillqs
+    will be NULL but num_refillqs will be non-zero. The release function
+    will then dereference refillqs since it thinks the refillqs are present,
+    resulting in a NULL ptr dereference.
+
+    Only assign the num refillqs if the allocation was successful. This will
+    prevent the release function from entering the loop and accessing
+    refillqs.
+
+    [1] https://lore.kernel.org/netdev/20260227035625.2632753-1-kuba@kernel.org/
+
+    Fixes: 95af467d9a4e3 ("idpf: configure resources for RX queues")
+    Signed-off-by: Joshua Hay <joshua.a.hay@intel.com>
+    Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
+    Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+    Tested-by: Samuel Salin <Samuel.salin@intel.com>
+    Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+
+Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
+
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index 488a475..e8b28c4 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -1871,13 +1871,13 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 			idpf_queue_assign(HSPLIT_EN, q, hs);
+ 			idpf_queue_assign(RSC_EN, q, rsc);
+ 
+-			bufq_set->num_refillqs = num_rxq;
+ 			bufq_set->refillqs = kcalloc(num_rxq, swq_size,
+ 						     GFP_KERNEL);
+ 			if (!bufq_set->refillqs) {
+ 				err = -ENOMEM;
+ 				goto err_alloc;
+ 			}
++			bufq_set->num_refillqs = num_rxq;
+ 			for (unsigned int k = 0; k < bufq_set->num_refillqs; k++) {
+ 				struct idpf_sw_queue *refillq =
+ 					&bufq_set->refillqs[k];

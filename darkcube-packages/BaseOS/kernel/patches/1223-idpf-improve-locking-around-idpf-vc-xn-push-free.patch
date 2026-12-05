@@ -1,0 +1,42 @@
+From e0c43d3e9ea2770970887e9726b75b3859820ff6 Mon Sep 17 00:00:00 2001
+From: Michal Schmidt <mschmidt@redhat.com>
+Date: Thu, 18 Jun 2026 13:32:46 +0200
+Subject: [PATCH] idpf: improve locking around idpf_vc_xn_push_free()
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-132835
+
+commit d086fae65006368618104ba4c57779440eab2217
+Author: Emil Tantilov <emil.s.tantilov@intel.com>
+Date:   Thu Mar 19 14:13:34 2026 -0700
+
+    idpf: improve locking around idpf_vc_xn_push_free()
+
+    Protect the set_bit() operation for the free_xn bitmask in
+    idpf_vc_xn_push_free(), to make the locking consistent with rest of the
+    code and avoid potential races in that logic.
+
+    Fixes: 34c21fa894a1 ("idpf: implement virtchnl transaction manager")
+    Cc: stable@vger.kernel.org
+    Reported-by: Ray Zhang <sgzhang@google.com>
+    Signed-off-by: Emil Tantilov <emil.s.tantilov@intel.com>
+    Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+    Acked-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+    Tested-by: Samuel Salin <Samuel.salin@intel.com>
+    Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+
+Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
+
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+index 608d048..c077fc2 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -402,7 +402,9 @@ static void idpf_vc_xn_push_free(struct idpf_vc_xn_manager *vcxn_mngr,
+ 				 struct idpf_vc_xn *xn)
+ {
+ 	idpf_vc_xn_release_bufs(xn);
++	spin_lock_bh(&vcxn_mngr->xn_bm_lock);
+ 	set_bit(xn->idx, vcxn_mngr->free_xn_bm);
++	spin_unlock_bh(&vcxn_mngr->xn_bm_lock);
+ }
+ 
+ /**

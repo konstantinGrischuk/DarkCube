@@ -1,0 +1,65 @@
+From 4993a5dd1ddab058cc7a10adb018d65df6b25cd7 Mon Sep 17 00:00:00 2001
+From: Audra Mitchell <audra@redhat.com>
+Date: Wed, 14 Oct 2026 12:05:36 -0400
+Subject: [PATCH] entry: Fix seccomp bypass after ptrace with TSYNC
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-271401
+CVE: CVE-2026-89603
+Conflicts:
+  The following patch moved the code from syscall-common.c to
+  include/linux/entry-common.h, bringing this in is not necessary to
+  resolve the CVE:
+  31c9387d0d84 entry: Inline syscall_exit_work() and syscall_trace_enter()
+
+  Minor context difference as we are also missing minor update:
+  622f04e97415 ptrace, treewide: Rename ptrace_report_syscall_entry() to ptrace_report_syscall_permit_entry()
+
+commit 4a3591287fb7f808e209b4974ed337f609a2006b
+Author: Jinjie Ruan <ruanjinjie@huawei.com>
+Date:   Mon Jul 13 10:57:12 2026 +0800
+
+    entry: Fix seccomp bypass after ptrace with TSYNC
+
+    Sashiko review pointed out the following issue.
+
+    If a thread is stopped in syscall_trace_enter() for ptrace, another
+    thread can install a seccomp filter with SECCOMP_FILTER_FLAG_TSYNC
+    (e.g., via seccomp_attach_filter()). This will successfully set
+    SYSCALL_WORK_SECCOMP on the stopped thread, but syscall_trace_enter()
+    evaluates a cached 'work' variable sampled on entry. Consequently,
+    the subsequent check for SYSCALL_WORK_SECCOMP misses the newly
+    assigned flag, and the filter is silently bypassed.
+
+    This race condition could allow an unprivileged process to execute
+    a prohibited system call (e.g., execve) that the newly installed filter
+    was intended to block, especially since the tracer might have modified
+    the system call number during the ptrace stop.
+
+    Fix this by re-reading the syscall_work flags after ptrace handling,
+    so that any new SYSCALL_WORK_SECCOMP flag set by another thread via
+    TSYNC during the ptrace stop is observed before the subsequent
+    seccomp check.
+
+    Fixes: 142781e108b1 ("entry: Provide generic syscall entry functionality")
+    Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+    Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+    Cc: stable@vger.kernel.org
+    Link: https://lore.kernel.org/all/20260629132914.1135C1F000E9@smtp.kernel.org/
+    Link: https://patch.msgid.link/20260713025712.416366-1-ruanjinjie@huawei.com
+
+Signed-off-by: Audra Mitchell <audra@redhat.com>
+
+diff --git a/kernel/entry/syscall-common.c b/kernel/entry/syscall-common.c
+index bdbc6f9..7648968 100644
+--- a/kernel/entry/syscall-common.c
++++ b/kernel/entry/syscall-common.c
+@@ -37,6 +37,9 @@ long syscall_trace_enter(struct pt_regs *regs, long syscall,
+ 		ret = ptrace_report_syscall_entry(regs);
+ 		if (ret || (work & SYSCALL_WORK_SYSCALL_EMU))
+ 			return -1L;
++
++		/* ptrace might have changed work flags */
++		work = READ_ONCE(current_thread_info()->syscall_work);
+ 	}
+ 
+ 	/* Do seccomp after ptrace, to catch any tracer changes. */

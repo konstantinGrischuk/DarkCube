@@ -1,0 +1,180 @@
+From 93d0f5596c5166eb87685dc539982d7a741b65e6 Mon Sep 17 00:00:00 2001
+From: Michal Schmidt <mschmidt@redhat.com>
+Date: Thu, 18 Jun 2026 13:43:26 +0200
+Subject: [PATCH] Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses
+ [idpf]
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-132835
+
+Conflicts: partial backport. Only idpf hunks.
+
+commit 189f164e573e18d9f8876dbd3ad8fcbe11f93037
+Author: Kees Cook <kees@kernel.org>
+Date:   Sat Feb 21 23:46:04 2026 -0800
+
+    Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses
+
+    Conversion performed via this Coccinelle script:
+
+      // SPDX-License-Identifier: GPL-2.0-only
+      // Options: --include-headers-for-types --all-includes --include-headers --keep-comments
+      virtual patch
+
+      @gfp depends on patch && !(file in "tools") && !(file in "samples")@
+      identifier ALLOC = {kmalloc_obj,kmalloc_objs,kmalloc_flex,
+                        kzalloc_obj,kzalloc_objs,kzalloc_flex,
+                        kvmalloc_obj,kvmalloc_objs,kvmalloc_flex,
+                        kvzalloc_obj,kvzalloc_objs,kvzalloc_flex};
+      @@
+
+            ALLOC(...
+      -             , GFP_KERNEL
+            )
+
+      $ make coccicheck MODE=patch COCCI=gfp.cocci
+
+    Build and boot tested x86_64 with Fedora 42's GCC and Clang:
+
+    Linux version 6.19.0+ (user@host) (gcc (GCC) 15.2.1 20260123 (Red Hat 15.2.1-7), GNU ld version 2.44-12.fc42) #1 SMP PREEMPT_DYNAMIC 1970-01-01
+    Linux version 6.19.0+ (user@host) (clang version 20.1.8 (Fedora 20.1.8-4.fc42), LLD 20.1.8) #1 SMP PREEMPT_DYNAMIC 1970-01-01
+
+    Signed-off-by: Kees Cook <kees@kernel.org>
+    Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+
+Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
+
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_idc.c b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+index 71cf9ae..b7d6b08 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_idc.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+@@ -438,7 +438,7 @@ int idpf_idc_init_aux_core_dev(struct idpf_adapter *adapter,
+ 
+ 	privd->mapped_mem_regions =
+ 		kzalloc_objs(struct iidc_rdma_lan_mapped_mem_region,
+-			     adapter->hw.num_lan_regs, GFP_KERNEL);
++			     adapter->hw.num_lan_regs);
+ 	if (!privd->mapped_mem_regions) {
+ 		err = -ENOMEM;
+ 		goto err_plug_aux_dev;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+index bb87d28..cf966fe 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+@@ -360,8 +360,7 @@ int idpf_intr_req(struct idpf_adapter *adapter)
+ 		}
+ 
+ 		adapter->rdma_msix_entries = kzalloc_objs(struct msix_entry,
+-							  num_rdma_vecs,
+-							  GFP_KERNEL);
++							  num_rdma_vecs);
+ 		if (!adapter->rdma_msix_entries) {
+ 			err = -ENOMEM;
+ 			goto free_irq;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index e7a0662..c91f70e 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -1204,8 +1204,7 @@ static int idpf_qp_enable(const struct idpf_vport *vport,
+ 		goto config;
+ 
+ 	q_vector->xsksq = kzalloc_objs(*q_vector->xsksq,
+-				       DIV_ROUND_UP(rsrc->num_rxq_grp, rsrc->num_q_vectors),
+-				       GFP_KERNEL);
++				       DIV_ROUND_UP(rsrc->num_rxq_grp, rsrc->num_q_vectors));
+ 	if (!q_vector->xsksq)
+ 		return -ENOMEM;
+ 
+@@ -1770,8 +1769,7 @@ static int idpf_txq_group_alloc(struct idpf_vport *vport,
+ 			continue;
+ 
+ 		tx_qgrp->complq = kzalloc_objs(*tx_qgrp->complq,
+-					       IDPF_COMPLQ_PER_GROUP,
+-					       GFP_KERNEL);
++					       IDPF_COMPLQ_PER_GROUP);
+ 		if (!tx_qgrp->complq)
+ 			goto err_alloc;
+ 
+@@ -1842,8 +1840,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 		}
+ 
+ 		rx_qgrp->splitq.bufq_sets = kzalloc_objs(struct idpf_bufq_set,
+-							 rsrc->num_bufqs_per_qgrp,
+-							 GFP_KERNEL);
++							 rsrc->num_bufqs_per_qgrp);
+ 		if (!rx_qgrp->splitq.bufq_sets) {
+ 			err = -ENOMEM;
+ 			goto err_alloc;
+@@ -1879,8 +1876,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 				idpf_queue_set(GEN_CHK, refillq);
+ 				idpf_queue_set(RFL_GEN_CHK, refillq);
+ 				refillq->ring = kzalloc_objs(*refillq->ring,
+-							     refillq->desc_count,
+-							     GFP_KERNEL);
++							     refillq->desc_count);
+ 				if (!refillq->ring) {
+ 					err = -ENOMEM;
+ 					goto err_alloc;
+@@ -4564,7 +4560,7 @@ int idpf_vport_intr_alloc(struct idpf_vport *vport,
+ 	user_config = &vport->adapter->vport_config[idx]->user_config;
+ 
+ 	rsrc->q_vectors = kzalloc_objs(struct idpf_q_vector,
+-				       rsrc->num_q_vectors, GFP_KERNEL);
++				       rsrc->num_q_vectors);
+ 	if (!rsrc->q_vectors)
+ 		return -ENOMEM;
+ 
+@@ -4607,7 +4603,7 @@ int idpf_vport_intr_alloc(struct idpf_vport *vport,
+ 			goto error;
+ 
+ 		q_vector->complq = kzalloc_objs(*q_vector->complq,
+-						complqs_per_vector, GFP_KERNEL);
++						complqs_per_vector);
+ 		if (!q_vector->complq)
+ 			goto error;
+ 
+@@ -4615,7 +4611,7 @@ int idpf_vport_intr_alloc(struct idpf_vport *vport,
+ 			continue;
+ 
+ 		q_vector->xsksq = kzalloc_objs(*q_vector->xsksq,
+-					       rxqs_per_vector, GFP_KERNEL);
++					       rxqs_per_vector);
+ 		if (!q_vector->xsksq)
+ 			goto error;
+ 	}
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+index 8491426..dc5ad78 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -3435,12 +3435,12 @@ static int idpf_vport_params_buf_alloc(struct idpf_adapter *adapter)
+ 	u16 num_max_vports = idpf_get_max_vports(adapter);
+ 
+ 	adapter->vport_params_reqd = kzalloc_objs(*adapter->vport_params_reqd,
+-						  num_max_vports, GFP_KERNEL);
++						  num_max_vports);
+ 	if (!adapter->vport_params_reqd)
+ 		return -ENOMEM;
+ 
+ 	adapter->vport_params_recvd = kzalloc_objs(*adapter->vport_params_recvd,
+-						   num_max_vports, GFP_KERNEL);
++						   num_max_vports);
+ 	if (!adapter->vport_params_recvd)
+ 		goto err_mem;
+ 
+@@ -3452,7 +3452,7 @@ static int idpf_vport_params_buf_alloc(struct idpf_adapter *adapter)
+ 		return 0;
+ 
+ 	adapter->vport_config = kzalloc_objs(*adapter->vport_config,
+-					     num_max_vports, GFP_KERNEL);
++					     num_max_vports);
+ 	if (!adapter->vport_config)
+ 		goto err_mem;
+ 
+@@ -3561,7 +3561,7 @@ int idpf_vc_core_init(struct idpf_adapter *adapter)
+ 
+ 	if (!adapter->netdevs) {
+ 		adapter->netdevs = kzalloc_objs(struct net_device *,
+-						num_max_vports, GFP_KERNEL);
++						num_max_vports);
+ 		if (!adapter->netdevs) {
+ 			err = -ENOMEM;
+ 			goto err_netdev_alloc;

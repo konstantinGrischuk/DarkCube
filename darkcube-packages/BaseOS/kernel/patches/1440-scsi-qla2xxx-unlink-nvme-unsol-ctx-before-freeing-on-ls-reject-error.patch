@@ -1,0 +1,53 @@
+From 247311f48830575883763ec78dc52a93a14e39c3 Mon Sep 17 00:00:00 2001
+From: CKI Backport Bot <cki-ci-bot+cki-gitlab-backport-bot@redhat.com>
+Date: Mon, 2 Nov 2026 14:00:39 +0000
+Subject: [PATCH] scsi: qla2xxx: Unlink NVMe unsol ctx before freeing on LS
+ reject error
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-298318
+CVE: CVE-2026-97528
+Backported from tree(s): linux
+
+commit e46160a5d4fa59bf4d5f3412b6b5cb79edb967dd
+Author: Nilesh Javali <njavali@marvell.com>
+Date:   Thu Jul 30 21:28:31 2026 +0530
+
+    scsi: qla2xxx: Unlink NVMe unsol ctx before freeing on LS reject error
+
+    qla_nvme_xmt_ls_rsp() obtains uctx, which was linked into
+    fcport->unsol_ctx_head by qla2xxx_process_purls_iocb() and is still linked
+    when the NVMe transport calls back to transmit the LS response. On the
+    error (out:) path the function frees uctx with kfree() but never removes
+    it from the list. This leaves a freed node in fcport->unsol_ctx_head: the
+    next list_add_tail() for that fcport writes through the freed node, and a
+    subsequent list_del() can corrupt the list or panic.
+
+    Unlink uctx with list_del() before kfree() on the error path, matching the
+    other free sites in qla_nvme_release_lsrsp_cmd_kref() and
+    qla2xxx_process_purls_pkt(). qla2x00_rel_sp() in the failure path only
+    returns the SRB to its pool and does not invoke sp->put_fn, so the out:
+    path is the sole free and uctx is always still linked there.
+
+    Fixes: 875386b98857 ("scsi: qla2xxx: Add Unsolicited LS Request and Response Support for NVMe")
+    Cc: stable@vger.kernel.org
+    Reported-by: Sashiko <sashiko-dev@google.com>
+    Signed-off-by: Nilesh Javali <njavali@marvell.com>
+    Link: https://patch.msgid.link/20260730155838.2119230-27-njavali@marvell.com
+    Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+
+(cherry picked from commit e46160a5d4fa59bf4d5f3412b6b5cb79edb967dd)
+Assisted-by: Patchpal
+Signed-off-by: CKI Backport Bot <cki-ci-bot+cki-gitlab-backport-bot@redhat.com>
+
+diff --git a/drivers/scsi/qla2xxx/qla_nvme.c b/drivers/scsi/qla2xxx/qla_nvme.c
+index 6ecf3da..968a9ba 100644
+--- a/drivers/scsi/qla2xxx/qla_nvme.c
++++ b/drivers/scsi/qla2xxx/qla_nvme.c
+@@ -441,6 +441,7 @@ static int qla_nvme_xmt_ls_rsp(struct nvme_fc_local_port *lport,
+ 	a.nport_handle = uctx->nport_handle;
+ 	a.xchg_address = uctx->exchange_address;
+ 	qla_nvme_ls_reject_iocb(vha, ha->base_qpair, &a, true);
++	list_del(&uctx->elem);
+ 	kfree(uctx);
+ 	return rval;
+ }

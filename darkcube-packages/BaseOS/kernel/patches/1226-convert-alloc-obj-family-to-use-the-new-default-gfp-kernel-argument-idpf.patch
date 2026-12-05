@@ -1,0 +1,328 @@
+From 4cfa127d8661a884957984ba367f51c530f7cd64 Mon Sep 17 00:00:00 2001
+From: Michal Schmidt <mschmidt@redhat.com>
+Date: Thu, 18 Jun 2026 13:40:20 +0200
+Subject: [PATCH] Convert 'alloc_obj' family to use the new default GFP_KERNEL
+ argument [idpf]
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-132835
+
+Conflicts: partial backport. Only idpf hunks.
+
+commit bf4afc53b77aeaa48b5409da5c8da6bb4eff7f43
+Author: Linus Torvalds <torvalds@linux-foundation.org>
+Date:   Sat Feb 21 16:37:42 2026 -0800
+
+    Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+
+    This was done entirely with mindless brute force, using
+
+        git grep -l '\<k[vmz]*alloc_objs*(.*, GFP_KERNEL)' |
+            xargs sed -i 's/\(alloc_objs*(.*\), GFP_KERNEL)/\1)/'
+
+    to convert the new alloc_obj() users that had a simple GFP_KERNEL
+    argument to just drop that argument.
+
+    Note that due to the extreme simplicity of the scripting, any slightly
+    more complex cases spread over multiple lines would not be triggered:
+    they definitely exist, but this covers the vast bulk of the cases, and
+    the resulting diff is also then easier to check automatically.
+
+    For the same reason the 'flex' versions will be done as a separate
+    conversion.
+
+    Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+
+Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
+
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_controlq.c b/drivers/net/ethernet/intel/idpf/idpf_controlq.c
+index e3681de..a964828 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_controlq.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_controlq.c
+@@ -127,7 +127,7 @@ int idpf_ctlq_add(struct idpf_hw *hw,
+ 	bool is_rxq = false;
+ 	int err;
+ 
+-	cq = kzalloc_obj(*cq, GFP_KERNEL);
++	cq = kzalloc_obj(*cq);
+ 	if (!cq)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_dev.c b/drivers/net/ethernet/intel/idpf/idpf_dev.c
+index c7c38e2..1a0c71c 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_dev.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_dev.c
+@@ -83,7 +83,7 @@ static int idpf_intr_reg_init(struct idpf_vport *vport,
+ 	u16 total_vecs;
+ 
+ 	total_vecs = idpf_get_reserved_vecs(vport->adapter);
+-	reg_vals = kzalloc_objs(struct idpf_vec_regs, total_vecs, GFP_KERNEL);
++	reg_vals = kzalloc_objs(struct idpf_vec_regs, total_vecs);
+ 	if (!reg_vals)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_ethtool.c b/drivers/net/ethernet/intel/idpf/idpf_ethtool.c
+index dcf5298..0b6db68 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_ethtool.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_ethtool.c
+@@ -204,7 +204,7 @@ static int idpf_add_flow_steer(struct net_device *netdev,
+ 	if (!rule)
+ 		return -ENOMEM;
+ 
+-	fltr = kzalloc_obj(*fltr, GFP_KERNEL);
++	fltr = kzalloc_obj(*fltr);
+ 	if (!fltr) {
+ 		err = -ENOMEM;
+ 		goto out_free_rule;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_idc.c b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+index 94bd063..71cf9ae 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_idc.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_idc.c
+@@ -60,7 +60,7 @@ static int idpf_plug_vport_aux_dev(struct iidc_rdma_core_dev_info *cdev_info,
+ 	struct auxiliary_device *adev;
+ 	int ret;
+ 
+-	iadev = kzalloc_obj(*iadev, GFP_KERNEL);
++	iadev = kzalloc_obj(*iadev);
+ 	if (!iadev)
+ 		return -ENOMEM;
+ 
+@@ -123,7 +123,7 @@ static int idpf_idc_init_aux_vport_dev(struct idpf_vport *vport)
+ 	if (!(le16_to_cpu(vport_msg->vport_flags) & VIRTCHNL2_VPORT_ENABLE_RDMA))
+ 		return 0;
+ 
+-	vport->vdev_info = kzalloc_obj(*vdev_info, GFP_KERNEL);
++	vport->vdev_info = kzalloc_obj(*vdev_info);
+ 	if (!vport->vdev_info)
+ 		return -ENOMEM;
+ 
+@@ -201,7 +201,7 @@ static int idpf_plug_core_aux_dev(struct iidc_rdma_core_dev_info *cdev_info)
+ 	struct auxiliary_device *adev;
+ 	int ret;
+ 
+-	iadev = kzalloc_obj(*iadev, GFP_KERNEL);
++	iadev = kzalloc_obj(*iadev);
+ 	if (!iadev)
+ 		return -ENOMEM;
+ 
+@@ -420,12 +420,12 @@ int idpf_idc_init_aux_core_dev(struct idpf_adapter *adapter,
+ 	struct iidc_rdma_priv_dev_info *privd;
+ 	int err, i;
+ 
+-	adapter->cdev_info = kzalloc_obj(*cdev_info, GFP_KERNEL);
++	adapter->cdev_info = kzalloc_obj(*cdev_info);
+ 	if (!adapter->cdev_info)
+ 		return -ENOMEM;
+ 	cdev_info = adapter->cdev_info;
+ 
+-	privd = kzalloc_obj(*privd, GFP_KERNEL);
++	privd = kzalloc_obj(*privd);
+ 	if (!privd) {
+ 		err = -ENOMEM;
+ 		goto err_privd_alloc;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+index 47fbd1b..60ba98a 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+@@ -1239,7 +1239,7 @@ static struct idpf_vport *idpf_vport_alloc(struct idpf_adapter *adapter,
+ 	if (idx == IDPF_NO_FREE_SLOT)
+ 		return NULL;
+ 
+-	vport = kzalloc_obj(*vport, GFP_KERNEL);
++	vport = kzalloc_obj(*vport);
+ 	if (!vport)
+ 		return vport;
+ 
+@@ -1248,14 +1248,14 @@ static struct idpf_vport *idpf_vport_alloc(struct idpf_adapter *adapter,
+ 		struct idpf_vport_config *vport_config;
+ 		struct idpf_q_coalesce *q_coal;
+ 
+-		vport_config = kzalloc_obj(*vport_config, GFP_KERNEL);
++		vport_config = kzalloc_obj(*vport_config);
+ 		if (!vport_config) {
+ 			kfree(vport);
+ 
+ 			return NULL;
+ 		}
+ 
+-		q_coal = kzalloc_objs(*q_coal, num_max_q, GFP_KERNEL);
++		q_coal = kzalloc_objs(*q_coal, num_max_q);
+ 		if (!q_coal) {
+ 			kfree(vport_config);
+ 			kfree(vport);
+@@ -2028,7 +2028,7 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
+ 	 * error occurred, the existing vport will be untouched.
+ 	 *
+ 	 */
+-	new_vport = kzalloc_obj(*vport, GFP_KERNEL);
++	new_vport = kzalloc_obj(*vport);
+ 	if (!new_vport)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/ethernet/intel/idpf/idpf_main.c
+index 5d63c3c..ab3c409 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_main.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
+@@ -238,7 +238,7 @@ static int idpf_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	struct idpf_adapter *adapter;
+ 	int err;
+ 
+-	adapter = kzalloc_obj(*adapter, GFP_KERNEL);
++	adapter = kzalloc_obj(*adapter);
+ 	if (!adapter)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+index 53f40cb..4a51d27 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_ptp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+@@ -936,7 +936,7 @@ int idpf_ptp_init(struct idpf_adapter *adapter)
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	adapter->ptp = kzalloc_obj(*adapter->ptp, GFP_KERNEL);
++	adapter->ptp = kzalloc_obj(*adapter->ptp);
+ 	if (!adapter->ptp)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index bf86676..9b5a8bd 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -1445,7 +1445,7 @@ static int idpf_vport_init_fast_path_txqs(struct idpf_vport *vport,
+ 	struct work_struct *tstamp_task = &vport->tstamp_task;
+ 	int k = 0;
+ 
+-	vport->txqs = kzalloc_objs(*vport->txqs, rsrc->num_txq, GFP_KERNEL);
++	vport->txqs = kzalloc_objs(*vport->txqs, rsrc->num_txq);
+ 	if (!vport->txqs)
+ 		return -ENOMEM;
+ 
+@@ -1761,7 +1761,7 @@ static int idpf_txq_group_alloc(struct idpf_vport *vport,
+ 
+ 			idpf_queue_set(FLOW_SCH_EN, q);
+ 
+-			q->refillq = kzalloc_obj(*q->refillq, GFP_KERNEL);
++			q->refillq = kzalloc_obj(*q->refillq);
+ 			if (!q->refillq)
+ 				goto err_alloc;
+ 
+@@ -1839,7 +1839,7 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 
+ 		for (unsigned int j = 0; j < num_rxq; j++) {
+ 			rx_qgrp->splitq.rxq_sets[j] =
+-				kzalloc_obj(struct idpf_rxq_set, GFP_KERNEL);
++				kzalloc_obj(struct idpf_rxq_set);
+ 			if (!rx_qgrp->splitq.rxq_sets[j]) {
+ 				err = -ENOMEM;
+ 				goto err_alloc;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_vf_dev.c b/drivers/net/ethernet/intel/idpf/idpf_vf_dev.c
+index 57559a2..a07d7e8 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_vf_dev.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_vf_dev.c
+@@ -82,7 +82,7 @@ static int idpf_vf_intr_reg_init(struct idpf_vport *vport,
+ 	u16 total_vecs;
+ 
+ 	total_vecs = idpf_get_reserved_vecs(vport->adapter);
+-	reg_vals = kzalloc_objs(struct idpf_vec_regs, total_vecs, GFP_KERNEL);
++	reg_vals = kzalloc_objs(struct idpf_vec_regs, total_vecs);
+ 	if (!reg_vals)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+index 72f86fe..b2fc663 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -1061,7 +1061,7 @@ static int idpf_send_get_lan_memory_regions(struct idpf_adapter *adapter)
+ 		return -EINVAL;
+ 
+ 	hw = &adapter->hw;
+-	hw->lan_regs = kzalloc_objs(*hw->lan_regs, num_regions, GFP_KERNEL);
++	hw->lan_regs = kzalloc_objs(*hw->lan_regs, num_regions);
+ 	if (!hw->lan_regs)
+ 		return -ENOMEM;
+ 
+@@ -1093,7 +1093,7 @@ static int idpf_calc_remaining_mmio_regs(struct idpf_adapter *adapter)
+ 	struct idpf_hw *hw = &adapter->hw;
+ 
+ 	hw->num_lan_regs = IDPF_MMIO_MAP_FALLBACK_MAX_REMAINING;
+-	hw->lan_regs = kzalloc_objs(*hw->lan_regs, hw->num_lan_regs, GFP_KERNEL);
++	hw->lan_regs = kzalloc_objs(*hw->lan_regs, hw->num_lan_regs);
+ 	if (!hw->lan_regs)
+ 		return -ENOMEM;
+ 
+@@ -1846,7 +1846,7 @@ static int idpf_send_config_tx_queue_set_msg(const struct idpf_queue_set *qs)
+ 		.chunk_sz	= sizeof(*qi),
+ 	};
+ 
+-	qi = kzalloc_objs(*qi, qs->num, GFP_KERNEL);
++	qi = kzalloc_objs(*qi, qs->num);
+ 	if (!qi)
+ 		return -ENOMEM;
+ 
+@@ -2035,7 +2035,7 @@ static int idpf_send_config_rx_queue_set_msg(const struct idpf_queue_set *qs)
+ 		.chunk_sz	= sizeof(*qi),
+ 	};
+ 
+-	qi = kzalloc_objs(*qi, qs->num, GFP_KERNEL);
++	qi = kzalloc_objs(*qi, qs->num);
+ 	if (!qi)
+ 		return -ENOMEM;
+ 
+@@ -2162,7 +2162,7 @@ static int idpf_send_ena_dis_queue_set_msg(const struct idpf_queue_set *qs,
+ 		.num_chunks	= qs->num,
+ 	};
+ 
+-	qc = kzalloc_objs(*qc, qs->num, GFP_KERNEL);
++	qc = kzalloc_objs(*qc, qs->num);
+ 	if (!qc)
+ 		return -ENOMEM;
+ 
+@@ -2329,7 +2329,7 @@ idpf_send_map_unmap_queue_set_vector_msg(const struct idpf_queue_set *qs,
+ 	};
+ 	bool split;
+ 
+-	vqv = kzalloc_objs(*vqv, qs->num, GFP_KERNEL);
++	vqv = kzalloc_objs(*vqv, qs->num);
+ 	if (!vqv)
+ 		return -ENOMEM;
+ 
+@@ -3204,11 +3204,11 @@ static int idpf_send_get_rx_ptype_msg(struct idpf_adapter *adapter)
+ 	if (!singleq_pt_lkup)
+ 		return -ENOMEM;
+ 
+-	splitq_pt_lkup = kzalloc_objs(*splitq_pt_lkup, max_ptype, GFP_KERNEL);
++	splitq_pt_lkup = kzalloc_objs(*splitq_pt_lkup, max_ptype);
+ 	if (!splitq_pt_lkup)
+ 		return -ENOMEM;
+ 
+-	get_ptype_info = kzalloc_obj(*get_ptype_info, GFP_KERNEL);
++	get_ptype_info = kzalloc_obj(*get_ptype_info);
+ 	if (!get_ptype_info)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
+index 2980164..1c4ce3a 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
+@@ -395,7 +395,7 @@ int idpf_ptp_get_vport_tstamps_caps(struct idpf_vport *vport)
+ 	for (u16 i = 0; i < tstamp_caps->num_entries; i++) {
+ 		__le32 offset_l, offset_h;
+ 
+-		ptp_tx_tstamp = kzalloc_obj(*ptp_tx_tstamp, GFP_KERNEL);
++		ptp_tx_tstamp = kzalloc_obj(*ptp_tx_tstamp);
+ 		if (!ptp_tx_tstamp) {
+ 			err = -ENOMEM;
+ 			goto err_free_ptp_tx_stamp_list;
+diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
+index a94bde8..6ac9c66 100644
+--- a/drivers/net/ethernet/intel/idpf/xdp.c
++++ b/drivers/net/ethernet/intel/idpf/xdp.c
+@@ -154,7 +154,7 @@ int idpf_xdpsqs_get(const struct idpf_vport *vport)
+ 	if (!idpf_xdp_enabled(vport))
+ 		return 0;
+ 
+-	timers = kvzalloc_objs(*timers, vport->num_xdp_txq, GFP_KERNEL);
++	timers = kvzalloc_objs(*timers, vport->num_xdp_txq);
+ 	if (!timers)
+ 		return -ENOMEM;
+ 

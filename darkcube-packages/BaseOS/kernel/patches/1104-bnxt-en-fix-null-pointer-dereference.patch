@@ -1,0 +1,49 @@
+From 44b26ed7502e4d572584e2c683d19c2ece158d63 Mon Sep 17 00:00:00 2001
+From: Anirudh Virdi <avirdi@redhat.com>
+Date: Thu, 30 Jul 2026 19:00:09 +0530
+Subject: [PATCH] bnxt_en: Fix NULL pointer dereference
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-135356
+
+commit d930276f2cddd0b7294cac7a8fe7b877f6d9e08d
+Author: Kyle Meyer <kyle.meyer@hpe.com>
+Date:   Fri Jun 5 17:25:24 2026 -0500
+
+    bnxt_en: Fix NULL pointer dereference
+
+    PCIe errors detected by a Root Port or Downstream Port cause error
+    recovery services to run on all subordinate devices regardless of
+    administrative state.
+
+    The .error_detected() callback, bnxt_io_error_detected(), disables
+    and synchronizes IRQs via bnxt_disable_int_sync(), which calls
+    bnxt_cp_num_to_irq_num() to map completion rings to IRQs using
+    bp->bnapi.
+
+    Since bp->bnapi is allocated on NIC open and freed on NIC close, PCIe
+    error recovery on a closed NIC can dereference a NULL pointer.
+
+    Check if bp->bnapi is NULL before disabling and synchronizing IRQs.
+
+    Fixes: e5811b8c09df ("bnxt_en: Add IRQ remapping logic.")
+    Cc: stable@vger.kernel.org
+    Signed-off-by: Kyle Meyer <kyle.meyer@hpe.com>
+    Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+    Link: https://patch.msgid.link/aiNM1CY2-StPilxW@hpe.com
+    Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+
+Signed-off-by: Anirudh Virdi <avirdi@redhat.com>
+
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index dc41415..30ba4e9 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -5556,7 +5556,7 @@ static void bnxt_disable_int_sync(struct bnxt *bp)
+ {
+ 	int i;
+ 
+-	if (!bp->irq_tbl)
++	if (!bp->irq_tbl || !bp->bnapi)
+ 		return;
+ 
+ 	atomic_inc(&bp->intr_sem);

@@ -1,0 +1,45 @@
+From 7528ac2edf102696797cfccaeb8fb77dd21b4f28 Mon Sep 17 00:00:00 2001
+From: Matthias Clasen <mclasen@redhat.com>
+Date: Wed, 9 Sep 2026 16:27:25 -0400
+Subject: [PATCH 1/2] path: Don't accept a slice of zero
+
+This leads to an infinite loop in json_path_query().
+---
+ json-glib/json-path.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/json-glib/json-path.c b/json-glib/json-path.c
+index 7faa1d2..1c956a0 100644
+--- a/json-glib/json-path.c
++++ b/json-glib/json-path.c
+@@ -506,6 +506,13 @@ json_path_compile (JsonPath    *path,
+                           sign = 1;
+ 
+                         slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
++                        if (slice_step == 0)
++                          {
++                            g_set_error_literal (error, JSON_PATH_ERROR,
++                                                 JSON_PATH_ERROR_INVALID_QUERY,
++                                                 _("Slice step cannot be zero"));
++                            goto fail;
++                          }
+ 
+                         if (*end_p != ']')
+                           {
+@@ -602,6 +609,13 @@ json_path_compile (JsonPath    *path,
+                           sign = 1;
+ 
+                         slice_step = g_ascii_strtoll (end_p + 1, (char **) &end_p, 10) * sign;
++                        if (slice_step == 0)
++                          {
++                            g_set_error_literal (error, JSON_PATH_ERROR,
++                                                 JSON_PATH_ERROR_INVALID_QUERY,
++                                                 _("Slice step cannot be zero"));
++                            goto fail;
++                          }
+                       }
+ 
+                     if (*end_p != ']')
+-- 
+2.54.0
+

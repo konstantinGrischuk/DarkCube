@@ -1,0 +1,43 @@
+From 6628e135b97c95bc42a1f4281f5ac97ad6f29ae2 Mon Sep 17 00:00:00 2001
+From: Michal Schmidt <mschmidt@redhat.com>
+Date: Wed, 2 Sep 2026 10:07:51 +0200
+Subject: [PATCH] idpf: add missing cpu_to_le32 in
+ idpf_tx_splitq_build_flow_desc
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-132835
+
+commit b802a8c1ca16f9490fa0cb3110c00c10d52b392d
+Author: Willem de Bruijn <willemb@google.com>
+Date:   Mon Aug 3 17:06:23 2026 -0400
+
+    idpf: add missing cpu_to_le32 in idpf_tx_splitq_build_flow_desc
+
+    idpf_tx_splitq_build_flow_desc performs a 32-bit store to &cmd_dtype
+    to set the 8-bit cmd_dtype and zero the adjacent 3-byte timestamp
+    field in a single operation.
+
+    Descriptors are in little endian. Add missing cpu_to_le32 and cast to
+    __le32 to ensure the fields are written correctly also on big endian
+    platforms.
+
+    Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
+    Signed-off-by: Willem de Bruijn <willemb@google.com>
+    Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+    Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+    Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+
+Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
+
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index a5c41e1..aca9b23 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -2408,7 +2408,7 @@ void idpf_tx_splitq_build_flow_desc(union idpf_tx_flex_desc *desc,
+ 				    struct idpf_tx_splitq_params *params,
+ 				    u16 td_cmd, u16 size)
+ {
+-	*(u32 *)&desc->flow.qw1.cmd_dtype = (u8)(params->dtype | td_cmd);
++	*(__le32 *)&desc->flow.qw1.cmd_dtype = cpu_to_le32((u8)(params->dtype | td_cmd));
+ 	desc->flow.qw1.rxr_bufsize = cpu_to_le16((u16)size);
+ 	desc->flow.qw1.compl_tag = cpu_to_le16(params->compl_tag);
+ }

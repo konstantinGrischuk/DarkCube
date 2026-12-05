@@ -1,0 +1,60 @@
+From e3b6fe1eb92a0e7fe32b2836367b20e6553f8d3f Mon Sep 17 00:00:00 2001
+From: Abhishek Rawal <arawal@redhat.com>
+Date: Mon, 23 Nov 2026 16:52:45 +0530
+Subject: [PATCH] vxlan: use neigh_ha_snapshot() in route_shortcircuit()
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-295072
+CVE: CVE-2026-74475
+
+commit 8eca411347e1d38964f9ed2c8d3b6ab0e7e4473d
+Author: Eric Dumazet <edumazet@google.com>
+Date:   Thu Jul 23 14:42:47 2026 +0000
+
+    vxlan: use neigh_ha_snapshot() in route_shortcircuit()
+
+    The neighbour hardware address n->ha can be updated asynchronously by the
+    neighbour subsystem, protected by n->ha_lock seqlock. Reading n->ha without
+    holding the seqlock loop can lead to torn reads or reading a partially updated
+    MAC address.
+
+    Use neigh_ha_snapshot() in route_shortcircuit() to safely copy n->ha under
+    read_seqbegin()/read_seqretry() lock protection before using it.
+
+    Note that arp_reduce() and neigh_reduce() seem to have the same issue
+    left for future patches.
+
+    Fixes: e4f67addf158 ("add DOVE extensions for VXLAN")
+    Cc: stable@vger.kernel.org
+    Signed-off-by: Eric Dumazet <edumazet@google.com>
+    Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+    Link: https://patch.msgid.link/20260723144249.759100-4-edumazet@google.com
+    Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+
+Signed-off-by: Abhishek Rawal <arawal@redhat.com>
+
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index a4d8f80..288adc6 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -2192,9 +2192,11 @@ static bool route_shortcircuit(struct net_device *dev, struct sk_buff *skb)
+ 	}
+ 
+ 	if (n) {
++		u8 haddr[ETH_ALEN];
+ 		bool diff;
+ 
+-		diff = !ether_addr_equal(eth_hdr(skb)->h_dest, n->ha);
++		neigh_ha_snapshot(haddr, n, dev);
++		diff = !ether_addr_equal_unaligned(eth_hdr(skb)->h_dest, haddr);
+ 		if (diff) {
+ 			if (skb_cow_head(skb, 0)) {
+ 				neigh_release(n);
+@@ -2202,7 +2204,7 @@ static bool route_shortcircuit(struct net_device *dev, struct sk_buff *skb)
+ 			}
+ 			memcpy(eth_hdr(skb)->h_source, eth_hdr(skb)->h_dest,
+ 				dev->addr_len);
+-			memcpy(eth_hdr(skb)->h_dest, n->ha, dev->addr_len);
++			memcpy(eth_hdr(skb)->h_dest, haddr, dev->addr_len);
+ 		}
+ 		neigh_release(n);
+ 		return diff;

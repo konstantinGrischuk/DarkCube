@@ -1,0 +1,42 @@
+From 28172433b18eda3b8ff97dffc04bce14fdc8912c Mon Sep 17 00:00:00 2001
+From: Jorge San Emeterio Villalain <jsanemet@redhat.com>
+Date: Fri, 4 Sep 2026 10:40:37 +0200
+Subject: [PATCH] smb/client: return EOPNOTSUPP for unsupported O_TMPFILE
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-254107
+
+commit a2f9fb451c68adf2b3f7cae1bb66fb5801769ac6
+Author: ChenXiaoSong <chenxiaosong@kylinos.cn>
+Date:   Fri Aug 7 08:58:06 2026 +0000
+
+    Some SMB servers return STATUS_OBJECT_NAME_NOT_FOUND or
+    STATUS_DELETE_PENDING when creating an O_TMPFILE.
+    The SMB client maps them to ENOENT.
+
+    The ENOENT error is supposed to be returned when the path
+    (a target directory in this case) does not exist, while a
+    lack of support of O_TMPFILE by the target file system should
+    be indicated by EOPNOTSUPP.
+
+    Reported-by: Mikhail Stefantsev <mikhail@mstefan99.com>
+    Fixes: 3e7d63037a2b ("smb: client: add support for O_TMPFILE")
+    Closes: https://lore.kernel.org/linux-cifs/75fb5359-b268-492d-8d4a-504d1af60f2a@app.fastmail.com/
+    Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+    Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+    Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+
+Signed-off-by: Jorge San Emeterio Villalain <jsanemet@redhat.com>
+
+diff --git a/fs/smb/client/dir.c b/fs/smb/client/dir.c
+index e745d9d..e4d1ed7 100644
+--- a/fs/smb/client/dir.c
++++ b/fs/smb/client/dir.c
+@@ -1131,6 +1131,8 @@ int cifs_tmpfile(struct mnt_idmap *idmap, struct inode *dir,
+ 	} while (unlikely(rc == -EEXIST) && ++retries < max_retries);
+ 
+ 	if (rc) {
++		if (rc == -ENOENT)
++			rc = -EOPNOTSUPP;
+ 		cifs_del_pending_open(&open);
+ 		goto out;
+ 	}

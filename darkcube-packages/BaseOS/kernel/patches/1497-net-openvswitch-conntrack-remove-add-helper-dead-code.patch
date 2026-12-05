@@ -1,0 +1,65 @@
+From 7b72cf302d70df9ff7d4b4a2b24c8897a50da4eb Mon Sep 17 00:00:00 2001
+From: Timothy Redaelli <tredaelli@redhat.com>
+Date: Mon, 26 Oct 2026 14:30:46 +0100
+Subject: [PATCH] net: openvswitch: conntrack: remove 'add_helper' dead code
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-287325
+CVE: CVE-2026-98490
+Upstream Status: commit 5e6c14dd42a1c1fe938e573dc6c9098145b2b0c4
+
+commit 5e6c14dd42a1c1fe938e573dc6c9098145b2b0c4
+Author: Ilya Maximets <i.maximets@ovn.org>
+Date:   Mon Sep 21 16:55:44 2026 +0200
+
+    net: openvswitch: conntrack: remove 'add_helper' dead code
+
+    This variable can only become 'true' when the connection is not
+    confirmed, but it is only checked when it is confirmed.  So, it can be
+    treated as being always false and just removed.
+
+    Fixes: 3c1860543fcc ("openvswitch: add nf_ct_is_confirmed check before assigning the helper")
+    Cc: stable@vger.kernel.org
+    Signed-off-by: Ilya Maximets <i.maximets@ovn.org>
+    Reviewed-by: Aaron Conole <aconole@redhat.com>
+    Link: https://patch.msgid.link/20260921145655.3167436-3-i.maximets@ovn.org
+    Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+
+Signed-off-by: Timothy Redaelli <tredaelli@redhat.com>
+
+diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+index 214cb79..2cdaba3 100644
+--- a/net/openvswitch/conntrack.c
++++ b/net/openvswitch/conntrack.c
+@@ -766,8 +766,6 @@ static int __ovs_ct_lookup(struct net *net, struct sw_flow_key *key,
+ 
+ 	ct = nf_ct_get(skb, &ctinfo);
+ 	if (ct) {
+-		bool add_helper = false;
+-
+ 		/* Packets starting a new connection must be NATted before the
+ 		 * helper, so that the helper knows about the NAT.  We enforce
+ 		 * this by delaying both NAT and helper calls for unconfirmed
+@@ -799,7 +797,6 @@ static int __ovs_ct_lookup(struct net *net, struct sw_flow_key *key,
+ 							    GFP_ATOMIC);
+ 			if (err)
+ 				return err;
+-			add_helper = true;
+ 
+ 			/* helper installed, add seqadj if NAT is required */
+ 			if (info->nat && !nfct_seqadj(ct)) {
+@@ -809,13 +806,10 @@ static int __ovs_ct_lookup(struct net *net, struct sw_flow_key *key,
+ 		}
+ 
+ 		/* Call the helper only if:
+-		 * - nf_conntrack_in() was executed above ("!cached") or a
+-		 *   helper was just attached ("add_helper") for a confirmed
+-		 *   connection, or
++		 * - nf_conntrack_in() was executed above ("!cached"), or
+ 		 * - When committing an unconfirmed connection.
+ 		 */
+-		if ((nf_ct_is_confirmed(ct) ? !cached || add_helper :
+-					      info->commit)) {
++		if ((nf_ct_is_confirmed(ct) ? !cached : info->commit)) {
+ 			int err = nf_ct_helper(skb, ct, ctinfo, info->family);
+ 
+ 			err = verdict_to_errno(err);

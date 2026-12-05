@@ -1,0 +1,96 @@
+From af3ff2d9e9f90992a1caff5ec0dfdfe61461d900 Mon Sep 17 00:00:00 2001
+From: Rahul Kumar <rahulkum@redhat.com>
+Date: Wed, 30 Sep 2026 12:36:32 -0400
+Subject: [PATCH] KVM: nVMX: Decouple INVVPID operand checks from flushing of
+ vpid02
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-270912
+CVE: CVE-2026-89932
+
+KVM: nVMX: Decouple INVVPID operand checks from flushing of vpid02
+
+Separate the INVVPID operand checks from the actual flushing of vpid02 so
+the flushing can be adjusted to do the right thing when vmcs02  was last
+loaded on a different pCPU, without having to duplicate the logic across
+multiple case-statements.
+
+Opportunistically let the VM-Fail paths poke out past 80 chars.
+
+No functional change intended.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+Reviewed-by: Kai Huang <kai.huang@intel.com>
+Link: https://patch.msgid.link/20260616214652.2157032-3-yosry@kernel.org
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+(cherry picked from commit 32912404b4b1ee98400744941c78f019a63d6e8f)
+Signed-off-by: Rahul Kumar <rahulkum@redhat.com>
+
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index c711084..d0bc144 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -6064,7 +6064,6 @@ static int handle_invvpid(struct kvm_vcpu *vcpu)
+ 		u64 vpid;
+ 		u64 gla;
+ 	} operand;
+-	u16 vpid02;
+ 	int r, gpr_index;
+ 
+ 	if (!(vmx->nested.msrs.secondary_ctls_high &
+@@ -6099,8 +6098,15 @@ static int handle_invvpid(struct kvm_vcpu *vcpu)
+ 		return kvm_handle_memory_failure(vcpu, r, &e);
+ 
+ 	if (operand.vpid >> 16)
+-		return nested_vmx_fail(vcpu,
+-			VMXERR_INVALID_OPERAND_TO_INVEPT_INVVPID);
++		return nested_vmx_fail(vcpu, VMXERR_INVALID_OPERAND_TO_INVEPT_INVVPID);
++
++	if (type != VMX_VPID_EXTENT_ALL_CONTEXT && !operand.vpid)
++		return nested_vmx_fail(vcpu, VMXERR_INVALID_OPERAND_TO_INVEPT_INVVPID);
++
++	/* LAM doesn't apply to addresses that are inputs to TLB invalidation. */
++	if (type == VMX_VPID_EXTENT_INDIVIDUAL_ADDR &&
++	    is_noncanonical_invlpg_address(operand.gla, vcpu))
++		return nested_vmx_fail(vcpu, VMXERR_INVALID_OPERAND_TO_INVEPT_INVVPID);
+ 
+ 	/*
+ 	 * Always flush the effective vpid02, i.e. never flush the current VPID
+@@ -6108,33 +6114,10 @@ static int handle_invvpid(struct kvm_vcpu *vcpu)
+ 	 * VMCS, and so whether or not the current vmcs12 has VPID enabled is
+ 	 * irrelevant (and there may not be a loaded vmcs12).
+ 	 */
+-	vpid02 = nested_get_vpid02(vcpu);
+-	switch (type) {
+-	case VMX_VPID_EXTENT_INDIVIDUAL_ADDR:
+-		/*
+-		 * LAM doesn't apply to addresses that are inputs to TLB
+-		 * invalidation.
+-		 */
+-		if (!operand.vpid ||
+-		    is_noncanonical_invlpg_address(operand.gla, vcpu))
+-			return nested_vmx_fail(vcpu,
+-				VMXERR_INVALID_OPERAND_TO_INVEPT_INVVPID);
+-		vpid_sync_vcpu_addr(vpid02, operand.gla);
+-		break;
+-	case VMX_VPID_EXTENT_SINGLE_CONTEXT:
+-	case VMX_VPID_EXTENT_SINGLE_NON_GLOBAL:
+-		if (!operand.vpid)
+-			return nested_vmx_fail(vcpu,
+-				VMXERR_INVALID_OPERAND_TO_INVEPT_INVVPID);
+-		vpid_sync_context(vpid02);
+-		break;
+-	case VMX_VPID_EXTENT_ALL_CONTEXT:
+-		vpid_sync_context(vpid02);
+-		break;
+-	default:
+-		WARN_ON_ONCE(1);
+-		return kvm_skip_emulated_instruction(vcpu);
+-	}
++	if (type == VMX_VPID_EXTENT_INDIVIDUAL_ADDR)
++		vpid_sync_vcpu_addr(nested_get_vpid02(vcpu), operand.gla);
++	else
++		vpid_sync_context(nested_get_vpid02(vcpu));
+ 
+ 	/*
+ 	 * Sync the shadow page tables if EPT is disabled, L1 is invalidating

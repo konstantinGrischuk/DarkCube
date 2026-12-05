@@ -1,0 +1,46 @@
+From afbe0b56bada58ad1cadb91297e8a8b5f27c2750 Mon Sep 17 00:00:00 2001
+From: Vitaly Kuznetsov <vkuznets@redhat.com>
+Date: Wed, 14 Oct 2026 17:31:49 +0200
+Subject: [PATCH] virt: vmgenid: remap memory as decrypted
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-275695
+
+commit 1b48c13075829ee4961feeabd816dac1c9111959
+Author: Vitaly Kuznetsov <vkuznets@redhat.com>
+Date:   Mon Dec 22 15:46:46 2025 +0100
+
+    virt: vmgenid: remap memory as decrypted
+
+    It was found that AWS SEV-SNP enabled instances are not able to boot with
+    commit 81256a50aa0f ("x86/mm: Make memremap(MEMREMAP_WB) map memory as
+    encrypted by default") applied and the reason seems to be the vmgenid
+    device which requires unencrypted writeable memory.
+
+    A similar problem was previously fixed in DRM with commit
+    7dfede7d7edd ("drm/vmwgfx: Fix guests running with TDX/SEV").
+
+    Note, trusting vmgenid device in a Confidential VM is questionable: the
+    malicious host may intentionally avoid notifying the guest when a copy is
+    created.
+
+    Fixes: 81256a50aa0f ("x86/mm: Make memremap(MEMREMAP_WB) map memory as encrypted by default")
+    Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+    Cc: stable@vger.kernel.org # 6.15+
+    Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+
+Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+
+diff --git a/drivers/virt/vmgenid.c b/drivers/virt/vmgenid.c
+index 66135ea..2cf0096 100644
+--- a/drivers/virt/vmgenid.c
++++ b/drivers/virt/vmgenid.c
+@@ -75,7 +75,8 @@ static int vmgenid_add_acpi(struct device *dev, struct vmgenid_state *state)
+ 	phys_addr = (obj->package.elements[0].integer.value << 0) |
+ 		    (obj->package.elements[1].integer.value << 32);
+ 
+-	virt_addr = devm_memremap(&device->dev, phys_addr, VMGENID_SIZE, MEMREMAP_WB);
++	virt_addr = devm_memremap(&device->dev, phys_addr, VMGENID_SIZE,
++				  MEMREMAP_WB | MEMREMAP_DEC);
+ 	if (IS_ERR(virt_addr)) {
+ 		ret = PTR_ERR(virt_addr);
+ 		goto out;

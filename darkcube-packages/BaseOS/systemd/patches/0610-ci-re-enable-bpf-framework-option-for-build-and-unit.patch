@@ -1,0 +1,89 @@
+From 3061980e575f36129fe1880118ae757e6069eaa0 Mon Sep 17 00:00:00 2001
+From: Luca Boccassi <luca.boccassi@gmail.com>
+Date: Fri, 17 Oct 2025 14:00:23 +0100
+Subject: [PATCH] ci: re-enable bpf-framework option for build and unit test
+ jobs
+
+Use the same trickery we do in the package build and search for
+the actual bpftool binary. For the CI job any one we find is
+good enough.
+When we switch all jobs to 26.04 we can drop all of this.
+
+This reverts commit cc814110af7a453db898ea2990a0281616d5ceff.
+
+(cherry picked from commit 3b11139c0db9dd0a37b0493a8d2ad5f531a92344)
+
+Related: RHEL-155454
+---
+ .github/workflows/build_test.sh | 12 ++++++++++++
+ .github/workflows/unit_tests.sh | 13 +++++++++++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/.github/workflows/build_test.sh b/.github/workflows/build_test.sh
+index 113af704a8..462203be9a 100755
+--- a/.github/workflows/build_test.sh
++++ b/.github/workflows/build_test.sh
+@@ -47,6 +47,7 @@ PACKAGES=(
+     libxkbcommon-dev
+     libxtables-dev
+     libzstd-dev
++    linux-tools-generic
+     mold
+     mount
+     net-tools
+@@ -131,6 +132,17 @@ sudo apt-get -y install "${PACKAGES[@]}"
+ pip3 install --user -r .github/workflows/requirements.txt --require-hashes --break-system-packages
+ export PATH="$HOME/.local/bin:$PATH"
+ 
++# TODO: drop after we switch to ubuntu 26.04
++bpftool_dir=$(dirname "$(find /usr/lib/linux-tools/ /usr/lib/linux-tools-* -name 'bpftool' -perm /u=x 2>/dev/null | sort -r | head -n1)")
++if [ -n "$bpftool_dir" ]; then
++    export PATH="$bpftool_dir:$PATH"
++fi
++
++if [[ -n "$CUSTOM_PYTHON" ]]; then
++    # If CUSTOM_PYTHON is set we need to pull jinja2 from pip, as a local interpreter is used
++    pip3 install --user --break-system-packages jinja2
++fi
++
+ $CC --version
+ meson --version
+ ninja --version
+diff --git a/.github/workflows/unit_tests.sh b/.github/workflows/unit_tests.sh
+index 168bcc55c3..3acaf75417 100755
+--- a/.github/workflows/unit_tests.sh
++++ b/.github/workflows/unit_tests.sh
+@@ -18,6 +18,7 @@ ADDITIONAL_DEPS=(
+     libtss2-dev
+     libxkbcommon-dev
+     libzstd-dev
++    linux-tools-generic
+     python3-libevdev
+     python3-pefile
+     python3-pyelftools
+@@ -70,6 +71,12 @@ for phase in "${PHASES[@]}"; do
+             capsh --drop=all -- -c "stat $PWD/meson.build"
+             ;;
+         RUN|RUN_GCC|RUN_CLANG|RUN_CLANG_RELEASE)
++            # TODO: drop after we switch to ubuntu 26.04
++            bpftool_dir=$(dirname "$(find /usr/lib/linux-tools/ /usr/lib/linux-tools-* -name 'bpftool' -perm /u=x 2>/dev/null | sort -r | head -n1)")
++            if [ -n "$bpftool_dir" ]; then
++                export PATH="$bpftool_dir:$PATH"
++            fi
++
+             if [[ "$phase" =~ ^RUN_CLANG ]]; then
+                 export CC=clang
+                 export CXX=clang++
+@@ -94,6 +101,12 @@ for phase in "${PHASES[@]}"; do
+             TZ=GMT+12 meson test -C build --print-errorlogs
+             ;;
+         RUN_ASAN_UBSAN|RUN_GCC_ASAN_UBSAN|RUN_CLANG_ASAN_UBSAN|RUN_CLANG_ASAN_UBSAN_NO_DEPS)
++            # TODO: drop after we switch to ubuntu 26.04
++            bpftool_dir=$(dirname "$(find /usr/lib/linux-tools/ /usr/lib/linux-tools-* -name 'bpftool' -perm /u=x 2>/dev/null | sort -r | head -n1)")
++            if [ -n "$bpftool_dir" ]; then
++                export PATH="$bpftool_dir:$PATH"
++            fi
++
+             MESON_ARGS=(--optimization=1)
+ 
+             if [[ "$phase" =~ ^RUN_CLANG_ASAN_UBSAN ]]; then

@@ -1,0 +1,51 @@
+From 26d47c6d448abf6aed862d25a00c921626a91ec9 Mon Sep 17 00:00:00 2001
+From: Paul Ely <paely@redhat.com>
+Date: Mon, 19 Oct 2026 13:24:24 -0400
+Subject: [PATCH] scsi: lpfc: Fix kernel oops when unmapping SCSI DMA buffers
+ for an aborted cmd
+
+JIRA: https://issues.redhat.com/browse/RHEL-168675
+Upstream Status: From git://git.kernel.org/pub/scm/linux/kernel/git/mkp/scsi branch "staging"
+
+commit e7e065ec672af054c50eb270b5a6b178fd46b291
+Author: Nigel Kirkland <nkirkland2304@gmail.com>
+Date:   Mon Oct 12 17:16:43 2026 -0700
+
+    scsi: lpfc: Fix kernel oops when unmapping SCSI DMA buffers for an aborted cmd
+
+    A kernel oops at dma_unmap_sg_attrs() may occur due to a race between an
+    aborted SCSI I/O completion and a SCSI error handler issued TUR using
+    the same repurposed scsi_cmnd structure.
+
+    The LPFC_DRIVER_ABORTED cmd_flag is set when inflight I/Os are aborted
+    via lpfc_sli_abort_taskmgmt(), and this flag is not cleared until after
+    scsi_done() is called.  The inflight I/O test is changed to check SCSI
+    I/O for either LFPC_IO_ON_TXCMPLQ or LPFC_DRIVER_ABORTED.  If either
+    cmd_flag is set, then the I/O should still be counted.
+
+    Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+    Tested-by: Ewan D. Milne <emilne@redhat.com>
+    Link: https://patch.msgid.link/20261013001648.62289-4-nkirkland2304@gmail.com
+    Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+
+Signed-off-by: Paul Ely <paely@redhat.com>
+
+diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
+index 35a3598..b63b013 100644
+--- a/drivers/scsi/lpfc/lpfc_sli.c
++++ b/drivers/scsi/lpfc/lpfc_sli.c
+@@ -12759,8 +12759,12 @@ lpfc_sli_sum_iocb(struct lpfc_vport *vport, uint16_t tgt_id, uint64_t lun_id,
+ 
+ 		if (!iocbq || iocbq->vport != vport)
+ 			continue;
+-		if (!(iocbq->cmd_flag & LPFC_IO_FCP) ||
+-		    !(iocbq->cmd_flag & LPFC_IO_ON_TXCMPLQ))
++		/* Only count FCP i/o */
++		if (!(iocbq->cmd_flag & LPFC_IO_FCP))
++			continue;
++		/* Count i/o whilst LLDD retains an interest in the scsi_cmnd */
++		if (!(iocbq->cmd_flag &
++				(LPFC_IO_ON_TXCMPLQ | LPFC_DRIVER_ABORTED)))
+ 			continue;
+ 
+ 		/* Include counting outstanding aborts */

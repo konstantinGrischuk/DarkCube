@@ -1,0 +1,221 @@
+From b545ef462f4fe43c132fa37ebba80d26efb73d97 Mon Sep 17 00:00:00 2001
+From: Janine Fuchs <jfuchs@redhat.com>
+Date: Thu, 17 Jul 2025 19:52:23 +0200
+Subject: [PATCH 1/2] enh(fencing): generic commands and options
+
+Use pacemaker builtin commands for the fencing instead of cluster
+shell specific commands. `sudo` is not required for the hacluster
+user when using the pacemaker commands.
+---
+ alert/SAPHanaSR-alert-fencing | 15 ++++++++++-----
+ tools/SAPHanaSR-hookHelper    | 13 +++++++------
+ 2 files changed, 17 insertions(+), 11 deletions(-)
+
+diff --git a/alert/SAPHanaSR-alert-fencing b/alert/SAPHanaSR-alert-fencing
+index 48a25ab8..a2d288cc 100755
+--- a/alert/SAPHanaSR-alert-fencing
++++ b/alert/SAPHanaSR-alert-fencing
+@@ -5,11 +5,17 @@
+ # Support:      linux@sap.com
+ # License:      GNU General Public License (GPL)
+ # Copyright:    (c) 2024-2025 SUSE LLC
+-# Version:	    2025-07-30-17:50
++# Version:      2025-10-01-13:42
++#
++# Configure the alert with crmsh:
+ #
+ # crm configure alert nodes-1 "/usr/bin/SAPHanaSR-alert-fencing" select nodes
+ # crm configure alert fencing-1 "/usr/bin/SAPHanaSR-alert-fencing" select fencing attributes alert_uptime_threshold=300
+ #
++# Configure the alert with pcs:
++#
++# pcs alert create id=alert-hana-1 path=/usr/bin/SAPHanaSR-alert-fencing options alert_uptime_threshold=300
++# cibadmin --modify --scope alerts --xml-text '<alert id="alert-hana-1"> <select> <select_nodes /> <select_fencing /> </select> </alert>'
+ 
+ logger_tag="SAPHanaSR-alert-fencing"
+ logger="/usr/bin/logger"
+@@ -41,11 +47,10 @@ function process_fencing()
+             if [[ "$local_site_name" != "" && "$fenced_site_name" == "$local_site_name" ]]; then
+                 $logger  -t "$logger_tag" "DEC: FENCE ($fenced_site_name == $local_site_name)"
+                 sleep 10
+-                sudo  /usr/sbin/crm --force node fence "${HOSTNAME}"; rc="$?"
+-                # alternative option, needs crmsh fix #1229030
+-                # /usr/sbin/crm_attribute -t status -n terminate -v true -N "${HOSTNAME}"; rc="$?"
++                /usr/sbin/crm_attribute -t status -N "${HOSTNAME}" -n terminate -v true
++                rc="$?"
+                 if [[ "$rc" != "0" ]]; then
+-                    $logger -t "$logger_tag" "ACT: sudo /usr/sbin/crm --force node fence ${HOSTNAME}; rc=$rc"
++                    $logger  -t "$logger_tag" "ACT: /usr/sbin/crm_attribute -t status -N \"${HOSTNAME}\" -n terminate -v true; rc=$?"
+                 fi
+             else
+                 $logger -t "$logger_tag" "DEC: NO FENCE ($fenced_site_name != $local_site_name)"
+diff --git a/tools/SAPHanaSR-hookHelper b/tools/SAPHanaSR-hookHelper
+index 006c5f04..ebf2af09 100755
+--- a/tools/SAPHanaSR-hookHelper
++++ b/tools/SAPHanaSR-hookHelper
+@@ -154,7 +154,7 @@ stopSystemAndWait() {
+ ##### main
+ 
+ # variables
+-version="202208091454"
++version="202510011251"
+ exe="$0"
+ cmd=$(basename "$exe")
+ 
+@@ -252,15 +252,16 @@ case "$USECASE" in
+     ;;
+ "fenceMe" )
+      nodeName=$(/usr/sbin/crm_node -n)
+-     #stonith_admin --reboot="$nodeName"
+      # only 'activate' the /root/SAPHanaSR-hookHelper.log logging, if really needed for debugging
+      #echo "$(date) SAPHanaSR-hookHelper fenceMe" >> /root/SAPHanaSR-hookHelper.log
+      su - "${ASID}adm" -c "HDB kill-9" 
+      #echo "$(date) SAPHanaSR-hookHelper fenceMe - killed, now fence" >> /root/SAPHanaSR-hookHelper.log
+-     # alternative option
+-     # /usr/sbin/crm_attribute -t status -n terminate -v true -N "$nodeName" 
+-     /usr/sbin/crm --force node fence "$nodeName"
+-     rc=42 # if fence is working this rc should never been send back
++     /usr/sbin/crm_attribute -t status -N "${nodeName}" -n terminate -v true
++     # Sleep until fencing takes us down or someone removes the 'terminate' attribute.
++     while [ "$(/usr/sbin/crm_attribute -t status -N "${nodeName}" -n terminate -G -d false -q)" == "true" ]; do
++         sleep 10
++     done
++     rc=42
+      ;;
+ "firstStopThenKill" )
+      #
+
+From 0d5860a12a0b2c9170ec90de5cb91d5d405c5a1b Mon Sep 17 00:00:00 2001
+From: Janine Fuchs <105372097+ja9fuchs@users.noreply.github.com>
+Date: Thu, 30 Oct 2025 13:41:38 +0100
+Subject: [PATCH 2/2] fix(site lookup): different hostname and node name
+
+- BUGFIX for the case when the cluster node name is different from the
+  hostname.
+- Query the site attributes directly.
+  This removes the dependency on the cache file that is created by a
+  chain involving an optional resource and another tool, which also
+  uses CIB queries as its source.
+  The local host does not have to parse information for its own name.
+- Commented out unused variable for clarity and possible future use.
+---
+ alert/SAPHanaSR-alert-fencing | 67 ++++++++++++++---------------------
+ 1 file changed, 26 insertions(+), 41 deletions(-)
+
+diff --git a/alert/SAPHanaSR-alert-fencing b/alert/SAPHanaSR-alert-fencing
+index a2d288cc..9a86452a 100755
+--- a/alert/SAPHanaSR-alert-fencing
++++ b/alert/SAPHanaSR-alert-fencing
+@@ -5,7 +5,7 @@
+ # Support:      linux@sap.com
+ # License:      GNU General Public License (GPL)
+ # Copyright:    (c) 2024-2025 SUSE LLC
+-# Version:      2025-10-01-13:42
++# Version:      2025-10-30-13:50
+ #
+ # Configure the alert with crmsh:
+ #
+@@ -21,42 +21,37 @@ logger_tag="SAPHanaSR-alert-fencing"
+ logger="/usr/bin/logger"
+ 
+ # ON_FAIL_ACTION="${OCF_RESKEY_ON_FAIL_ACTION:-proceed}"
+-CRM_alert_recipient="${CRM_alert_recipient:-/dev/null}"
++# CRM_alert_recipient="${CRM_alert_recipient:-/dev/null}"
+ crm_alert_kind="${CRM_alert_kind:-manual call}"
+ crm_alert_node="${CRM_alert_node:-$HOSTNAME}"
+ crm_alert_desc="${CRM_alert_desc:-no description provided}"
+ 
+-cache_file="/run/crm/SAPHanaSR_site_cache"
+-
+ alert_uptime_threshold="${alert_uptime_threshold:-300}"
++# Get the site name of the alerting node - value only
++fenced_site_name="$(crm_attribute --node "${crm_alert_node}" --query --pattern hana_..._site --quiet)"
++# Get the site name of the local cluster node - value only
++local_site_name="$(crm_attribute --type nodes --query --pattern hana_..._site --quiet)"
+ 
+ IFS=. read -r sys_uptime REST </proc/uptime
+ $logger -t "$logger_tag" "AH: begin event '$crm_alert_kind' (uptime=$sys_uptime, alert_uptime_threshold=$alert_uptime_threshold)"
+ 
+ function process_fencing()
+ {
+-	# SAPHanaSR_site_cache has format (each line) host:site_name
+-	# figure out fenced site
+-
+     if [[ "$sys_uptime" -ge "$alert_uptime_threshold" ]]; then
+-        if [[ -e "$cache_file" ]]; then
+-            fenced_site_name=$(awk -F: '$1 == host { print $2 }' host="${crm_alert_node}" "$cache_file")
+-            local_site_name=$(awk -F: '$1 == host { print $2 }' host="${HOSTNAME}" "$cache_file")
+-            $logger  -t "$logger_tag" "INFO: cache_file=$cache_file, crm_alert_node=$crm_alert_node"
+-            $logger  -t "$logger_tag" "INFO: fenced_site_name=$fenced_site_name, local_site_name=$local_site_name"
+-            if [[ "$local_site_name" != "" && "$fenced_site_name" == "$local_site_name" ]]; then
+-                $logger  -t "$logger_tag" "DEC: FENCE ($fenced_site_name == $local_site_name)"
+-                sleep 10
+-                /usr/sbin/crm_attribute -t status -N "${HOSTNAME}" -n terminate -v true
+-                rc="$?"
+-                if [[ "$rc" != "0" ]]; then
+-                    $logger  -t "$logger_tag" "ACT: /usr/sbin/crm_attribute -t status -N \"${HOSTNAME}\" -n terminate -v true; rc=$?"
+-                fi
+-            else
+-                $logger -t "$logger_tag" "DEC: NO FENCE ($fenced_site_name != $local_site_name)"
++        $logger  -t "$logger_tag" "INFO: crm_alert_node=$crm_alert_node"
++        $logger  -t "$logger_tag" "INFO: fenced_site_name=$fenced_site_name, local_site_name=$local_site_name"
++        if [[ "$local_site_name" != "" && "$fenced_site_name" == "$local_site_name" ]]; then
++            $logger  -t "$logger_tag" "DEC: FENCE ($fenced_site_name == $local_site_name)"
++            # Delay the fencing action to write logs first
++            sleep 10
++            # Set the 'terminate' status attribute for the current node
++            /usr/sbin/crm_attribute -t status -n terminate -v true
++            rc="$?"
++            if [[ "$rc" != "0" ]]; then
++                $logger  -t "$logger_tag" "ACT: /usr/sbin/crm_attribute -t status -n terminate -v true; rc=$rc"
+             fi
+         else
+-            $logger -t "$logger_tag" "DEC: NO FENCE (no cache)"
++            $logger -t "$logger_tag" "DEC: NO FENCE ($fenced_site_name != $local_site_name)"
+         fi
+     else
+         $logger -t "$logger_tag" "DEC: NO FENCE (uptime < alert_uptime_threshold)"
+@@ -65,27 +60,17 @@ function process_fencing()
+ 
+ function check_fencing()
+ {
+-	# SAPHanaSR_site_cache has format (each line) host:site_name
+-	# figure out fenced site
+-
+-	if [[ -e "$cache_file" ]]; then
+-		fenced_site_name=$(awk -F: '$1 == host { print $2 }' host="${crm_alert_node}" "$cache_file")
+-		local_site_name=$(awk -F: '$1 == host { print $2 }' host="${HOSTNAME}" "$cache_file")
+-        	$logger -t "$logger_tag" "INFO: cache_file=$cache_file"
+-        	$logger -t "$logger_tag" "INFO: fenced_site_name=$fenced_site_name, local_site_name=$local_site_name"
+-		if [[ "$local_site_name" != "" && "$fenced_site_name" == "$local_site_name" ]]; then
+-			$logger -t "$logger_tag" "DEC: FENCE ($fenced_site_name == $local_site_name)"
+-		else
+-			$logger -t "$logger_tag" "DEC: NO FENCE ($fenced_site_name != $local_site_name)"
+-		fi
+-	else
+-		$logger -t "$logger_tag" "DEC: NO FENCE (no cache)"
+-	fi
++    $logger -t "$logger_tag" "INFO: fenced_site_name=$fenced_site_name, local_site_name=$local_site_name"
++    if [[ "$local_site_name" != "" && "$fenced_site_name" == "$local_site_name" ]]; then
++        $logger -t "$logger_tag" "DEC: FENCE ($fenced_site_name == $local_site_name)"
++    else
++        $logger -t "$logger_tag" "DEC: NO FENCE ($fenced_site_name != $local_site_name)"
++    fi
+ }
+ 
+ case "$crm_alert_kind" in
+     node|nodes)
+-	msg="Node '${crm_alert_node}' is now '${crm_alert_desc}'"
++        msg="Node '${crm_alert_node}' is now '${crm_alert_desc}'"
+         $logger -t "$logger_tag" "INFO: $msg"
+         ;;
+     fencing)
+@@ -99,7 +84,7 @@ case "$crm_alert_kind" in
+         check_fencing
+         ;;
+     *)
+-	msg="Unhandled '$crm_alert_kind' alert (${crm_alert_desc})"
++        msg="Unhandled '$crm_alert_kind' alert (${crm_alert_desc})"
+         $logger -t "$logger_tag" "INFO: $msg"
+         ;;
+ esac

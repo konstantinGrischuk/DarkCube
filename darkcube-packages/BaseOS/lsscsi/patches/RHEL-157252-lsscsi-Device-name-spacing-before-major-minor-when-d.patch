@@ -1,0 +1,122 @@
+From 60644c81edc568416051acb82a16e6e20a9fcd6a Mon Sep 17 00:00:00 2001
+From: Paul Evans <pevans@redhat.com>
+Date: Fri, 20 Mar 2026 13:55:50 +0000
+Subject: [PATCH] lsscsi: Device name spacing before major:minor when dev name
+ exceeds 9 chars
+
+When using -d flag to display the device major:minor number, device
+names longer than 9 characters (e.g. /dev/sdaa) had no space before
+the major:minor field.
+
+This is inconsistent with shorter device names.
+
+Add further conditional to the output format only when using the -d
+flag to remove device name padding. This ensures consistent single
+space before device major:minor regardless of the device name
+length.
+
+Before:
+    - dev/sda [8:0]
+    - dev/sdaa[8:1]
+
+Output now displays as:
+    - /dev/sda [8:0]
+    - /dev/sdaa [8:1]
+
+When -d flag is not used formatting remaining unchanged and will
+continue to use the padding for proper column alignment.
+
+Signed-off-by: Paul Evans <pevans@redhat.com>
+---
+ src/lsscsi.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/src/lsscsi.c b/src/lsscsi.c
+index beaa2b9..e012425 100644
+--- a/src/lsscsi.c
++++ b/src/lsscsi.c
+@@ -3490,19 +3490,23 @@ one_sdev_entry(const char * dir_name, const char * devname,
+                            on whether we are using default output or additional
+                            fields (via command line arguments).
+ 
++                           A further condition when printing dev_maj_min (-d)
++                           where we would like to keep a consistent single space
++                           before major:minor regardless of block dev name length.
++
+                            Keeping the fixed field size for every other case
+                            except the default output where there would now not
+                            be a trailing space at the end of each device line.
+                          */
+-                        printf((op->dev_maj_min || op->scsi_id || op->generic ||
++                        printf((op->scsi_id || op->generic ||
+                                 op->protection || op->protmode || op->ssize)
+                                 ? "%-9s" : "%s", dev_node);
+ 
+                         if (op->dev_maj_min) {
+                                 if (get_value(wd, "dev", value, vlen))
+-                                        printf("[%s]", value);
++                                        printf(" [%s]", value);
+                                 else
+-                                        printf("[dev?]");
++                                        printf(" [dev?]");
+                         }
+ 
+                         if (op->scsi_id) {
+@@ -3552,19 +3556,22 @@ one_sdev_entry(const char * dir_name, const char * devname,
+                                    on whether we are using default output or additional
+                                    fields (via command line arguments).
+ 
++                                   A further condition when printing dev_maj_min (-d)
++                                   where we would like to keep a consistent single space
++                                   before major:minor regardless of block dev name length.
++
+                                    Keeping the fixed field size for every other case
+                                    except the default output where there would now not
+                                    be a trailing space at the end of each device line.
+                                  */
+-                                printf((op->dev_maj_min || op->protection ||
+-                                        op->protmode || op->ssize)
++                                printf((op->protection || op->protmode || op->ssize)
+                                        ? "  %-9s" : "  %s", dev_node);
+                                 if (op->dev_maj_min) {
+                                         if (get_value(wd, "dev", value,
+                                                       sizeof(value)))
+-                                                printf("[%s]", value);
++                                                printf(" [%s]", value);
+                                         else
+-                                                printf("[dev?]");
++                                                printf(" [dev?]");
+                                 }
+                         }
+                 }
+@@ -3577,8 +3584,7 @@ one_sdev_entry(const char * dir_name, const char * devname,
+                            except the default output where there would now not
+                            be a trailing space at the end of each device line.
+                          */
+-                        printf((op->dev_maj_min || op->protection ||
+-                                op->protmode || op->ssize)
++                        printf((op->protection || op->protmode || op->ssize)
+                                ? "  %-9s" : "  %s", "-");
+                 }
+         }
+@@ -3877,12 +3883,15 @@ one_ndev_entry(const char * nvme_ctl_abs, const char * nvme_ns_rel,
+            on whether we are using default output or additional
+            fields (via command line arguments).
+ 
++           A further condition when printing dev_maj_min (-d)
++           where we would like to keep a consistent single space
++           before major:minor regardless of block dev name length.
++
+            Keeping the fixed field size for every other case
+            except the default output where there would now not
+            be a trailing space at the end of each device line.
+          */
+-        printf((op->dev_maj_min || op->generic ||
+-                op->protmode || op->ssize)
++        printf((op->generic || op->protmode || op->ssize)
+                ? "%-9s" : "%s", dev_node);
+         if (op->dev_maj_min) {
+                 if (get_value(buff, "dev", value, vlen))
+-- 
+2.53.0
+

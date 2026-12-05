@@ -1,0 +1,52 @@
+From 4e25fd216188e2a2991097cc4b78722a2c189e80 Mon Sep 17 00:00:00 2001
+From: Paul Evans <pevans@redhat.com>
+Date: Mon, 11 May 2026 14:28:25 +0100
+Subject: [PATCH v2] lsscsi: Transport type FC and FCOE output inconsistencies
+
+Change the output for transport types "FC" and "FCOE" so that there is no
+trailing colon ":" when listing with the "--list -t", bringing in-line with
+the output for other transport types.
+
+Also fix the double slash inconsistency with host path.
+
+Signed-off-by: Paul Evans <pevans@redhat.com>
+---
+v2: Include hosts double slash inconsistency fix
+---
+ src/lsscsi.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/lsscsi.c b/src/lsscsi.c
+index 5e8ff8e..0d0b0da 100644
+--- a/src/lsscsi.c
++++ b/src/lsscsi.c
+@@ -2265,7 +2265,7 @@ transport_init_longer(const char * path_name, const struct lsscsi_opts * op)
+         case TRANSPORT_FC:
+         case TRANSPORT_FCOE:
+                 printf("  transport=%s\n",
+-                       transport_id == TRANSPORT_FC ? "fc:" : "fcoe:");
++                       transport_id == TRANSPORT_FC ? "fc" : "fcoe");
+                 snprintf(buff, sizeof(buff), "%s%s%s", path_name,
+                          "/device/fc_host/", cp);
+                 if (stat(buff, &a_stat) < 0) {
+@@ -2758,7 +2758,7 @@ transport_tport_longer(const char * devname, const struct lsscsi_opts * op)
+         case TRANSPORT_FC:
+         case TRANSPORT_FCOE:
+                 printf("  transport=%s\n",
+-                       transport_id == TRANSPORT_FC ? "fc:" : "fcoe:");
++                       transport_id == TRANSPORT_FC ? "fc" : "fcoe");
+                 if (! if_directory_chdir(path_name, "device"))
+                         return;
+                 if (NULL == getcwd(wd, wdlen))
+@@ -4458,7 +4458,7 @@ one_host_entry(const char * dir_name, const char * devname,
+                 printf("[?]  ");
+         n = 0;
+         n += scnpr(buff + n, blen - n, "%s", dir_name);
+-        n += scnpr(buff + n, blen - n, "%s", "/");
++        //n += scnpr(buff + n, blen - n, "%s", "/");
+         scnpr(buff + n, blen - n, "%s", devname);
+         if ((get_value(buff, "proc_name", value, vlen)) &&
+             (strncmp(value, nullname1, 6)) && (strncmp(value, nullname2, 6)))
+-- 
+2.54.0
+

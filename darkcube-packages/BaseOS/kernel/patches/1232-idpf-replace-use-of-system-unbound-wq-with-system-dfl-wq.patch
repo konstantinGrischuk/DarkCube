@@ -1,0 +1,56 @@
+From 92b6c07efa5e48755ca9b73ecf74f8967d956579 Mon Sep 17 00:00:00 2001
+From: Michal Schmidt <mschmidt@redhat.com>
+Date: Thu, 18 Jun 2026 13:45:40 +0200
+Subject: [PATCH] idpf: Replace use of system_unbound_wq with system_dfl_wq
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-132835
+
+commit 711bdf0b787964a836a40022fe519e608b1d63f3
+Author: Marco Crivellari <marco.crivellari@suse.com>
+Date:   Tue Jun 9 14:35:42 2026 -0700
+
+    idpf: Replace use of system_unbound_wq with system_dfl_wq
+
+    This patch continues the effort to refactor workqueue APIs, which has begun
+    with the changes introducing new workqueues and a new alloc_workqueue flag:
+
+       commit 128ea9f6ccfb ("workqueue: Add system_percpu_wq and system_dfl_wq")
+       commit 930c2ea566af ("workqueue: Add new WQ_PERCPU flag")
+
+    The point of the refactoring is to eventually alter the default behavior of
+    workqueues to become unbound by default so that their workload placement is
+    optimized by the scheduler.
+
+    Before that to happen, workqueue users must be converted to the better named
+    new workqueues with no intended behaviour changes:
+
+       system_wq -> system_percpu_wq
+       system_unbound_wq -> system_dfl_wq
+
+    This way the old obsolete workqueues (system_wq, system_unbound_wq) can be
+    removed in the future.
+
+    Link: https://lore.kernel.org/all/20250221112003.1dSuoGyc@linutronix.de/
+    Suggested-by: Tejun Heo <tj@kernel.org>
+    Signed-off-by: Marco Crivellari <marco.crivellari@suse.com>
+    Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+    Tested-by: Samuel Salin <Samuel.salin@intel.com>
+    Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+    Link: https://patch.msgid.link/20260609213559.178657-2-anthony.l.nguyen@intel.com
+    Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+
+Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
+
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index c91f70e..028feb8 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -2022,7 +2022,7 @@ static void idpf_tx_read_tstamp(struct idpf_tx_queue *txq, struct sk_buff *skb)
+ 		/* Fetch timestamp from completion descriptor through
+ 		 * virtchnl msg to report to stack.
+ 		 */
+-		queue_work(system_unbound_wq, txq->tstamp_task);
++		queue_work(system_dfl_wq, txq->tstamp_task);
+ 		break;
+ 	}
+ 

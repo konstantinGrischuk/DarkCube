@@ -1,0 +1,89 @@
+From bd1e1a53f94e6ddffab186eced6f7f2d3a50fa9b Mon Sep 17 00:00:00 2001
+From: Paul Ely <paely@redhat.com>
+Date: Mon, 19 Oct 2026 13:24:27 -0400
+Subject: [PATCH] scsi: lpfc: Check fc4_xpt_flags before decrementing ndlp kref
+ on FDISC error
+
+JIRA: https://issues.redhat.com/browse/RHEL-168675
+Upstream Status: From git://git.kernel.org/pub/scm/linux/kernel/git/mkp/scsi branch "staging"
+
+commit 57b0a51937ef4a94cb6c86d42136d122be841694
+Author: Nigel Kirkland <nkirkland2304@gmail.com>
+Date:   Mon Oct 12 17:16:44 2026 -0700
+
+    scsi: lpfc: Check fc4_xpt_flags before decrementing ndlp kref on FDISC error
+
+    The current initial kref count drop logic for an ndlp that fails FDISC
+    assumes that the ndlp has never registered with transport layer and thus
+    the lpfc_dev_loss_tmo_callbk never called.  However, a failed FDISC can
+    occur after a successful transport layer registration too.  So,
+    lpfc_dev_loss_tmo_callbk can occur and there is a potential
+    use-after-free on the ndlp.
+
+    Check ndlp->fc4_xpt_flags if previously registered with an upper layer
+    transport and check ndlp->nlp_flags if there is a LPFC_EVT_DEV_LOSS work
+    pending.  If not previously registered nor LPFC_EVT_DEV_LOSS work pending,
+    then set the NLP_DROPPED flag as before and decrement the initial kref on
+    FDISC error.  However, if ndlp has been previously registered, then let the
+    pre-existing logic for each transport's respective dev_loss_tmo_callbk
+    perform the initial kref decrement.
+
+    Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+    Link: https://patch.msgid.link/20261013001648.62289-5-nkirkland2304@gmail.com
+    Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+
+Signed-off-by: Paul Ely <paely@redhat.com>
+
+diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+index b96ee18..a97b63b 100644
+--- a/drivers/scsi/lpfc/lpfc_els.c
++++ b/drivers/scsi/lpfc/lpfc_els.c
+@@ -11322,6 +11322,7 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 	struct serv_parm *sp;
+ 	uint8_t fabric_param_changed;
+ 	u32 ulp_status, ulp_word4;
++	unsigned long flags;
+ 
+ 	ulp_status = get_job_ulpstatus(phba, rspiocb);
+ 	ulp_word4 = get_job_word4(phba, rspiocb);
+@@ -11343,7 +11344,6 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 		ulp_status, ulp_word4, vport->fc_prevDID);
+ 
+ 	if (ulp_status) {
+-
+ 		if (lpfc_fabric_login_reqd(phba, cmdiocb, rspiocb)) {
+ 			lpfc_retry_pport_discovery(phba);
+ 			goto out;
+@@ -11354,12 +11354,28 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 			goto out;
+ 		/* Warn FDISC status */
+ 		lpfc_vlog_msg(vport, KERN_WARNING, LOG_ELS,
+-			      "0126 FDISC cmpl status: x%x/x%x)\n",
+-			      ulp_status, ulp_word4);
++			      "0126 FDISC cmpl status: (x%x/x%x) ndlp x%px "
++			      "Data: x%lx x%x x%x x%x x%x x%x x%x x%x x%x\n",
++			      ulp_status, ulp_word4, ndlp, ndlp->nlp_flag,
++			      ndlp->nlp_DID, ndlp->nlp_last_elscmd,
++			      ndlp->nlp_type, ndlp->nlp_rpi, ndlp->nlp_state,
++			      ndlp->nlp_prev_state, ndlp->fc4_xpt_flags,
++			      kref_read(&ndlp->kref));
+ 
+-		/* drop initial reference */
+-		if (!test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
++		/* If have not previously registered with transport layer and no
++		 * LPFC_EVT_DEV_LOSS work pending, then drop initial reference.
++		 * Otherwise, let the dev_loss_tmo_callbk drop the initial
++		 * reference.
++		 */
++		spin_lock_irqsave(&ndlp->lock, flags);
++		if (!(ndlp->fc4_xpt_flags & (SCSI_XPT_REGD | NVME_XPT_REGD)) &&
++		    !test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
++		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
++			spin_unlock_irqrestore(&ndlp->lock, flags);
+ 			lpfc_nlp_put(ndlp);
++		} else {
++			spin_unlock_irqrestore(&ndlp->lock, flags);
++		}
+ 
+ 		goto fdisc_failed;
+ 	}

@@ -1,0 +1,52 @@
+From cb48f92f0742019c1ecc564437eac1c46a261bb7 Mon Sep 17 00:00:00 2001
+From: Maxim Levitsky <mlevitsk@redhat.com>
+Date: Wed, 29 Jul 2026 11:25:52 -0400
+Subject: [PATCH] KVM: SEV: Ignore MMIO requests of length '0'
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-210871
+
+commit 1aa8a6dc7dac8b83234b53518311bf78231f4fa5
+Author: Sean Christopherson <seanjc@google.com>
+Date:   Fri May 1 13:22:27 2026 -0700
+
+    KVM: SEV: Ignore MMIO requests of length '0'
+
+    Explicitly ignore MMIO requests of length '0', so that setting up the
+    software scratch area (and other code) doesn't have to worry about
+    underflowing the length, and to allow for special casing '0' in the
+    future.
+
+    Fixes: 8f423a80d299 ("KVM: SVM: Support MMIO for an SEV-ES guest")
+    Cc: stable@vger.kernel.org
+    Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
+    Signed-off-by: Sean Christopherson <seanjc@google.com>
+    Message-ID: <20260501202250.2115252-3-seanjc@google.com>
+    Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+
+Signed-off-by: Maxim Levitsky <mlevitsk@redhat.com>
+
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index 9ca908d..ce518ad 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -4443,13 +4443,17 @@ int sev_handle_vmgexit(struct kvm_vcpu *vcpu)
+ 	case SVM_VMGEXIT_MMIO_READ:
+ 	case SVM_VMGEXIT_MMIO_WRITE: {
+ 		bool is_write = control->exit_code == SVM_VMGEXIT_MMIO_WRITE;
++		u64 len = control->exit_info_2;
+ 
+-		ret = setup_vmgexit_scratch(svm, !is_write, control->exit_info_2);
++		if (!len)
++			return 1;
++
++		ret = setup_vmgexit_scratch(svm, !is_write, len);
+ 		if (ret)
+ 			break;
+ 
+-		ret = kvm_sev_es_mmio(vcpu, is_write, control->exit_info_1,
+-				      control->exit_info_2, svm->sev_es.ghcb_sa);
++		ret = kvm_sev_es_mmio(vcpu, is_write, control->exit_info_1, len,
++				      svm->sev_es.ghcb_sa);
+ 		break;
+ 	}
+ 	case SVM_VMGEXIT_NMI_COMPLETE:

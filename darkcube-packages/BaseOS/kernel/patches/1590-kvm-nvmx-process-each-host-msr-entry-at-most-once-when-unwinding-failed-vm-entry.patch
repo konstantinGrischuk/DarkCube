@@ -1,0 +1,42 @@
+From 6afc6eff339876f36f02f68f34e9a71d3598208d Mon Sep 17 00:00:00 2001
+From: Aline Cordeiro <acordeir@redhat.com>
+Date: Wed, 11 Nov 2026 12:30:14 -0300
+Subject: [PATCH] KVM: nVMX: Process each host MSR entry at most once when
+ unwinding failed VM-Entry
+
+JIRA: https://issues.redhat.com/browse/RHEL-303817
+
+commit c33ef9d334059f7cb167569ed7b4779752fe4425
+Author: Sean Christopherson <seanjc@google.com>
+Date:   Tue Oct 27 11:59:17 2026 -0700
+
+    Add a missing "break" in the inner for-loop of the open coded mess that
+    unwinds MSRs back to the pre-VM-Enter state when VMLAUNCH/VMRESUME VM-Fails
+    due to a consistency check that is caught by hardware but missed by KVM.
+    I.e. move on to the next MSR in the VM-Entry load list after performing a
+    write using a value found in the VM-Exit load list.  Processing *every*
+    matching entry in the VM-Exit load list makes the processing quadratic,
+    which is problematic if the load lists are full of MSRs that are expensive
+    to emulate.  E.g. writing APIC_BASE triggers kvm_recalculate_apic_map() and
+    a whole pile of unnecessary work.
+
+    Functionally, arbitrarily restoring the value of the first matching entry
+    is "fine", because none of this is architecturally correct: the load lists
+    are never supposed to have been used in the first place.  In practice, it's
+    likely a moot point as no well-behaved VMM will have multiple, diverging
+    entries in the load lists.
+
+Signed-off-by: Aline Cordeiro <acordeir@redhat.com>
+
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index 6372633..05f0fdc 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -5039,6 +5039,7 @@ static void nested_vmx_restore_host_state(struct kvm_vcpu *vcpu)
+ 					__func__, j, h.index, h.value);
+ 				goto vmabort;
+ 			}
++			break;
+ 		}
+ 	}
+ 

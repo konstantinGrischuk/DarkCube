@@ -1,0 +1,46 @@
+From c8c5b8cd918ee37d9f8155e7b91eab6285539250 Mon Sep 17 00:00:00 2001
+From: Jakub Brnak <jbrnak@redhat.com>
+Date: Mon, 19 Oct 2026 16:11:33 +0200
+Subject: [PATCH] iommu/tegra241-cmdqv: Require exactly one Stream ID for a
+ vSID
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-214193
+
+Upstream Status: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+CVE: CVE-2026-90425
+
+commit fb292bfc9be936dade7eef7ec5762de1201983d8
+Author: Nicolin Chen <nicolinc@nvidia.com>
+Date:   Tue Jul 14 13:55:05 2026 -0700
+
+    iommu/tegra241-cmdqv: Require exactly one Stream ID for a vSID
+
+    tegra241_vintf_init_vsid() maps a guest vSID to a single physical Stream ID
+    taken from master->streams[0], and only warns when the device does not have
+    exactly one stream. A device with several streams gets only its first one
+    mapped, so a guest vSID invalidation cannot reach the others' ATC and IOTLB
+    entries; a device with none makes master->streams a ZERO_SIZE_PTR, read out
+    of bounds.
+
+    Reject the mapping with -EOPNOTSUPP if master->num_streams is not one.
+
+    Fixes: 4dc0d12474f9 ("iommu/tegra241-cmdqv: Add user-space use support")
+    Assisted-by: Claude:claude-opus-4-8
+    Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
+    Signed-off-by: Will Deacon <will@kernel.org>
+Signed-off-by: Jakub Brnak <jbrnak@redhat.com>
+
+diff --git a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
+index 866b5e6..dca4a69 100644
+--- a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
++++ b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
+@@ -1260,7 +1260,8 @@ static int tegra241_vintf_init_vsid(struct iommufd_vdevice *vdev)
+ 	if (virt_sid > FIELD_MAX(VINTF_SID_MATCH_VIRT_SID))
+ 		return -EINVAL;
+ 
+-	WARN_ON_ONCE(master->num_streams != 1);
++	if (master->num_streams != 1)
++		return -EOPNOTSUPP;
+ 
+ 	/* Find an empty pair of SID_REPLACE and SID_MATCH */
+ 	sidx = ida_alloc_max(&vintf->sids, vintf->cmdqv->num_sids_per_vintf - 1,

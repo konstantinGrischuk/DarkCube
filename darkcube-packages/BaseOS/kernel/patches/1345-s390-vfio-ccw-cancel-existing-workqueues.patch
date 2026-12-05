@@ -1,0 +1,62 @@
+From de7991ec8957ccf1d85ebf380ca6ff9b7d23468c Mon Sep 17 00:00:00 2001
+From: Jan Polensky <jpolensk@redhat.com>
+Date: Tue, 3 Nov 2026 18:02:06 +0100
+Subject: [PATCH] s390/vfio_ccw: Cancel existing workqueues
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-295172
+CVE: CVE-2026-80553
+
+commit 79c60b2c61105368dcc8444eb45847e21734f7c4
+Author: Eric Farman <farman@linux.ibm.com>
+Date:   Tue Jul 28 05:30:19 2026 +0200
+
+    s390/vfio_ccw: Cancel existing workqueues
+
+    The initialization of the io_work and crw_work workqueues begs the
+    question of whether they should be un-initialized. Add the corresponding
+    cleanup tags in _release_dev to ensure work isn't dispatched after
+    the private struct is free'd.
+
+    Suggested-by: Matthew Rosato <mjrosato@linux.ibm.com>
+    Fixes: e5f84dbaea59 ("vfio: ccw: return I/O results asynchronously")
+    Fixes: 3f02cb2fd9d2 ("vfio-ccw: Wire up the CRW irq and CRW region")
+    Cc: stable@vger.kernel.org
+    Reviewed-by: Matthew Rosato <mjrosato@linux.ibm.com>
+    Signed-off-by: Eric Farman <farman@linux.ibm.com>
+    Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+
+Signed-off-by: Jan Polensky <jpolensk@redhat.com>
+
+diff --git a/drivers/s390/cio/vfio_ccw_ops.c b/drivers/s390/cio/vfio_ccw_ops.c
+index a596f60..c48dac1 100644
+--- a/drivers/s390/cio/vfio_ccw_ops.c
++++ b/drivers/s390/cio/vfio_ccw_ops.c
+@@ -132,6 +132,13 @@ static void vfio_ccw_mdev_release_dev(struct vfio_device *vdev)
+ 		container_of(vdev, struct vfio_ccw_private, vdev);
+ 	struct vfio_ccw_crw *crw, *temp;
+ 
++	/*
++	 * Ensure these work items are fully drained, so none can
++	 * fire after being released.
++	 */
++	cancel_work_sync(&private->io_work);
++	cancel_work_sync(&private->crw_work);
++
+ 	list_for_each_entry_safe(crw, temp, &private->crw, next) {
+ 		list_del(&crw->next);
+ 		kfree(crw);
+@@ -203,6 +210,14 @@ static void vfio_ccw_mdev_close_device(struct vfio_device *vdev)
+ 		container_of(vdev, struct vfio_ccw_private, vdev);
+ 
+ 	vfio_ccw_fsm_event(private, VFIO_CCW_EVENT_CLOSE);
++
++	/*
++	 * Ensure these work items are drained, in the event the
++	 * device is re-opened instead of released.
++	 */
++	cancel_work_sync(&private->io_work);
++	cancel_work_sync(&private->crw_work);
++
+ 	vfio_ccw_unregister_dev_regions(private);
+ }
+ 

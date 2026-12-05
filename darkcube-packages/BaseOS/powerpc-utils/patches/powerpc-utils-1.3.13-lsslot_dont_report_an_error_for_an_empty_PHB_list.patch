@@ -1,0 +1,28 @@
+commit 2959860a86b45cb4e42d968a06e24545cefb815c
+Author: Tyrel Datwyler <tyreld@linux.ibm.com>
+Date:   Mon Oct 27 17:04:46 2025 -0700
+
+    lsslot: don't report an error for an empty PHB list
+    
+    If a system has no PHB's currently assigned to the system then the dlpar
+    node list for PHB types will be empty/NULL. This is not intrisically an
+    error and therefore we should return a successful return code on exit if
+    there is nothing to list.
+    
+    Return zero in place of -1 if the PHB node list is empty.
+    
+    Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
+
+diff --git a/src/drmgr/lsslot.c b/src/drmgr/lsslot.c
+index 4bd50a9..5067b7c 100644
+--- a/src/drmgr/lsslot.c
++++ b/src/drmgr/lsslot.c
+@@ -674,7 +674,7 @@ int lsslot_chrp_phb(void)
+ 
+ 	phb_list = get_dlpar_nodes(PHB_NODES);
+ 	if (phb_list == NULL)
+-		return -1;
++		return 0;
+ 
+ 	/* display header */
+ 	printf("%-10s%-20s %s\n", "PHB name", "OFDT Name", "Slot(s) Connected");

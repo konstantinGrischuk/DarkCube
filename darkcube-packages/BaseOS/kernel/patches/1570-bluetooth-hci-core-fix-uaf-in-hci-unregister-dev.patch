@@ -1,0 +1,46 @@
+From 7e4e5cb9d167b0bee863f3fa2bf7db8f277d8b99 Mon Sep 17 00:00:00 2001
+From: CKI Backport Bot <cki-ci-bot+cki-gitlab-backport-bot@redhat.com>
+Date: Tue, 3 Nov 2026 02:22:48 +0000
+Subject: [PATCH] Bluetooth: hci_core: Fix UAF in hci_unregister_dev()
+
+JIRA: https://redhat.atlassian.net/browse/RHEL-299383
+CVE: CVE-2026-98295
+Backported from tree(s): linux
+
+commit 5edcc018fa6e80b2c478454a4a8229c23d67c181
+Author: Jordan Walters <jaggyaur@gmail.com>
+Date:   Wed Jun 3 04:50:47 2026 -0400
+
+    Bluetooth: hci_core: Fix UAF in hci_unregister_dev()
+
+    hci_unregister_dev() does not disable cmd_timer and ncmd_timer
+    before the hci_dev structure is freed. If a timeout fires
+    during device teardown, the callback dereferences freed memory
+    (including the hdev->reset function pointer), leading to a
+    use-after-free.
+
+    Add disable_delayed_work_sync() calls alongside the existing
+    disable_work_sync() calls to ensure both timers are fully
+    quiesced before teardown proceeds.
+
+    Fixes: 0d151a103775 ("Bluetooth: hci_core: cancel all works upon hci_unregister_dev()")
+    Signed-off-by: Jordan Walters <jaggyaur@gmail.com>
+    Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+
+(cherry picked from commit 5edcc018fa6e80b2c478454a4a8229c23d67c181)
+Assisted-by: Patchpal
+Signed-off-by: CKI Backport Bot <cki-ci-bot+cki-gitlab-backport-bot@redhat.com>
+
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 73cc8e8..11057ec 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -2671,6 +2671,8 @@ void hci_unregister_dev(struct hci_dev *hdev)
+ 	disable_work_sync(&hdev->tx_work);
+ 	disable_work_sync(&hdev->power_on);
+ 	disable_work_sync(&hdev->error_reset);
++	disable_delayed_work_sync(&hdev->cmd_timer);
++	disable_delayed_work_sync(&hdev->ncmd_timer);
+ 
+ 	hci_cmd_sync_clear(hdev);
+ 

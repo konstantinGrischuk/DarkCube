@@ -297,3 +297,87 @@ def apply_rules(root=None, dry_run=False, include_names=True, log=print):
     return {"files": changed_files, "lines": changed_lines,
             "name_changes": name_changes, "list": file_list[:200],
             "dry_run": dry_run}
+
+
+def rename_dirs(root=None, dry_run=False, log=print):
+    """Переименовывает каталоги пакетов по Name: из spec.
+
+    almalinux-release-nvidia-driver/ → darkcube-release-nvidia-driver/
+    и файл spec внутри тоже переименовывается.
+    """
+    import shutil
+    from django.conf import settings
+
+    root = root or getattr(settings, "PACKAGES_ROOT",
+                           "/home/user/PycharmProjects/DarkCube/darkcube-packages")
+    if not os.path.isdir(root):
+        return {"renamed": 0, "list": [], "error": "нет каталога"}
+
+    renamed = 0
+    moves = []
+
+    for component in sorted(os.listdir(root)):
+        comp_dir = os.path.join(root, component)
+        if not os.path.isdir(comp_dir):
+            continue
+
+        for pkg in sorted(os.listdir(comp_dir)):
+            pkg_dir = os.path.join(comp_dir, pkg)
+            if not os.path.isdir(pkg_dir):
+                continue
+
+            # имя из Name: в spec
+            specs = [f for f in os.listdir(pkg_dir) if f.endswith(".spec")]
+            if not specs:
+                continue
+
+            spec_path = os.path.join(pkg_dir, specs[0])
+            try:
+                with open(spec_path, encoding="utf-8", errors="replace") as fh:
+                    new_name = parse_spec_name(fh.read())
+            except OSError:
+                continue
+
+            if not new_name or new_name == pkg:
+                continue
+
+            new_dir = os.path.join(comp_dir, new_name)
+            if os.path.exists(new_dir):
+                log(f"  пропуск {pkg}: {new_name} уже существует")
+                continue
+
+            moves.append({"component": component, "from": pkg,
+                          "to": new_name})
+            renamed += 1
+
+            if dry_run:
+                continue
+
+            try:
+                os.rename(pkg_dir, new_dir)
+            except OSError as e:
+                log(f"  не переименован {pkg}: {e}")
+                continue
+
+            # переименовываем spec-файл под новое имя
+            old_spec = os.path.join(new_dir, specs[0])
+            new_spec = os.path.join(new_dir, new_name + ".spec")
+            if old_spec != new_spec and os.path.isfile(old_spec):
+                try:
+                    os.rename(old_spec, new_spec)
+                except OSError:
+                    pass
+
+    log(f"переименовано каталогов: {renamed}")
+    return {"renamed": renamed, "list": moves, "dry_run": dry_run}
+
+
+def parse_spec_name(text):
+    """Имя пакета из директивы Name: (без макросов)."""
+    for line in (text or "").splitlines():
+        m = re.match(r"^\s*Name\s*:\s*(\S+)", line, re.I)
+        if m:
+            name = m.group(1).strip()
+            if "%" not in name and "{" not in name:
+                return name
+    return None

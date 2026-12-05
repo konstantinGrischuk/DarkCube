@@ -793,6 +793,22 @@ def branding_page(request):
                 f"Проверено {result['checked']} спеков: "
                 f"чисто {result['clean']}, с остатками {result['dirty']}")
 
+        if act == "rename":
+            dry = request.POST.get("dry") == "1"
+            rep = br.rename_dirs(dry_run=dry, log=lambda m: None)
+            result = dict(rep)
+            result["rename"] = True
+
+            if dry:
+                messages.info(request,
+                              f"Переименовалось бы {rep['renamed']} каталогов")
+            else:
+                Run.objects.create(
+                    action="branding-rename",
+                    note=f"каталогов {rep['renamed']}")
+                messages.success(request,
+                                 f"Переименовано каталогов: {rep['renamed']}")
+
         if act == "apply":
             include_names = request.POST.get("include_names") == "1"
             dry = request.POST.get("dry") == "1"

@@ -11,6 +11,7 @@ urlpatterns = [
     path("<int:rid>/toggle/", views.repo_toggle, name="repo_toggle"),
     path("<int:rid>/force/", views.repo_force_sync, name="repo_force_sync"),
     path("<int:rid>/reindex/", views.repo_reindex, name="repo_reindex"),
+    path("<int:rid>/unpack/", views.repo_unpack, name="repo_unpack"),
     path("gc/", views.repo_gc, name="repo_gc"),
     path("sync/", views.repo_sync, name="repo_sync"),
     path("sync-srpm/", views.repo_sync_srpm, name="repo_sync_srpm"),

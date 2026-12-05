@@ -694,3 +694,52 @@ def repo_sync_all(request):
                      f"Скачивание всех компонентов запущено "
                      f"({workers} потока на компонент)")
     return redirect("repo_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def repo_unpack(request, rid):
+    """Распаковывает SRPM репозитория в структуру пакетов.
+
+    Запускается в фоне: создаёт darkcube-packages/<Компонент>/<пакет>/
+    с spec, patches и sources, коммитит и пушит в git.
+    """
+    import subprocess
+    import sys
+
+    repo = get_object_or_404(Repository, pk=rid)
+    component = (request.POST.get("component")
+                 or repo.component or "BaseOS")
+    autopush = int(request.POST.get("autopush") or "100")
+
+    script = (
+        "import os, sys, django\n"
+        f"sys.path.insert(0, {os.path.dirname(os.path.dirname(os.path.abspath(__file__)))!r})\n"
+        "os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'darkcube.settings')\n"
+        "django.setup()\n"
+        "from repo import batch, gitpub\n"
+        "from repo.models import Repository\n"
+        f"r = Repository.objects.get(pk={repo.pk})\n"
+        f"print('распаковка {repo.url_path} → компонент {component}')\n"
+        f"rep = batch.unpack_repo(r, component={component!r}, autopush={autopush})\n"
+        "print()\n"
+        "print(f\"итог: ок {rep['ok']}, пропущено {rep['skip']}, "
+        "ошибок {rep['fail']}\")\n"
+        "for e in rep['errors'][:10]:\n"
+        "    print('  ошибка:', e)\n"
+    )
+
+    log_file = os.path.join(store_root(), "sync.log")
+    with open(log_file, "a") as lf:
+        lf.write(f"\n=== РАСПАКОВКА: {repo.url_path} ===\n")
+        lf.flush()
+        subprocess.Popen([sys.executable, "-u", "-c", script],
+                         stdout=lf, stderr=lf, start_new_session=True)
+
+    Run.objects.create(repo=repo, action="unpack-start",
+                       note=f"компонент {component}")
+    messages.success(
+        request,
+        f"Распаковка {repo.url_path} запущена в фоне "
+        f"(компонент {component})")
+    return redirect("repo_page")

@@ -36,19 +36,35 @@ def parse_srpm_name(filename):
     elif base.endswith(".rpm"):
         base = base[:-len(".rpm")]
 
-    # отрезаем два последних сегмента: версию и релиз
+    # отрезаем версию и релиз: два последних сегмента,
+    # но только если они похожи на версию (начинаются с цифры)
     parts = base.rsplit("-", 2)
-    if len(parts) == 3:
+    if len(parts) == 3 and parts[1][:1].isdigit():
         return parts[0]
+
+    # запасной вариант: ищем первый сегмент, начинающийся с цифры
+    chunks = base.split("-")
+    for idx in range(len(chunks) - 1, 0, -1):
+        if chunks[idx][:1].isdigit():
+            return "-".join(chunks[:idx])
+
     return base
 
 
 def parse_spec_name(spec_text):
-    """Берёт имя пакета из директивы Name: в spec."""
+    """Берёт имя пакета из директивы Name: в spec.
+
+    Возвращает None, если имя содержит макрос (%{...}) или
+    подстановку (%{?dist}) — такое имя нельзя использовать как каталог.
+    """
     for line in spec_text.splitlines():
         m = re.match(r"^\s*Name\s*:\s*(\S+)", line, re.I)
         if m:
-            return m.group(1)
+            name = m.group(1).strip()
+            # макросы и подстановки не разворачиваем — берём из имени файла
+            if "%" in name or "{" in name:
+                return None
+            return name
     return None
 
 

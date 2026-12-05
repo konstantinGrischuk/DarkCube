@@ -1,0 +1,129 @@
+From 011ed49407609f0e7dc12c60bf032e0d83fb6df8 Mon Sep 17 00:00:00 2001
+From: Paul Evans <pevans@redhat.com>
+Date: Fri, 20 Mar 2026 13:29:55 +0000
+Subject: [PATCH] lsscsi: Change default output trailing psace after each
+ device entry
+
+In the default output case (using lsscsi without any command line
+arguments) there is a trailing space after the device node for each
+device due to using a fixed field size.
+
+Conditionally use the full length of dev_node when calling
+printf() for the device node instead of the fixed 9 caracter width
+when not using any other "op" modes (command line arguments) avoiding
+the trailing space.
+
+Signed-off-by: Paul Evans <pevans@redhat.com>
+---
+ src/lsscsi.c | 67 ++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 60 insertions(+), 7 deletions(-)
+
+diff --git a/src/lsscsi.c b/src/lsscsi.c
+index 147017a..5e8ff8e 100644
+--- a/src/lsscsi.c
++++ b/src/lsscsi.c
+@@ -3486,7 +3486,18 @@ one_sdev_entry(const char * dir_name, const char * devname,
+                                 snprintf(dev_node, sizeof(dev_node),
+                                          "-       ");
+ 
+-                        printf("%-9s", dev_node);
++                        /* Conditionally format the output for dev_node depending
++                           on whether we are using default output or additional
++                           fields (via command line arguments).
++
++                           Keeping the fixed field size for every other case
++                           except the default output where there would now not
++                           be a trailing space at the end of each device line.
++                         */
++                        printf((op->dev_maj_min || op->scsi_id || op->generic ||
++                                op->protection || op->protmode || op->ssize)
++                                ? "%-9s" : "%s", dev_node);
++
+                         if (op->dev_maj_min) {
+                                 if (get_value(wd, "dev", value, vlen))
+                                         printf("[%s]", value);
+@@ -3507,8 +3518,19 @@ one_sdev_entry(const char * dir_name, const char * devname,
+                         printf("                                ");
+                 if (op->scsi_id)
+                         printf("%-9s  -", "-");
+-                else
+-                        printf("%-9s", "-");
++                else {
++                        /* Conditionally format the output for dev_node depending
++                           on whether we are using default output or additional
++                           fields (via command line arguments).
++
++                           Keeping the fixed field size for every other case
++                           except the default output where there would now not
++                           be a trailing space at the end of each device line.
++                         */
++                        printf((op->dev_maj_min || op->scsi_id || op->generic ||
++                                op->protection || op->protmode || op->ssize)
++                               ? "%-9s" : "%s", "-");
++                }
+         }
+ 
+         if (op->generic) {
+@@ -3526,7 +3548,17 @@ one_sdev_entry(const char * dir_name, const char * devname,
+                                                         CHR_DEV))
+                                         snprintf(dev_node, sizeof(dev_node),
+                                                  "-");
+-                                printf("  %-9s", dev_node);
++                                /* Conditionally format the output for dev_node depending
++                                   on whether we are using default output or additional
++                                   fields (via command line arguments).
++
++                                   Keeping the fixed field size for every other case
++                                   except the default output where there would now not
++                                   be a trailing space at the end of each device line.
++                                 */
++                                printf((op->dev_maj_min || op->protection ||
++                                        op->protmode || op->ssize)
++                                       ? "  %-9s" : "  %s", dev_node);
+                                 if (op->dev_maj_min) {
+                                         if (get_value(wd, "dev", value,
+                                                       sizeof(value)))
+@@ -3536,8 +3568,19 @@ one_sdev_entry(const char * dir_name, const char * devname,
+                                 }
+                         }
+                 }
+-                else
+-                        printf("  %-9s", "-");
++                else {
++                        /* Conditionally format the output for dev_node depending
++                           on whether we are using default output or additional
++                           fields (via command line arguments).
++
++                           Keeping the fixed field size for every other case
++                           except the default output where there would now not
++                           be a trailing space at the end of each device line.
++                         */
++                        printf((op->dev_maj_min || op->protection ||
++                                op->protmode || op->ssize)
++                               ? "  %-9s" : "  %s", "-");
++                }
+         }
+ 
+         if (op->protection) {
+@@ -3830,7 +3873,17 @@ one_ndev_entry(const char * nvme_ctl_abs, const char * nvme_ns_rel,
+         else if (! get_dev_node(buff, dev_node, BLK_DEV))
+                 snprintf(dev_node, sizeof(dev_node), "-       ");
+ 
+-        printf("%-9s", dev_node);
++        /* Conditionally format the output for dev_node depending
++           on whether we are using default output or additional
++           fields (via command line arguments).
++
++           Keeping the fixed field size for every other case
++           except the default output where there would now not
++           be a trailing space at the end of each device line.
++         */
++        printf((op->dev_maj_min || op->generic ||
++                op->protmode || op->ssize)
++               ? "%-9s" : "%s", dev_node);
+         if (op->dev_maj_min) {
+                 if (get_value(buff, "dev", value, vlen))
+                         printf(" [%s]", value);
+-- 
+2.53.0
+

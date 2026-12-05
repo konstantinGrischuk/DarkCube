@@ -1,0 +1,55 @@
+From fd522143ced78e2a0813edfe655dcf636f13ce86 Mon Sep 17 00:00:00 2001
+From: Kazuhito Hagio <k-hagio-ab@nec.com>
+Date: Thu, 18 Jun 2026 14:41:34 +0900
+Subject: [PATCH 05/22] [PATCH] Fix error and simplify
+ eppic_scripts/proc_names_3_10_to_4_8.c
+
+The eppic script needlessly reads task_struct.tasks offset (0xa00
+below) as an address with "off->tasks" and prints the following error:
+
+  # makedumpfile -l -d31 --eppic proc_names_3_10_to_4_8.c -x vmlinux vmcore dump.eppic
+  ...
+  __vtop4_x86_64: Can't get a valid pgd.
+  readmem: Can't convert a virtual address(a00) to physical address.
+  readmem: type_addr: 0, addr:a00, size:16
+
+Fix this and simplify the script, mainly for eppic tests.
+
+Signed-off-by: Kazuhito Hagio <k-hagio-ab@nec.com>
+---
+ eppic_scripts/proc_names_3_10_to_4_8.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/eppic_scripts/proc_names_3_10_to_4_8.c b/eppic_scripts/proc_names_3_10_to_4_8.c
+index 12876df1e43a..e66ee9408bc7 100644
+--- a/eppic_scripts/proc_names_3_10_to_4_8.c
++++ b/eppic_scripts/proc_names_3_10_to_4_8.c
+@@ -26,18 +26,18 @@ int
+ proc()
+ {
+ 	struct list_head *head, *next;
+-	struct task_struct *tsk;
++	struct task_struct *task;
++	unsigned long offset;
+ 
+-	tsk = &init_task;
++	task = &init_task;
++	offset = ((unsigned long)&(task->tasks) - (unsigned long)task);
+ 
+-	head = (struct list_head *) &(tsk->tasks);
+-	next = (struct list_head *) tsk->tasks.next;
++	head = (struct list_head *) &(task->tasks);
++	next = (struct list_head *) task->tasks.next;
+ 
+ 	while (next != head)
+ 	{
+-		struct task_struct *task, *off = 0;
+-
+-		task = (struct task_struct *)((unsigned long)next - ((unsigned long)&(off->tasks)));
++		task = (struct task_struct *)((unsigned long)next - offset);
+ 
+ 		if (task->mm)
+ 			memset((char *)task->comm, 'L', 0x16);
+-- 
+2.54.0
+

@@ -1,0 +1,47 @@
+From 7e6cd8aaff3018c648d57d43a1c30b45c99f8441 Mon Sep 17 00:00:00 2001
+From: Peter Rajnoha <prajnoha@redhat.com>
+Date: Mon, 2 Nov 2026 12:13:46 +0100
+Subject: [PATCH] Assemble: Fix use-after-free of the config-owned supertype on
+ retry in scan
+
+When an ARRAY line in mdadm.conf has a "metadata=" parameter,
+arrayline() in config.c allocates a supertype for the array identity
+(ident->st), which is owned by the configuration and reused for every
+assembly attempt of that array.
+
+Assemble() takes its supertype from ident->st when not given one
+directly, but since 6fa6c4b9 ("mdadm/Assemble: alloc superblock in
+Assemble") it also frees the supertype in its free_st: cleanup. So
+after a failed attempt the configuration-owned ident->st is freed,
+and when the retry loop in scan_assemble() calls Assemble() again,
+it picks up the dangling pointer and segfaults in load_super(), e.g.
+when udev incremental assembly races "mdadm -A --scan" on nested
+arrays.
+
+Fix it by giving Assemble() a private copy of the supertype via
+dup_super(), so that free_st: only frees memory that Assemble() owns
+and the configuration-owned ident->st stays valid for retries. This
+is an established pattern in the code, e.g. Grow.c loads a member
+superblock into a copy with dup_super().
+
+Signed-off-by: Peter Rajnoha <prajnoha@redhat.com>
+---
+ Assemble.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Assemble.c b/Assemble.c
+index a56186f4..9802d03f 100644
+--- a/Assemble.c
++++ b/Assemble.c
+@@ -1439,7 +1439,7 @@ try_again:
+ 	 * we ignore them and try again
+ 	 */
+ 	if (!st && ident->st)
+-		st = ident->st;
++		st = dup_super(ident->st);
+ 	if (c->verbose>0)
+ 		pr_err("looking for devices for %s\n",
+ 		       mddev ? mddev : "further assembly");
+-- 
+2.56.0
+

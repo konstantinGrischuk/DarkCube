@@ -793,6 +793,61 @@ def branding_page(request):
                 f"Проверено {result['checked']} спеков: "
                 f"чисто {result['clean']}, с остатками {result['dirty']}")
 
+        if act == "brand_all":
+            dry = request.POST.get("dry") == "1"
+            rep = br.full_branding(dry_run=dry, push=not dry,
+                                   log=lambda m: None)
+            result = dict(rep)
+            result["brand_all"] = True
+
+            if dry:
+                messages.info(
+                    request,
+                    f"Пробный прогон: {rep['applied']['files']} файлов, "
+                    f"{rep['applied']['lines']} строк, "
+                    f"{rep['renamed']['renamed']} каталогов")
+            else:
+                Run.objects.create(
+                    action="branding-all",
+                    note=f"файлов {rep['applied']['files']}, "
+                         f"каталогов {rep['renamed']['renamed']}, "
+                         f"пуш {'да' if rep['pushed'] else 'нет'}")
+                if rep["pushed"]:
+                    messages.success(
+                        request,
+                        f"Брендинг выполнен и опубликован: "
+                        f"{rep['applied']['files']} файлов, "
+                        f"{rep['applied']['lines']} строк, "
+                        f"{rep['renamed']['renamed']} каталогов")
+                elif rep["committed"]:
+                    messages.warning(
+                        request,
+                        f"Брендинг выполнен, коммит создан, "
+                        f"но пуш не прошёл: "
+                        f"{rep.get('git', {}).get('push_error', '—')}")
+                else:
+                    messages.error(
+                        request,
+                        f"Брендинг выполнен, но коммит не создан: "
+                        f"{rep.get('git', {}).get('reason', '—')}")
+
+        if act == "publish":
+            from . import gitpub
+            git = gitpub.commit_and_push(
+                request.POST.get("message") or "Брендинг: публикация",
+                log=lambda m: None)
+            result = {"publish": True, "git": git}
+            if git.get("pushed"):
+                messages.success(request,
+                                 f"Опубликовано: {git.get('changed', 0)} файлов")
+            elif git.get("reason") == "нечего коммитить":
+                messages.info(request, "Нечего публиковать — изменений нет")
+            else:
+                messages.error(
+                    request,
+                    f"Пуш не прошёл: "
+                    f"{git.get('push_error') or git.get('reason')}")
+
         if act == "rename":
             dry = request.POST.get("dry") == "1"
             rep = br.rename_dirs(dry_run=dry, log=lambda m: None)

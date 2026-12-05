@@ -20,6 +20,9 @@ DEFAULT_RULES = [
     ["ALMALINUX", "DARKCUBE"],
     ["almalinux", "darkcube"],
     ["Alma Linux", "DarkCube"],
+    # сокращённые имена пакетов: alma-certify -> darkcube-certify
+    ["alma-", "darkcube-"],
+    ["alma_", "darkcube_"],
 ]
 
 # строки, которые не считаются брендингом
@@ -381,3 +384,47 @@ def parse_spec_name(text):
             if "%" not in name and "{" not in name:
                 return name
     return None
+
+
+def full_branding(root=None, dry_run=False, push=True, log=print):
+    """Полный брендинг: правила, переименование каталогов, коммит, пуш.
+
+    Одна операция вместо трёх ручных шагов.
+    """
+    from . import gitpub
+    from django.conf import settings
+
+    root = root or getattr(settings, "PACKAGES_ROOT",
+                           "/home/user/PycharmProjects/DarkCube/darkcube-packages")
+
+    log("1. применяю правила замены")
+    applied = apply_rules(root=root, dry_run=dry_run, include_names=True,
+                          log=log)
+
+    log("2. переименовываю каталоги")
+    renamed = rename_dirs(root=root, dry_run=dry_run, log=log)
+
+    result = {
+        "applied": applied,
+        "renamed": renamed,
+        "committed": False,
+        "pushed": False,
+        "dry_run": dry_run,
+    }
+
+    if dry_run:
+        return result
+
+    log("3. коммичу и пушу")
+    msg = (f"Брендинг: {applied['files']} файлов, "
+           f"{applied['lines']} строк, "
+           f"{renamed['renamed']} каталогов")
+    git = gitpub.commit_and_push(msg, log=log)
+    result["committed"] = bool(git.get("ok"))
+    result["pushed"] = bool(git.get("pushed"))
+    result["git"] = git
+
+    log(f"  коммит: {'да' if result['committed'] else 'нет'}, "
+        f"пуш: {'да' if result['pushed'] else 'нет'}")
+
+    return result

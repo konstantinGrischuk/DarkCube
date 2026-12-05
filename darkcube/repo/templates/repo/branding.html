@@ -85,29 +85,62 @@
     </form>
   </div>
 
-  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  <!-- главное: брендинг одной кнопкой -->
+  <div style="margin-top:16px;padding-top:16px;border-top:1px solid #1e2841">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <form method="post" style="margin:0">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="brand_all">
+        <input type="hidden" name="dry" value="1">
+        <button class="btn-ghost" type="submit"
+                style="padding:9px 16px;font-size:13px">Пробный прогон</button>
+      </form>
+
+      <form method="post" style="margin:0"
+            onsubmit="return confirm('Применить правила, переименовать каталоги и опубликовать в Git?')">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="brand_all">
+        <button class="btn" type="submit"
+                style="padding:9px 16px;font-size:13px">
+          Выполнить брендинг и опубликовать</button>
+      </form>
+    </div>
+
+    <div class="hint" style="font-size:11.5px;margin-top:8px">
+      Заменяет строки upstream в спеках, переименовывает каталоги по
+      <span class="mono">Name:</span>, коммитит и пушит в Git.
+      Пропускает email, <span class="mono">%changelog</span>,
+      имена патчей и исходников.
+    </div>
+  </div>
+
+  <!-- отдельные шаги -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;
               margin-top:14px;padding-top:14px;border-top:1px solid #1e2841">
+    <span class="hint" style="font-size:11.5px;margin-right:6px">
+      по отдельности:</span>
+
     <form method="post" style="margin:0">
       {% csrf_token %}
       <input type="hidden" name="action" value="apply">
-      <input type="hidden" name="dry" value="1">
       <input type="hidden" name="include_names" value="1">
       <button class="btn-ghost" type="submit"
-              style="padding:9px 16px;font-size:13px">Пробный прогон</button>
+              style="padding:6px 12px;font-size:12px">только правила</button>
     </form>
 
-    <form method="post" style="margin:0"
-          onsubmit="return confirm('Заменить AlmaLinux на DarkCube во всех спеках?')">
+    <form method="post" style="margin:0">
       {% csrf_token %}
-      <input type="hidden" name="action" value="apply">
-      <input type="hidden" name="include_names" value="1">
-      <button class="btn" type="submit"
-              style="padding:9px 16px;font-size:13px">Применить правила</button>
+      <input type="hidden" name="action" value="rename">
+      <button class="btn-ghost" type="submit"
+              style="padding:6px 12px;font-size:12px">только каталоги</button>
     </form>
 
-    <span class="hint" style="font-size:11.5px">
-      Заменяет в спеках, пропуская email, %changelog и имена патчей
-    </span>
+    <form method="post" style="margin:0">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="publish">
+      <button class="btn-ghost" type="submit"
+              style="padding:6px 12px;font-size:12px">опубликовать</button>
+    </form>
   </div>
 
   {% if result %}
@@ -141,6 +174,74 @@
           {% endfor %}
           </tbody>
         </table>
+        {% endif %}
+      </div>
+
+    {% elif result.brand_all %}
+      <div style="margin-top:16px">
+        <div style="font-size:14px;margin-bottom:10px">
+          {% if result.dry_run %}
+            <span class="scan-ok">Пробный прогон</span>
+          {% else %}
+            <span class="scan-ok">Брендинг выполнен</span>
+          {% endif %}
+        </div>
+
+        <table style="margin-bottom:12px">
+          <tbody>
+            <tr><td>Строк заменено</td>
+                <td><b>{{ result.applied.lines }}</b> в
+                    {{ result.applied.files }} файлах</td></tr>
+            <tr><td>Из них имена</td>
+                <td>{{ result.applied.name_changes }}</td></tr>
+            <tr><td>Каталогов переименовано</td>
+                <td><b>{{ result.renamed.renamed }}</b></td></tr>
+            {% if not result.dry_run %}
+            <tr><td>Коммит</td>
+                <td>{% if result.committed %}
+                      <span class="scan-ok">создан</span>
+                    {% else %}
+                      <span class="scan-bad">не создан</span>
+                      <span class="hint">{{ result.git.reason }}</span>
+                    {% endif %}</td></tr>
+            <tr><td>Пуш в Git</td>
+                <td>{% if result.pushed %}
+                      <span class="scan-ok">отправлено</span>
+                    {% else %}
+                      <span class="scan-bad">не прошёл</span>
+                      <span class="hint">{{ result.git.push_error|default:"—"|truncatechars:80 }}</span>
+                    {% endif %}</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+
+        {% if result.renamed.list %}
+        <div style="font-size:12.5px;margin-bottom:6px">Переименовано:</div>
+        <table>
+          <thead><tr><th>Компонент</th><th>Было</th><th>Стало</th></tr></thead>
+          <tbody>
+          {% for m in result.renamed.list %}
+            <tr>
+              <td>{{ m.component }}</td>
+              <td class="mono" style="font-size:11.5px">{{ m.from }}</td>
+              <td class="mono" style="font-size:11.5px;color:#7ee2a8">{{ m.to }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+    {% elif result.publish %}
+      <div style="margin-top:16px">
+        {% if result.git.pushed %}
+          <div class="scan-ok">Опубликовано:
+            {{ result.git.changed|default:0 }} файлов</div>
+        {% elif result.git.reason == "нечего коммитить" %}
+          <div class="hint">Нечего публиковать — изменений нет</div>
+        {% else %}
+          <div class="scan-bad">Пуш не прошёл:
+            {{ result.git.push_error|default:result.git.reason|truncatechars:120 }}</div>
         {% endif %}
       </div>
 

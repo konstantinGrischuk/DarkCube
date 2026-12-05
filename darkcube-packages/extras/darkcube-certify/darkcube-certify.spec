@@ -9,20 +9,20 @@
 # el9 - 3.9 (default python3)
 # el10 - python3.12 (default python3)
 %if 0%{?rhel} == 8
-%global alma_certify_python_pkg python3.12
+%global darkcube_certify_python_pkg python3.12
 %else
-%global alma_certify_python_pkg python3
+%global darkcube_certify_python_pkg python3
 %endif
-%global alma_certify_python %{_bindir}/%{alma_certify_python_pkg}
+%global darkcube_certify_python %{_bindir}/%{darkcube_certify_python_pkg}
 
-%global alma_certify_home %{_datadir}/%{name}
+%global darkcube_certify_home %{_datadir}/%{name}
 
 # package is byte-compiled by hand in %%install with the interpreter above
 # don't auto compile against different/stock python3 version
 %global _python_bytecompile_extra 0
 %global __brp_python_bytecompile %{nil}
 
-Name:           alma-certify
+Name:           darkcube-certify
 Version:        1.0.0
 Release:        1%{?dist}
 Summary:        DarkCube hardware certification suite
@@ -47,14 +47,14 @@ Provides:       darkcube-certify-tui = %{version}-%{release}
 Obsoletes:      %{name}-tui < %{version}-%{release}
 Obsoletes:      darkcube-certify-tui < %{version}-%{release}
 
-BuildRequires:  %{alma_certify_python_pkg}-devel
+BuildRequires:  %{darkcube_certify_python_pkg}-devel
 # el8's python3.12-devel doesn't pull this in and we need it
 %if 0%{?rhel} == 8
 BuildRequires:  python3-rpm-macros
 %endif
-BuildRequires:  %{alma_certify_python_pkg}-pytest
+BuildRequires:  %{darkcube_certify_python_pkg}-pytest
 
-Requires:       %{alma_certify_python_pkg}
+Requires:       %{darkcube_certify_python_pkg}
 %if 0%{?rhel} != 8
 Requires:       python3 >= 3.9
 %endif
@@ -101,17 +101,17 @@ Requires:       smartmontools
 Requires:       nvme-cli
 
 %description
-alma-certify runs three kinds of certification runs on DarkCube systems:
+darkcube-certify runs three kinds of certification runs on DarkCube systems:
 hardware inventory collection, functional validation tests, and benchmarks.
 Results are written as a versioned JSON report plus raw artifacts, bundled
 into a tarball that can be submitted to the DarkCube certification web
 application (Lumina) online or uploaded manually offline.
 
-It includes the full-screen guided interface, `alma-certify tui`: a mouse-driven
+It includes the full-screen guided interface, `darkcube-certify tui`: a mouse-driven
 front-end that collects the run choices, shows the command they add up to, and
 either hosts the run or hands it off to the same commands as the CLI. Textual
 and its dependencies are bundled because they are not packaged on every
-supported EPEL release. This was a separate alma-certify-tui subpackage; it is
+supported EPEL release. This was a separate darkcube-certify-tui subpackage; it is
 part of this one now, so the guided interface is there the first time somebody
 looks for it.
 
@@ -121,21 +121,21 @@ looks for it.
 %build
 
 %install
-install -d %{buildroot}%{alma_certify_home}
-cp -a alma_certify %{buildroot}%{alma_certify_home}/
+install -d %{buildroot}%{darkcube_certify_home}
+cp -a darkcube_certify %{buildroot}%{darkcube_certify_home}/
 
 # Traces a stored result back to the suite build that measured it.
-echo "%{version}-%{release}" > %{buildroot}%{alma_certify_home}/alma_certify/data/BUILDINFO
+echo "%{version}-%{release}" > %{buildroot}%{darkcube_certify_home}/darkcube_certify/data/BUILDINFO
 
 install -p -m 0644 %{SOURCE1} \
-    %{buildroot}%{alma_certify_home}/alma_certify/data/clpeak-%{clpeak_version}.tar.gz
+    %{buildroot}%{darkcube_certify_home}/darkcube_certify/data/clpeak-%{clpeak_version}.tar.gz
 
 # Installed privately here rather than into %%{python3_sitelib} by the pyproject macros
-%py_byte_compile %{alma_certify_python} %{buildroot}%{alma_certify_home}/alma_certify
+%py_byte_compile %{darkcube_certify_python} %{buildroot}%{darkcube_certify_home}/darkcube_certify
 
 # A sibling, not a submodule, so the base package stays stdlib-only
-cp -a alma_certify_tui %{buildroot}%{alma_certify_home}/
-%py_byte_compile %{alma_certify_python} %{buildroot}%{alma_certify_home}/alma_certify_tui || :
+cp -a darkcube_certify_tui %{buildroot}%{darkcube_certify_home}/
+%py_byte_compile %{darkcube_certify_python} %{buildroot}%{darkcube_certify_home}/darkcube_certify_tui || :
 
 install -d %{buildroot}%{_bindir}
 # A launcher rather than a console script, because this package's interpreter is not the
@@ -144,7 +144,7 @@ install -d %{buildroot}%{_bindir}
 # for a tool that runs as root.
 cat > %{buildroot}%{_bindir}/%{name} <<EOF
 #!/bin/sh
-exec %{alma_certify_python} -I -c 'import sys; sys.path.insert(0, "%{alma_certify_home}"); from alma_certify.cli import main; sys.exit(main())' "\$@"
+exec %{darkcube_certify_python} -I -c 'import sys; sys.path.insert(0, "%{darkcube_certify_home}"); from darkcube_certify.cli import main; sys.exit(main())' "\$@"
 EOF
 chmod 0755 %{buildroot}%{_bindir}/%{name}
 
@@ -163,47 +163,47 @@ install -d %{buildroot}%{_localstatedir}/cache/%{name}
 # Every bundled license text in one tree, for %%files to mark. mdit-py-plugins carries a per-plugin
 # notice for code it vendored in turn; those are separate copyrights.
 mkdir -p bundled
-cp -a alma_certify_tui/_vendor/licenses/. bundled/
-for notice in alma_certify_tui/_vendor/mdit_py_plugins/*/LICENSE; do
+cp -a darkcube_certify_tui/_vendor/licenses/. bundled/
+for notice in darkcube_certify_tui/_vendor/mdit_py_plugins/*/LICENSE; do
     test -f "$notice" || continue
     install -Dp -m 0644 "$notice" \
         "bundled/mdit-py-plugins/$(basename "$(dirname "$notice")").LICENSE"
 done
-rm -rf %{buildroot}%{alma_certify_home}/alma_certify_tui/_vendor/licenses
-rm -f %{buildroot}%{alma_certify_home}/alma_certify_tui/_vendor/mdit_py_plugins/*/LICENSE
+rm -rf %{buildroot}%{darkcube_certify_home}/darkcube_certify_tui/_vendor/licenses
+rm -f %{buildroot}%{darkcube_certify_home}/darkcube_certify_tui/_vendor/mdit_py_plugins/*/LICENSE
 
 %check
-test -s %{buildroot}%{alma_certify_home}/alma_certify/data/BUILDINFO
+test -s %{buildroot}%{darkcube_certify_home}/darkcube_certify/data/BUILDINFO
 
 # Probe sources and data the suite compiles or reads on the machine under test
 for datafile in openclprobe.c vulkanprobe.c cudaprobe.cu memlat.c streamish.c \
                 corpus.py dmesg-patterns.conf; do
-    test -f %{buildroot}%{alma_certify_home}/alma_certify/data/$datafile || {
-        echo "error: alma_certify/data/$datafile is missing from the package" >&2
+    test -f %{buildroot}%{darkcube_certify_home}/darkcube_certify/data/$datafile || {
+        echo "error: darkcube_certify/data/$datafile is missing from the package" >&2
         exit 1
     }
 done
 
-PYTHONPATH=%{buildroot}%{alma_certify_home} %{alma_certify_python} -m pytest -q tests
+PYTHONPATH=%{buildroot}%{darkcube_certify_home} %{darkcube_certify_python} -m pytest -q tests
 
 # module imports
-%{alma_certify_python} -I -c 'import importlib, pkgutil, sys; \
-    sys.path.insert(0, "%{buildroot}%{alma_certify_home}"); \
-    import alma_certify; \
+%{darkcube_certify_python} -I -c 'import importlib, pkgutil, sys; \
+    sys.path.insert(0, "%{buildroot}%{darkcube_certify_home}"); \
+    import darkcube_certify; \
     [importlib.import_module(module.name) \
-     for module in pkgutil.walk_packages(alma_certify.__path__, "alma_certify.")]'
+     for module in pkgutil.walk_packages(darkcube_certify.__path__, "darkcube_certify.")]'
 
 sh -n %{buildroot}%{_bindir}/%{name}
 grep -q -- ' -I -c ' %{buildroot}%{_bindir}/%{name}
-%{alma_certify_python} -I -c 'import sys; \
-    sys.path.insert(0, "%{buildroot}%{alma_certify_home}"); \
-    from alma_certify.cli import main; \
+%{darkcube_certify_python} -I -c 'import sys; \
+    sys.path.insert(0, "%{buildroot}%{darkcube_certify_home}"); \
+    from darkcube_certify.cli import main; \
     sys.exit(main(["--help"]))' >/dev/null
 
 # the guided interface and its vendored stack, with our local pygments shim
-%{alma_certify_python} -I -c 'import sys; \
-    sys.path.insert(0, "%{buildroot}%{alma_certify_home}"); \
-    import alma_certify_tui, alma_certify_tui.app; \
+%{darkcube_certify_python} -I -c 'import sys; \
+    sys.path.insert(0, "%{buildroot}%{darkcube_certify_home}"); \
+    import darkcube_certify_tui, darkcube_certify_tui.app; \
     import pygments; \
     assert getattr(pygments, "__vendored_stub__", False), "not the pygments shim"; \
     import textual.app, rich.traceback, textual.highlight; \
@@ -214,8 +214,8 @@ grep -q -- ' -I -c ' %{buildroot}%{_bindir}/%{name}
 %doc README.md docs/
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1*
-%dir %{alma_certify_home}
-%{alma_certify_home}/alma_certify/
+%dir %{darkcube_certify_home}
+%{darkcube_certify_home}/darkcube_certify/
 %dir %{_sysconfdir}/%{name}
 %config(noreplace) %{_sysconfdir}/%{name}/%{name}.conf
 %dir %attr(0750,root,root) %{_sharedstatedir}/%{name}
@@ -225,7 +225,7 @@ grep -q -- ' -I -c ' %{buildroot}%{_bindir}/%{name}
 # Written by `alma-certify register`, so it is owned but not shipped, and goes on erase.
 %ghost %attr(0600,root,root) %{_localstatedir}/cache/%{name}/token.json
 %license bundled/
-%{alma_certify_home}/alma_certify_tui/
+%{darkcube_certify_home}/darkcube_certify_tui/
 
 %changelog
 * Mon Sep 21 2026 Jonathan Wright <jonathan@almalinux.org> - 1.0.0-1

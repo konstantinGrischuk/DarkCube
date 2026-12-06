@@ -113,7 +113,7 @@ def _spec_for(task):
 def _find_srpm_by_provide(name):
     """Ищет SRPM в приватном хранилище, который предоставляет name.
 
-    Сначала быстрый поиск по имени файла, затем по provides в SRPM.
+    Поддерживает: имена пакетов, pkgconfig(x), /usr/bin/x, rpmlib-файлы.
     Возвращает (component, package) или None.
     """
     priv = os.path.join(store_root(), "trees", "private", "srpm", "10.3")
@@ -122,19 +122,40 @@ def _find_srpm_by_provide(name):
 
     # нормализуем запрос
     want = name.strip()
+    is_file = want.startswith("/")
     if want.startswith("pkgconfig(") and want.endswith(")"):
         want = want[10:-1]
-    if want.startswith("/"):
-        want = os.path.basename(want)
-    want = re.split(r"[\s<>=]", want)[0]
-    if not want:
+    want_clean = re.split(r"[\s<>=]", want)[0]
+    if not want_clean:
         return None
 
     # базовое имя без -devel/-libs и т.п.
-    bases = {want}
+    bases = {want_clean}
     for suffix in ("-devel", "-libs", "-static", "-tools"):
-        if want.endswith(suffix):
-            bases.add(want[: -len(suffix)])
+        if want_clean.endswith(suffix):
+            bases.add(want_clean[: -len(suffix)])
+
+    # известные соответствия: файл -> пакет
+    FILE_HINTS = {
+        "/usr/bin/ducktype": "dbus-broker",
+        "/usr/bin/asciidoctor": "asciidoctor",
+        "/usr/bin/sphinx-build-3": "python3-sphinx",
+        "/usr/bin/cmake": "cmake",
+        "/usr/bin/meson": "meson",
+        "/usr/bin/ninja": "ninja-build",
+    }
+    if want_clean in FILE_HINTS:
+        hint = FILE_HINTS[want_clean]
+        for comp in sorted(os.listdir(priv)):
+            cdir = os.path.join(priv, comp)
+            if not os.path.isdir(cdir):
+                continue
+            for f in os.listdir(cdir):
+                if not f.endswith(".src.rpm"):
+                    continue
+                pkg = f[:-8].rsplit("-", 2)[0]
+                if pkg == hint or pkg.startswith(hint):
+                    return (comp, pkg)
 
     # 1. быстрый поиск по имени файла
     for comp in sorted(os.listdir(priv)):
@@ -148,7 +169,7 @@ def _find_srpm_by_provide(name):
             if pkg in bases:
                 return (comp, pkg)
 
-    # 2. поиск по provides (медленно, но точно)
+    # 2. поиск по provides (медленно)
     for comp in sorted(os.listdir(priv)):
         cdir = os.path.join(priv, comp)
         if not os.path.isdir(cdir):
@@ -172,7 +193,7 @@ def _find_srpm_by_provide(name):
                 if prov.startswith("pkgconfig(") and prov.endswith(")"):
                     prov = prov[10:-1]
                 prov = re.split(r"[\s<>=]", prov)[0]
-                if prov == want:
+                if prov == want_clean:
                     pkg = f[:-8].rsplit("-", 2)[0]
                     return (comp, pkg)
 
@@ -219,7 +240,7 @@ def queue_missing_deps(task, missing, log=None):
     return added
 
 
-def _build_srpm(task, log=None):
+def _build_srpm(task, log=None, profile=None):
     """Собирает SRPM из нашего spec. Возвращает путь или None.
 
     Если spec нет — возвращает None (тогда используется готовый SRPM).
@@ -291,7 +312,7 @@ def _build_srpm(task, log=None):
             except OSError:
                 pass
 
-    cmd = ["mock", "-r", "darkcube-10-x86_64", "--buildsrpm",
+    cmd = ["mock", "-r", profile or "darkcube-10-x86_64", "--buildsrpm",
            "--spec", spec, "--sources", src_dir,
            "--resultdir", out_dir]
 
@@ -534,11 +555,10 @@ def _parse_percent(line):
     return None
 
 
-def build_one(task, run=None):
-    profile = "darkcube-10-x86_64"
+def build_one(task, run=None, profile="darkcube-10-x86_64"):
 
     # сначала пробуем собрать SRPM из нашего spec
-    srpm = _build_srpm(task)
+    srpm = _build_srpm(task, profile=profile)
     if not srpm:
         # не вышло — берём готовый
         srpm = _srpm_for(task)
@@ -563,7 +583,7 @@ def build_one(task, run=None):
         _log("chroot не готов — mock создаст его сам")
     else:
         # ставим недостающие зависимости сборки
-        deps = ensure_builddeps(srpm)
+        deps = ensure_builddeps(srpm, profile=profile)
         if deps.get("missing"):
             names = ", ".join(_dep_name(m[0]) for m in deps["missing"])
             _log("не хватает зависимостей: " + names)
@@ -591,7 +611,7 @@ def build_one(task, run=None):
     os.makedirs(out_dir, exist_ok=True)
 
     # чистим RPMS в chroot — чтобы забрать только новые
-    clear_rpms_dir()
+    clear_rpms_dir(profile)
 
     cmd = ["mock", "-r", profile, "--rebuild", srpm,
            "--resultdir", out_dir]
@@ -665,7 +685,7 @@ def build_one(task, run=None):
     took = time.time() - started
 
     # забираем все свежие RPM из chroot
-    rpms = collect_rpms(out_dir)
+    rpms = collect_rpms(out_dir, profile)
 
     # пересобранный SRPM (p10) — приоритет над исходным el10
     built_srpm = None
@@ -731,12 +751,15 @@ def build_one(task, run=None):
 
 
 def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
-              batch_size=5):
-    """Собирает очередь батчами по batch_size пакетов.
+              batch_size=5, jobs=1):
+    """Собирает очередь пулом из jobs воркеров.
 
-    После каждого батча берёт следующие из очереди (включая skipped),
-    чтобы тяжёлые пакеты не валили VM разом.
+    Каждый воркер использует свой профиль mock (свой chroot),
+    поэтому сборки не мешают друг другу.
     """
+    import threading
+    from queue import Queue, Empty
+
     fh = _acquire_lock()
     if fh is None:
         info = lock_info()
@@ -750,72 +773,108 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                 active=False, finished_at=timezone.now())
         return {"ok": False, "error": msg}
 
+    jobs = max(1, int(jobs or 1))
+
+    # готовим пул профилей
+    profiles = []
+    if jobs > 1:
+        try:
+            from repo import mocksetup
+            profiles = mocksetup.pool_profiles(count=jobs, log=log)
+        except Exception as e:
+            log("пул профилей не создан: " + str(e))
+            profiles = []
+    if not profiles:
+        profiles = ["darkcube-10-x86_64"] * jobs
+        jobs = 1
+
+    log("пул: %d воркеров, профили: %s" % (jobs, ", ".join(profiles)))
+
+    q = Queue()
+    stop_flag = threading.Event()
+    stats = {"built": 0, "failed": 0, "done": 0}
+    lock = threading.Lock()
+
+    def worker(slot):
+        prof = profiles[slot] if slot < len(profiles) else profiles[0]
+        while not stop_flag.is_set():
+            try:
+                task_id = q.get(timeout=5)
+            except Empty:
+                break
+            if task_id is None:
+                break
+            try:
+                task = BuildTask.objects.filter(pk=task_id).first()
+                if not task or task.state != "new":
+                    continue
+                ok, err = build_one(task, run=None, profile=prof)
+                with lock:
+                    stats["done"] += 1
+                    if ok:
+                        stats["built"] += 1
+                    else:
+                        stats["failed"] += 1
+                    if run_id:
+                        BuildRun.objects.filter(pk=run_id).update(
+                            built=stats["built"], failed=stats["failed"])
+            except Exception as e:
+                log("воркер %d: %s" % (slot, str(e)[:150]))
+            finally:
+                q.task_done()
+
     total_built = 0
     total_failed = 0
     batch_no = 0
 
     try:
-        while True:
+        while not stop_flag.is_set():
             batch_no += 1
 
-            # кандидаты: new + skipped (резолвер мог добавить new)
+            # берём батч: минимум jobs*3, чтобы воркеры не простаивали
+            take = max(batch_size, jobs * 3)
             cands = list(BuildTask.objects.filter(
                 state__in=("new", "skipped")).order_by(
-                "priority", "package")[:batch_size])
+                "priority", "package")[:take])
             if not cands:
                 log("очередь пуста")
                 break
 
-            # готовим батч
             ids = [t.pk for t in cands]
             BuildTask.objects.filter(pk__in=ids).update(
                 state="new", error="", percent=0)
 
-            built = failed = 0
-            log("=== батч %d: %d пакетов ===" % (batch_no, len(cands)))
+            log("=== батч %d: %d пакетов, %d воркеров ===" % (batch_no, len(cands), jobs))
 
-            for task in cands:
-                # перечитываем — резолвер мог изменить
-                task.refresh_from_db()
-                if task.state not in ("new",):
-                    continue
-                try:
-                    ok, err = build_one(task, run=None)
-                except Exception as e:
-                    task.state = "failed"
-                    task.error = "исключение: " + str(e)[:200]
-                    task.save()
-                    ok = False
-                if ok:
-                    built += 1
-                else:
-                    failed += 1
+            # заполняем очередь
+            for i in ids:
+                q.put(i)
 
-            total_built += built
-            total_failed += failed
-            log("=== батч %d: собрано %d, упало %d ===" % (batch_no, built, failed))
+            # запускаем воркеров
+            threads = []
+            for s in range(min(jobs, len(ids))):
+                th = threading.Thread(target=worker, args=(s,), daemon=True)
+                th.start()
+                threads.append(th)
 
-            if run_id:
-                BuildRun.objects.filter(pk=run_id).update(
-                    built=total_built, failed=total_failed)
+            for th in threads:
+                th.join()
 
-            # если батч не дал ни одного успеха и новых нет — стоп
-            if built == 0:
-                still = BuildTask.objects.filter(
-                    state__in=("new", "skipped")).count()
-                if still == 0:
-                    break
-                # защита от бесконечного цикла
-                if batch_no > 200:
-                    log("слишком много батчей — стоп")
-                    break
+            # собираем итоги
+            total_built = stats["built"]
+            total_failed = stats["failed"]
+            log("=== батч %d: собрано %d, упало %d ===" % (
+                batch_no, total_built, total_failed))
 
-            # соблюдаем limit (если задан)
             if limit and (total_built + total_failed) >= limit:
                 log("достигнут limit %d" % limit)
                 break
+            if batch_no > 500:
+                log("слишком много батчей — стоп")
+                break
 
     finally:
+        stop_flag.set()
         _release_lock(fh)
         if run_id:
             BuildRun.objects.filter(pk=run_id).update(
@@ -827,21 +886,21 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
 
     if run_id:
         audit(kind="build", action="run_end",
-              detail="собрано %d, упало %d, батчей %d"
-                     % (total_built, total_failed, batch_no))
+              detail="собрано %d, упало %d, батчей %d, воркеров %d"
+                     % (total_built, total_failed, batch_no, jobs))
 
     return {"ok": True, "built": total_built, "failed": total_failed,
-            "batches": batch_no}
+            "batches": batch_no, "jobs": jobs}
 
 
-def start_background(limit=10, priority_max=1000, user=""):
+def start_background(limit=10, priority_max=1000, user="", jobs=1):
     # закрываем висящие прогоны от прошлых запусков
     BuildRun.objects.filter(active=True).update(
         active=False, finished_at=timezone.now())
 
     run = BuildRun.objects.create(
         mode="once", limit_count=limit, priority_max=priority_max,
-        user=user, active=True)
+        user=user, active=True, jobs=jobs)
 
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     script = (
@@ -853,7 +912,7 @@ def start_background(limit=10, priority_max=1000, user=""):
         "from build import worker\n"
         "worker.run_queue(limit=" + str(limit) + ", "
         "priority_max=" + str(priority_max) + ", run_id="
-        + str(run.pk) + ")\n"
+        + str(run.pk) + ", jobs=" + str(jobs) + ")\n"
     )
 
     log_file = os.path.join(BUILD_ROOT, "build.log")
@@ -865,11 +924,12 @@ def start_background(limit=10, priority_max=1000, user=""):
 
     return run, p.pid
 
-def clear_rpms_dir():
+def clear_rpms_dir(profile=None):
     """Очищает каталог RPMS в chroot перед сборкой."""
     from repo import mocksetup
 
-    rpms_dir = os.path.join(mocksetup.CHROOT_DIR, "builddir/build/RPMS")
+    root = "/var/lib/mock/" + (profile or mocksetup.PROFILE_NAME)
+    rpms_dir = os.path.join(root, "root/builddir/build/RPMS")
     if os.path.isdir(rpms_dir):
         for arch in os.listdir(rpms_dir):
             arch_dir = os.path.join(rpms_dir, arch)
@@ -878,7 +938,7 @@ def clear_rpms_dir():
     return rpms_dir
 
 
-def collect_rpms(dest):
+def collect_rpms(dest, profile=None):
     """Забирает ВСЕ собранные RPM из chroot.
 
     Перед сборкой каталог RPMS очищается, поэтому здесь только
@@ -887,8 +947,10 @@ def collect_rpms(dest):
     """
     from repo import mocksetup
 
+    root = "/var/lib/mock/" + (profile or mocksetup.PROFILE_NAME)
+
     found = []
-    base = os.path.join(mocksetup.CHROOT_DIR, "builddir/build/RPMS")
+    base = os.path.join(os.path.join(root, "root"), "builddir/build/RPMS")
     if not os.path.isdir(base):
         return found
 
@@ -1012,7 +1074,7 @@ def _dnf_install_one(chroot, req, log):
     return True, ""
 
 
-def ensure_builddeps(srpm, log=None):
+def ensure_builddeps(srpm, log=None, profile=None):
     """Ставит в chroot пакеты, которых не хватает для сборки.
 
     Ставит ПО ОДНОМУ: если пакета нет в репозитории, остальные всё равно
@@ -1026,7 +1088,7 @@ def ensure_builddeps(srpm, log=None):
     if not reqs:
         return {"ok": True, "installed": 0, "missing": [], "total": 0}
 
-    chroot = mocksetup.CHROOT_DIR
+    chroot = os.path.join("/var/lib/mock", profile or mocksetup.PROFILE_NAME, "root")
     if not os.path.isdir(chroot):
         return {"ok": False, "error": "chroot не распакован",
                 "installed": 0, "missing": [], "total": len(reqs)}

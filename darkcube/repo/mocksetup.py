@@ -261,3 +261,55 @@ def remove_chroot():
         return {"ok": True}
     except OSError as e:
         return {"ok": False, "error": str(e)}
+
+def pool_profiles(count=6, log=print):
+    """Создаёт пул профилей mock для параллельной сборки.
+
+    Возвращает список имён профилей: darkcube-10-x86_64-1 ... -N.
+    Каждый профиль имеет свой root и свой кэш.
+    """
+    import re
+
+    base_path = PROFILE_PATH
+    if not os.path.isfile(base_path):
+        res = make_profile(log=log)
+        if not res.get("ok"):
+            return []
+
+    try:
+        with open(base_path, "r", encoding="utf-8") as fh:
+            base = fh.read()
+    except OSError as e:
+        log("не читается базовый профиль: " + str(e))
+        return []
+
+    names = []
+    for i in range(1, count + 1):
+        name = PROFILE_NAME + "-" + str(i)
+        txt = base
+
+        # меняем root
+        txt = re.sub(r"config_opts\['root'\] = '[^']*'",
+                     "config_opts['root'] = '" + name + "'", txt)
+
+        # меняем resultdir (чтобы не пересекались)
+        txt = re.sub(r"config_opts\['resultdir'\] = '[^']*'",
+                     "config_opts['resultdir'] = '/srv/build/rpms'", txt)
+
+        path = os.path.join(MOCK_DIR, name + ".cfg")
+        try:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(txt)
+            names.append(name)
+        except OSError as e:
+            log("не записан " + path + ": " + str(e))
+
+    if names:
+        log("создано профилей пула: " + str(len(names)))
+    return names
+
+
+def pool_roots(count=6):
+    """Список root-каталогов пула (для очистки)."""
+    return [os.path.join("/var/lib/mock", PROFILE_NAME + "-" + str(i))
+            for i in range(1, count + 1)]

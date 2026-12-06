@@ -7,6 +7,7 @@ from django.urls import include, path, re_path
 from build import views_index as iviews
 from build import views as bviews
 from repo import views as rviews
+from build import views_log as lviews
 
 urlpatterns = [
     path("", iviews.index, name="index"),
@@ -14,6 +15,10 @@ urlpatterns = [
     path("logout/", iviews.logout_view, name="logout"),
 
     path("build/", include("build.urls")),
+    path("log/", lviews.log_page, name="log_page"),
+    path("log/raw/", lviews.log_raw, name="log_raw"),
+    path("audit/", lviews.audit_page, name="audit_page"),
+    path("audit/clear/", lviews.audit_clear, name="audit_clear"),
     path("repo/", include("repo.urls")),
     path("branding/", rviews.branding_page, name="branding_page"),
     path("admin/", admin.site.urls),

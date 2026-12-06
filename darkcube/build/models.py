@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Задачи сборки пакетов DarkCube."""
 from django.db import models
+from django.utils import timezone
 
 
 class BuildTask(models.Model):
@@ -107,3 +108,48 @@ class BuildRun(models.Model):
 
     def __str__(self):
         return f"{self.get_mode_display()} {self.started_at:%d.%m %H:%M}"
+
+class AuditLog(models.Model):
+    """Журнал действий в панели."""
+
+    KIND = [
+        ("build", "сборка"),
+        ("repo", "репозиторий"),
+        ("publish", "публикация"),
+        ("git", "git"),
+        ("setup", "настройка"),
+        ("auth", "вход"),
+        ("task", "задача"),
+        ("dep", "зависимости"),
+        ("error", "ошибка"),
+        ("other", "прочее"),
+    ]
+
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    user = models.CharField(max_length=150, blank=True, default="")
+    kind = models.CharField(max_length=16, choices=KIND, default="other",
+                            db_index=True)
+    action = models.CharField(max_length=64, blank=True, default="")
+    target = models.CharField(max_length=255, blank=True, default="")
+    detail = models.TextField(blank=True, default="")
+    level = models.CharField(max_length=10, default="info")  # info/warn/error
+    ip = models.CharField(max_length=64, blank=True, default="")
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "аудит"
+        verbose_name_plural = "аудит"
+
+    def __str__(self):
+        return "%s %s %s" % (self.created_at, self.kind, self.action)
+
+
+def audit(kind="other", action="", target="", detail="", level="info",
+          user=""):
+    """Записывает действие в журнал аудита."""
+    try:
+        return AuditLog.objects.create(
+            kind=kind, action=action, target=target[:255],
+            detail=detail, level=level, user=user[:150])
+    except Exception:
+        return None

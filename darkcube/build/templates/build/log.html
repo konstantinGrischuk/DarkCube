@@ -1,0 +1,116 @@
+{% extends "build/base.html" %}
+{% block title %}Лог сборки — DarkCube{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Лог сборки</h1>
+  <div class="hint">файлов: {{ total }}{% if current %}
+    · собирается: <b>{{ current.package }}</b> ({{ current.percent }}%){% endif %}</div>
+</div>
+
+<div class="log-wrap">
+
+  <aside class="log-list">
+    <form method="get" class="log-search">
+      <input class="input" type="text" name="f" placeholder="фильтр по имени"
+             value="" oninput="filterList(this.value)">
+    </form>
+    <div class="log-files">
+      {% for f in files %}
+      <a href="?f={{ f.name }}"
+         class="log-item {% if f.name == selected %}on{% endif %}"
+         data-name="{{ f.name }}">
+        <span class="log-name">{{ f.pkg }}</span>
+        <span class="log-meta">{{ f.mtime|date:"H:i:s" }} · {{ f.size }} Б</span>
+      </a>
+      {% empty %}
+      <div class="hint" style="padding:12px">логов нет</div>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="log-view">
+    {% if selected %}
+      <div class="log-bar">
+        <b>{{ selected }}</b>
+        <span id="logSize" class="hint"></span>
+        <button class="btn btn-mini" type="button" onclick="toggleAuto()"
+                id="autoBtn">автообновление: вкл</button>
+        <button class="btn btn-mini" type="button" onclick="reloadLog()">обновить</button>
+        <a class="btn btn-mini" href="?f={{ selected }}&raw=1" download>скачать</a>
+      </div>
+      <pre id="logText" class="log-pre">{{ tail }}</pre>
+    {% else %}
+      <div class="log-empty">выберите лог слева</div>
+    {% endif %}
+  </section>
+
+</div>
+
+<style>
+.page-head{display:flex;align-items:baseline;gap:14px;margin:0 0 16px}
+.page-head h1{font-size:20px;margin:0}
+.log-wrap{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.log-wrap{grid-template-columns:1fr}}
+.log-list{background:rgba(14,21,35,.7);border:1px solid #24304a;border-radius:12px;overflow:hidden}
+.log-search{padding:10px;border-bottom:1px solid #24304a}
+.log-files{max-height:70vh;overflow-y:auto}
+.log-item{display:flex;flex-direction:column;gap:2px;padding:8px 12px;
+  border-bottom:1px solid rgba(255,255,255,.04);color:#c6d3ea;font-size:13px}
+.log-item:hover{background:rgba(255,255,255,.05);text-decoration:none}
+.log-item.on{background:rgba(47,107,255,.16);border-left:2px solid #2f6bff}
+.log-name{font-weight:600}
+.log-meta{font-size:10.5px;color:#6f7f9c}
+.log-view{background:rgba(8,12,22,.75);border:1px solid #24304a;border-radius:12px}
+.log-bar{display:flex;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid #24304a;flex-wrap:wrap}
+.log-pre{margin:0;padding:14px;max-height:72vh;overflow:auto;font-size:11.5px;
+  line-height:1.45;font-family:ui-monospace,Consolas,monospace;color:#c8d6ee;white-space:pre-wrap;word-break:break-all}
+.log-empty{padding:60px;text-align:center;color:#6f7f9c}
+</style>
+
+<script>
+var autoOn = true, timer = null, curFile = "{{ selected|escapejs }}";
+
+function filterList(v){
+  v = (v||"").toLowerCase();
+  document.querySelectorAll('.log-item').forEach(function(a){
+    var n = (a.dataset.name||"").toLowerCase();
+    a.style.display = (!v || n.indexOf(v) >= 0) ? "" : "none";
+  });
+}
+
+function reloadLog(){
+  if(!curFile) return;
+  fetch("/build/log/raw/?f=" + encodeURIComponent(curFile))
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(!d.ok) return;
+      var el = document.getElementById('logText');
+      var atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 40;
+      el.textContent = d.text;
+      document.getElementById('logSize').textContent = d.size + " Б";
+      if(atBottom) el.scrollTop = el.scrollHeight;
+    })
+    .catch(function(){});
+}
+
+function toggleAuto(){
+  autoOn = !autoOn;
+  document.getElementById('autoBtn').textContent =
+    "автообновление: " + (autoOn ? "вкл" : "выкл");
+  schedule();
+}
+
+function schedule(){
+  if(timer) clearInterval(timer);
+  timer = autoOn ? setInterval(reloadLog, 3000) : null;
+}
+
+if(curFile){
+  schedule();
+  var el = document.getElementById('logText');
+  if(el) el.scrollTop = el.scrollHeight;
+}
+</script>
+
+{% endblock %}

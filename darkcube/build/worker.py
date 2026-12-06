@@ -55,6 +55,75 @@ def _srpm_for(task):
     return None
 
 
+def _spec_for(task):
+    """Путь к нашему spec-файлу пакета."""
+    root = getattr(settings, "PACKAGES_ROOT",
+                   "/home/user/PycharmProjects/DarkCube/darkcube-packages")
+    comp = task.component or "BaseOS"
+    pkg_dir = os.path.join(root, comp, task.package)
+    if not os.path.isdir(pkg_dir):
+        return None
+    # ищем <pkg>.spec, иначе любой .spec
+    direct = os.path.join(pkg_dir, task.package + ".spec")
+    if os.path.isfile(direct):
+        return direct
+    for f in sorted(os.listdir(pkg_dir)):
+        if f.endswith(".spec"):
+            return os.path.join(pkg_dir, f)
+    return None
+
+
+def _build_srpm(task, log=None):
+    """Собирает SRPM из нашего spec. Возвращает путь или None.
+
+    Если spec нет — возвращает None (тогда используется готовый SRPM).
+    """
+    log = log or _log
+    spec = _spec_for(task)
+    if not spec:
+        log("spec не найден, используем готовый SRPM")
+        return None
+
+    pkg_dir = os.path.dirname(spec)
+    src_dir = os.path.join(pkg_dir, "sources")
+    if not os.path.isdir(src_dir):
+        src_dir = pkg_dir
+
+    out_dir = os.path.join(BUILD_ROOT, "srpm", task.package)
+    shutil.rmtree(out_dir, ignore_errors=True)
+    os.makedirs(out_dir, exist_ok=True)
+
+    cmd = ["mock", "-r", "darkcube-10-x86_64", "--buildsrpm",
+           "--spec", spec, "--sources", src_dir,
+           "--resultdir", out_dir]
+
+    log("сборка SRPM из " + os.path.basename(spec))
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True,
+                           timeout=1800)
+    except subprocess.TimeoutExpired:
+        log("таймаут сборки SRPM")
+        return None
+    except OSError as e:
+        log("ошибка сборки SRPM: " + str(e))
+        return None
+
+    if p.returncode != 0:
+        tail = (p.stdout or "")[-600:]
+        log("SRPM не собрался: " + tail)
+        return None
+
+    for f in sorted(os.listdir(out_dir)):
+        if f.endswith(".src.rpm"):
+            path = os.path.join(out_dir, f)
+            log("SRPM готов: " + f)
+            return path
+
+    log("SRPM не найден в " + out_dir)
+    return None
+
+
 def _acquire_lock():
     import fcntl
     try:
@@ -269,7 +338,12 @@ def _parse_percent(line):
 
 def build_one(task, run=None):
     profile = "darkcube-10-x86_64"
-    srpm = _srpm_for(task)
+
+    # сначала пробуем собрать SRPM из нашего spec
+    srpm = _build_srpm(task)
+    if not srpm:
+        # не вышло — берём готовый
+        srpm = _srpm_for(task)
 
     if not srpm:
         task.state = "failed"

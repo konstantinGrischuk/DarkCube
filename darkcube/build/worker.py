@@ -38,20 +38,48 @@ def _log_path(task):
 
 
 def _srpm_for(task):
+    """Находит SRPM для задачи: точное совпадение имени пакета."""
     root = getattr(settings, "PACKAGES_ROOT",
                    "/home/user/PycharmProjects/DarkCube/darkcube-packages")
     comp = task.component or "BaseOS"
-    src_dir = os.path.join(root, comp, task.package, "sources")
+    pkg = task.package
+
+    def _matches(fname):
+        """fname — это <pkg>-<ver>-<rel>.src.rpm для нашего pkg?"""
+        if not fname.endswith(".src.rpm"):
+            return False
+        base = fname[:-8]                  # без .src.rpm
+        rest = base[len(pkg):] if base.startswith(pkg) else None
+        if rest is None:
+            return False
+        # после имени пакета должен идти '-' и цифра версии
+        if not rest.startswith("-"):
+            return False
+        tail = rest[1:]
+        return bool(tail) and tail[0].isdigit()
+
+    # 1. sources/ внутри структуры пакета
+    src_dir = os.path.join(root, comp, pkg, "sources")
     if os.path.isdir(src_dir):
         for f in sorted(os.listdir(src_dir)):
-            if f.endswith(".src.rpm"):
+            if _matches(f):
                 return os.path.join(src_dir, f)
+
+    # 2. приватное хранилище
     tree = os.path.join(store_root(), "trees", "private", "srpm",
                         "10.3", comp)
     if os.path.isdir(tree):
         for f in sorted(os.listdir(tree)):
-            if f.startswith(task.package + "-") and f.endswith(".src.rpm"):
+            if _matches(f):
                 return os.path.join(tree, f)
+
+    # 3. собранный нами SRPM
+    built = os.path.join(BUILD_ROOT, "srpm", pkg)
+    if os.path.isdir(built):
+        for f in sorted(os.listdir(built)):
+            if _matches(f):
+                return os.path.join(built, f)
+
     return None
 
 

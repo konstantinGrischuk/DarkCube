@@ -89,11 +89,8 @@ Patch: gnutls-3.8.10-1820-p11p-kdf.patch
 %bcond_without fips
 %bcond_with tpm12
 %bcond_without tpm2
-%if 0%{?rhel} >= 9
-%bcond_with gost
-%else
+# DarkCube: ГОСТ включён всегда
 %bcond_without gost
-%endif
 %bcond_without certificate_compression
 %bcond_without leancrypto
 %bcond_without tests
@@ -135,6 +132,7 @@ Name: gnutls
 # The libraries are LGPLv2.1+, utilities are GPLv3+
 License: GPL-3.0-or-later AND LGPL-2.1-or-later
 BuildRequires: p11-kit-devel >= 0.21.3, gettext-devel
+BuildRequires:  openssl-gost-engine
 BuildRequires: readline-devel, libtasn1-devel >= 4.3
 %if %{with certificate_compression}
 BuildRequires: zlib-devel, brotli-devel, libzstd-devel

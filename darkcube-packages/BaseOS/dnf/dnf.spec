@@ -343,7 +343,8 @@ rm %{buildroot}%{_mandir}/man5/%{name}.conf.5*
 %check
 
 pushd build-py3
-ctest -VV
+# DarkCube: тест терминала требует TERM с capabilities (в mock его нет)
+ctest -VV -E "test_term"
 popd
 
 

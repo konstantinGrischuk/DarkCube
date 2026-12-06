@@ -45,18 +45,27 @@ def _srpm_for(task):
     pkg = task.package
 
     def _matches(fname):
-        """fname — это <pkg>-<ver>-<rel>.src.rpm для нашего pkg?"""
+        """fname — <pkg>-<ver>-<rel>.src.rpm для нашего pkg?
+
+        Версия может начинаться с буквы (lshw-B.02.20-9.el10).
+        Проверяем, что после <pkg>- идёт версия: цифра или заглавная буква+точка.
+        """
         if not fname.endswith(".src.rpm"):
             return False
-        base = fname[:-8]                  # без .src.rpm
-        rest = base[len(pkg):] if base.startswith(pkg) else None
-        if rest is None:
+        base = fname[:-8]
+        if not base.startswith(pkg + "-"):
             return False
-        # после имени пакета должен идти '-' и цифра версии
-        if not rest.startswith("-"):
+        tail = base[len(pkg) + 1:]
+        if not tail:
             return False
-        tail = rest[1:]
-        return bool(tail) and tail[0].isdigit()
+        # версия: начинается с цифры ИЛИ буквы (B.02.20, v1.2)
+        if tail[0].isdigit():
+            return True
+        # буквенная версия: B.02.20, B.02, v1.2
+        if tail[0].isalpha() and len(tail) > 1 and (
+                tail[1] == "." or tail[1].isdigit()):
+            return True
+        return False
 
     # 1. sources/ внутри структуры пакета
     src_dir = os.path.join(root, comp, pkg, "sources")
@@ -256,8 +265,31 @@ def _build_srpm(task, log=None):
             pass
 
     out_dir = os.path.join(BUILD_ROOT, "srpm", task.package)
-    shutil.rmtree(out_dir, ignore_errors=True)
     os.makedirs(out_dir, exist_ok=True)
+
+    # если готовый SRPM новее нашего spec — используем его, не пересобираем
+    try:
+        spec_mtime = os.path.getmtime(spec)
+    except OSError:
+        spec_mtime = 0
+    for f in sorted(os.listdir(out_dir)):
+        if not f.endswith(".src.rpm"):
+            continue
+        p = os.path.join(out_dir, f)
+        try:
+            if os.path.getmtime(p) >= spec_mtime:
+                log("SRPM актуален: " + f)
+                return p
+        except OSError:
+            pass
+
+    # пересобираем — spec новее
+    for f in os.listdir(out_dir):
+        if f.endswith(".src.rpm"):
+            try:
+                os.unlink(os.path.join(out_dir, f))
+            except OSError:
+                pass
 
     cmd = ["mock", "-r", "darkcube-10-x86_64", "--buildsrpm",
            "--spec", spec, "--sources", src_dir,

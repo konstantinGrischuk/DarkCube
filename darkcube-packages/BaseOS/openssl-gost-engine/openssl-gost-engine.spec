@@ -80,14 +80,19 @@ activate = 1
 EOF
 
 %post
-CNF=/etc/ssl/openssl.cnf
+# DarkCube: подключаем провайдер ГОСТ в openssl.cnf
+CNF=""
+for f in /etc/pki/tls/openssl.cnf /etc/ssl/openssl.cnf; do
+    [ -f "$f" ] && { CNF="$f"; break; }
+done
 
-if [ -f "$CNF" ]; then
-    if ! grep -q "^openssl_conf" "$CNF" 2>/dev/null; then
+if [ -n "$CNF" ]; then
+    if ! grep -q "gostprov_sect" "$CNF" 2>/dev/null; then
+        # openssl_conf уже может быть задан — не дублируем
+        if ! grep -q "^openssl_conf" "$CNF" 2>/dev/null; then
+            printf '\n# DarkCube: GOST provider\nopenssl_conf = openssl_init\n' >> "$CNF"
+        fi
         cat >> "$CNF" <<'EOC'
-
-# DarkCube: GOST provider
-openssl_conf = openssl_init
 
 [openssl_init]
 providers = provider_sect
@@ -95,18 +100,13 @@ providers = provider_sect
 [provider_sect]
 default = default_sect
 gostprov = gostprov_sect
-EOC
-    elif ! grep -q "gostprov" "$CNF" 2>/dev/null; then
-        if grep -q "^\[provider_sect\]" "$CNF"; then
-            sed -i '/^\[provider_sect\]/a gostprov = gostprov_sect' "$CNF"
-        fi
-    fi
 
-    if ! grep -q "^\[gostprov_sect\]" "$CNF" 2>/dev/null; then
-        cat >> "$CNF" <<'EOC'
+[default_sect]
+activate = 1
 
 [gostprov_sect]
 activate = 1
+module = /usr/lib64/ossl-modules/gostprov.so
 EOC
     fi
 fi
@@ -114,10 +114,12 @@ fi
 exit 0
 
 %postun
-CNF=/etc/ssl/openssl.cnf
-if [ -f "$CNF" ] && [ "$1" -eq 0 ]; then
-    sed -i '/^gostprov = gostprov_sect$/d' "$CNF" 2>/dev/null || true
-    sed -i '/^\[gostprov_sect\]$/,$d' "$CNF" 2>/dev/null || true
+if [ "$1" -eq 0 ]; then
+    for CNF in /etc/pki/tls/openssl.cnf /etc/ssl/openssl.cnf; do
+        [ -f "$CNF" ] || continue
+        sed -i '/^gostprov = gostprov_sect$/d' "$CNF" 2>/dev/null || true
+        sed -i '/^\[gostprov_sect\]$/,+2d' "$CNF" 2>/dev/null || true
+    done
 fi
 exit 0
 

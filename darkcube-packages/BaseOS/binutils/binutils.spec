@@ -1641,25 +1641,25 @@ exit 0
 
 %if %{with crossbuilds}
 
-%if "%{_target_platform}" != "aarch64-%{system}"
+%if "%{_arch}" != "aarch64"
 %files -n cross-binutils-aarch64 
 /usr/aarch64-%{system}/
 /usr/bin/aarch64-%{system}-*
 %endif
 
-%if "%{_target_platform}" != "ppc64le-%{system}"
+%if "%{_arch}" != "ppc64le"
 %files -n cross-binutils-ppc64le
 /usr/ppc64le-%{system}/
 /usr/bin/ppc64le-%{system}-*
 %endif
 
-%if "%{_target_platform}" != "s390x-%{system}"
+%if "%{_arch}" != "s390x"
 %files -n cross-binutils-s390x
 /usr/s390x-%{system}/
 /usr/bin/s390x-%{system}-*
 %endif
 
-%if "%{_target_platform}" != "x86_64-%{system}"
+%if "%{_arch}" != "x86_64"
 %files -n cross-binutils-x86_64
 /usr/x86_64-%{system}/
 /usr/bin/x86_64-%{system}-*

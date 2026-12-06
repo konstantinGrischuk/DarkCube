@@ -1,0 +1,33 @@
+From: DarkCube Project <packaging@darkcube.ru>
+Subject: [PATCH] digest-openssl: add GOST 34.11-2012 (Streebog) support
+
+Adds Streebog-256 and Streebog-512 hash functions via OpenSSL 3
+gostprov provider. These are available only when the provider is
+loaded (openssl-gost-engine package).
+
+---
+diff --git a/digest-openssl.c b/digest-openssl.c
+--- a/digest-openssl.c
++++ b/digest-openssl.c
+@@ -46,6 +46,11 @@
+ #define SSH_DIGEST_SHA512	EVP_sha512
+ #endif
+ 
++/* DarkCube: ГОСТ 34.11-2012 (Streebog) через провайдер gostprov */
++#ifndef SSH_DIGEST_STREEBOG256
++#define SSH_DIGEST_STREEBOG256	EVP_get_digestbyname("streebog256")
++#define SSH_DIGEST_STREEBOG512	EVP_get_digestbyname("streebog512")
++#endif
++
+ struct ssh_digest {
+ 	int id;
+ 	const char *name;
+@@ -89,6 +94,10 @@ static const struct ssh_digest ssh_digests[] = {
+ 	{ SSH_DIGEST_SHA512, "sha512", SSH_DIGEST_SHA512, 64 },
+ 	{ SSH_DIGEST_SHA256, "sha256", SSH_DIGEST_SHA256, 32 },
+ 	{ SSH_DIGEST_SHA1, "sha1", SSH_DIGEST_SHA1, 20 },
++#ifdef SSH_DIGEST_STREEBOG256
++	{ SSH_DIGEST_STREEBOG256, "streebog256", SSH_DIGEST_STREEBOG256, 32 },
++	{ SSH_DIGEST_STREEBOG512, "streebog512", SSH_DIGEST_STREEBOG512, 64 },
++#endif
+ };

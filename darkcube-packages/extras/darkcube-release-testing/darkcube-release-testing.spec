@@ -4,7 +4,7 @@ Version: 10
 Release: 2%{?dist}
 License: GPLv2
 URL:     https://darkcube.org/
-Source0: almalinux-testing.repo
+Source0: darkcube-testing.repo
 
 Requires: darkcube-gpg-keys
 Provides: darkcube-release-testing = 10

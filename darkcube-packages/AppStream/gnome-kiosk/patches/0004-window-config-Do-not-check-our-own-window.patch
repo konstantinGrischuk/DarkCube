@@ -1,0 +1,40 @@
+From 31560903b3724ccb10fa7093d0058467b51313a2 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Thu, 12 Feb 2026 15:00:20 +0100
+Subject: [PATCH 4/7] window-config: Do not check our own window
+
+The new window may already be listed in the meta_display_get_tab_list().
+
+If that window is the size of the monitor (as with Firefox trying to
+restore its previous size), that would defeat the logic:
+
+ | gnome-kiosk[]: KioskWindowConfig: configure window: W9 (Mozilla Firefox)
+ | gnome-kiosk[]: KioskWindowConfig: Another window 'W9 (Mozilla Firefox)' is
+ | already fullscreen
+
+Just skip our own window when checking other windows.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/132>
+(cherry picked from commit 9509c71e447a48187be6958977aaeeac430d57af)
+---
+ compositor/kiosk-window-config.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index 07d8514..037a330 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -497,6 +497,10 @@ kiosk_window_config_wants_window_fullscreen (KioskWindowConfig *self,
+         for (node = windows; node != NULL; node = node->next) {
+                 MetaWindow *existing_window = node->data;
+ 
++                /* Don't check our own window */
++                if (existing_window == window)
++                        continue;
++
+                 if (meta_window_is_monitor_sized (existing_window)) {
+                         g_debug ("KioskWindowConfig: Another window '%s' is already fullscreen",
+                                  meta_window_get_description (existing_window));
+-- 
+2.53.0
+

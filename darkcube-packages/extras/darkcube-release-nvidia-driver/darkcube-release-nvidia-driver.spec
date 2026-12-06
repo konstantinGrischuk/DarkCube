@@ -5,7 +5,7 @@ Release:	5%{?dist}
 License:	GPL-2.0-only
 URL:		https://darkcube.org/
 ExclusiveArch:  x86_64 %{arm64}
-Source0:	almalinux-nvidia.repo
+Source0:	darkcube-nvidia.repo
 
 Requires:       epel-release
 Requires(post): epel-release

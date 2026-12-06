@@ -1334,7 +1334,7 @@ machine, and to create or grow partitions and make file systems automatically.
 Summary:        Tool to build Unified Kernel Images
 Requires:       %{name} = %{version}-%{release}
 
-# AlmaLinux: sd-boot is not built for i686, so ukify must not require
+# DarkCube: sd-boot is not built for i686, so ukify must not require
 # systemd-boot on x86-32 (the i686 port would get a stale one).
 Requires:       (systemd-boot if %{shrink:(
         filesystem(x86-64) or
@@ -1593,7 +1593,7 @@ CONFIGURE_OPTS=(
         -Dgnutls=disabled
         -Ddefault-compression=zstd
         # https://issues.redhat.com/browse/RHEL-16810
-        -Dsbat-distro-url=mailto:security@almalinux.org
+        -Dsbat-distro-url=mailto:security@darkcube.org
         -Dsshconfdir=no
         -Dsshdconfdir=no
         -Duserdb=true

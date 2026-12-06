@@ -30,11 +30,11 @@ Source4:	shim.patches
 
 Source100:	shim-find-debuginfo.sh
 
-# AlmaLinux Source
-Source3: sbat.almalinux.csv
-Source101: almalinux-sb-cert-1.der
-Source102: almalinux-sb-cert-2.der
-Source103: almalinux-sb-cert-3.der
+# DarkCube Source
+Source3: sbat.darkcube.csv
+Source101: darkcube-sb-cert-1.der
+Source102: darkcube-sb-cert-2.der
+Source103: darkcube-sb-cert-3.der
 
 %include %{SOURCE4}
 

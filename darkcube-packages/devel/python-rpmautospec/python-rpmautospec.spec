@@ -74,7 +74,7 @@ URL: https://github.com/fedora-infra/%{srcname}
 Source0: %{pypi_source %{srcname}}
 Source1: rpmautospec.in
 
-Patch1: 0001-Added-AlmaLinux-change-identifier-0.7.3.patch
+Patch1: 0001-Added-DarkCube-change-identifier-0.7.3.patch
 
 %if 0%{!?pyproject_files:1}
 %global pyproject_files %{_builddir}/%{name}-%{version}-%{release}.%{_arch}-pyproject-files

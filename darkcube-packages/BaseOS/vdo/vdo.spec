@@ -7,7 +7,7 @@ License: GPL-2.0-only
 URL: https://github.com/dm-vdo/vdo
 Source0: %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
-# AlmaLinux Patch
+# DarkCube Patch
 Patch1001: 0001-Add-RISC-V-support.patch
 
 %if 0%{?fedora}

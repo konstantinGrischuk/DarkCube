@@ -16,7 +16,7 @@ Source19:       config.vga-virtio
 Source20:       config.vga-ramfb
 Source21:       config.vga-bochs-display
 
-# AlmaLinux Source
+# DarkCube Source
 Source12: config.vga-qxl
 Patch1: 0001-add-hwerr_printf-function-for-threads.patch
 Patch2: 0002-display-error-message-for-blocksizes-512.patch

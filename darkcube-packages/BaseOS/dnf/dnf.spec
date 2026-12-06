@@ -129,8 +129,8 @@ Patch48:        0048-Configure-demands.clean_command_lock-for-commands-th.patch
 Patch49:        0049-print-number-of-nevra-unique-packages.patch
 Patch50:        0050-change-updateinfo-documentation.patch
 
-# AlmaLinux Patch
-Patch1001: 0001-Add-link-to-AlmaLinux-bugtracker.patch
+# DarkCube Patch
+Patch1001: 0001-Add-link-to-DarkCube-bugtracker.patch
 Patch1002: 0001-Add-x86_64_v2-to-_BASEARCH_MAP.patch
 
 BuildArch:      noarch

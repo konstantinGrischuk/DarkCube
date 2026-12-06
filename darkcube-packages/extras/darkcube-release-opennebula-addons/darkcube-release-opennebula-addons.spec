@@ -5,7 +5,7 @@ Summary:        OpenNebula addons for DarkCube
 
 License:        MIT
 URL:            https://wiki.darkcube.org/sigs/Cloud
-Source0:        almalinux-opennebula-addons.repo
+Source0:        darkcube-opennebula-addons.repo
 Requires:       darkcube-release
 
 %description

@@ -1,0 +1,282 @@
+%global _hardened_build 1
+
+
+Name: libcupsfilters
+Epoch: 1
+Version: 2.0.0
+Release: 13%{?dist}
+Summary: Library for developing printing filters
+# the CUPS exception text is the same as LLVM exception, so using that name with
+# agreement from legal team
+# https://lists.fedoraproject.org/archives/list/legal@lists.fedoraproject.org/message/A7GFSD6M3GYGSI32L2FC5KB22DUAEQI3/
+License: Apache-2.0 WITH LLVM-exception
+URL: https://github.com/OpenPrinting/libcupsfilters
+Source0: %{URL}/releases/download/%{version}/%{name}-%{version}.tar.gz
+
+
+# Patches
+# RHEL-26148 - fix grayscale/color raster printing via AirPrint
+Patch001: libcf-color-raster-printing.patch
+# RHEL-29726 Backport fix for typo influencing image filtering from CMYK to CMY
+Patch002: 0001-cfImageCMYKToCMY-Fixed-copy-and-paste-error.patch
+# RHEL-60322 CVE-2024-47076 libcupsfilters: `cfGetPrinterAttributes` API does not perform sanitization on returned IPP attributes
+Patch003: 0001-cfgetprinterattributes5-validate-response-attributes.patch
+# RHEL-71935 Fix several important issues reported by OSH
+# https://github.com/OpenPrinting/libcupsfilters/pull/79
+Patch004: 0001-Fix-issues-reported-by-OpenScanHub-79.patch
+# https://github.com/OpenPrinting/libcupsfilters/pull/80
+Patch005: 0001-bannertopdf.c-Fix-segfault-when-printing-banners-tes.patch
+# RHEL-68430 texttopdf omits Chinese characters when creating PDF documents
+Patch0006: 0001-configure.ac-Make-CJK-fonts-name-configurable.patch
+# RHEL-212655 CVE-2026-64612 libcupsfilters: Handle libpng errors via longjmp()/setjmp()
+# https://github.com/OpenPrinting/libcupsfilters/commit/e8888af31419acbd0cbcc8340f41a383f35aae12
+Patch0007: libcupsfilters-2.0.0-CVE-2026-64612.patch
+# RHEL-214027 CVE-2026-64611
+# https://github.com/OpenPrinting/libcupsfilters/commit/4b343522823403df01f6753082df83f07d18c217
+Patch0008: libcupsfilters-2.0.0-CVE-2026-64611.patch
+
+
+# for generating configure and Makefile scripts in autogen.h
+BuildRequires: autoconf
+# for generating configure and Makefile scripts in autogen.h
+BuildRequires: automake
+# font for test script
+BuildRequires: dejavu-sans-fonts
+# most filter functions written in C
+BuildRequires: gcc
+# pdftopdf written in C++
+BuildRequires: gcc-c++
+# for generating configure and Makefile scripts in autogen.h
+BuildRequires: gettext-devel
+# we use gs binary in filter functions, so it could be only runtime
+# require, but there is a check in configure, which turns off GS
+# support in case the binary is not found, so the binary has to be in
+# buildroot
+BuildRequires: ghostscript >= 10.0.0
+# for autosetup
+BuildRequires: git-core
+# for generating configure and Makefile scripts in autogen.h
+BuildRequires: libtool
+# uses Makefiles
+BuildRequires: make
+# for pkg-config in configure and in SPEC file
+BuildRequires: pkgconf-pkg-config
+# CUPS and IPP API functions
+BuildRequires: pkgconfig(cups) >= 2.2.2
+# for communication with colord
+BuildRequires: pkgconfig(dbus-1)
+# font support - configuration and customization
+BuildRequires: pkgconfig(fontconfig)
+# color management engine in rastering filter functions
+BuildRequires: pkgconfig(lcms2)
+# used for getting image resolution from images - they have
+# EXIF data in them and library accesses it
+BuildRequires: pkgconfig(libexif)
+# for jpeg file format support
+BuildRequires: pkgconfig(libjpeg)
+# for png file format support
+BuildRequires: pkgconfig(libpng)
+# for pdf filter functions
+BuildRequires: pkgconfig(libqpdf) >= 10.3.2
+# for tiff image support
+BuildRequires: pkgconfig(libtiff-4)
+# for pdftoraster filter
+BuildRequires: pkgconfig(poppler-cpp)
+
+# remove once CentOS Stream 10 is released
+Obsoletes: cups-filters-libs < 2.0
+
+# have a fallback for fonts in texttopdf filter function (bz#1070729)
+# but make it weak, so other monospace font can be used if requested
+Recommends: liberation-mono-fonts
+
+# we communicate with colord regarding color profiles
+Requires: colord
+# for directory ownership of:
+# /usr/share/cups
+# /usr/share/cups/data
+Requires: cups-filesystem
+# we call gs command in filter functions
+Requires: ghostscript >= 10.0.0
+
+
+%description
+Libcupsfilters provides a library, which implements common functions used
+in cups-browsed daemon and printing filters, and additional files
+as banner templates and character sets. The filters are used in CUPS daemon
+and in printer applications.
+
+%package devel
+Summary: Development files for libcupsfilters
+
+# remove once CentOS Stream 10 is released
+Conflicts: cups-filters-devel{?_isa} < 2.0
+# remove once CentOS Stream 10 is released
+Obsoletes: cups-filters-devel < 2.0
+# c2esp and perl-Net-CUPS requires cups-filters-devel
+# remove once CentOS Stream 10 is released
+Provides: cups-filters-devel = %{epoch}:%{version}-%{release}
+
+Requires: %{name}%{?_isa} = %{epoch}:%{version}-%{release}
+
+%description devel
+Development files for OpenPrinting cupsfilters library.
+
+
+%prep
+%autosetup -S git
+
+
+%build
+# to get configure script
+./autogen.sh
+
+%configure --disable-mutool\
+ --disable-rpath\
+ --disable-silent-rules\
+ --disable-static\
+ --enable-dbus \
+ --with-cjk-fonts=droidsansfallback
+
+# fix rpmlint error about linking to libraries, but not actually using their functions
+# it happens when the required libraries uses pkgconfig - pkgconfig file doesn't know
+# which specific functions our binary calls, so it tells us to link against every
+# possibilities
+# https://fedoraproject.org/wiki/Common_Rpmlint_issues#unused-direct-shlib-dependency
+sed -i -e 's! -shared ! -Wl,--as-needed\0!g' libtool
+
+%make_build
+
+
+%check
+make check
+
+
+%install
+%make_install
+find %{buildroot} -name '*.la' -exec rm -f {} ';'
+
+mkdir -p %{buildroot}%{_pkgdocdir}/fontembed/
+install -p -m 0644 cupsfilters/fontembed/README %{buildroot}%{_pkgdocdir}/fontembed/README
+
+# remove .odt files (we have their .pdf versions)
+rm -f %{buildroot}%{_datadir}/cups/data/*.odt
+
+# remove redundant files
+rm -f %{buildroot}%{_pkgdocdir}/{INSTALL,ABOUT-NLS}
+
+# license related files are already under /usr/share/licenses
+rm -f %{buildroot}%{_pkgdocdir}/{LICENSE,COPYING,NOTICE}
+
+
+%{?ldconfig_scriptlets}
+
+
+%files
+%license COPYING LICENSE NOTICE
+%dir %{_datadir}/cups/banners
+%{_datadir}/cups/banners/classified
+%{_datadir}/cups/banners/confidential
+%{_datadir}/cups/banners/form
+%{_datadir}/cups/banners/secret
+%{_datadir}/cups/banners/standard
+%{_datadir}/cups/banners/topsecret
+%{_datadir}/cups/banners/unclassified
+%dir %{_datadir}/cups/charsets
+%{_datadir}/cups/charsets/pdf.utf-8
+%{_datadir}/cups/charsets/pdf.utf-8.heavy
+%{_datadir}/cups/charsets/pdf.utf-8.simple
+%{_datadir}/cups/data/classified.pdf
+%{_datadir}/cups/data/confidential.pdf
+%{_datadir}/cups/data/default-testpage.pdf
+%{_datadir}/cups/data/default.pdf
+%{_datadir}/cups/data/form_english.pdf
+%{_datadir}/cups/data/form_russian.pdf
+%{_datadir}/cups/data/secret.pdf
+%{_datadir}/cups/data/standard.pdf
+%{_datadir}/cups/data/testprint
+%{_datadir}/cups/data/topsecret.pdf
+%{_datadir}/cups/data/unclassified.pdf
+%doc AUTHORS CHANGES.md CHANGES-1.x.md README.md
+%dir %{_docdir}/%{name}/fontembed
+%{_docdir}/%{name}/fontembed/README
+%{_libdir}/libcupsfilters.so.2*
+
+%files devel
+%{_docdir}/%{name}/CONTRIBUTING.md
+%{_docdir}/%{name}/DEVELOPING.md
+%dir %{_includedir}/cupsfilters
+%{_includedir}/cupsfilters/*
+%{_libdir}/libcupsfilters.so
+%{_libdir}/pkgconfig/libcupsfilters.pc
+
+
+%changelog
+* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1:2.0.0-13
+- RHEL-214027 CVE-2026-64611 libcupsfilters: Fix infinite loop and
+  empty device_ids in ieee1284
+
+* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1:2.0.0-12
+- RHEL-212655 CVE-2026-64612 libcupsfilters: Handle libpng errors
+  via longjmp()/setjmp() to prevent process abort on malformed PNG
+
+* Mon Aug 04 2025 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.0-11
+- RHEL-68430 texttopdf omits Chinese characters when creating PDF documents
+
+* Wed Feb 12 2025 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.0-10
+- RHEL-71935 Fix several important issues reported by OSH
+
+* Thu Nov 21 2024 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.0-9
+- RHEL-60322 CVE-2024-47076 libcupsfilters: `cfGetPrinterAttributes` API does not perform sanitization on returned IPP attributes
+
+* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1:2.0.0-8
+- Bump release for October 2024 mass rebuild:
+  Resolves: RHEL-64018
+
+* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1:2.0.0-7
+- Bump release for June 2024 mass rebuild
+
+* Wed Mar 20 2024 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.0-6
+- RHEL-26148 - fix grayscale/color raster printing via AirPrint
+- RHEL-29726 Backport fix for typo influencing image filtering from CMYK to CMY
+
+* Mon Jan 29 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.0-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
+
+* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.0-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
+
+* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.0-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
+
+* Thu Oct 19 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.0-2
+- rebuilt for side-tag with libppd
+
+* Tue Oct 03 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.0-1
+- 2240388 - libcupsfilters-2.0.0 is available
+
+* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0~rc2-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
+
+* Wed Jun 28 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0~rc2-1
+- 2.0rc2
+
+* Wed Apr 19 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0~rc1-1
+- 2.0rc1
+
+* Wed Mar 01 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0~b4-1
+- (fedora#2173137) - libcupsfilters-2.0b4 is available
+- introduce Epoch because I'm not careful reader of FPG...
+
+* Mon Feb 20 2023 Zdenek Dohnal <zdohnal@redhat.com> - 2.0b3-4
+- rebuilt with obsoletes
+- fix define in image-png.c to enable PNG support
+
+* Mon Feb 20 2023 Zdenek Dohnal <zdohnal@redhat.com> - 2.0b3-3
+- fix double free caused by coverity fix
+
+* Wed Feb 15 2023 Zdenek Dohnal <zdohnal@redhat.com> - 2.0b3-2
+- remove Obsoletes for now
+
+* Tue Jan 31 2023 Zdenek Dohnal <zdohnal@redhat.com> - 2.0b3-1
+- Initial import

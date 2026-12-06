@@ -1,0 +1,58 @@
+From 5a0dfb03bddb633dcb0cd11c11aaa0b7a705f636 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Thu, 13 Aug 2026 11:27:45 +0200
+Subject: [PATCH 16/17] window-config: Only apply set-strut to dock windows
+
+Updating struts relocates normal windows, which can feedback into the
+strut geometry. Restrict set-strut to dock windows only and document
+that the option is ignored otherwise.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/148>
+(cherry picked from commit da993fd2b410ab4fb68b478995b41b6a22b93f44)
+---
+ CONFIG.md                        | 4 +++-
+ compositor/kiosk-window-config.c | 6 ++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/CONFIG.md b/CONFIG.md
+index 0e6e764..9ce0d34 100644
+--- a/CONFIG.md
++++ b/CONFIG.md
+@@ -121,7 +121,7 @@ The following "*set*" keys are supported:
+  * `set-window-type` (string) - Change the window type
+  * `lock-move` (boolean) - Prevent the user from moving the window
+  * `lock-resize` (boolean) - Prevent the user from resizing the window
+- * `set-strut` (string) - Reserve a screen area as a strut based on the window geometry (format: "side")
++ * `set-strut` (string) - Reserve a screen area as a strut based on the window geometry (format: "side"); only applies to `dock` windows
+ 
+ Notes:
+ 
+@@ -183,6 +183,8 @@ The `set-strut` option reserves a rectangular area of the screen as a strut,
+ reducing the available work area for other windows.<br>
+ The strut is associated with the matching window and removed automatically when
+ that window is closed.<br>
++It only applies to windows of type `dock` (for example when using
++`set-window-type=dock`) and is ignored for other window types.<br>
+ The value is a side name (`top`, `bottom`, `left`, or `right`). The strut
+ rectangle is the intersection of the window with each monitor it overlaps:
+ 
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index 2b1a4c7..afe8077 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -918,6 +918,12 @@ kiosk_window_config_setup_window_struts (KioskWindowConfig *self,
+         if (!kiosk_window_config_parse_strut (strut_string, &side))
+                 return;
+ 
++        if (meta_window_get_window_type (window) != META_WINDOW_DOCK) {
++                g_warning ("KioskWindowConfig: Cannot set struts from window %s as it is not a dock window",
++                           meta_window_get_description (window));
++                return;
++        }
++
+         g_hash_table_insert (self->window_struts, window, GINT_TO_POINTER (side));
+ 
+         g_signal_connect (window, "position-changed",
+-- 
+2.55.0
+

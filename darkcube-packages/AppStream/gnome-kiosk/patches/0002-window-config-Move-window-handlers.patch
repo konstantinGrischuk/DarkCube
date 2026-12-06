@@ -1,0 +1,183 @@
+From 8a4b62ac90cccea1f9f10f3e7f18c2c47dde325f Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Tue, 23 Sep 2025 15:04:56 +0200
+Subject: [PATCH 02/12] window-config: Move window handlers
+
+Move window handlers towards the end of the file, to avoid adding
+multiple forward declarations in the next commit.
+
+This is just reshuffling the existing code a bit, no actual change.
+
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/75>
+(cherry picked from commit 8836d98ea7901526123c92b28c790a3e43cc7e20)
+---
+ compositor/kiosk-window-config.c | 139 ++++++++++++++++---------------
+ 1 file changed, 72 insertions(+), 67 deletions(-)
+
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index c87112e..cf03fbf 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -57,6 +57,11 @@ kiosk_window_config_update_window (KioskWindowConfig *kiosk_window_config,
+                                    MetaWindow        *window,
+                                    MetaWindowConfig  *window_config);
+ 
++static void
++kiosk_window_config_on_window_created (MetaDisplay *display,
++                                       MetaWindow  *window,
++                                       gpointer     user_data);
++
+ static gboolean
+ kiosk_window_config_try_load_file (KioskWindowConfig *kiosk_window_config,
+                                    char              *filename)
+@@ -132,73 +137,6 @@ kiosk_window_config_is_initial (KioskWindowConfig *kiosk_window_config,
+         return g_hash_table_contains (kiosk_window_config->window_initial_config, window);
+ }
+ 
+-static void
+-kiosk_window_config_on_window_configure_initial (KioskWindowConfig *self,
+-                                                 MetaWindow        *window,
+-                                                 MetaWindowConfig  *window_config)
+-{
+-        gboolean fullscreen;
+-
+-        g_debug ("KioskWindowConfig: configure window: %s", meta_window_get_description (window));
+-
+-        fullscreen = kiosk_window_config_wants_window_fullscreen (self, window);
+-        meta_window_config_set_is_fullscreen (window_config, fullscreen);
+-        kiosk_window_config_update_window (self,
+-                                           window,
+-                                           window_config);
+-}
+-
+-static void
+-kiosk_window_config_on_window_configure (MetaWindow       *window,
+-                                         MetaWindowConfig *window_config,
+-                                         gpointer          user_data)
+-{
+-        KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
+-
+-        if (meta_window_config_get_is_initial (window_config))
+-                kiosk_window_config_on_window_configure_initial (self, window, window_config);
+-        else
+-                g_debug ("KioskWindowConfig: Ignoring configure for window: %s",
+-                         meta_window_get_description (window));
+-}
+-
+-static void
+-kiosk_window_config_on_window_unmanaged (MetaWindow *window,
+-                                         gpointer    user_data)
+-{
+-        KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
+-
+-        g_signal_handlers_disconnect_by_func (window,
+-                                              G_CALLBACK (kiosk_window_config_on_window_configure),
+-                                              self);
+-
+-        g_signal_handlers_disconnect_by_func (window,
+-                                              G_CALLBACK (kiosk_window_config_on_window_unmanaged),
+-                                              self);
+-
+-        kiosk_window_config_unset_initial (self, window);
+-}
+-
+-static void
+-kiosk_window_config_on_window_created (MetaDisplay *display,
+-                                       MetaWindow  *window,
+-                                       gpointer     user_data)
+-{
+-        KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
+-
+-        g_signal_connect (window,
+-                          "configure",
+-                          G_CALLBACK (kiosk_window_config_on_window_configure),
+-                          self);
+-
+-        g_signal_connect (window,
+-                          "unmanaged",
+-                          G_CALLBACK (kiosk_window_config_on_window_unmanaged),
+-                          self);
+-
+-        kiosk_window_config_set_initial (self, window);
+-}
+-
+ static void
+ kiosk_window_config_constructed (GObject *object)
+ {
+@@ -810,6 +748,73 @@ kiosk_window_config_create_from_window (MetaWindow *window)
+         return window_config;
+ }
+ 
++static void
++kiosk_window_config_on_window_configure_initial (KioskWindowConfig *self,
++                                                 MetaWindow        *window,
++                                                 MetaWindowConfig  *window_config)
++{
++        gboolean fullscreen;
++
++        g_debug ("KioskWindowConfig: configure window: %s", meta_window_get_description (window));
++
++        fullscreen = kiosk_window_config_wants_window_fullscreen (self, window);
++        meta_window_config_set_is_fullscreen (window_config, fullscreen);
++        kiosk_window_config_update_window (self,
++                                           window,
++                                           window_config);
++}
++
++static void
++kiosk_window_config_on_window_configure (MetaWindow       *window,
++                                         MetaWindowConfig *window_config,
++                                         gpointer          user_data)
++{
++        KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
++
++        if (meta_window_config_get_is_initial (window_config))
++                kiosk_window_config_on_window_configure_initial (self, window, window_config);
++        else
++                g_debug ("KioskWindowConfig: Ignoring configure for window: %s",
++                         meta_window_get_description (window));
++}
++
++static void
++kiosk_window_config_on_window_unmanaged (MetaWindow *window,
++                                         gpointer    user_data)
++{
++        KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
++
++        g_signal_handlers_disconnect_by_func (window,
++                                              G_CALLBACK (kiosk_window_config_on_window_configure),
++                                              self);
++
++        g_signal_handlers_disconnect_by_func (window,
++                                              G_CALLBACK (kiosk_window_config_on_window_unmanaged),
++                                              self);
++
++        kiosk_window_config_unset_initial (self, window);
++}
++
++static void
++kiosk_window_config_on_window_created (MetaDisplay *display,
++                                       MetaWindow  *window,
++                                       gpointer     user_data)
++{
++        KioskWindowConfig *self = KIOSK_WINDOW_CONFIG (user_data);
++
++        g_signal_connect (window,
++                          "configure",
++                          G_CALLBACK (kiosk_window_config_on_window_configure),
++                          self);
++
++        g_signal_connect (window,
++                          "unmanaged",
++                          G_CALLBACK (kiosk_window_config_on_window_unmanaged),
++                          self);
++
++        kiosk_window_config_set_initial (self, window);
++}
++
+ void
+ kiosk_window_config_apply_initial_config (KioskWindowConfig *kiosk_window_config,
+                                           MetaWindow        *window)
+-- 
+2.53.0
+

@@ -1,0 +1,60 @@
+diff -up firefox-153.0/widget/gtk/nsWindow.cpp.mozilla-bmo1636168-fscreen firefox-153.0/widget/gtk/nsWindow.cpp
+--- firefox-153.0/widget/gtk/nsWindow.cpp.mozilla-bmo1636168-fscreen	2026-07-01 15:07:59.000000000 +0200
++++ firefox-153.0/widget/gtk/nsWindow.cpp	2026-07-03 16:25:25.957794062 +0200
+@@ -174,7 +174,7 @@ constexpr gint kEvents =
+     GDK_VISIBILITY_NOTIFY_MASK | GDK_ENTER_NOTIFY_MASK | GDK_LEAVE_NOTIFY_MASK |
+     GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK | GDK_SMOOTH_SCROLL_MASK |
+     GDK_TOUCH_MASK | GDK_SCROLL_MASK | GDK_POINTER_MOTION_MASK |
+-    GDK_PROPERTY_CHANGE_MASK;
++    GDK_PROPERTY_CHANGE_MASK | GDK_FOCUS_CHANGE_MASK;
+ 
+ /* utility functions */
+ static bool is_mouse_in_window(GdkWindow* aWindow, gdouble aMouseX,
+@@ -425,7 +425,8 @@ nsWindow::nsWindow()
+       mNeedsToRetryCapturingMouse(false),
+       mX11HiddenPopupPositioned(false),
+       mPopupTemporaryHidden(false),
+-      mWaitingToSessionRestore(false) {
++      mWaitingToSessionRestore(false),
++      mPendingFullscreen(false) {
+   SetSafeWindowSize(mSizeConstraints.mMaxSize);
+ 
+   if (!gGlobalsInitialized) {
+@@ -3733,6 +3734,18 @@ void nsWindow::OnWindowStateEvent(GtkWid
+       }
+     }
+   }
++  // Hack to ensure window switched to fullscreen - avoid to fail when starting
++  // in kiosk mode
++  if (mPendingFullscreen &&
++      !(aEvent->new_window_state & GDK_WINDOW_STATE_FULLSCREEN)) {
++    LOG(
++        "  Window should be fullscreen, but it's not, retrying set to "
++         "fullscreen.\n");
++    MakeFullScreen(true);
++  } else {
++    LOG("  Window successfully switched to fullscreen, happy now\n");
++    mPendingFullscreen = false;
++  }
+ }
+ 
+ void nsWindow::OnDPIChanged() {
+@@ -5344,6 +5357,7 @@ nsresult nsWindow::MakeFullScreen(bool a
+ 
+     if (mKioskMonitor.isSome()) {
+       KioskLockOnMonitor();
++      mPendingFullscreen = true;
+     } else {
+       gtk_window_fullscreen(GTK_WINDOW(mShell));
+     }
+diff -up firefox-153.0/widget/gtk/nsWindow.h.mozilla-bmo1636168-fscreen firefox-153.0/widget/gtk/nsWindow.h
+--- firefox-153.0/widget/gtk/nsWindow.h.mozilla-bmo1636168-fscreen	2026-07-01 15:07:58.000000000 +0200
++++ firefox-153.0/widget/gtk/nsWindow.h	2026-07-03 16:26:10.429338088 +0200
+@@ -808,6 +808,7 @@ class nsWindow : public nsIWidget {
+   // we store final popup size here. Then we use mMoveToRectPopupSize size
+   // in following popup operations unless mLayoutPopupSizeCleared is set.
+   DesktopIntSize mMoveToRectPopupSize;
++  bool mPendingFullscreen : 1;
+ 
+ #ifdef MOZ_ENABLE_DBUS
+   RefPtr<mozilla::widget::DBusMenuBar> mDBusMenuBar;

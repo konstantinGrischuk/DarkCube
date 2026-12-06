@@ -4,7 +4,7 @@ Version: 10
 Release: 1%{?dist}
 License: GPLv2
 URL:     https://darkcube.org/
-Source0: almalinux-synergy.repo
+Source0: darkcube-synergy.repo
 
 Requires:       epel-release
 Requires(post): epel-release

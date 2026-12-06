@@ -54,7 +54,7 @@ Requires:       procps
 Requires:       xmlsec1
 Requires:       xmlsec1-openssl
 
-Patch1000:      openscap-1.3.5-almalinux.patch
+Patch1000:      openscap-1.3.5-darkcube.patch
 
 %description %{common_description}
 

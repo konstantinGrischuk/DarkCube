@@ -18,7 +18,7 @@ Patch1: jitterentropy-powerpc.patch
 # Restore previous jitterentropy public api
 Patch2: jitterentropy-api.patch
 
-# AlmaLinux Patch
+# DarkCube Patch
 Patch1000: jitterentropy-riscv64.patch
 
 %description

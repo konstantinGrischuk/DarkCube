@@ -1125,14 +1125,14 @@ Source4000: README.rst
 Source4001: rpminspect.yaml
 Source4002: gating.yaml
 
-# AlmaLinux Source
-Source100: almalinuxdup1.x509
-Source101: almalinuxkpatch1.x509
-Source103: almalinuximaca1.x509
-Source104: almalinuxima.x509
-Source105: almalinuxima.x509
-Source106: almalinuxima.x509
-Source109: almalinuxnvidia1.x509
+# DarkCube Source
+Source100: darkcubedup1.x509
+Source101: darkcubekpatch1.x509
+Source103: darkcubeimaca1.x509
+Source104: darkcubeima.x509
+Source105: darkcubeima.x509
+Source106: darkcubeima.x509
+Source109: darkcubenvidia1.x509
 
 ## Patches needed for building this package
 
@@ -1144,7 +1144,7 @@ Patch1: patch-%{patchversion}-redhat.patch
 # empty final patch to facilitate testing of kernel patches
 Patch999999: linux-kernel-test.patch
 
-# AlmaLinux Patch
+# DarkCube Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
 Patch2003: 0003-Bring-back-deprecated-pci-ids-to-hpsa-driver.patch
@@ -2068,7 +2068,7 @@ ApplyOptionalPatch patch-%{patchversion}-redhat.patch
 
 ApplyOptionalPatch linux-kernel-test.patch
 
-# Applying AlmaLinux Patch
+# Applying DarkCube Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
 ApplyPatch 0003-Bring-back-deprecated-pci-ids-to-hpsa-driver.patch

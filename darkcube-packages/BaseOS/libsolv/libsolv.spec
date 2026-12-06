@@ -86,7 +86,7 @@ Patch3:         0004-Cope-with-integer-overflow-in-data-size-arithmetics-.patch
 # <https://github.com/openSUSE/libsolv/pull/622>.
 Patch4:         0005-Fix-a-buffer-overflow-when-decompressing-solv-pages.patch
 
-# AlmaLinux Patch
+# DarkCube Patch
 Patch1000: 0001-Set-x86_64-arch-as-exchangeable-to-x86_64_v2.patch
 
 BuildRequires:  cmake >= 3.5

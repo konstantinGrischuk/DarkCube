@@ -107,7 +107,7 @@ variety of kernel formats, file systems, computer architectures and \
 hardware devices.\
 %{nil}
 
-# AlmaLinux: keep upstream EVR for RHEL SBAT entry
+# DarkCube: keep upstream EVR for RHEL SBAT entry
 %define rhel_version_release $(echo %{version}-%{release} | sed 's/\.alma.*//')
 
 # generate with do-rebase

@@ -1,0 +1,56 @@
+From 3c340fec04a01e445452cff005bad9149e75a0c4 Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Mon, 19 May 2025 18:46:55 +0200
+Subject: [PATCH 1/5] ponytail: Do not disconnect more than once
+
+The Python library calls disconnect() from the atexit() handler to keep
+the daemon clean.
+
+However, if a client calls disconnect() explicitly and then exit, we
+would call disconnect twice in a row.
+
+Problem, the ponytail daemon will automatically restart its proxies on
+disconnect, so the second disconnect from the atexit() handler will
+cause the daemon not to restart its proxies, and other clients will
+fail to connect again.
+
+To avoid that issue, check whether we are connected first, and only
+send the disconnect message if not connected.
+
+This also adds an optional parameter "force" to send the disconnect
+request even if not connected (i.e. the previous behaviour).
+
+Closes: #6
+Signed-off-by: Olivier Fourdan <ofourdan@redhat.com>
+---
+ ponytail/ponytail.py | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/ponytail/ponytail.py b/ponytail/ponytail.py
+index 329a3b2..aeba3a7 100644
+--- a/ponytail/ponytail.py
++++ b/ponytail/ponytail.py
+@@ -217,7 +217,10 @@ class Ponytail:
+         self.bus.remove_signal_receiver(connected, 'Connected', self.event_controller_iface)
+         self.connected = monitor
+ 
+-    def disconnect(self):
++    def disconnect(self, force=False):
++        if self.connected is None and not force:
++            return
++
+         waitloop = GLib.MainLoop()
+ 
+         def disconnected():
+@@ -225,6 +228,7 @@ class Ponytail:
+ 
+         self.bus.add_signal_receiver(disconnected, 'Disconnected', self.event_controller_iface)
+         self.event_controller.Disconnect(dbus_interface=self.event_controller_iface)
+-        waitloop.run()
++        if not force:
++            waitloop.run()
+         self.bus.remove_signal_receiver(disconnected, 'Disconnected', self.event_controller_iface)
+         self.connected = None
+-- 
+2.49.0
+

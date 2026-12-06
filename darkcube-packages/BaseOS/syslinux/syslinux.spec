@@ -15,7 +15,7 @@ License: GPL-2.0-or-later
 URL: http://syslinux.zytor.com/wiki/index.php/The_Syslinux_Project
 Source0: http://www.kernel.org/pub/linux/utils/boot/syslinux/%{name}-%{tarball_version}.tar.xz
 
-# AlmaLinux Source
+# DarkCube Source
 Source1000: syslinux64.exe
 Source1001: syslinux.exe
 Patch0001: 0001-Add-install-all-target-to-top-side-of-HAVE_FIRMWARE.patch

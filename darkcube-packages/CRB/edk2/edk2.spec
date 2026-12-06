@@ -105,7 +105,7 @@ Patch31: edk2-ShellPkg-disable-mmx-and-sse-instructions.patch
 # For RHEL-291255 - CVE-2026-97631 edk2: Pre-boot RCE in EDK II PXE driver [rhel-10.3.z]
 Patch32: edk2-NetworkPkg-UefiPxeBcDxe-Fix-ICMP-buffer-overflow-in-.patch
 
-# AlmaLinux Patch
+# DarkCube Patch
 Patch33: 0001-BaseTools-pin-the-X64-ISA-baseline-to-x86-64-v2.patch
 
 # python3-devel and libuuid-devel are required for building tools.

@@ -94,8 +94,8 @@ Patch30:        0030-Fix-formatting-error-messages-when-importing-subkeys.patch
 Patch31:        0031-swig-Add-missing-template-for-std-vector-Transaction.patch
 Patch32:        0032-context-automatically-setup-arch-variable.patch
 
-# AlmaLinux Patch
-Patch1001: 0001-Add-link-to-AlmaLinux-bugtracker.patch
+# DarkCube Patch
+Patch1001: 0001-Add-link-to-DarkCube-bugtracker.patch
 Patch1002: 0001-Add-x86_64_v2-to-arch_map.patch
 Patch1003: 0001-Add-x86_64_v2-to-tests.patch
 Patch1004: 0001-Extend-arch_map-list-with-x86_64_v2-for-the-x86_64.patch

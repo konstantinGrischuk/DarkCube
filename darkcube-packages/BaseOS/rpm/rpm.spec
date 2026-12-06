@@ -48,7 +48,7 @@ Source21: rpmdb_migrate
 
 Source30: macros.rpmsign-sequoia
 
-# AlmaLinux Patch
+# DarkCube Patch
 Patch1: 0001-Fix-Treat-x86_64_v2-as-x86_64-in-architecture-checks.patch
 
 Requires: coreutils

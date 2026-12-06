@@ -1,0 +1,53 @@
+From ffe46f407ceb72091adc5aa85282d27e5d7f1d9c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Florian=20M=C3=BCllner?= <fmuellne@redhat.com>
+Date: Tue, 13 Oct 2026 18:43:42 +0200
+Subject: [PATCH] desktop-icons: Change fallback terminal
+
+RHEL uses ptyxis instead of kgx, so use that as fallback when
+xdg-terminal-exec isn't available.
+---
+ extensions/desktop-icons/app/utils.js | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/extensions/desktop-icons/app/utils.js b/extensions/desktop-icons/app/utils.js
+index ffe7362..d8edf0a 100644
+--- a/extensions/desktop-icons/app/utils.js
++++ b/extensions/desktop-icons/app/utils.js
+@@ -114,12 +114,12 @@ async function getXdgTerminalExec(workDir, command) {
+     return null;
+ }
+ 
+-function getKgxExec(workDir, command) {
+-    const kgx = GLib.find_program_in_path('kgx');
+-    if (!kgx)
++function getPtyxisExec(workDir, command) {
++    const ptyxis = GLib.find_program_in_path('ptyxis');
++    if (!ptyxis)
+         return null;
+ 
+-    const argv = [kgx];
++    const argv = [ptyxis];
+     if (workDir)
+         argv.push(`--working-directory=${workDir}`);
+     if (command)
+@@ -135,7 +135,7 @@ function getKgxExec(workDir, command) {
+  * @returns {Gio.AppInfo} for the terminal with `workDir` and `command`
+  */
+ export async function getTerminalApp(workDir, command) {
+-    const id = await getXdgTerminalId() || 'org.gnome.Console.desktop';
++    const id = await getXdgTerminalId() || 'org.gnome.Ptyxis.desktop';
+     const desktopApp =  GioUnix.DesktopAppInfo.new(id);
+     if (!desktopApp)
+         return null;
+@@ -147,7 +147,7 @@ export async function getTerminalApp(workDir, command) {
+     // otherwise create app info for custom command
+     const execLine =
+         await getXdgTerminalExec(workDir, command) ||
+-        getKgxExec(workDir, command);
++        getPtyxisExec(workDir, command);
+ 
+     const flags = desktopApp.get_boolean('StartupNotify')
+         ? Gio.AppInfoCreateFlags.SUPPORTS_STARTUP_NOTIFICATION
+-- 
+2.56.0
+

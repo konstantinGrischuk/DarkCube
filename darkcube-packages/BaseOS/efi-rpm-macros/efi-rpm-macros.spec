@@ -11,7 +11,7 @@ BuildArch: noarch
 Source0: https://github.com/rhboot/%{name}/releases/download/%{version}/%{name}-6.tar.bz2
 Patch0001: 0001-add-riscv64-support.patch
 
-# AlmaLinux Patch
+# DarkCube Patch
 Patch2: 0001-Add-support-for-versioned-x86_64-arches.patch
 
 %global debug_package %{nil}

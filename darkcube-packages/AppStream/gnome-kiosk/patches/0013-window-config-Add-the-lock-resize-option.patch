@@ -1,0 +1,270 @@
+From 6a236347f786b56d24de9be61dabaf87fa4e06ca Mon Sep 17 00:00:00 2001
+From: Olivier Fourdan <ofourdan@redhat.com>
+Date: Mon, 8 Jun 2026 17:17:24 +0200
+Subject: [PATCH 13/17] window-config: Add the "lock-resize" option
+
+Similar to the "lock-move", this prevents the user from resizing the
+window.
+
+Assisted-by: Cursor AI
+Part-of: <https://gitlab.gnome.org/GNOME/gnome-kiosk/-/merge_requests/143>
+(cherry picked from commit 016915430fcd007cbce9d1ca5ee27ba5fccabbf9)
+---
+ CONFIG.md                                 | 11 ++++-
+ compositor/kiosk-lock-resize-constraint.c | 60 +++++++++++++++++++++++
+ compositor/kiosk-lock-resize-constraint.h | 14 ++++++
+ compositor/kiosk-window-config.c          | 40 +++++++++++++++
+ meson.build                               |  1 +
+ 5 files changed, 124 insertions(+), 2 deletions(-)
+ create mode 100644 compositor/kiosk-lock-resize-constraint.c
+ create mode 100644 compositor/kiosk-lock-resize-constraint.h
+
+diff --git a/CONFIG.md b/CONFIG.md
+index 1357c0b..71ae460 100644
+--- a/CONFIG.md
++++ b/CONFIG.md
+@@ -120,6 +120,7 @@ The following "*set*" keys are supported:
+  * `lock-on-area` (string) - Lock the window within a specific area using absolute coordinates (format: "x,y WxH")
+  * `set-window-type` (string) - Change the window type
+  * `lock-move` (boolean) - Prevent the user from moving the window
++ * `lock-resize` (boolean) - Prevent the user from resizing the window
+ 
+ Notes:
+ 
+@@ -170,7 +171,10 @@ Resizing a window may also imply a move when resized from the top, the left,
+ or from the top-left corner. In that case, if `lock-move` is set, the resize
+ will be prevented as well along the affected axis.
+ 
+-This option can be combined with `lock-on-area` and `lock-on-monitor-area`:
++The `lock-resize` option, when set to `true`, prevents the user from resizing
++the window interactively.
++
++These options can be combined with `lock-on-area` and `lock-on-monitor-area`:
+ the area constraints keep the window within bounds, while `lock-move` prevents the
+ user from changing the window position.
+ 
+@@ -204,12 +208,15 @@ user from changing the window position.
+   match-class=FixedApp
+   lock-on-area=200,150 640x480
+ 
+-  # Fix a window at a specific position, then prevent user move
++  # Fix a window at a specific size and position, then prevent user move/resize
+   [kiosk-app]
+   match-class=KioskApp
+   set-x=100
+   set-y=100
++  set-width=800
++  set-height=600
+   lock-move=true
++  lock-resize=true
+ 
+   # Set the window type to match the window tag name for the supported types
+   [desktop]
+diff --git a/compositor/kiosk-lock-resize-constraint.c b/compositor/kiosk-lock-resize-constraint.c
+new file mode 100644
+index 0000000..c537f80
+--- /dev/null
++++ b/compositor/kiosk-lock-resize-constraint.c
+@@ -0,0 +1,60 @@
++#include "config.h"
++
++#include "kiosk-lock-resize-constraint.h"
++
++#include <meta/meta-external-constraint.h>
++
++struct _KioskLockResizeConstraint
++{
++        GObject parent;
++};
++
++static void kiosk_lock_resize_constraint_iface_init (MetaExternalConstraintInterface *iface);
++
++G_DEFINE_FINAL_TYPE_WITH_CODE (KioskLockResizeConstraint, kiosk_lock_resize_constraint, G_TYPE_OBJECT,
++                               G_IMPLEMENT_INTERFACE (META_TYPE_EXTERNAL_CONSTRAINT,
++                                                      kiosk_lock_resize_constraint_iface_init));
++
++static gboolean
++kiosk_lock_resize_constraint_constrain (MetaExternalConstraint     *constraint,
++                                        MetaWindow                 *window,
++                                        MetaExternalConstraintInfo *info)
++{
++        MtkRectangle current_rect;
++        MtkRectangle *new_rect = info->new_rect;
++
++        if (!(info->flags & META_EXTERNAL_CONSTRAINT_FLAGS_RESIZE))
++                return TRUE;
++
++        meta_window_get_frame_rect (window, &current_rect);
++        new_rect->width = current_rect.width;
++        new_rect->height = current_rect.height;
++
++        g_debug ("KioskLockResizeConstraint: Locking resize for window %s to [%ix%i]",
++                 meta_window_get_description (window),
++                 current_rect.width, current_rect.height);
++
++        return TRUE;
++}
++
++static void
++kiosk_lock_resize_constraint_iface_init (MetaExternalConstraintInterface *iface)
++{
++        iface->constrain = kiosk_lock_resize_constraint_constrain;
++}
++
++static void
++kiosk_lock_resize_constraint_class_init (KioskLockResizeConstraintClass *klass)
++{
++}
++
++static void
++kiosk_lock_resize_constraint_init (KioskLockResizeConstraint *self)
++{
++}
++
++KioskLockResizeConstraint *
++kiosk_lock_resize_constraint_new (void)
++{
++        return g_object_new (KIOSK_TYPE_LOCK_RESIZE_CONSTRAINT, NULL);
++}
+diff --git a/compositor/kiosk-lock-resize-constraint.h b/compositor/kiosk-lock-resize-constraint.h
+new file mode 100644
+index 0000000..4a08021
+--- /dev/null
++++ b/compositor/kiosk-lock-resize-constraint.h
+@@ -0,0 +1,14 @@
++#pragma once
++
++#include <glib-object.h>
++#include <meta/meta-external-constraint.h>
++
++G_BEGIN_DECLS
++
++#define KIOSK_TYPE_LOCK_RESIZE_CONSTRAINT (kiosk_lock_resize_constraint_get_type ())
++G_DECLARE_FINAL_TYPE (KioskLockResizeConstraint, kiosk_lock_resize_constraint,
++                      KIOSK, LOCK_RESIZE_CONSTRAINT, GObject);
++
++KioskLockResizeConstraint *kiosk_lock_resize_constraint_new (void);
++
++G_END_DECLS
+diff --git a/compositor/kiosk-window-config.c b/compositor/kiosk-window-config.c
+index 5bb092d..589e489 100644
+--- a/compositor/kiosk-window-config.c
++++ b/compositor/kiosk-window-config.c
+@@ -8,6 +8,7 @@
+ #include "kiosk-monitor-constraint.h"
+ #include "kiosk-area-constraint.h"
+ #include "kiosk-lock-move-constraint.h"
++#include "kiosk-lock-resize-constraint.h"
+ 
+ #include <meta/display.h>
+ #include <meta/meta-backend.h>
+@@ -48,6 +49,8 @@ struct _KioskWindowConfig
+         GHashTable         *locked_areas;
+         /* <MetaWindow * window, KioskLockMoveConstraint *> */
+         GHashTable         *locked_moves;
++        /* <MetaWindow * window, KioskLockResizeConstraint *> */
++        GHashTable         *locked_resizes;
+         /* Set of <MetaWindow * window> */
+         GHashTable         *window_initial_config;
+ };
+@@ -177,6 +180,7 @@ kiosk_window_config_constructed (GObject *object)
+         self->locked_monitors = g_hash_table_new_full (NULL, NULL, NULL, g_object_unref);
+         self->locked_areas = g_hash_table_new_full (NULL, NULL, NULL, g_object_unref);
+         self->locked_moves = g_hash_table_new_full (NULL, NULL, NULL, g_object_unref);
++        self->locked_resizes = g_hash_table_new_full (NULL, NULL, NULL, g_object_unref);
+ 
+         g_signal_connect (self->display,
+                           "window-created",
+@@ -226,6 +230,7 @@ kiosk_window_config_finalize (GObject *object)
+         g_clear_pointer (&self->locked_monitors, g_hash_table_unref);
+         g_clear_pointer (&self->locked_areas, g_hash_table_unref);
+         g_clear_pointer (&self->locked_moves, g_hash_table_unref);
++        g_clear_pointer (&self->locked_resizes, g_hash_table_unref);
+         g_clear_pointer (&self->window_initial_config, g_hash_table_destroy);
+ 
+         G_OBJECT_CLASS (kiosk_window_config_parent_class)->finalize (object);
+@@ -786,6 +791,21 @@ kiosk_window_config_should_lock_window_move (KioskWindowConfig *self,
+         return FALSE;
+ }
+ 
++static gboolean
++kiosk_window_config_should_lock_window_resize (KioskWindowConfig *self,
++                                               MetaWindow        *window)
++{
++        gboolean lock_resize = FALSE;
++
++        if (kiosk_window_config_get_boolean_for_window (self,
++                                                        window,
++                                                        "lock-resize",
++                                                        &lock_resize))
++                return lock_resize;
++
++        return FALSE;
++}
++
+ static gboolean
+ kiosk_window_config_wants_window_type (KioskWindowConfig *self,
+                                        MetaWindow        *window,
+@@ -1051,6 +1071,7 @@ kiosk_window_config_on_window_unmanaged (MetaWindow *window,
+         KioskMonitorConstraint *monitor_constraint;
+         KioskAreaConstraint *area_constraint;
+         KioskLockMoveConstraint *move_constraint;
++        KioskLockResizeConstraint *resize_constraint;
+ 
+         g_signal_handlers_disconnect_by_func (window,
+                                               G_CALLBACK (kiosk_window_config_on_window_configure),
+@@ -1080,6 +1101,12 @@ kiosk_window_config_on_window_unmanaged (MetaWindow *window,
+                 g_hash_table_remove (self->locked_moves, window);
+         }
+ 
++        resize_constraint = g_hash_table_lookup (self->locked_resizes, window);
++        if (resize_constraint) {
++                meta_window_remove_external_constraint (window, META_EXTERNAL_CONSTRAINT (resize_constraint));
++                g_hash_table_remove (self->locked_resizes, window);
++        }
++
+         kiosk_window_config_unset_initial (self, window);
+ }
+ 
+@@ -1095,6 +1122,7 @@ kiosk_window_config_on_window_created (MetaDisplay *display,
+         gboolean lock_on_monitor_area;
+         gboolean lock_on_area;
+         gboolean lock_move;
++        gboolean lock_resize;
+ 
+         g_signal_connect (window,
+                           "configure",
+@@ -1162,6 +1190,18 @@ kiosk_window_config_on_window_created (MetaDisplay *display,
+                                                      META_EXTERNAL_CONSTRAINT (move_constraint));
+         }
+ 
++        lock_resize = kiosk_window_config_should_lock_window_resize (self, window);
++        if (lock_resize) {
++                KioskLockResizeConstraint *resize_constraint;
++
++                g_debug ("KioskWindowConfig: Window %s lock resize=TRUE",
++                         meta_window_get_description (window));
++                resize_constraint = kiosk_lock_resize_constraint_new ();
++                g_hash_table_insert (self->locked_resizes, window, resize_constraint);
++                meta_window_add_external_constraint (window,
++                                                     META_EXTERNAL_CONSTRAINT (resize_constraint));
++        }
++
+         kiosk_window_config_set_initial (self, window);
+ }
+ 
+diff --git a/meson.build b/meson.build
+index 636ad37..d3c7317 100644
+--- a/meson.build
++++ b/meson.build
+@@ -170,6 +170,7 @@ compositor_sources += 'compositor/kiosk-area-constraint.c'
+ compositor_sources += 'compositor/kiosk-screenshot.c'
+ compositor_sources += 'compositor/kiosk-magnifier.c'
+ compositor_sources += 'compositor/kiosk-lock-move-constraint.c'
++compositor_sources += 'compositor/kiosk-lock-resize-constraint.c'
+ 
+ if mutter_have_x11
+         compositor_sources += 'compositor/kiosk-x-keyboard-manager.c'
+-- 
+2.55.0
+

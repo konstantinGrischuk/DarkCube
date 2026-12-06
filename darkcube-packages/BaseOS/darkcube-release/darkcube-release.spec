@@ -134,7 +134,7 @@ ln -s darkcube-release %{buildroot}%{_sysconfdir}/redhat-release
 
 # The namespace for purl
 # https://github.com/package-url/purl-spec
-# for example as in: pkg:rpm/almalinux/python-setuptools@69.2.0-10.el10?arch=src"
+# for example as in: pkg:rpm/darkcube/python-setuptools@69.2.0-10.el10?arch=src"
 %global dist_purl_namespace darkcube
 
 # URL of the homepage of the distribution
@@ -211,7 +211,7 @@ cat > %{buildroot}%{_rpmmacrodir}/macros.dist << EOF
 %%dist_bug_report_url %{dist_bug_report_url}
 EOF
 
-# make almalinux-release a protected package
+# make darkcube-release a protected package
 install -p -d -m 755 %{buildroot}%{_sysconfdir}/dnf/protected.d/
 touch darkcube-release.conf
 echo darkcube-release > darkcube-release.conf

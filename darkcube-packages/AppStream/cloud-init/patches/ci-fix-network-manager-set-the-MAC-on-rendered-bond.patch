@@ -1,0 +1,132 @@
+From 10fb23dc7508b3a408d7fa75ba0b0f3896efb0b2 Mon Sep 17 00:00:00 2001
+From: Louis Sautier <sautier.louis@gmail.com>
+Date: Fri, 21 Aug 2026 21:53:34 +0200
+Subject: [PATCH] fix(network-manager): set the MAC on rendered bond
+ connections
+
+The NetworkManager renderer never emitted the MAC address requested for
+a bond.
+
+(cherry picked from commit 076c9ac9034323dd53113014616d5a07f2e88109)
+Upstream PR: https://github.com/canonical/cloud-init/pull/7027
+Backport: test fixtures in network_configs.py adjusted for 24.4 formatting
+---
+ cloudinit/net/network_manager.py            | 14 ++++++++++----
+ tests/unittests/net/network_configs.py      | 10 ++++++++++
+ tests/unittests/net/test_network_manager.py |  5 +++++
+ 3 files changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/cloudinit/net/network_manager.py b/cloudinit/net/network_manager.py
+index cc907ce..7a8541e 100644
+--- a/cloudinit/net/network_manager.py
++++ b/cloudinit/net/network_manager.py
+@@ -515,10 +515,16 @@ class NMConnection:
+             self.config["vlan"]["parent"] = renderer.con_ref(
+                 iface["vlan-raw-device"]
+             )
+-        if if_type == "bond" and ipv4_mtu is not None:
+-            if "ethernet" not in self.config:
+-                self.config["ethernet"] = {}
+-            self.config["ethernet"]["mtu"] = str(ipv4_mtu)
++        if if_type == "bond":
++            if ipv4_mtu is not None or iface["mac_address"] is not None:
++                if "ethernet" not in self.config:
++                    self.config["ethernet"] = {}
++            if ipv4_mtu is not None:
++                self.config["ethernet"]["mtu"] = str(ipv4_mtu)
++            if iface["mac_address"] is not None:
++                self.config["ethernet"]["cloned-mac-address"] = self.mac_addr(
++                    iface["mac_address"]
++                )
+         if if_type == "bridge":
+             # Bridge is ass-backwards compared to bond
+             for port in iface["bridge_ports"]:
+diff --git a/tests/unittests/net/network_configs.py b/tests/unittests/net/network_configs.py
+index dd0bf73..da0fb64 100644
+--- a/tests/unittests/net/network_configs.py
++++ b/tests/unittests/net/network_configs.py
+@@ -2194,6 +2194,9 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 may-fail=false
+                 dns-search=barley.maas;wark.maas;foobar.maas;
+ 
++                [ethernet]
++                cloned-mac-address=AA:BB:CC:DD:EE:FF
++
+                 """
+             ),
+             "cloud-init-eth2.nmconnection": textwrap.dedent(
+@@ -2944,6 +2947,9 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 may-fail=false
+                 dns-search=barley.maas;wark.maas;foobar.maas;
+ 
++                [ethernet]
++                cloned-mac-address=AA:BB:CC:DD:EE:FF
++
+                 """
+             ),
+             "cloud-init-eth2.nmconnection": textwrap.dedent(
+@@ -3415,6 +3421,7 @@ iface bond0 inet6 static
+ 
+                 [ethernet]
+                 mtu=9000
++                cloned-mac-address=AA:BB:CC:DD:E8:FF
+ 
+                 """
+             ),
+@@ -3772,6 +3779,9 @@ iface bond0 inet6 static
+                 may-fail=false
+                 address1=2001:1::1/92
+ 
++                [ethernet]
++                cloned-mac-address=AA:BB:CC:DD:E8:FF
++
+                 """
+             ),
+         },
+diff --git a/tests/unittests/net/test_network_manager.py b/tests/unittests/net/test_network_manager.py
+index 694c468..85ff2a1 100644
+--- a/tests/unittests/net/test_network_manager.py
++++ b/tests/unittests/net/test_network_manager.py
+@@ -172,6 +172,7 @@ class TestNetworkManagerRenderNetworkState:
+ 
+                 [ethernet]
+                 mtu=9000
++                cloned-mac-address=XX:XX:XX:XX:XX:00
+ 
+                 """
+             ),
+@@ -361,6 +362,7 @@ class TestNetworkManagerRenderNetworkState:
+ 
+                 [ethernet]
+                 mtu=9000
++                cloned-mac-address=XX:XX:XX:XX:XX:00
+ 
+                 """
+             ),
+@@ -535,6 +537,7 @@ class TestNetworkManagerRenderNetworkState:
+ 
+                 [ethernet]
+                 mtu=9000
++                cloned-mac-address=XX:XX:XX:XX:XX:00
+ 
+                 """
+             ),
+@@ -669,6 +672,7 @@ class TestNetworkManagerRenderNetworkState:
+ 
+                 [ethernet]
+                 mtu=9000
++                cloned-mac-address=XX:XX:XX:XX:XX:00
+ 
+                 """
+             ),
+@@ -807,6 +811,7 @@ class TestNetworkManagerRenderNetworkState:
+ 
+                 [ethernet]
+                 mtu=9000
++                cloned-mac-address=XX:XX:XX:XX:XX:00
+ 
+                 """
+             ),
+-- 
+2.54.0 (Apple Git-157)
+

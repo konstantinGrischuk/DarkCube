@@ -4,7 +4,7 @@ Version: 10
 Release: 1%{?dist}
 License: GPLv2
 URL:     https://darkcube.org/
-Source0: almalinux-devel.repo
+Source0: darkcube-devel.repo
 
 Provides: darkcube-release-devel = 10
 

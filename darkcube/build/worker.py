@@ -87,7 +87,36 @@ def _build_srpm(task, log=None):
     pkg_dir = os.path.dirname(spec)
     src_dir = os.path.join(pkg_dir, "sources")
     if not os.path.isdir(src_dir):
-        src_dir = pkg_dir
+        os.makedirs(src_dir, exist_ok=True)
+
+    # копируем все файлы из корня пакета и patches/ в sources/
+    # (Source-файлы часто лежат в корне, а mock ищет в sources/)
+    try:
+        for name in os.listdir(pkg_dir):
+            if name.endswith(".spec"):
+                continue
+            p = os.path.join(pkg_dir, name)
+            if not os.path.isfile(p):
+                continue
+            dst = os.path.join(src_dir, name)
+            if not os.path.exists(dst):
+                shutil.copy2(p, dst)
+    except OSError as e:
+        log("предупреждение: " + str(e))
+
+    # то же для patches/
+    patches_dir = os.path.join(pkg_dir, "patches")
+    if os.path.isdir(patches_dir):
+        try:
+            for name in os.listdir(patches_dir):
+                p = os.path.join(patches_dir, name)
+                if not os.path.isfile(p):
+                    continue
+                dst = os.path.join(src_dir, name)
+                if not os.path.exists(dst):
+                    shutil.copy2(p, dst)
+        except OSError:
+            pass
 
     out_dir = os.path.join(BUILD_ROOT, "srpm", task.package)
     shutil.rmtree(out_dir, ignore_errors=True)
@@ -795,7 +824,7 @@ def cleanup_chroot(log=None):
     log = log or _log
     chroot = mocksetup.CHROOT_DIR
     if not os.path.isdir(chroot):
-        return {"ok": True, "unmounted": 0}
+        return {"ok": True, "unmounted": 0, "total": 0}
 
     # находим все монтирования внутри chroot
     mounts = []
@@ -808,23 +837,45 @@ def cleanup_chroot(log=None):
     except OSError as e:
         return {"ok": False, "error": str(e)}
 
-    # размонтируем в обратном порядке (сначала вложенные)
-    unmounted = 0
-    for mnt in sorted(mounts, reverse=True):
-        for flags in (["-l"], []):
-            try:
-                p = subprocess.run(["umount"] + flags + [mnt],
-                                   stdout=subprocess.DEVNULL,
-                                   stderr=subprocess.DEVNULL, timeout=60)
-                if p.returncode == 0:
-                    unmounted += 1
-                    break
-            except (subprocess.TimeoutExpired, OSError):
-                pass
+    if not mounts:
+        return {"ok": True, "unmounted": 0, "total": 0}
 
-    if mounts:
-        log("chroot: размонтировано " + str(unmounted) + " из " + str(len(mounts)))
-    return {"ok": True, "unmounted": unmounted, "total": len(mounts)}
+    # размонтируем: сначала -l (lazy), потом обычный, потом -f
+    # в несколько проходов, пока не останется ноль
+    unmounted = set()
+    for attempt in range(4):
+        remaining = [m for m in mounts if m not in unmounted]
+        if not remaining:
+            break
+        for mnt in sorted(remaining, reverse=True):
+            for flags in (["-l"], [], ["-f"], ["-l", "-f"]):
+                try:
+                    p = subprocess.run(["umount"] + flags + [mnt],
+                                       stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, timeout=60)
+                    if p.returncode == 0:
+                        unmounted.add(mnt)
+                        break
+                except (subprocess.TimeoutExpired, OSError):
+                    pass
+        if len(remaining) == len([m for m in mounts if m not in unmounted]):
+            time.sleep(2)
+
+    # проверяем что осталось
+    left = []
+    try:
+        with open("/proc/mounts", "r", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) >= 2 and chroot in parts[1]:
+                    left.append(parts[1])
+    except OSError:
+        pass
+
+    log("chroot: размонтировано " + str(len(unmounted)) + " из "
+        + str(len(mounts)) + (", осталось " + str(len(left)) if left else ""))
+    return {"ok": not left, "unmounted": len(unmounted),
+            "total": len(mounts), "left": left}
 
 
 def _chroot_is_clean():

@@ -136,15 +136,16 @@ BuildRequires:	ninja-build
 %global llvm_pkg_name llvm%{maj_ver}
 %else
 %global llvm_pkg_name llvm
-BuildRequires:  %{llvm_pkg_name}-test = %{version}
-BuildRequires:  %{llvm_pkg_name}-googletest = %{version}
+# DarkCube: без привязки версии (в репо llvm 22)
+BuildRequires:  %{llvm_pkg_name}-test
+BuildRequires:  %{llvm_pkg_name}-googletest
 %endif
 
-BuildRequires:	%{llvm_pkg_name}-devel = %{version}
+BuildRequires:	%{llvm_pkg_name}-devel
 # llvm-static is required, because clang-tablegen needs libLLVMTableGen, which
 # is not included in libLLVM.so.
-BuildRequires:	%{llvm_pkg_name}-static = %{version}
-BuildRequires:	%{llvm_pkg_name}-cmake-utils = %{version}
+BuildRequires:	%{llvm_pkg_name}-static
+BuildRequires:	%{llvm_pkg_name}-cmake-utils
 
 BuildRequires:	libxml2-devel
 BuildRequires:	perl-generators

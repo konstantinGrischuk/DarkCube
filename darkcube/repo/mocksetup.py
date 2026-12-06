@@ -155,7 +155,7 @@ def make_profile(base_urls=None, log=print):
     # наши локальные репозитории — если уже есть собранные пакеты
     local = []
     sr = store_root()
-    for comp in ("BaseOS", "AppStream", "CRB"):
+    for comp in ("BaseOS", "AppStream", "CRB", "HighAvailability", "NFV", "RT", "SAP", "SAPHANA", "devel", "extras"):
         d = os.path.join(sr, "trees", "rpm", "10", comp, "x86_64", "os")
         if os.path.isdir(d):
             local.append(("darkcube-" + comp.lower(), "file://" + d))

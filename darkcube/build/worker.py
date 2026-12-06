@@ -73,6 +73,115 @@ def _spec_for(task):
     return None
 
 
+def _find_srpm_by_provide(name):
+    """Ищет SRPM в приватном хранилище, который предоставляет name.
+
+    Сначала быстрый поиск по имени файла, затем по provides в SRPM.
+    Возвращает (component, package) или None.
+    """
+    priv = os.path.join(store_root(), "trees", "private", "srpm", "10.3")
+    if not os.path.isdir(priv):
+        return None
+
+    # нормализуем запрос
+    want = name.strip()
+    if want.startswith("pkgconfig(") and want.endswith(")"):
+        want = want[10:-1]
+    if want.startswith("/"):
+        want = os.path.basename(want)
+    want = re.split(r"[\s<>=]", want)[0]
+    if not want:
+        return None
+
+    # базовое имя без -devel/-libs и т.п.
+    bases = {want}
+    for suffix in ("-devel", "-libs", "-static", "-tools"):
+        if want.endswith(suffix):
+            bases.add(want[: -len(suffix)])
+
+    # 1. быстрый поиск по имени файла
+    for comp in sorted(os.listdir(priv)):
+        cdir = os.path.join(priv, comp)
+        if not os.path.isdir(cdir):
+            continue
+        for f in os.listdir(cdir):
+            if not f.endswith(".src.rpm"):
+                continue
+            pkg = f[:-8].rsplit("-", 2)[0]
+            if pkg in bases:
+                return (comp, pkg)
+
+    # 2. поиск по provides (медленно, но точно)
+    for comp in sorted(os.listdir(priv)):
+        cdir = os.path.join(priv, comp)
+        if not os.path.isdir(cdir):
+            continue
+        for f in os.listdir(cdir):
+            if not f.endswith(".src.rpm"):
+                continue
+            path = os.path.join(cdir, f)
+            try:
+                p = subprocess.run(
+                    ["rpm", "-qp", "--provides", path],
+                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                    text=True, timeout=20)
+                provides = p.stdout
+            except (subprocess.TimeoutExpired, OSError):
+                continue
+            for line in provides.splitlines():
+                prov = line.strip()
+                if not prov:
+                    continue
+                if prov.startswith("pkgconfig(") and prov.endswith(")"):
+                    prov = prov[10:-1]
+                prov = re.split(r"[\s<>=]", prov)[0]
+                if prov == want:
+                    pkg = f[:-8].rsplit("-", 2)[0]
+                    return (comp, pkg)
+
+    return None
+
+
+def queue_missing_deps(task, missing, log=None):
+    """Добавляет в очередь пакеты, которые предоставляют missing.
+
+    missing — список [req, error] из ensure_builddeps.
+    Возвращает список добавленных задач.
+    """
+    from build.models import BuildTask
+
+    log = log or _log
+    added = []
+
+    for item in missing or []:
+        req = item[0] if isinstance(item, (list, tuple)) else item
+        found = _find_srpm_by_provide(req)
+        if not found:
+            log("не найден источник для " + req)
+            continue
+        comp, pkg = found
+        if pkg == task.package:
+            continue
+        exists = BuildTask.objects.filter(package=pkg, component=comp).first()
+        if exists:
+            if exists.state == "new":
+                continue
+            # перезапускаем
+            exists.state = "new"
+            exists.error = ""
+            exists.priority = max(0, (task.priority or 100) - 1)
+            exists.save()
+            log("в очередь (перезапуск): " + pkg)
+        else:
+            BuildTask.objects.create(
+                package=pkg, component=comp, state="new",
+                priority=max(0, (task.priority or 100) - 1))
+            log("в очередь: " + pkg)
+        added.append((comp, pkg))
+
+    return added
+
+
 def _build_srpm(task, log=None):
     """Собирает SRPM из нашего spec. Возвращает путь или None.
 
@@ -397,12 +506,19 @@ def build_one(task, run=None):
         deps = ensure_builddeps(srpm)
         if deps.get("missing"):
             names = ", ".join(_dep_name(m[0]) for m in deps["missing"])
+            _log("не хватает зависимостей: " + names)
+            # пробуем найти их в приватных SRPM и поставить в очередь
+            added = queue_missing_deps(task, deps["missing"])
+            if added:
+                _log("в очередь добавлено: "
+                     + ", ".join(p for _, p in added))
             task.state = "failed"
-            task.error = ("нет зависимостей сборки: " + names)[:900]
+            task.error = ("нет зависимостей сборки: " + names
+                          + (" | поставлены в очередь: "
+                             + ", ".join(p for _, p in added) if added else ""))[:900]
             task.finished_at = timezone.now()
             task.percent = 100
             task.save()
-            _log("сборка отменена — нет зависимостей: " + names)
             if run is not None:
                 run.failed = (run.failed or 0) + 1
                 run.save(update_fields=["failed"])
@@ -519,10 +635,24 @@ def build_one(task, run=None):
             _git_publish(task.component or "BaseOS")
         return True, "собрано " + str(len(rpms)) + " rpm"
 
+    # mock упал — пробуем понять, каких зависимостей не хватило
+    miss = _parse_mock_missing(log_file)
+    queued = []
+    if miss:
+        _log("mock: не хватает " + ", ".join(miss[:6]))
+        queued = queue_missing_deps(task, [[m, "mock"] for m in miss])
+        if queued:
+            _log("в очередь: " + ", ".join(p for _, p in queued))
+
     task.state = "failed"
-    task.error = "код " + str(rc) + ("" if rpms else ", rpm нет")
+    msg = "код " + str(rc) + ("" if rpms else ", rpm нет")
+    if miss:
+        msg += " | не хватает: " + ", ".join(miss[:6])
+    if queued:
+        msg += " | в очередь: " + ", ".join(p for _, p in queued)
+    task.error = msg[:900]
     task.save()
-    _log("ошибка: " + task.package + ", код " + str(rc))
+    _log("ошибка: " + task.package + ", " + msg[:120])
     return False, task.error
 
 
@@ -802,6 +932,40 @@ def ensure_builddeps(srpm, log=None):
         "missing": missing,
         "total": len(reqs),
     }
+
+
+def _parse_mock_missing(log_file):
+    """Извлекает недостающие пакеты из лога mock.
+
+    Ищет строки вида:
+      No matching package to install: 'name'
+      nothing provides requested name
+      Problem: nothing provides requested (name)
+    Возвращает список имён.
+    """
+    missing = []
+    try:
+        with open(log_file, "r", encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError:
+        return missing
+
+    patterns = [
+        r"No matching package to install:\s*'([^']+)'",
+        r"nothing provides requested \(([^)]+)\)",
+        r"nothing provides requested ([\w.+-]+)",
+        r"Problem: nothing provides ([\w.+-]+)",
+        r"Nothing to do\.",
+    ]
+    for pat in patterns:
+        for m in re.finditer(pat, text):
+            if m.lastindex and m.lastindex >= 1:
+                name = m.group(1).strip()
+                # убираем версии
+                name = re.split(r"[\s<>=]", name)[0]
+                if name and name not in missing:
+                    missing.append(name)
+    return missing
 
 
 def _progress_from_log(log_file):

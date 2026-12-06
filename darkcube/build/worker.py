@@ -12,7 +12,7 @@ from django.utils import timezone
 
 from repo.models import store_root
 
-from .models import BuildRun, BuildTask
+from .models import BuildRun, BuildTask, AuditLog, audit
 
 BUILD_ROOT = "/srv/build"
 LOCK_FILE = "/srv/build/build.lock"
@@ -661,6 +661,15 @@ def build_one(task, run=None):
         # коммит после публикации
         if published.get("rpm") or published.get("srpm"):
             _git_publish(task.component or "BaseOS")
+        audit(kind="build", action="built", target=task.package,
+              detail="%s: rpm %d, srpm %d, %d с"
+                     % (task.component, published.get("rpm", 0),
+                        published.get("srpm", 0), round(took)),
+              level="info")
+        audit(kind="publish", action="published", target=task.package,
+              detail="rpm %d, srpm %d" % (published.get("rpm", 0),
+                                          published.get("srpm", 0)),
+              level="info")
         return True, "собрано " + str(len(rpms)) + " rpm"
 
     # mock упал — пробуем понять, каких зависимостей не хватило
@@ -681,6 +690,11 @@ def build_one(task, run=None):
     task.error = msg[:900]
     task.save()
     _log("ошибка: " + task.package + ", " + msg[:120])
+    audit(kind="build", action="failed", target=task.package,
+          detail="%s: %s" % (task.component, msg[:400]), level="error")
+    if miss:
+        audit(kind="dep", action="missing", target=task.package,
+              detail=", ".join(miss[:10]), level="warn")
     return False, task.error
 
 
@@ -699,6 +713,9 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print):
         return {"ok": False, "error": msg}
 
     built = failed = 0
+    audit(kind="build", action="run_start",
+          detail="limit=%s priority_max=%s run_id=%s"
+                 % (limit, priority_max, run_id), level="info")
     try:
         tasks = list(BuildTask.objects.filter(
             state="new", priority__lte=priority_max
@@ -1172,6 +1189,9 @@ def stop_build(log=print):
         active=False, finished_at=timezone.now())
 
     log("сборка остановлена, chroot: " + str(res.get("unmounted", 0)) + " размонтировано")
+    audit(kind="build", action="stopped", target="",
+          detail="PID " + pid + ", размонтировано "
+                 + str(res.get("unmounted", 0)), level="warn")
     return {"ok": True, "pid": pid, "unmounted": res.get("unmounted", 0)}
 
 

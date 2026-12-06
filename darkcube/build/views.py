@@ -12,8 +12,21 @@ from django.views.decorators.http import require_http_methods
 
 from repo.models import Run, store_root
 
-from .models import BuildRun, BuildTask
+from .models import BuildRun, BuildTask, audit
 
+
+
+def _audit(request, kind="other", action="", target="", detail="",
+           level="info"):
+    """Пишет действие пользователя в аудит."""
+    user = ""
+    if request is not None and getattr(request, "user", None):
+        user = getattr(request.user, "username", "") or ""
+    ip = ""
+    if request is not None:
+        ip = (request.META.get("REMOTE_ADDR") or "")[:64]
+    return audit(kind=kind, action=action, target=target,
+                 detail=detail, level=level, user=user)
 
 def _log_write(text):
     """Пишет строку в общий лог панели."""
@@ -90,6 +103,8 @@ def build_setup(request):
         res = mocksetup.install_mock(log=log)
         if res.get("ok"):
             messages.success(request, "mock установлен")
+            _audit(request, "setup", "install_mock", target="mock",
+                   detail="установлен")
         else:
             messages.error(request, f"ошибка установки: {res.get('error')}")
 
@@ -99,6 +114,8 @@ def build_setup(request):
             messages.success(
                 request, f"Профиль создан: {res['path']} "
                          f"({res.get('repos', 0)} репозиториев)")
+            _audit(request, "setup", "profile", target=res.get("path", ""),
+                   detail="репозиториев: %s" % res.get("repos", 0))
         else:
             messages.error(request, f"ошибка профиля: {res.get('error')}")
 
@@ -111,6 +128,8 @@ def build_setup(request):
         messages.success(
             request,
             f"Освобождено {res['freed'] / 2**20:.0f} МБ")
+        _audit(request, "setup", "clean_chroots", target="chroots",
+               detail="освобождено %.0f МБ" % (res["freed"] / 2**20))
 
     for line in logs:
         _log_write(line)
@@ -264,6 +283,8 @@ def build_run(request):
             request,
             "Сборка запущена: до " + str(limit) + " пакетов из "
             + str(queued) + " в очереди (PID " + str(pid) + ")")
+        _audit(request, "build", "run", target="",
+               detail="limit=%d, в очереди=%d, PID=%s" % (limit, queued, pid))
     except Exception as e:
         messages.error(request, "Не удалось запустить: " + str(e))
 
@@ -280,6 +301,8 @@ def build_unlock(request):
 
     if res.get("ok"):
         messages.success(request, "Блокировка снята: " + res.get("was", ""))
+        _audit(request, "build", "unlock", target="",
+               detail="было: " + res.get("was", ""), level="warn")
     else:
         messages.error(request, res.get("error", "не удалось"))
 
@@ -295,6 +318,8 @@ def build_stop(request):
     if res.get("ok"):
         messages.warning(request,
                          "Сборка остановлена (PID " + res.get("pid", "?") + ")")
+        _audit(request, "build", "stop", target="",
+               detail="PID " + res.get("pid", "?"), level="warn")
     else:
         messages.error(request, res.get("error", "не удалось"))
 

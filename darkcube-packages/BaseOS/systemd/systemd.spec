@@ -48,7 +48,7 @@ Url:            https://systemd.io
 # Allow users to specify the version and release when building the rpm by 
 # setting the %%version_override and %%release_override macros.
 Version:        %{?version_override}%{!?version_override:257}
-Release:        33%{?dist}.alma.2
+Release:        33%{?dist}.darkcube.2
 
 %global stable %(c="%version"; [ "$c" = "${c#*.*}" ]; echo $?)
 
@@ -1473,7 +1473,7 @@ CONFIGURE_OPTS=(
         -Dmode=%[%{with upstream}?"developer":"release"]
         -Dsysvinit-path=/etc/rc.d/init.d
         -Drc-local=/etc/rc.d/rc.local
-        -Ddns-servers=
+        -Ddns-servers=77.88.8.8 77.88.8.1
         -Duser-path=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin
         -Dservice-watchdog=3min
         -Ddev-kvm-mode=0666
@@ -1587,7 +1587,7 @@ CONFIGURE_OPTS=(
         -Ddefault-net-naming-scheme=rhel-10.0
         -Ddefault-llmnr=no
         -Ddns-over-tls=openssl
-        -Dntp-servers=
+        -Dntp-servers=ntp.msk-ix.ru ntp1.vniiftri.ru ntp2.vniiftri.ru
         -Dsupport-url=https://wiki.darkcube.org/Help-and-Support
         -Dlibidn=disabled
         -Dgnutls=disabled

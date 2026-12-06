@@ -17,7 +17,7 @@
 Name:           gpgme
 Summary:        GnuPG Made Easy - high level crypto API
 Version:        1.23.2
-Release:        6%{?dist}.1.alma.1
+Release:        6%{?dist}.1.darkcube.1
 
 # MIT: src/cJSON.{c,h} (used by gpgme-json)
 License:        LGPL-2.1-or-later AND MIT

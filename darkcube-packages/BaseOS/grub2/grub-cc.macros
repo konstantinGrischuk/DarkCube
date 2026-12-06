@@ -64,6 +64,13 @@ cd ..								\
 	TARGET_CFLAGS="%{2}"					\\\
 	TARGET_CPPFLAGS="-I$(pwd)"				\\\
 	TARGET_LDFLAGS="%{efi_target_ldflags}"			\\\
+	BUILD_FREETYPE_CFLAGS="-I/usr/include/freetype2"  \\\
+	BUILD_FREETYPE_LIBS="-L/usr/lib64 -lfreetype"  \\\
+	FREETYPE_CFLAGS="-I/usr/include/freetype2"  \\\
+	FREETYPE_LIBS="-L/usr/lib64 -lfreetype"  \\\
+	PKG_CONFIG=/usr/bin/pkg-config  \\\
+	PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/share/pkgconfig  \\\
+	BUILD_CPPFLAGS="-I/usr/include/freetype2"  \\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=efi					\\\
 	--with-utils=host					\\\
@@ -85,7 +92,7 @@ GRUB_MODULES+=%{cc_modules}				\
 
 %define efi_cc_mkimage()						\
 mkdir -p memdisk/fonts memdisk/grub2					\
-cp %{4}/unicode.pf2 memdisk/fonts				\
+cp %{4}/unicode.pf2 memdisk/fonts 2>/dev/null || cp ../grub-x86_64-efi-%{tarversion}/unicode.pf2 memdisk/fonts || cp ../grub-x86_64-efi-2.12/unicode.pf2 memdisk/fonts  \\\
 cp %{SOURCE16} memdisk/grub2/grub.cfg					\
 mksquashfs memdisk memdisk.squashfs -comp lzo			\
 %{4}./grub-mkimage -O %{1} -o %{2}.orig				\\\

@@ -1,6 +1,6 @@
 Name: pcs
 Version: 0.12.3
-Release: 2%{?dist}.alma.1
+Release: 2%{?dist}.darkcube.1
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/
 # https://fedoraproject.org/wiki/Licensing:Main?rd=Licensing#Good_Licenses
 # GPL-2.0-only: pcs

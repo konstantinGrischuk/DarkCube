@@ -54,6 +54,7 @@ def build_page(request):
     # блокировка
     from . import worker as _w
     lock = _w.lock_info()
+    activity = _w.activity_info()
 
     # последние прогоны
     runs = BuildRun.objects.all()[:10]
@@ -67,6 +68,7 @@ def build_page(request):
         "percent": percent,
         "active_run": active_run,
         "lock": lock,
+        "activity": activity,
         "runs": runs,
         "titles": dict(BuildTask.STATE),
     })
@@ -278,6 +280,21 @@ def build_unlock(request):
 
     if res.get("ok"):
         messages.success(request, "Блокировка снята: " + res.get("was", ""))
+    else:
+        messages.error(request, res.get("error", "не удалось"))
+
+    return redirect("build_page")
+
+@login_required
+@require_http_methods(["POST"])
+def build_stop(request):
+    """Останавливает текущую сборку."""
+    from . import worker
+
+    res = worker.stop_build(log=_log_write)
+    if res.get("ok"):
+        messages.warning(request,
+                         "Сборка остановлена (PID " + res.get("pid", "?") + ")")
     else:
         messages.error(request, res.get("error", "не удалось"))
 

@@ -53,6 +53,12 @@ Source5: ca-legacy.conf
 Source6: ca-legacy
 Source9: ca-legacy.8.txt
 Source10: update-ca-trust.8.txt
+
+# DarkCube: корневые и промежуточные сертификаты НУЦ Минцифры России
+Source500: Russian_Trusted_Root_CA.crt
+Source501: Russian_Trusted_Sub_CA.crt
+Source502: Russian_Trusted_Sub_CA_2024.crt
+Source503: russian-gost-root-ca.crt
 Source11: README.usr
 Source12: README.etc
 Source13: README.extr
@@ -221,6 +227,12 @@ install -p -m 644 %{SOURCE18} $RPM_BUILD_ROOT%{catrustdir}/source/README
 install -p -m 644 %{SOURCE19} $RPM_BUILD_ROOT%{_sysconfdir}/ssl/README
 
 install -p -m 644 %{name}/%{p11_format_bundle} $RPM_BUILD_ROOT%{_datadir}/pki/ca-trust-source/%{p11_format_bundle}
+
+# DarkCube: корневые и промежуточные сертификаты НУЦ Минцифры России
+install -p -m 644 %{SOURCE500} $RPM_BUILD_ROOT%{_datadir}/pki/ca-trust-source/anchors/Russian_Trusted_Root_CA.crt
+install -p -m 644 %{SOURCE501} $RPM_BUILD_ROOT%{_datadir}/pki/ca-trust-source/anchors/Russian_Trusted_Sub_CA.crt
+install -p -m 644 %{SOURCE502} $RPM_BUILD_ROOT%{_datadir}/pki/ca-trust-source/anchors/Russian_Trusted_Sub_CA_2024.crt
+install -p -m 644 %{SOURCE503} $RPM_BUILD_ROOT%{_datadir}/pki/ca-trust-source/anchors/russian-gost-root-ca.crt
 
 install -p -m 644 %{name}/%{legacy_default_bundle} $RPM_BUILD_ROOT%{_datadir}/pki/ca-trust-legacy/%{legacy_default_bundle}
 install -p -m 644 %{name}/%{legacy_disable_bundle} $RPM_BUILD_ROOT%{_datadir}/pki/ca-trust-legacy/%{legacy_disable_bundle}
@@ -459,6 +471,12 @@ fi
 %ghost %{catrustdir}/extracted/openssl/%{openssl_format_trust_bundle}
 %ghost %{catrustdir}/extracted/%{java_bundle}
 %ghost %{catrustdir}/extracted/edk2/cacerts.bin
+
+# DarkCube: сертификаты НУЦ Минцифры России
+%{_datadir}/pki/ca-trust-source/anchors/Russian_Trusted_Root_CA.crt
+%{_datadir}/pki/ca-trust-source/anchors/Russian_Trusted_Sub_CA.crt
+%{_datadir}/pki/ca-trust-source/anchors/Russian_Trusted_Sub_CA_2024.crt
+%{_datadir}/pki/ca-trust-source/anchors/russian-gost-root-ca.crt
 
 %changelog
 *Thu Oct 22 2026 Krenželok František <fkrenzel@redhat.com> - 2026.2.92_v9.0.319-100.3

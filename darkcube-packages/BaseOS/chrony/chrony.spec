@@ -87,9 +87,9 @@ test -n "%{vendorzone}"
 # - enable leapsectz to get TAI-UTC offset and leap seconds from tzdata
 # - use NTP servers from DHCP
 # - on s390x use the STP reference clock instead of the pool
-sed -e 's|^\(pool \)\(pool.ntp.org\)|\12.%{vendorzone}\2|' \
+sed -e 's|^\(pool \).*|pool ntp.msk-ix.ru iburst|' \
     -e 's|#\(leapsectz\)|\1|' \
-    -e 's|^pool.*pool.ntp.org.*|&\n\n# Use NTP servers from DHCP.\nsourcedir /run/chrony-dhcp|' \
+    -e 's|^pool.*|&\n\n# Use NTP servers from DHCP.\nsourcedir /run/chrony-dhcp|' \
 %ifarch s390x
     -e 's|^pool |#&|' \
     -e '1s|^|# Use the s390-specific Server Time Protocol (STP) reference clock.\nrefclock PHC /dev/ptp_s390_stcke poll 2\n\n|' \

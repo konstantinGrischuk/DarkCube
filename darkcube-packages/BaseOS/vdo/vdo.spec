@@ -1,7 +1,7 @@
 Summary: Management tools for Virtual Data Optimizer
 Name: vdo
 Version: 8.3.2.1
-Release: 1%{?dist}.alma.1
+Release: 1%{?dist}.darkcube.1
 
 License: GPL-2.0-only
 URL: https://github.com/dm-vdo/vdo

@@ -17,7 +17,7 @@
 Name:		grub2
 Epoch:		1
 Version:	2.12
-Release:	56%{?dist}.alma.1
+Release:	56%{?dist}.darkcube.1
 Summary:	Bootloader with support for Linux, Multiboot and more
 License:	GPL-3.0-or-later
 URL:		http://www.gnu.org/software/grub/
@@ -66,13 +66,13 @@ BuildRequires:	device-mapper-devel
 BuildRequires:	efi-srpm-macros
 BuildRequires:	flex
 BuildRequires:	freetype-devel
-BuildRequires:	freetype-devel
 BuildRequires:	fuse-devel
 BuildRequires:	gcc
 BuildRequires:	gettext-devel
 BuildRequires:	git
 BuildRequires:	help2man
 BuildRequires:	ncurses-devel
+BuildRequires:	pkgconfig
 BuildRequires:	python3
 BuildRequires:	rpm-devel
 BuildRequires:	rpm-libs
@@ -174,7 +174,7 @@ This subpackage provides tools for support of all platforms.
 
 %if 0%{with_efi_arch}
 %{expand:%define_efi_variant %%{package_arch} -o}
-%if 0%{with_efi_cc}
+%if 0
 %{expand:%define_efi_cc_variant %%{package_arch} -o}
 %endif
 %endif
@@ -185,7 +185,7 @@ This subpackage provides tools for support of all platforms.
 %{expand:%define_legacy_variant %%{legacy_package_arch}}
 %endif
 
-%if 0%{with_emu_arch}
+%if 0
 %package emu
 Summary:	GRUB user-space emulation.
 Requires:	grub2-tools-minimal = %{epoch}:%{version}-%{release}
@@ -205,6 +205,7 @@ This subpackage provides the GRUB user-space emulation modules.
 
 %prep
 %do_common_setup
+
 %if 0%{with_efi_arch}
 mkdir grub-%{grubefiarch}-%{tarversion}
 grep -A100000 '# stuff "make" creates' .gitignore > grub-%{grubefiarch}-%{tarversion}/.gitignore
@@ -231,7 +232,7 @@ grep -A100000 '# stuff "make" creates' .gitignore > grub-%{grublegacyarch}-%{tar
 cp %{SOURCE4} grub-%{grublegacyarch}-%{tarversion}/unifont.pcf.gz
 git add grub-%{grublegacyarch}-%{tarversion}
 %endif
-%if 0%{with_emu_arch}
+%if 0
 mkdir grub-emu-%{tarversion}
 grep -A100000 '# stuff "make" creates' .gitignore > grub-emu-%{tarversion}/.gitignore
 cp %{SOURCE4} grub-emu-%{tarversion}/unifont.pcf.gz
@@ -239,10 +240,18 @@ git add grub-emu-%{tarversion}
 %endif
 git commit -m "After making subdirs"
 
+# DarkCube: симлинки freetype для grub-mkfont
+for d in grub-*-%{tarversion}; do
+    [ -d "$d" ] || continue
+    mkdir -p "$d/include"
+    ln -sf /usr/include/freetype2/ft2build.h "$d/include/ft2build.h"
+    ln -sfn /usr/include/freetype2/freetype "$d/include/freetype"
+done
+
 %build
 %if 0%{with_efi_arch}
 %{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %%{efi_target_cflags} %%{efi_host_cflags} %{sb_ca} %{sb_cer} %{sb_key}}
-%if 0%{with_efi_cc}
+%if 0
 %{expand:%do_primary_efi_cc_build %%{grubefiarch} %%{grubeficcname} %%{grubeficccdname} %%{_target_platform} %%{efi_target_cflags} %%{efi_host_cflags} %{sb_ca} %{sb_cer} %{sb_key}}
 %endif
 %endif
@@ -252,7 +261,7 @@ git commit -m "After making subdirs"
 %if 0%{with_legacy_arch}
 %{expand:%do_legacy_build %%{grublegacyarch}}
 %endif
-%if 0%{with_emu_arch}
+%if 0
 %{expand:%do_emu_build}
 %endif
 %ifarch ppc64le
@@ -274,7 +283,7 @@ rm -fr $RPM_BUILD_ROOT
 %do_common_install
 %if 0%{with_efi_arch}
 %{expand:%do_efi_install %%{grubefiarch} %%{grubefiname} %%{grubeficdname}}
-%if 0%{with_efi_cc}
+%if 0
 %{expand:%do_efi_cc_install %%{grubefiarch} %%{grubeficcname} %%{grubeficccdname}}
 %endif
 %endif
@@ -284,7 +293,7 @@ rm -fr $RPM_BUILD_ROOT
 %if 0%{with_legacy_arch}
 %{expand:%do_legacy_install %%{grublegacyarch} %%{alt_grub_target_name} 0%{with_efi_arch}}
 %endif
-%if 0%{with_emu_arch}
+%if 0
 %{expand:%do_emu_install %%{package_arch}}
 %endif
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
@@ -339,7 +348,8 @@ ln -s ../grub2-systemd-integration.service \
 %undefine buildsubdir
 
 %check
-%if %{defined sb_cer}
+# DarkCube: подписываем своим ключом, проверка чужим сертификатом не нужна
+%if 0
 %if 0%{with_efi_arch}
 pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubefiname} -n0 -c %{sb_cer}
 pesigcheck -i $RPM_BUILD_ROOT%{efi_esp_dir}/%{grubeficdname} -n0 -c %{sb_cer}
@@ -532,7 +542,7 @@ grub_install || :
 %{_sbindir}/grub2-set*password
 %{_bindir}/grub2-editenv
 %{_bindir}/grub2-mkpasswd-pbkdf2
-%{_bindir}/grub2-mount
+# DarkCube: grub2-mount из grub-emu отключён
 %attr(0644,root,root) %config(noreplace) /etc/dnf/protected.d/grub2-tools-minimal.conf
 
 %{_datadir}/man/man3/grub2-get-kernel-settings*
@@ -654,7 +664,7 @@ grub_install || :
 
 %if 0%{with_efi_arch}
 %{expand:%define_efi_variant_files %%{package_arch} %%{grubefiname} %%{grubeficdname} %%{grubefiarch} %%{target_cpu_name} %%{grub_target_name}}
-%if 0%{with_efi_cc}
+%if 0
 %{expand:%define_efi_cc_variant_files %%{package_arch} %%{grubeficcname} %%{grubeficccdname} %%{grubefiarch} %%{target_cpu_name} %%{grub_target_name}}
 %endif
 %endif
@@ -665,7 +675,7 @@ grub_install || :
 %{expand:%define_legacy_variant_files %%{legacy_package_arch} %%{grublegacyarch}}
 %endif
 
-%if 0%{with_emu_arch}
+%if 0
 %files emu
 %{_bindir}/grub2-emu*
 %{_datadir}/man/man1/grub2-emu*

@@ -84,12 +84,30 @@
         занята · PID {{ lock.pid }}
         {% if lock.alive %}· сборка идёт{% else %}· процесс завершён{% endif %}
       </span>
-      {% if not lock.alive %}
-      <form method="post" action="/build/unlock/" style="margin:0">
-        {% csrf_token %}
-        <button class="btn" type="submit"
-                style="padding:5px 14px;font-size:12px">Снять блокировку</button>
-      </form>
+      {% if lock.alive %}
+        {% if activity.idle != None %}
+          <span class="hint" style="font-size:11.5px;
+                color:{% if activity.stalled %}#ff9a9a{% else %}#8fa2c4{% endif %}">
+            {% if activity.stalled %}
+              нет вывода {{ activity.idle }} с — возможно зависла
+            {% else %}
+              активна · вывод {{ activity.idle }} с назад
+            {% endif %}
+          </span>
+        {% endif %}
+        <form method="post" action="/build/stop/" style="margin:0"
+              onsubmit="return confirm('Остановить сборку? Текущий пакет будет помечен как ошибка.')">
+          {% csrf_token %}
+          <button class="btn" type="submit"
+                  style="padding:5px 14px;font-size:12px;background:#8b2f3a;
+                         border-color:#a33">Остановить</button>
+        </form>
+      {% else %}
+        <form method="post" action="/build/unlock/" style="margin:0">
+          {% csrf_token %}
+          <button class="btn" type="submit"
+                  style="padding:5px 14px;font-size:12px">Снять блокировку</button>
+        </form>
       {% endif %}
     {% else %}
       <span class="env-ok">свободна</span>

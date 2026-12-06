@@ -4,7 +4,7 @@
 
 Name:		shim
 Version:	16.1
-Release:	4%{?dist}.alma.1
+Release:	4%{?dist}.darkcube.1
 Summary:	First-stage UEFI bootloader
 License:	BSD
 URL:		https://github.com/rhboot/shim/
@@ -16,8 +16,8 @@ ExclusiveArch:	%{efi}
 ExcludeArch:	%{arm} %{ix86}
 
 Source0:	shim.rpmmacros
-Source1:	almalinuxsecureboot0.cer
-Source2:	almalinuxsecurebootca0.cer
+Source1:	darkcubesecureboot0.cer
+Source2:	darkcubesecurebootca0.cer
 Source5:	shim.conf
 
 # keep these two lists of sources synched up arch-wise.  That is 0 and 10

@@ -141,7 +141,7 @@ Summary: The GNU libc libraries
 Name: glibc
 %{lua:dofile(rpm.expand([[%_sourcedir/patch-git.lua]]))}
 Version: %{lua:patchgit.version()}
-Release: %{lua:patchgit.release()}.alma.1
+Release: %{lua:patchgit.release()}.darkcube.1
 
 # Licenses:
 #

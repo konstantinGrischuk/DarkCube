@@ -16,6 +16,8 @@ from .models import BuildRun, BuildTask
 
 BUILD_ROOT = "/srv/build"
 LOCK_FILE = "/srv/build/build.lock"
+# сколько минут без вывода считать зависанием
+STALL_MINUTES = 45
 
 
 def _log(msg):
@@ -295,6 +297,9 @@ def build_one(task, run=None):
     shutil.rmtree(out_dir, ignore_errors=True)
     os.makedirs(out_dir, exist_ok=True)
 
+    # чистим RPMS в chroot — чтобы забрать только новые
+    clear_rpms_dir()
+
     cmd = ["mock", "-r", profile, "--rebuild", srpm,
            "--resultdir", out_dir]
 
@@ -309,15 +314,52 @@ def build_one(task, run=None):
                                  stderr=subprocess.STDOUT,
                                  text=True, bufsize=1)
             last_pct = 0
-            for line in p.stdout:
-                lf.write(line)
-                lf.flush()
-                pct = _parse_percent(line)
+            last_output = time.time()
+            stalled = False
+
+            # читаем в отдельном потоке, следим за тишиной
+            import threading
+
+            def _reader(proc, fh):
+                for line in proc.stdout:
+                    fh.write(line)
+                    fh.flush()
+
+            th = threading.Thread(target=_reader, args=(p, lf), daemon=True)
+            th.start()
+
+            while p.poll() is None:
+                time.sleep(10)
+                # обновляем активность по размеру лога
+                try:
+                    size = os.path.getsize(log_file)
+                except OSError:
+                    size = 0
+
+                if size != last_output:
+                    last_output = size
+                    idle_since = time.time()
+                else:
+                    if 'idle_since' not in dir():
+                        idle_since = time.time()
+
+                # тишина дольше STALL_MINUTES — считаем зависанием
+                if time.time() - idle_since > STALL_MINUTES * 60:
+                    _log("зависание: " + str(STALL_MINUTES)
+                         + " минут без вывода, убиваю")
+                    p.kill()
+                    stalled = True
+                    break
+
+                # парсим новые строки для прогресса
+                pct = _progress_from_log(log_file)
                 if pct and pct > last_pct:
                     last_pct = pct
                     task.percent = pct
                     task.save(update_fields=["percent"])
-            rc = p.wait(timeout=7200)
+
+            th.join(timeout=5)
+            rc = p.wait() if not stalled else -9
     except subprocess.TimeoutExpired:
         if p:
             p.kill()
@@ -329,14 +371,8 @@ def build_one(task, run=None):
 
     took = time.time() - started
 
-    rpms = []
-    if os.path.isdir(out_dir):
-        rpms = [os.path.join(out_dir, f) for f in sorted(os.listdir(out_dir))
-                if f.endswith(".rpm") and not f.endswith(".src.rpm")]
-
-    # mock не всегда копирует бинарники — забираем из chroot
-    if not rpms:
-        rpms = collect_rpms(task.package, out_dir)
+    # забираем все свежие RPM из chroot
+    rpms = collect_rpms(out_dir)
 
     # пересобранный SRPM (p10) — приоритет над исходным el10
     built_srpm = None
@@ -448,11 +484,25 @@ def start_background(limit=10, priority_max=1000, user=""):
 
     return run, p.pid
 
-def collect_rpms(package, dest):
-    """Забирает собранные RPM из chroot mock.
+def clear_rpms_dir():
+    """Очищает каталог RPMS в chroot перед сборкой."""
+    from repo import mocksetup
 
-    mock не всегда копирует бинарники в --resultdir,
-    поэтому забираем их напрямую из дерева chroot.
+    rpms_dir = os.path.join(mocksetup.CHROOT_DIR, "builddir/build/RPMS")
+    if os.path.isdir(rpms_dir):
+        for arch in os.listdir(rpms_dir):
+            arch_dir = os.path.join(rpms_dir, arch)
+            if os.path.isdir(arch_dir):
+                shutil.rmtree(arch_dir, ignore_errors=True)
+    return rpms_dir
+
+
+def collect_rpms(dest):
+    """Забирает ВСЕ собранные RPM из chroot.
+
+    Перед сборкой каталог RPMS очищается, поэтому здесь только
+    свежие пакеты — включая подпакеты с другими именами
+    (python3-cython, libfoo-devel и т.п.).
     """
     from repo import mocksetup
 
@@ -468,8 +518,6 @@ def collect_rpms(package, dest):
         for f in sorted(os.listdir(arch_dir)):
             if not f.endswith(".rpm"):
                 continue
-            if not (f.startswith(package + "-") or f.startswith(package + "_")):
-                continue
             src = os.path.join(arch_dir, f)
             target = os.path.join(dest, f)
             try:
@@ -478,7 +526,6 @@ def collect_rpms(package, dest):
             except OSError as e:
                 _log("ошибка копирования " + f + ": " + str(e))
     return found
-
 def _git_publish(packages_url):
     """Коммитит и пушит изменения в Git."""
     from repo import gitpub
@@ -579,3 +626,104 @@ def ensure_builddeps(srpm, log=None):
 
     log("установлено зависимостей: " + str(len(missing)))
     return {"ok": True, "installed": len(missing), "missing": missing}
+
+def _progress_from_log(log_file):
+    """Оценивает прогресс по размеру и содержимому лога."""
+    try:
+        size = os.path.getsize(log_file)
+    except OSError:
+        return None
+
+    # от 40 до 90% — по объёму вывода
+    if size > 0:
+        pct = 40 + min(50, int(size / 200000))
+        return pct
+    return None
+
+def stop_build(log=print):
+    """Останавливает текущую сборку."""
+    import signal
+
+    info = lock_info()
+    if not info.get("locked"):
+        return {"ok": False, "error": "сборка не идёт"}
+
+    pid = info.get("pid", "")
+    if not pid.isdigit():
+        return {"ok": False, "error": "нет PID"}
+
+    # сначала мягко — SIGTERM
+    try:
+        os.kill(int(pid), signal.SIGTERM)
+        log("SIGTERM процессу " + pid)
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+
+    # ждём 15 секунд
+    for _ in range(15):
+        time.sleep(1)
+        if not os.path.isdir("/proc/" + pid):
+            break
+
+    # не умер — SIGKILL
+    if os.path.isdir("/proc/" + pid):
+        try:
+            os.kill(int(pid), signal.SIGKILL)
+            log("SIGKILL процессу " + pid)
+        except OSError:
+            pass
+        time.sleep(2)
+
+    # добиваем mock
+    try:
+        subprocess.run(["pkill", "-9", "-f", "mock -r darkcube"],
+                       stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=30)
+    except (subprocess.TimeoutExpired, OSError):
+        pass
+
+    # снимаем блокировку
+    try:
+        os.unlink(LOCK_FILE)
+    except OSError:
+        pass
+
+    # задачи building → failed
+    for t in BuildTask.objects.filter(state="building"):
+        t.state = "failed"
+        t.error = "остановлено пользователем"
+        t.finished_at = timezone.now()
+        t.save()
+
+    # прогоны
+    BuildRun.objects.filter(active=True).update(
+        active=False, finished_at=timezone.now())
+
+    log("сборка остановлена")
+    return {"ok": True, "pid": pid}
+
+
+def activity_info():
+    """Информация об активности текущей сборки."""
+    info = lock_info()
+    if not info.get("locked"):
+        return {"active": False}
+
+    task = BuildTask.objects.filter(state="building").first()
+    if not task or not task.log_file:
+        return {"active": True, "idle": None}
+
+    try:
+        mtime = os.path.getmtime(task.log_file)
+        size = os.path.getsize(task.log_file)
+    except OSError:
+        return {"active": True, "idle": None}
+
+    idle = int(time.time() - mtime)
+    return {
+        "active": True,
+        "package": task.package,
+        "idle": idle,
+        "size": size,
+        "stalled": idle > STALL_MINUTES * 60,
+    }

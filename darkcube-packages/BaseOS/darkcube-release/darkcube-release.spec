@@ -53,28 +53,28 @@ Source302:      90-default-user.preset
 Source303:      99-default-disable.preset
 Source304:      50-redhat.conf
 
-Source400:      alsecurebootca1.cer
+Source400:      darkcubesecurebootca1.cer
 # kernel signing certificate
-Source401:      alsecureboot1.cer
+Source401:      darkcubesecureboot1.cer
 # grub2 signing certificate
-Source402:      alsecureboot1.cer
+Source402:      darkcubesecureboot1.cer
 # Fwupd signing certificate
-Source403:      alsecureboot1.cer
+Source403:      darkcubesecureboot1.cer
 # UKI signing certificate
-Source404:      alsecureboot1.cer
+Source404:      darkcubesecureboot1.cer
 
-Source500:      almalinux-appstream.repo
-Source501:      almalinux-baseos.repo
-Source502:      almalinux-crb.repo
-Source503:      almalinux-extras.repo
-Source504:      almalinux-highavailability.repo
-Source505:      almalinux-sap.repo
-Source506:      almalinux-saphana.repo
+Source500:      darkcube-appstream.repo
+Source501:      darkcube-baseos.repo
+Source502:      darkcube-crb.repo
+Source503:      darkcube-extras.repo
+Source504:      darkcube-highavailability.repo
+Source505:      darkcube-sap.repo
+Source506:      darkcube-saphana.repo
 # Only for x86_64
-Source510:      almalinux-nfv.repo
-Source511:      almalinux-rt.repo
+Source510:      darkcube-nfv.repo
+Source511:      darkcube-rt.repo
 
-Source600:      RPM-GPG-KEY-AlmaLinux-10
+Source600:      RPM-GPG-KEY-DarkCube
 
 Source700:      macros.x86_64_v2
 

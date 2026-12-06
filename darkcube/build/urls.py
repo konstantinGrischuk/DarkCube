@@ -8,6 +8,7 @@ urlpatterns = [
     path("setup/", views.build_setup, name="build_setup"),
     path("run/", views.build_run, name="build_run"),
     path("unlock/", views.build_unlock, name="build_unlock"),
+    path("stop/", views.build_stop, name="build_stop"),
     path("add/", views.build_add_task, name="build_add_task"),
     path("add-all/", views.build_add_all, name="build_add_all"),
     path("progress/", views.build_progress, name="build_progress"),

@@ -157,7 +157,7 @@ install -p -m 0644 %{name}.conf \
 
 install -d %{buildroot}%{_sharedstatedir}/%{name}/runs
 
-# The submission token lands here, written 0600 by `alma-certify register`.
+# The submission token lands here, written 0600 by `darkcube-certify register`.
 install -d %{buildroot}%{_localstatedir}/cache/%{name}
 
 # Every bundled license text in one tree, for %%files to mark. mdit-py-plugins carries a per-plugin
@@ -222,7 +222,7 @@ grep -q -- ' -I -c ' %{buildroot}%{_bindir}/%{name}
 %dir %attr(0750,root,root) %{_sharedstatedir}/%{name}/runs
 # 0700: this holds the submission token.
 %dir %attr(0700,root,root) %{_localstatedir}/cache/%{name}
-# Written by `alma-certify register`, so it is owned but not shipped, and goes on erase.
+# Written by `darkcube-certify register`, so it is owned but not shipped, and goes on erase.
 %ghost %attr(0600,root,root) %{_localstatedir}/cache/%{name}/token.json
 %license bundled/
 %{darkcube_certify_home}/darkcube_certify_tui/

@@ -11,7 +11,7 @@
 
 Name: virt-viewer
 Version: 11.0
-Release: 10%{?dist}.alma.1
+Release: 10%{?dist}.darkcube.1
 Summary: Virtual Machine Viewer
 License: GPL-2.0-or-later
 URL: https://gitlab.com/virt-viewer/virt-viewer

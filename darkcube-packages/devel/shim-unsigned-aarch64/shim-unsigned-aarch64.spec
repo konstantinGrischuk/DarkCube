@@ -17,7 +17,7 @@
 
 Name:		shim-unsigned-aarch64
 Version:	16.1
-Release:	2%{?dist}.alma.1
+Release:	2%{?dist}.darkcube.1
 Summary:	First-stage UEFI bootloader
 ExclusiveArch:	aarch64
 License:	BSD

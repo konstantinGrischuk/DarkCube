@@ -73,7 +73,7 @@ Release: 4%{?dist}
 %endif
 %bcond_with    sanitizer
 %if 0%{?fedora}
-%bcond_without connectivity_fedora
+%bcond_with connectivity_fedora
 %else
 %bcond_with connectivity_fedora
 %endif

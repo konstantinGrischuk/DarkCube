@@ -6,13 +6,16 @@
 
 Name:           crypto-policies
 Version:        %{git_date}
-Release:        1.git%{git_commit_hash}%{?dist}.alma.1
+Release:        1.git%{git_commit_hash}%{?dist}.darkcube.1
 Summary:        System-wide crypto policies
 
 License:        LGPL-2.1-or-later
 URL:            https://gitlab.com/redhat-crypto/fedora-crypto-policies
 # For RHEL-10 we use the upstream branch rhel10.
 Source0:        https://gitlab.com/redhat-crypto/fedora-crypto-policies/-/archive/%{git_commit_hash}/%{name}-git%{git_commit_hash}.tar.gz
+
+# DarkCube: GOST policy module
+Source500: GOST.pmod
 
 ExclusiveArch: %{java_arches} noarch i686
 BuildArch: noarch
@@ -71,6 +74,9 @@ mkdir -p -m 755 %{buildroot}%{_sysconfdir}/crypto-policies/state/
 mkdir -p -m 755 %{buildroot}%{_sysconfdir}/crypto-policies/local.d/
 mkdir -p -m 755 %{buildroot}%{_sysconfdir}/crypto-policies/policies/
 mkdir -p -m 755 %{buildroot}%{_sysconfdir}/crypto-policies/policies/modules/
+# DarkCube: GOST policy module
+mkdir -p %{buildroot}%{_datadir}/crypto-policies/policies/modules
+install -p -m 644 %{SOURCE500} %{buildroot}%{_datadir}/crypto-policies/policies/modules/GOST.pmod
 mkdir -p -m 755 %{buildroot}%{_bindir}
 
 make DESTDIR=%{buildroot} DIR=%{_datarootdir}/crypto-policies MANDIR=%{_mandir} %{?_smp_mflags} install
@@ -212,6 +218,7 @@ exit 0
 %{_datarootdir}/crypto-policies/policies/modules/NO-PQ.pmod
 %{_datarootdir}/crypto-policies/policies/modules/OSPP.pmod
 %{_datarootdir}/crypto-policies/policies/modules/TEST-PQ.pmod
+%{_datadir}/crypto-policies/policies/modules/GOST.pmod
 
 %{_libexecdir}/fips-setup-helper
 %{_libexecdir}/fips-crypto-policy-overlay

@@ -3,7 +3,7 @@
 
 Name: grubby
 Version: 8.40
-Release: 83%{?dist}.alma.1
+Release: 83%{?dist}.darkcube.1
 Summary: Command line tool for updating bootloader configs
 License: GPL-2.0-or-later
 Source1: grubby-bls

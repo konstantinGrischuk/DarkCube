@@ -291,7 +291,21 @@ def build_one(task, run=None):
         _log("chroot не готов — mock создаст его сам")
     else:
         # ставим недостающие зависимости сборки
-        ensure_builddeps(srpm)
+        deps = ensure_builddeps(srpm)
+        if deps.get("missing"):
+            names = ", ".join(_dep_name(m[0]) for m in deps["missing"])
+            task.state = "failed"
+            task.error = ("нет зависимостей сборки: " + names)[:900]
+            task.finished_at = timezone.now()
+            task.percent = 100
+            task.save()
+            _log("сборка отменена — нет зависимостей: " + names)
+            if run is not None:
+                run.failed = (run.failed or 0) + 1
+                run.save(update_fields=["failed"])
+            return False, task.error
+        if deps.get("installed"):
+            _log("доустановлено зависимостей: " + str(deps["installed"]))
 
     out_dir = os.path.join(BUILD_ROOT, "rpms", task.package)
     shutil.rmtree(out_dir, ignore_errors=True)
@@ -549,7 +563,7 @@ def _git_publish(packages_url):
         return {"ok": False, "error": str(e)}
 
 def _srpm_buildrequires(srpm):
-    """Читает BuildRequires из SRPM."""
+    """Читает BuildRequires из SRPM (полные строки с версиями)."""
     try:
         p = subprocess.run(
             ["rpm", "-qp", "--requires", srpm],
@@ -565,67 +579,127 @@ def _srpm_buildrequires(srpm):
             # пропускаем rpmlib и файловые зависимости
             if line.startswith("rpmlib(") or line.startswith("/"):
                 continue
-            # убираем версии: pkg >= 1.0 → pkg
-            name = re.split(r"[\s<>=]", line)[0]
-            if name and name not in reqs:
-                reqs.append(name)
+            if line not in reqs:
+                reqs.append(line)
         return reqs
     except (subprocess.TimeoutExpired, OSError):
         return []
 
 
-def ensure_builddeps(srpm, log=None):
-    """Ставит в chroot пакеты, которых не хватает для сборки."""
-    from repo import mocksetup
+def _dep_name(req):
+    """Имя пакета из строки зависимости: pkg >= 1.0 -> pkg."""
+    return re.split(r"[\s<>=]", req.strip())[0]
 
-    log = log or _log
-    reqs = _srpm_buildrequires(srpm)
-    if not reqs:
-        return {"ok": True, "installed": 0, "missing": []}
 
-    chroot = mocksetup.CHROOT_DIR
-    if not os.path.isdir(chroot):
-        return {"ok": False, "error": "chroot не распакован"}
-
-    # что уже стоит
+def _chroot_installed(chroot):
+    """Множество установленных имён в chroot."""
     try:
         p = subprocess.run(
             ["rpm", "--root=" + chroot, "-qa", "--qf", "%{NAME}\n"],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             text=True, timeout=300)
-        installed = set(p.stdout.split())
-    except (subprocess.TimeoutExpired, OSError) as e:
-        return {"ok": False, "error": str(e)}
+        return set(p.stdout.split())
+    except (subprocess.TimeoutExpired, OSError):
+        return set()
 
-    # чего не хватает
-    missing = [r for r in reqs if r not in installed]
-    if not missing:
-        log("зависимости сборки на месте (" + str(len(reqs)) + ")")
-        return {"ok": True, "installed": 0, "missing": []}
 
-    log("не хватает для сборки: " + " ".join(missing[:8]))
+def _chroot_provides(chroot):
+    """Множество имён + provides в chroot (для pkgconfig(x) и т.п.)."""
+    try:
+        p = subprocess.run(
+            ["rpm", "--root=" + chroot, "-qa", "--qf", "%{NAME}\n[%{PROVIDENAMES}\n]"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, timeout=300)
+        return set(p.stdout.split())
+    except (subprocess.TimeoutExpired, OSError):
+        return set()
 
-    # ставим через dnf в chroot (нужен root — через sudo)
+
+def _dnf_install_one(chroot, req, log):
+    """Ставит одну зависимость. Возвращает (ok, текст_ошибки)."""
     cmd = ["sudo", "-n", "/usr/bin/dnf", "install", "-y",
            "--installroot=" + chroot, "--releasever=10",
            "--setopt=install_weak_deps=0",
-           "--setopt=tsflags=nocontexts"] + missing
-
+           "--setopt=tsflags=nocontexts", req]
     try:
         p = subprocess.run(cmd, stdout=subprocess.PIPE,
                            stderr=subprocess.STDOUT, text=True,
-                           timeout=3600)
-        if p.returncode != 0:
-            tail = p.stdout[-800:] if p.stdout else ""
-            log("ошибка установки зависимостей: " + tail)
-            return {"ok": False, "error": tail, "missing": missing}
+                           timeout=1800)
     except subprocess.TimeoutExpired:
-        return {"ok": False, "error": "таймаут установки"}
+        return False, "таймаут"
     except OSError as e:
-        return {"ok": False, "error": str(e)}
+        return False, str(e)
 
-    log("установлено зависимостей: " + str(len(missing)))
-    return {"ok": True, "installed": len(missing), "missing": missing}
+    if p.returncode != 0:
+        out = p.stdout or ""
+        # берём строки с причиной
+        reasons = []
+        for line in out.splitlines():
+            ls = line.strip()
+            if (ls.startswith("No matching package") or
+                    ls.startswith("Problem") or
+                    ls.startswith("nothing provides") or
+                    ls.startswith("- nothing provides")):
+                reasons.append(ls)
+        return False, " | ".join(reasons[:3]) or out[-300:].strip()
+    return True, ""
+
+
+def ensure_builddeps(srpm, log=None):
+    """Ставит в chroot пакеты, которых не хватает для сборки.
+
+    Ставит ПО ОДНОМУ: если пакета нет в репозитории, остальные всё равно
+    встанут. Возвращает dict с полями ok, installed, missing (список пар
+    [req, причина]), log.
+    """
+    from repo import mocksetup
+
+    log = log or _log
+    reqs = _srpm_buildrequires(srpm)
+    if not reqs:
+        return {"ok": True, "installed": 0, "missing": [], "total": 0}
+
+    chroot = mocksetup.CHROOT_DIR
+    if not os.path.isdir(chroot):
+        return {"ok": False, "error": "chroot не распакован",
+                "installed": 0, "missing": [], "total": len(reqs)}
+
+    have = _chroot_provides(chroot)
+    if not have:
+        return {"ok": False, "error": "не удалось прочитать chroot",
+                "installed": 0, "missing": [], "total": len(reqs)}
+
+    # чего не хватает (по provides, а не только по именам)
+    need = []
+    for r in reqs:
+        name = _dep_name(r)
+        if name and name not in have:
+            need.append(r)
+
+    if not need:
+        log("зависимости сборки на месте (" + str(len(reqs)) + ")")
+        return {"ok": True, "installed": 0, "missing": [], "total": len(reqs)}
+
+    log("не хватает для сборки: " + " ".join(_dep_name(x) for x in need[:10]))
+
+    installed = 0
+    missing = []
+    for req in need:
+        ok, err = _dnf_install_one(chroot, req, log)
+        if ok:
+            installed += 1
+        else:
+            missing.append([req, err])
+            log("НЕ УСТАНОВЛЕН " + _dep_name(req) + ": " + err[:120])
+
+    log("установлено: " + str(installed) + ", отсутствует: " + str(len(missing)))
+    return {
+        "ok": len(missing) == 0,
+        "installed": installed,
+        "missing": missing,
+        "total": len(reqs),
+    }
+
 
 def _progress_from_log(log_file):
     """Оценивает прогресс по размеру и содержимому лога."""
@@ -640,8 +714,63 @@ def _progress_from_log(log_file):
         return pct
     return None
 
+def cleanup_chroot(log=None):
+    """Размонтирует и чистит chroot после аварийной остановки mock."""
+    from repo import mocksetup
+
+    log = log or _log
+    chroot = mocksetup.CHROOT_DIR
+    if not os.path.isdir(chroot):
+        return {"ok": True, "unmounted": 0}
+
+    # находим все монтирования внутри chroot
+    mounts = []
+    try:
+        with open("/proc/mounts", "r", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) >= 2 and chroot in parts[1]:
+                    mounts.append(parts[1])
+    except OSError as e:
+        return {"ok": False, "error": str(e)}
+
+    # размонтируем в обратном порядке (сначала вложенные)
+    unmounted = 0
+    for mnt in sorted(mounts, reverse=True):
+        for flags in (["-l"], []):
+            try:
+                p = subprocess.run(["umount"] + flags + [mnt],
+                                   stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL, timeout=60)
+                if p.returncode == 0:
+                    unmounted += 1
+                    break
+            except (subprocess.TimeoutExpired, OSError):
+                pass
+
+    if mounts:
+        log("chroot: размонтировано " + str(unmounted) + " из " + str(len(mounts)))
+    return {"ok": True, "unmounted": unmounted, "total": len(mounts)}
+
+
+def _chroot_is_clean():
+    """Проверяет, нет ли зависших монтирований в chroot."""
+    from repo import mocksetup
+
+    chroot = mocksetup.CHROOT_DIR
+    try:
+        with open("/proc/mounts", "r", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) >= 2 and chroot in parts[1]:
+                    return False
+    except OSError:
+        pass
+    return True
+
+
 def stop_build(log=print):
-    """Останавливает текущую сборку."""
+    """Останавливает текущую сборку аккуратно, не ломая chroot."""
     import signal
 
     info = lock_info()
@@ -652,20 +781,31 @@ def stop_build(log=print):
     if not pid.isdigit():
         return {"ok": False, "error": "нет PID"}
 
-    # сначала мягко — SIGTERM
+    # 1. Сначала mock --scrub — он сам размонтирует и почистит
+    profile = "darkcube-10-x86_64"
+    log("остановка: mock --scrub " + profile)
+    try:
+        subprocess.run(
+            ["mock", "-r", profile, "--scrub", "all", "--scrub=bootstrap",
+             "--quiet"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+    except (subprocess.TimeoutExpired, OSError):
+        pass
+
+    # 2. Мягкий SIGTERM воркеру
     try:
         os.kill(int(pid), signal.SIGTERM)
         log("SIGTERM процессу " + pid)
     except OSError as e:
-        return {"ok": False, "error": str(e)}
+        log("SIGTERM не доставлен: " + str(e))
 
-    # ждём 15 секунд
-    for _ in range(15):
+    # 3. Ждём до 30 секунд
+    for _ in range(30):
         time.sleep(1)
         if not os.path.isdir("/proc/" + pid):
             break
 
-    # не умер — SIGKILL
+    # 4. Только теперь SIGKILL, если ещё жив
     if os.path.isdir("/proc/" + pid):
         try:
             os.kill(int(pid), signal.SIGKILL)
@@ -674,33 +814,48 @@ def stop_build(log=print):
             pass
         time.sleep(2)
 
-    # добиваем mock
+    # 5. Добиваем mock мягко (TERM, не KILL — чтобы размонтировал)
     try:
-        subprocess.run(["pkill", "-9", "-f", "mock -r darkcube"],
+        subprocess.run(["pkill", "-TERM", "-f", "mock -r " + profile],
                        stdout=subprocess.DEVNULL,
                        stderr=subprocess.DEVNULL, timeout=30)
+        time.sleep(3)
     except (subprocess.TimeoutExpired, OSError):
         pass
 
-    # снимаем блокировку
+    # 6. Размонтируем chroot
+    res = cleanup_chroot(log)
+
+    # 7. Если монтирования остались — только теперь KILL
+    if not _chroot_is_clean():
+        try:
+            subprocess.run(["pkill", "-9", "-f", "mock -r " + profile],
+                           stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=30)
+            time.sleep(2)
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+        cleanup_chroot(log)
+
+    # 8. Снимаем блокировку
     try:
         os.unlink(LOCK_FILE)
     except OSError:
         pass
 
-    # задачи building → failed
+    # 9. Задачи building -> failed
     for t in BuildTask.objects.filter(state="building"):
         t.state = "failed"
         t.error = "остановлено пользователем"
         t.finished_at = timezone.now()
         t.save()
 
-    # прогоны
+    # 10. Прогоны
     BuildRun.objects.filter(active=True).update(
         active=False, finished_at=timezone.now())
 
-    log("сборка остановлена")
-    return {"ok": True, "pid": pid}
+    log("сборка остановлена, chroot: " + str(res.get("unmounted", 0)) + " размонтировано")
+    return {"ok": True, "pid": pid, "unmounted": res.get("unmounted", 0)}
 
 
 def activity_info():

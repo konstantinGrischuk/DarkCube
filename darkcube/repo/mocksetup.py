@@ -156,7 +156,7 @@ def make_profile(base_urls=None, log=print):
     local = []
     sr = store_root()
     for comp in ("BaseOS", "AppStream", "CRB"):
-        d = os.path.join(sr, "trees", "darkcube", "10", comp, "x86_64", "os")
+        d = os.path.join(sr, "trees", "rpm", "10", comp, "x86_64", "os")
         if os.path.isdir(d):
             local.append(("darkcube-" + comp.lower(), "file://" + d))
 

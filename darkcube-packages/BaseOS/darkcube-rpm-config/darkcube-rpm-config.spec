@@ -16,6 +16,7 @@ URL: https://src.fedoraproject.org/rpms/darkcube-rpm-config
 
 # Core rpm settings
 Source0: macros
+Source600: darkcube-toolchain-links
 Source1: rpmrc
 
 # gcc specs files for hardened builds
@@ -202,6 +203,10 @@ install -p -m 644 -t %{buildroot}%{_rpmluadir}/fedora common.lua
 #
 # Hence it is necessary to trigger on both gcc and gcc-plugin-annobin.
 
+
+# DarkCube: скрипт симлинков тулчейна под наш vendor
+install -D -m 755 %{SOURCE600} %{buildroot}%{_bindir}/darkcube-toolchain-links
+
 %triggerin -- annobin-plugin-gcc gcc-plugin-annobin gcc
 %{rrcdir}/darkcube-annobin-plugin-select.sh
 %end
@@ -215,7 +220,13 @@ install -p -m 644 -t %{buildroot}%{_rpmluadir}/fedora common.lua
 %{rrcdir}/darkcube-annobin-plugin-select.sh
 %end
 
+
+
+
 %files
+%{_bindir}/darkcube-toolchain-links
+
+
 %dir %{rrcdir}
 %{rrcdir}/macros
 %{rrcdir}/rpmrc
@@ -248,6 +259,12 @@ install -p -m 644 -t %{buildroot}%{_rpmluadir}/fedora common.lua
 %{rrcdir}/darkcube-annobin-select-annobin-built-plugin
 
 %doc buildflags.md
+
+%post
+/usr/bin/darkcube-toolchain-links || :
+
+%posttrans
+/usr/bin/darkcube-toolchain-links || :
 
 %changelog
 * Tue Jun 23 2026 Eduard Abdullin <eabdullint@almalinux.org> - 296-1.alma.2

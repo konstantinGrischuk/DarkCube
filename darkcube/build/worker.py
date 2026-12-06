@@ -730,7 +730,13 @@ def build_one(task, run=None):
     return False, task.error
 
 
-def run_queue(limit=10, priority_max=1000, run_id=None, log=print):
+def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
+              batch_size=5):
+    """Собирает очередь батчами по batch_size пакетов.
+
+    После каждого батча берёт следующие из очереди (включая skipped),
+    чтобы тяжёлые пакеты не валили VM разом.
+    """
     fh = _acquire_lock()
     if fh is None:
         info = lock_info()
@@ -744,37 +750,88 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print):
                 active=False, finished_at=timezone.now())
         return {"ok": False, "error": msg}
 
-    built = failed = 0
-    audit(kind="build", action="run_start",
-          detail="limit=%s priority_max=%s run_id=%s"
-                 % (limit, priority_max, run_id), level="info")
+    total_built = 0
+    total_failed = 0
+    batch_no = 0
+
     try:
-        tasks = list(BuildTask.objects.filter(
-            state="new", priority__lte=priority_max
-        ).order_by("priority", "created_at")[:limit])
+        while True:
+            batch_no += 1
 
-        log("в очереди: " + str(len(tasks)))
+            # кандидаты: new + skipped (резолвер мог добавить new)
+            cands = list(BuildTask.objects.filter(
+                state__in=("new", "skipped")).order_by(
+                "priority", "package")[:batch_size])
+            if not cands:
+                log("очередь пуста")
+                break
 
-        for i, task in enumerate(tasks, 1):
-            log("[" + str(i) + "/" + str(len(tasks)) + "] " + task.package)
-            ok, msg = build_one(task)
-            if ok:
-                built += 1
-            else:
-                failed += 1
+            # готовим батч
+            ids = [t.pk for t in cands]
+            BuildTask.objects.filter(pk__in=ids).update(
+                state="new", error="", percent=0)
+
+            built = failed = 0
+            log("=== батч %d: %d пакетов ===" % (batch_no, len(cands)))
+
+            for task in cands:
+                # перечитываем — резолвер мог изменить
+                task.refresh_from_db()
+                if task.state not in ("new",):
+                    continue
+                try:
+                    ok, err = build_one(task, run=None)
+                except Exception as e:
+                    task.state = "failed"
+                    task.error = "исключение: " + str(e)[:200]
+                    task.save()
+                    ok = False
+                if ok:
+                    built += 1
+                else:
+                    failed += 1
+
+            total_built += built
+            total_failed += failed
+            log("=== батч %d: собрано %d, упало %d ===" % (batch_no, built, failed))
+
             if run_id:
                 BuildRun.objects.filter(pk=run_id).update(
-                    built=built, failed=failed)
+                    built=total_built, failed=total_failed)
+
+            # если батч не дал ни одного успеха и новых нет — стоп
+            if built == 0:
+                still = BuildTask.objects.filter(
+                    state__in=("new", "skipped")).count()
+                if still == 0:
+                    break
+                # защита от бесконечного цикла
+                if batch_no > 200:
+                    log("слишком много батчей — стоп")
+                    break
+
+            # соблюдаем limit (если задан)
+            if limit and (total_built + total_failed) >= limit:
+                log("достигнут limit %d" % limit)
+                break
+
     finally:
         _release_lock(fh)
+        if run_id:
+            BuildRun.objects.filter(pk=run_id).update(
+                active=False, finished_at=timezone.now(),
+                built=total_built, failed=total_failed)
+
+    log("прогон завершён: собрано %d, упало %d, батчей %d"
+        % (total_built, total_failed, batch_no))
 
     if run_id:
-        BuildRun.objects.filter(pk=run_id).update(
-            finished_at=timezone.now(), active=False,
-            built=built, failed=failed)
+        audit(kind="build", action="run_end",
+              detail="собрано %d, упало %d, батчей %d"
+                     % (total_built, total_failed, batch_no))
 
-    log("итог: собрано " + str(built) + ", ошибок " + str(failed))
-    return {"ok": True, "built": built, "failed": failed}
+    return {"ok": True, "built": total_built, "failed": total_failed,
+            "batches": batch_no}
 
 
 def start_background(limit=10, priority_max=1000, user=""):

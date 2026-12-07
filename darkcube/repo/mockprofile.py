@@ -37,6 +37,14 @@ def profile_text(local_repos=None):
     out.append("config_opts[%scleanup_on_failure%s] = False" % (q, q))
     out.append("config_opts[%suse_bootstrap%s] = False" % (q, q))
     out.append("config_opts[%suse_nspawn%s] = False" % (q, q))
+    # сеть и DNS внутри chroot — иначе dnf не видит AlmaLinux-репо
+    # ("Could not resolve host: mirrors.almalinux.org")
+    out.append("config_opts[%senable_network%s] = True" % (q, q))
+    out.append("config_opts[%suse_host_resolv%s] = True" % (q, q))
+    out.append("config_opts[%suse_host_etc_hosts%s] = True" % (q, q))
+    # ВАЖНО: mock копирует resolv.conf только если BOTH
+    # use_host_resolv AND rpmbuild_networking (buildroot.py:516)
+    out.append("config_opts[%srpmbuild_networking%s] = True" % (q, q))
     out.append("config_opts[%sresultdir%s] = %s"
                % (q, q, q + "/home/user/PycharmProjects/DarkCube/storage/build/rpms" + q))
     out.append("")

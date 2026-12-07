@@ -10,19 +10,55 @@
   {% endfor %}
 </div>
 
+{% if is_rpm_dir %}
+<div class="card" style="margin-bottom:16px;padding:14px 16px">
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <span style="font-size:13px;color:#8fa2c4">
+      Пересборка: {{ rpm_count }} RPM в каталоге
+    </span>
+    <form method="post" action="/repo/rebuild-all/" style="margin:0;margin-left:auto"
+          onsubmit="return confirm('Поставить на пересборку ВСЕ пакеты из этого каталога?\n\nБудет добавлено примерно {{ rpm_count }} пакетов с приоритетом 5.')">
+      {% csrf_token %}
+      <input type="hidden" name="rel" value="{{ rel }}">
+      <input type="hidden" name="back" value="/{{ rel }}/">
+      <button class="btn" type="submit"
+              style="padding:6px 14px;font-size:12px">
+        ⟳ Пересобрать все
+      </button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
 <div class="card">
   <table>
-    <thead><tr><th>Имя</th><th>Размер</th></tr></thead>
+    <thead><tr><th>Имя</th><th>Размер</th><th style="width:120px"></th></tr></thead>
     <tbody>
-      <tr><td>📁 <a href="{{ up }}">../</a></td><td>—</td></tr>
+      <tr><td>📁 <a href="{{ up }}">../</a></td><td>—</td><td></td></tr>
       {% for e in entries %}
       <tr>
         <td>{% if e.dir %}📁{% else %}📄{% endif %}
             <a href="{{ e.link }}">{{ e.name }}{% if e.dir %}/{% endif %}</a></td>
         <td class="mono" style="font-size:11.5px">{{ e.size }}</td>
+        <td>
+          {% if e.rebuild %}
+          <form method="post" action="/repo/rebuild/" style="margin:0"
+                onsubmit="return confirm('Пересобрать {{ e.package }}?\n\nПакет будет добавлен в очередь с приоритетом 5 и собран из нашего spec.')">
+            {% csrf_token %}
+            <input type="hidden" name="name" value="{{ e.name }}">
+            <input type="hidden" name="rel" value="{{ rel }}">
+            <input type="hidden" name="back" value="/{{ rel }}/">
+            <button class="btn-ghost" type="submit"
+                    style="padding:3px 10px;font-size:11px;white-space:nowrap"
+                    title="Пересобрать {{ e.package }} из нашего spec">
+              ⟳ {{ e.package }}
+            </button>
+          </form>
+          {% endif %}
+        </td>
       </tr>
       {% empty %}
-      <tr><td colspan="2">пусто</td></tr>
+      <tr><td colspan="3">пусто</td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -303,6 +303,8 @@ def _dir_listing(request, path, full):
     up = "/" + "/".join(parts[:-1]) + "/" if parts else "/"
 
     entries = []
+    rpm_count = 0
+    is_rpm_dir = bool(re.match(r"rpm/10/[^/]+/x86_64/os$", rel))
     try:
         for name in sorted(os.listdir(full), key=lambda n: (
                 not os.path.isdir(os.path.join(full, n)), n.lower())):
@@ -313,8 +315,22 @@ def _dir_listing(request, path, full):
                 size = "—" if is_dir else f"{os.path.getsize(fp) / 1024:.1f} КБ"
             except OSError:
                 size = "?"
+
+            # можно ли пересобрать этот RPM
+            rebuild = False
+            package = ""
+            if not is_dir and name.endswith(".rpm") and \
+                    not name.endswith(".src.rpm") and \
+                    "-debuginfo" not in name and "-debugsource" not in name:
+                parsed = _parse_rpm_name(name)
+                if parsed:
+                    package = parsed[0]
+                    rebuild = True
+                    rpm_count += 1
+
             entries.append({"name": name, "dir": is_dir, "link": link,
-                            "size": size})
+                            "size": size, "rebuild": rebuild,
+                            "package": package})
     except OSError as e:
         return HttpResponseForbidden(f"не читается: {e}")
 
@@ -324,6 +340,8 @@ def _dir_listing(request, path, full):
         "parts": parts,
         "up": up,
         "entries": entries,
+        "is_rpm_dir": is_rpm_dir,
+        "rpm_count": rpm_count,
         "crumbs": [{"label": "Репозитории", "url": "/repo/"},
                    {"label": f"/{rel}"}],
     })
@@ -750,7 +768,218 @@ def repo_unpack(request, rid):
 # ── редактор патчей ──────────────────────────────────────────────────────
 
 # ── брендинг ─────────────────────────────────────────────────────────────
+def _parse_rpm_name(name):
+    """Разбирает имя RPM: pkg-1.0-1.p10.darkcube.1.x86_64.rpm
+
+    Возвращает (package, version, release, arch) или None.
+    """
+    import re as _re
+
+    if not name.endswith(".rpm"):
+        return None
+
+    base = name[:-4]
+
+    # отсекаем .src
+    is_src = base.endswith(".src")
+    if is_src:
+        base = base[:-4]
+
+    # arch в конце
+    m = _re.match(r"^(.*)\.(x86_64|noarch|i686|aarch64|ppc64le|s390x)$", base)
+    if not m:
+        return None
+    rest, arch = m.group(1), m.group(2)
+
+    # release: последний -XXX.p10...
+    m = _re.match(r"^(.+)-([^-]+-(?:[^-]*\.)?p10[^-]*)$", rest)
+    if not m:
+        # без .p10 — обычный пакет
+        m2 = _re.match(r"^(.+)-(\d[^-]*)-([^-]+)$", rest)
+        if m2:
+            return m2.group(1), m2.group(2), m2.group(3), arch
+        return None
+
+    name_ver, release = m.group(1), m.group(2)
+
+    # version — последний -X.Y.Z
+    m3 = _re.match(r"^(.+)-(\d[^-]*)$", name_ver)
+    if m3:
+        return m3.group(1), m3.group(2), release, arch
+
+    return name_ver, "", release, arch
+
+
+def _rebuild_target(name, rel):
+    """Определяет (пакет, компонент) для пересборки по имени RPM.
+
+    Если это подпакет (bzip2-static) — ищем базовый (bzip2).
+    """
+    import re as _re
+
+    parsed = _parse_rpm_name(name)
+    if not parsed:
+        return None, None, "не удалось разобрать имя RPM"
+
+    package, version, release, arch = parsed
+
+    # компонент из пути: rpm/10/<comp>/x86_64/os
+    m = _re.match(r"^/?rpm/10/([^/]+)/", rel)
+    component = m.group(1) if m else "BaseOS"
+
+    # ищем spec: сначала точное имя, потом базовое (без -static, -devel…)
+    from build.worker import _spec_for
+    from build.models import BuildTask
+
+    pkg_root = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__)))), "..", "darkcube-packages")
+    pkg_root = os.path.abspath(pkg_root)
+
+    candidates = [package]
+    # bzip2-static → bzip2, bzip2-devel → bzip2
+    base = package
+    while "-" in base:
+        base = base.rsplit("-", 1)[0]
+        candidates.append(base)
+
+    for cand in candidates:
+        for comp in ([component] + ["BaseOS", "AppStream", "CRB", "devel"]):
+            spec = os.path.join(pkg_root, comp, cand, cand + ".spec")
+            if os.path.isfile(spec):
+                return cand, comp, ""
+
+    # spec не нашли — но пакет может быть в очереди
+    t = BuildTask.objects.filter(package=package).first()
+    if t:
+        return t.package, t.component, ""
+
+    return package, component, ("spec не найден, но задача создана")
+
+
 @login_required
+@require_http_methods(["POST"])
+def repo_rebuild(request):
+    """Добавляет пакет в очередь на пересборку.
+
+    Можно передать:
+      - name: имя RPM (bzip2-static-1.0.8-25.p10.x86_64.rpm)
+      - package: имя пакета напрямую
+      - rel: путь каталога (rpm/10/BaseOS/x86_64/os)
+    """
+    from build.models import BuildTask
+    from build.models import audit as audit_log
+
+    name = (request.POST.get("name") or "").strip()
+    package = (request.POST.get("package") or "").strip()
+    rel = (request.POST.get("rel") or "").strip()
+    back = (request.POST.get("back") or "/" + rel + "/").strip()
+
+    note = ""
+    if name and not package:
+        package, component, note = _rebuild_target(name, rel)
+        if not package:
+            messages.error(request, "не разобрать имя: " + name)
+            return redirect(back)
+    else:
+        component = "BaseOS"
+        if rel:
+            import re as _re
+            m = _re.match(r"^/?rpm/10/([^/]+)/", rel)
+            if m:
+                component = m.group(1)
+
+    if not package:
+        messages.error(request, "не указан пакет")
+        return redirect(back)
+
+    # ставим в очередь с высоким приоритетом
+    task, created = BuildTask.objects.get_or_create(
+        package=package, component=component,
+        defaults={"state": "new", "priority": 5})
+
+    if not created:
+        # сбрасываем в new и поднимаем приоритет
+        task.state = "new"
+        task.priority = 5
+        task.error = ""
+        task.percent = 0
+        task.started_at = None
+        task.finished_at = None
+        task.save()
+
+    audit_log(kind="build", action="rebuild", target=package,
+              detail="из %s" % (name or component), level="info",
+              user=getattr(request.user, "username", ""))
+
+    msg = "пересборка: " + package
+    if component != (rel and component):
+        pass
+    if note:
+        msg += " (" + note + ")"
+    if name and package and "-" in name and not name.startswith(package + "-"):
+        msg += " · подпакет " + name.split("-")[0]
+
+    messages.success(request, msg)
+    return redirect(back)
+
+
+@login_required
+@require_http_methods(["POST"])
+def repo_rebuild_all(request):
+    """Ставит на пересборку ВСЕ RPM из каталога (по базовым пакетам)."""
+    from build.models import BuildTask
+    from build.models import audit as audit_log
+
+    rel = (request.POST.get("rel") or "").strip()
+    back = (request.POST.get("back") or "/" + rel + "/").strip()
+
+    root = os.path.join(store_root(), "trees")
+    full = os.path.abspath(os.path.join(root, rel.strip("/")))
+
+    if not full.startswith(os.path.abspath(root) + os.sep):
+        messages.error(request, "путь вне хранилища")
+        return redirect(back)
+
+    if not os.path.isdir(full):
+        messages.error(request, "каталог не найден")
+        return redirect(back)
+
+    import re as _re
+    m = _re.match(r"^/?rpm/10/([^/]+)/", rel)
+    component = m.group(1) if m else "BaseOS"
+
+    added = 0
+    seen = set()
+    for name in sorted(os.listdir(full)):
+        if not name.endswith(".rpm") or name.endswith(".src.rpm"):
+            continue
+        if "-debuginfo" in name or "-debugsource" in name:
+            continue
+        pkg, comp, _n = _rebuild_target(name, rel)
+        if not pkg or pkg in seen:
+            continue
+        seen.add(pkg)
+
+        task, created = BuildTask.objects.get_or_create(
+            package=pkg, component=comp or component,
+            defaults={"state": "new", "priority": 5})
+        if not created:
+            task.state = "new"
+            task.priority = 5
+            task.error = ""
+            task.percent = 0
+            task.save()
+        added += 1
+
+    audit_log(kind="build", action="rebuild_all", target=rel,
+              detail="пакетов: %d" % added, level="info",
+              user=getattr(request.user, "username", ""))
+
+    messages.success(request, "в очередь на пересборку: %d пакетов" % added)
+    return redirect(back)
+
+
 def branding_page(request):
     """Профиль брендинга, правила замен, проверка пакетов."""
     from . import branding as br

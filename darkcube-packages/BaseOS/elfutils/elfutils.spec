@@ -528,10 +528,10 @@ exit 0
   elfutils-0.194-zero-sh_addr.patch
   elfutils-0.194-alloc-jobs.patch
 
-* Thr Mar 5 2026 Aaron Merey <amerey@redhat.com> - 0.194-2
+* Thu Mar 5 2026 Aaron Merey <amerey@redhat.com> - 0.194-2
 - Add elfutils-0.194-zero-sh_addr.patch
 
-* Thr Oct 30 2025 Aaron Merey <amerey@redhat.com> - 0.194-1
+* Thu Oct 30 2025 Aaron Merey <amerey@redhat.com> - 0.194-1
 - Upgrade to upstream elfutils 0.194
 - Add elfutils-0.194-alloc-jobs.patch
 

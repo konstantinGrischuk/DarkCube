@@ -169,6 +169,78 @@ def pool_init(request):
 
 
 @login_required
+@require_http_methods(["POST"])
+def repo_verify(request):
+    """Проверяет целостность репозиториев."""
+    from repo import store
+
+    try:
+        problems = store.verify_repos(log=lambda s: None)
+        if problems:
+            messages.warning(
+                request,
+                "Найдено проблем: %d. Первая: %s — %s"
+                % (len(problems), problems[0][1], problems[0][2]))
+        else:
+            messages.success(request, "Репозитории в порядке")
+
+        audit(kind="repo", action="verify",
+              detail="проблем: %d" % len(problems),
+              level="warn" if problems else "info",
+              user=request.user.username)
+    except Exception as e:
+        messages.error(request, "Ошибка: " + str(e)[:200])
+
+    return redirect("pool_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def repo_repair(request):
+    """Удаляет битые файлы и пересоздаёт repodata."""
+    from repo import store
+
+    try:
+        res = store.repair_repos(log=lambda s: None)
+        messages.success(
+            request,
+            "Удалено битых: %d, пересоздано репозиториев: %d"
+            % (res.get("removed", 0), res.get("repos", 0)))
+
+        audit(kind="repo", action="repair",
+              detail="удалено %d, пересоздано %d"
+                     % (res.get("removed", 0), res.get("repos", 0)),
+              user=request.user.username)
+    except Exception as e:
+        messages.error(request, "Ошибка: " + str(e)[:200])
+
+    return redirect("pool_page")
+
+
+@login_required
+@require_http_methods(["POST"])
+def disk_clean(request):
+    """Безопасная чистка диска (без repodata и .git)."""
+    from repo import store
+
+    try:
+        res = store.safe_gc(dry_run=False, log=lambda s: None)
+        messages.success(
+            request,
+            "Освобождено %.0f МБ (blobs: %d, пустых: %d)"
+            % (res.get("freed", 0) / 2**20, res.get("blobs", 0),
+               res.get("empty", 0)))
+
+        audit(kind="repo", action="disk_clean",
+              detail="освобождено %.0f МБ" % (res.get("freed", 0) / 2**20),
+              user=request.user.username)
+    except Exception as e:
+        messages.error(request, "Ошибка: " + str(e)[:200])
+
+    return redirect("pool_page")
+
+
+@login_required
 def pool_status_json(request):
     """JSON со статусом системы (для автообновления)."""
     from repo import mocksetup

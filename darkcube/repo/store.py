@@ -352,3 +352,151 @@ def update_counts(repo):
         repo.files = files
         repo.size_total = size
     return files, size
+
+def safe_gc(dry_run=False, log=print):
+    """Безопасная сборка мусора — НЕ трогает repodata и .git.
+
+    Убирает только:
+      1. blobs без ссылок в TreeFile;
+      2. пустые файлы (0 байт) в blobs.
+
+    НЕ трогает:
+      - repodata (createrepo пересоздаёт);
+      - файлы в trees, даже если их нет в БД (могут быть repodata);
+      - .git.
+    """
+    report = {"blobs": 0, "blob_bytes": 0, "empty": 0, "freed": 0}
+
+    root = store_root()
+    blobs_root = os.path.join(root, "blobs")
+
+    # 1. blobs без ссылок
+    orphans = Blob.objects.filter(treefile__isnull=True)
+    for b in orphans:
+        report["blobs"] += 1
+        report["blob_bytes"] += b.size
+        if not dry_run:
+            try:
+                os.unlink(b.path)
+            except OSError:
+                pass
+            b.delete()
+
+    # 2. пустые файлы в blobs
+    if os.path.isdir(blobs_root):
+        for dirpath, _dirs, files in os.walk(blobs_root):
+            for f in files:
+                fp = os.path.join(dirpath, f)
+                try:
+                    if os.path.getsize(fp) != 0:
+                        continue
+                except OSError:
+                    continue
+                report["empty"] += 1
+                if not dry_run:
+                    try:
+                        os.unlink(fp)
+                    except OSError:
+                        pass
+
+    report["freed"] = report["blob_bytes"]
+    log("gc: blobs без ссылок %d (%.1f МБ), пустых %d"
+        % (report["blobs"], report["blob_bytes"] / 2**20, report["empty"]))
+    return report
+
+
+def verify_repos(log=print):
+    """Проверяет целостность репозиториев.
+
+    Возвращает список проблем: пустые repomd.xml, битые RPM.
+    """
+    import subprocess
+
+    root = store_root()
+    trees = os.path.join(root, "trees")
+    problems = []
+
+    if not os.path.isdir(trees):
+        return problems
+
+    for dirpath, _dirs, files in os.walk(trees):
+        # пустой repomd.xml
+        if os.path.basename(dirpath) == "repodata":
+            rp = os.path.join(dirpath, "repomd.xml")
+            if os.path.isfile(rp):
+                try:
+                    if os.path.getsize(rp) == 0:
+                        problems.append(("repomd", rp, "0 байт"))
+                except OSError:
+                    pass
+            continue
+
+        # битые RPM
+        for f in files:
+            if not f.endswith(".rpm"):
+                continue
+            fp = os.path.join(dirpath, f)
+            try:
+                if os.path.getsize(fp) == 0:
+                    problems.append(("rpm", fp, "0 байт"))
+                    continue
+                p = subprocess.run(["rpm", "-qp", fp],
+                                   stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.PIPE,
+                                   text=True, timeout=30)
+                if p.returncode != 0:
+                    problems.append(("rpm", fp, (p.stderr or "").strip()[:80]))
+            except (subprocess.TimeoutExpired, OSError):
+                pass
+
+    if problems:
+        log("найдено проблем: " + str(len(problems)))
+        for kind, path, why in problems[:10]:
+            log("  %s: %s — %s" % (kind, path, why))
+    else:
+        log("репозитории в порядке")
+
+    return problems
+
+
+def repair_repos(log=print):
+    """Удаляет битые файлы и пересоздаёт repodata."""
+    import shutil
+    import subprocess
+
+    problems = verify_repos(log=log)
+    if not problems:
+        return {"ok": True, "removed": 0, "repos": 0}
+
+    removed = 0
+    touched = set()
+
+    for kind, path, _why in problems:
+        try:
+            if kind == "rpm":
+                os.unlink(path)
+                removed += 1
+                touched.add(os.path.dirname(path))
+            elif kind == "repomd":
+                touched.add(os.path.dirname(os.path.dirname(path)))
+        except OSError:
+            pass
+
+    # пересоздаём repodata
+    repos = 0
+    for d in touched:
+        try:
+            shutil.rmtree(os.path.join(d, "repodata"), ignore_errors=True)
+            p = subprocess.run(["createrepo_c", "--quiet", "--database", d],
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT,
+                               text=True, timeout=1800)
+            if p.returncode == 0:
+                repos += 1
+                log("repodata пересоздана: " + d)
+            else:
+                log("ошибка createrepo: " + d + " — " + (p.stdout or "")[:100])
+        except (subprocess.TimeoutExpired, OSError) as e:
+            log("ошибка: " + str(e)[:100])
+
+    return {"ok": True, "removed": removed, "repos": repos}

@@ -51,7 +51,7 @@ def profile_text(local_repos=None):
     out.append("    " + q + "xz" + q + ", " + q + "gcc" + q + ", " + q + "gcc-c++" + q + ", " + q + "bison" + q + ",")
     out.append("    " + q + "flex" + q + ", " + q + "m4" + q + ", " + q + "autoconf" + q + ", " + q + "automake" + q + ",")
     out.append("    " + q + "libtool" + q + ", " + q + "pkgconf" + q + ", " + q + "rpm-build" + q + ", " + q + "rpm-devel" + q + ",")
-    out.append("    " + q + "rpm-build-libs" + q + ", " + q + "git-core" + q + ", " + q + "darkcube-rpm-config" + q + ", " + q + "dnf-plugins-core" + q + ",")
+    out.append("    " + q + "rpm-build-libs" + q + ", " + q + "git-core" + q + ", " + q + "dnf-plugins-core" + q + ",")
     out.append("    " + q + "glibc-devel" + q + ", " + q + "perl" + q + ", " + q + "python3" + q + ", " + q + "dos2unix" + q + ")")
 
     # БЕЗ --allowerasing: dnf не должен удалять rpm-build

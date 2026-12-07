@@ -5,6 +5,7 @@ import mimetypes
 import os
 import re
 import shutil
+import subprocess
 
 from django.conf import settings
 from django.contrib import messages
@@ -401,6 +402,7 @@ def _dir_listing(request, path, full):
 
     entries = []
     rpm_count = 0
+    old_count = 0
     is_rpm_dir = bool(re.match(r"rpm/10/[^/]+/x86_64/os$", rel))
     try:
         for name in sorted(os.listdir(full), key=lambda n: (
@@ -425,9 +427,15 @@ def _dir_listing(request, path, full):
                     rebuild = True
                     rpm_count += 1
 
+            # старый = RPM без .darkcube (заменён новой сборкой)
+            old = bool(not is_dir and name.endswith(".rpm")
+                       and "darkcube" not in name)
+            if old:
+                old_count += 1
+
             entries.append({"name": name, "dir": is_dir, "link": link,
                             "size": size, "rebuild": rebuild,
-                            "package": package})
+                            "package": package, "old": old})
     except OSError as e:
         return HttpResponseForbidden(f"не читается: {e}")
 
@@ -439,6 +447,7 @@ def _dir_listing(request, path, full):
         "entries": entries,
         "is_rpm_dir": is_rpm_dir,
         "rpm_count": rpm_count,
+        "old_count": old_count,
         "crumbs": [{"label": "Репозитории", "url": "/repo/"},
                    {"label": f"/{rel}"}],
     })
@@ -865,6 +874,159 @@ def repo_unpack(request, rid):
 # ── редактор патчей ──────────────────────────────────────────────────────
 
 # ── брендинг ─────────────────────────────────────────────────────────────
+def _rm_file(full, rel_to_trees):
+    """Удаляет файл из trees/ и связанный TreeFile/Blob."""
+    from .models import Blob, TreeFile
+
+    removed = False
+    tf = TreeFile.objects.filter(filename=rel_to_trees).first()
+    if tf:
+        tf.delete()
+        removed = True
+
+    try:
+        if os.path.isfile(full) or os.path.islink(full):
+            os.unlink(full)
+            removed = True
+    except OSError:
+        pass
+
+    return removed
+
+
+@login_required
+@require_http_methods(["POST"])
+def repo_delete_file(request):
+    """Удаляет один файл из репозитория."""
+    name = (request.POST.get("name") or "").strip()
+    rel = (request.POST.get("rel") or "").strip()
+    back = (request.POST.get("back") or "/" + rel + "/").strip()
+
+    if not name or "/" in name:
+        messages.error(request, "неверное имя файла")
+        return redirect(back)
+
+    root = os.path.abspath(os.path.join(store_root(), "trees"))
+    full = os.path.abspath(os.path.join(root, rel.strip("/"), name))
+
+    if not full.startswith(root + os.sep):
+        messages.error(request, "путь вне хранилища")
+        return redirect(back)
+
+    if not os.path.exists(full):
+        messages.error(request, "файл не найден: " + name)
+        return redirect(back)
+
+    rel_to_trees = os.path.relpath(full, root).replace(os.sep, "/")
+    ok = _rm_file(full, rel_to_trees)
+
+    # чистим блобы-сироты
+    freed = 0
+    from .models import Blob
+    for b in Blob.objects.filter(treefile__isnull=True).iterator():
+        try:
+            if os.path.exists(b.path):
+                freed += os.path.getsize(b.path)
+                os.unlink(b.path)
+        except OSError:
+            pass
+        b.delete()
+
+    # обновляем repodata, если это RPM-каталог
+    if re.match(r"rpm/10/[^/]+/x86_64/os$", rel):
+        try:
+            subprocess.run(["createrepo_c", "--quiet", "--database",
+                            os.path.join(root, rel.strip("/"))],
+                           capture_output=True, timeout=600)
+        except Exception:
+            pass
+
+    audit(kind="repo", action="delete_file", target=rel_to_trees,
+          detail="освобождено %.1f МБ" % (freed / 2**20),
+          level="warn", user=getattr(request.user, "username", ""))
+
+    if ok:
+        messages.success(request, "удалён: " + name)
+    else:
+        messages.warning(request, "не удалось удалить: " + name)
+
+    return redirect(back)
+
+
+@login_required
+@require_http_methods(["POST"])
+def repo_delete_old(request):
+    """Удаляет СТАРЫЕ сборки: RPM без .darkcube в имени.
+
+    Полезно после смены схемы Release: остаются пакеты
+    вида pkg-1.0-1.p10.x86_64.rpm, которые заменены
+    на pkg-1.0-1.p10.darkcube.1.x86_64.rpm.
+    """
+    from .models import Blob, TreeFile
+
+    rel = (request.POST.get("rel") or "").strip()
+    back = (request.POST.get("back") or "/" + rel + "/").strip()
+
+    root = os.path.abspath(os.path.join(store_root(), "trees"))
+    full_dir = os.path.abspath(os.path.join(root, rel.strip("/")))
+
+    if not full_dir.startswith(root + os.sep):
+        messages.error(request, "путь вне хранилища")
+        return redirect(back)
+
+    if not os.path.isdir(full_dir):
+        messages.error(request, "каталог не найден")
+        return redirect(back)
+
+    removed = 0
+    names = []
+    for name in sorted(os.listdir(full_dir)):
+        if not name.endswith(".rpm"):
+            continue
+        if "darkcube" in name:
+            continue
+        if "-debuginfo" not in name and "-debugsource" not in name:
+            pass
+        p = os.path.join(full_dir, name)
+        rel_to_trees = os.path.relpath(p, root).replace(os.sep, "/")
+        if _rm_file(p, rel_to_trees):
+            removed += 1
+            names.append(name)
+
+    # чистим блобы-сироты
+    freed = 0
+    freed_n = 0
+    for b in Blob.objects.filter(treefile__isnull=True).iterator():
+        try:
+            if os.path.exists(b.path):
+                freed += os.path.getsize(b.path)
+                os.unlink(b.path)
+        except OSError:
+            pass
+        b.delete()
+        freed_n += 1
+
+    # пересоздаём repodata
+    if re.match(r"rpm/10/[^/]+/x86_64/os$", rel):
+        try:
+            subprocess.run(["createrepo_c", "--quiet", "--database",
+                            full_dir],
+                           capture_output=True, timeout=1800)
+        except Exception:
+            pass
+
+    audit(kind="repo", action="delete_old", target=rel,
+          detail="файлов: %d, blobs: %d, освобождено: %.1f МБ"
+                 % (removed, freed_n, freed / 2**20),
+          level="warn", user=getattr(request.user, "username", ""))
+
+    messages.success(request,
+                     "%s: удалено старых %d файлов, blobs %d, "
+                     "освобождено %.1f МБ"
+                     % (rel, removed, freed_n, freed / 2**20))
+    return redirect(back)
+
+
 def _parse_rpm_name(name):
     """Разбирает имя RPM: pkg-1.0-1.p10.darkcube.1.x86_64.rpm
 

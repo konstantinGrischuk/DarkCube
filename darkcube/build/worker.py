@@ -781,7 +781,112 @@ def _parse_percent(line):
     return None
 
 
+def _package_in_repo(task, log=None):
+    """Проверяет, есть ли уже собранный пакет в репозитории.
+
+    Возвращает dict: {found, version, files} или None.
+    Ищет RPM с нашим именем и меткой .p10.darkcube в:
+      storage/dcrepo-data/trees/rpm/10/<comp>/x86_64/os/
+    """
+    import glob
+
+    log = log or (lambda s: None)
+    store = store_root()
+    comp = task.component or "BaseOS"
+    pkg = task.package
+
+    repo_dir = os.path.join(store, "trees", "rpm", "10", comp,
+                            "x86_64", "os")
+    if not os.path.isdir(repo_dir):
+        return None
+
+    # ищем RPM, начинающиеся с имени пакета
+    pattern = os.path.join(repo_dir, pkg + "-*.rpm")
+    files = []
+    for f in glob.glob(pattern):
+        base = os.path.basename(f)
+        # отсекаем подпакеты: pkg-1.0-1.p10.darkcube.1.x86_64.rpm
+        rest = base[len(pkg):]
+        if not rest.startswith("-"):
+            continue
+        # должен быть наш брендинг
+        if ".p10.darkcube." not in base and ".p10." not in base:
+            continue
+        # отсекаем -debuginfo, -devel, если это не запрошено
+        files.append(base)
+
+    if not files:
+        return None
+
+    # определяем версию из имени
+    version = ""
+    for f in files:
+        m = re.match(r"^" + re.escape(pkg) + r"-([^-]+-[^-]+\.p10[^-]*\.\w+)",
+                     f)
+        if m:
+            version = m.group(1)
+            break
+
+    return {"found": True, "version": version, "files": files}
+
+
+def _should_skip_build(task, log=None):
+    """Решает, нужно ли пропустить сборку.
+
+    Пропускаем, если:
+      1. пакет уже собран (есть в репозитории с .p10.darkcube);
+      2. spec не менялся после сборки RPM.
+
+    Возвращает (skip, reason).
+    """
+    log = log or _log
+
+    info = _package_in_repo(task, log)
+    if not info:
+        return False, ""
+
+    # есть ли наш spec?
+    spec = _spec_for(task)
+    if spec and os.path.isfile(spec):
+        try:
+            spec_mtime = os.path.getmtime(spec)
+        except OSError:
+            spec_mtime = 0
+
+        # время сборки RPM (берём самый свежий)
+        store = store_root()
+        comp = task.component or "BaseOS"
+        repo_dir = os.path.join(store, "trees", "rpm", "10", comp,
+                                "x86_64", "os")
+        rpm_mtime = 0
+        for f in info["files"]:
+            try:
+                p = os.path.join(repo_dir, f)
+                rpm_mtime = max(rpm_mtime, os.path.getmtime(p))
+            except OSError:
+                pass
+
+        if spec_mtime and rpm_mtime and spec_mtime > rpm_mtime:
+            return False, "spec новее RPM — пересобираем"
+
+    return True, "уже собран: " + (info["version"] or "есть в репозитории")
+
+
 def build_one(task, run=None, profile="darkcube-10-x86_64"):
+
+    # ── проверяем, не собран ли уже ────────────────────────
+    skip, reason = _should_skip_build(task)
+    if skip:
+        _log(task.package + ": " + reason + " — пропускаем")
+        task.state = "built"
+        task.error = ""
+        task.percent = 100
+        task.finished_at = timezone.now()
+        task.save()
+        audit(kind="build", action="skipped_exists",
+              target=task.package,
+              detail=reason)
+        return True, ""
 
     # сначала пробуем собрать SRPM из нашего spec
     srpm = _build_srpm(task, profile=profile)

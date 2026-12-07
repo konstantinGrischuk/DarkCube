@@ -88,6 +88,12 @@ def profile_text(local_repos=None):
     out.append("    %s%%_buildrootdir%s: %s/builddir/build/BUILDROOT%s,"
                % (q, q, q, q))
     out.append("    %s%%vendor%s: %sDarkCube Project%s," % (q, q, q, q))
+    out.append("    %s%%packager%s: %sDarkCube Packaging Team "
+               "<packaging@darkcube.ru>%s," % (q, q, q, q))
+    out.append("    %s%%disturl%s: %shttps://repo.darkcube.ru/darkcube%s,"
+               % (q, q, q, q))
+    out.append("    %s%%bugurl%s: %shttps://bugzilla.darkcube.ru%s,"
+               % (q, q, q, q))
     out.append("    %s%%distribution%s: %sDarkCube OS 10%s,"
                % (q, q, q, q))
     out.append("    %s%%_vendor%s: %sdarkcube%s," % (q, q, q, q))

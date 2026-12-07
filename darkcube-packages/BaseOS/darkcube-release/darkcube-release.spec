@@ -212,6 +212,9 @@ cat > %{buildroot}%{_rpmmacrodir}/macros.dist << EOF
 %%dist_purl_namespace %{dist_purl_namespace}
 %%dist_home_url       %{dist_home_url}
 %%dist_bug_report_url %{dist_bug_report_url}
+%%packager            DarkCube Packaging Team <packaging@darkcube.ru>
+%%disturl             https://repo.darkcube.ru/darkcube
+%%bugurl              https://bugzilla.darkcube.ru
 EOF
 
 # make darkcube-release a protected package

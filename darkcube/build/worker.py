@@ -563,8 +563,21 @@ def reset_lock(log=print):
         return {"ok": False, "error": str(e)}
 
 
+CLEAN_HELPER = "/usr/local/sbin/darkcube-clean-chroot"
+
+
 def _clean_chroot_proc(profile):
     """Размонтирует и чистит proc/sys внутри chroot.
+
+    ВАЖНО: umount требует root. Пользователь user не может
+    размонтировать сам, поэтому вызываем root-хелпер через sudo
+    (NOPASSWD, разрешён только этот скрипт).
+    
+
+    ВАЖНО: umount требует root. Пользователь user не может
+    размонтировать сам, поэтому вызываем root-хелпер через sudo
+    (NOPASSWD, разрешён только этот скрипт).
+    
 
     Порядок КРИТИЧЕН:
       1. umount -l -f proc/sys/dev (несколько попыток);
@@ -581,6 +594,32 @@ def _clean_chroot_proc(profile):
                         "root")
     if not os.path.isdir(base):
         return
+
+    # ── 0. root-хелпер: правильный umount от root ──
+    if os.path.isfile(CLEAN_HELPER):
+        try:
+            p = subprocess.run(["sudo", "-n", CLEAN_HELPER,
+                                profile or "darkcube-10-x86_64"],
+                               stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, timeout=180)
+            if p.returncode == 0:
+                # хелпер уже всё сделал
+                return
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+
+    # ── 0. root-хелпер: правильный umount от root ──
+    if os.path.isfile(CLEAN_HELPER):
+        try:
+            p = subprocess.run(["sudo", "-n", CLEAN_HELPER,
+                                profile or "darkcube-10-x86_64"],
+                               stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, timeout=180)
+            if p.returncode == 0:
+                # хелпер уже всё сделал
+                return
+        except (subprocess.TimeoutExpired, OSError):
+            pass
 
     # ── 1. размонтируем ВСЁ внутри chroot (несколько проходов) ──
     for attempt in range(4):

@@ -148,7 +148,7 @@ USE_TZ = True
 
 
 # ── хранилище репозиториев ───────────────────────────────────────────────
-REPO_STORE_ROOT = "/srv/dcrepo-data"
+REPO_STORE_ROOT = "/home/user/PycharmProjects/DarkCube/storage/dcrepo-data"
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024 * 1024        # 1 ГБ
 FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024 * 1024
 

@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from .models import AuditLog, BuildTask, BuildRun
 
-LOG_DIR = "/srv/build/logs"
+LOG_DIR = "/home/user/PycharmProjects/DarkCube/storage/build/logs"
 LOG_TAIL_LINES = 400
 
 

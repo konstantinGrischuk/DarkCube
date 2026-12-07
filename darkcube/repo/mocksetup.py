@@ -8,7 +8,7 @@ import subprocess
 MOCK_DIR = "/etc/mock"
 PROFILE_NAME = "darkcube-10-x86_64"
 PROFILE_PATH = os.path.join(MOCK_DIR, PROFILE_NAME + ".cfg")
-CHROOT_TAR = "/srv/build/chroot/darkcube-10-x86_64-chroot.tar.zst"
+CHROOT_TAR = "/home/user/PycharmProjects/DarkCube/storage/build/chroot/darkcube-10-x86_64-chroot.tar.zst"
 CHROOT_DIR = "/var/lib/mock/darkcube-10-x86_64/root"
 
 
@@ -294,7 +294,7 @@ def pool_profiles(count=6, log=print):
 
         # меняем resultdir (чтобы не пересекались)
         txt = re.sub(r"config_opts\['resultdir'\] = '[^']*'",
-                     "config_opts['resultdir'] = '/srv/build/rpms'", txt)
+                     "config_opts['resultdir'] = '/home/user/PycharmProjects/DarkCube/storage/build/rpms'", txt)
 
         path = os.path.join(MOCK_DIR, name + ".cfg")
         try:

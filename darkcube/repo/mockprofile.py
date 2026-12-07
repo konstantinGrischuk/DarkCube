@@ -38,7 +38,7 @@ def profile_text(local_repos=None):
     out.append("config_opts[%suse_bootstrap%s] = False" % (q, q))
     out.append("config_opts[%suse_nspawn%s] = False" % (q, q))
     out.append("config_opts[%sresultdir%s] = %s"
-               % (q, q, q + "/srv/build/rpms" + q))
+               % (q, q, q + "/home/user/PycharmProjects/DarkCube/storage/build/rpms" + q))
     out.append("")
 
     # набор инструментов сборки

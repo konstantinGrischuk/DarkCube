@@ -8,7 +8,7 @@ from django.db import models
 def store_root():
     """Корень хранилища — рядом с проектом или задан в настройках."""
     from django.conf import settings
-    return getattr(settings, "REPO_STORE_ROOT", "/srv/dcrepo-data")
+    return getattr(settings, "REPO_STORE_ROOT", "/home/user/PycharmProjects/DarkCube/storage/dcrepo-data")
 
 
 class Blob(models.Model):

@@ -14,8 +14,8 @@ from repo.models import store_root
 
 from .models import BuildRun, BuildTask, AuditLog, audit
 
-BUILD_ROOT = "/srv/build"
-LOCK_FILE = "/srv/build/build.lock"
+BUILD_ROOT = "/home/user/PycharmProjects/DarkCube/storage/build"
+LOCK_FILE = "/home/user/PycharmProjects/DarkCube/storage/build/build.lock"
 # сколько минут без вывода считать зависанием
 STALL_MINUTES = 45
 
@@ -240,6 +240,94 @@ def queue_missing_deps(task, missing, log=None):
     return added
 
 
+def _ensure_sources(task, spec, src_dir, log=None):
+    """Проверяет исходники в sources/ и достаёт недостающие из SRPM.
+
+    Панель сама находит архив, которого не хватает, и извлекает
+    его из приватного SRPM.
+    """
+    import glob
+    import shutil
+    import tempfile
+
+    log = log or _log
+
+    if not os.path.isdir(src_dir):
+        return
+
+    have = set(os.listdir(src_dir))
+
+    # что требует spec
+    try:
+        with open(spec, "r", encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError:
+        return
+
+    # Source: / SourceN: с URL или именем файла
+    needed = []
+    for line in text.splitlines():
+        ls = line.strip()
+        if not ls.startswith("Source"):
+            continue
+        parts = ls.split(":", 1)
+        if len(parts) < 2:
+            continue
+        val = parts[1].strip()
+        # раскрываем простые макросы
+        for macro, repl in (("%{name}", task.package),
+                            ("%{version}", ""),
+                            ("%{realver}", "")):
+            val = val.replace(macro, repl)
+        fname = os.path.basename(val)
+        if not fname or "%" in fname:
+            continue
+        if not fname.endswith((".tar.gz", ".tar.xz", ".tar.bz2",
+                               ".tgz", ".zip")):
+            continue
+        needed.append(fname)
+
+    missing = [f for f in needed if f not in have]
+    if not missing:
+        return
+
+    log("нет исходников: " + ", ".join(missing[:3]))
+
+    # ищем SRPM
+    srpm = _srpm_for(task)
+    if not srpm:
+        return
+
+    tmp = tempfile.mkdtemp(prefix="dcsrc-")
+    try:
+        # извлекаем SRPM
+        p1 = subprocess.run(["rpm2cpio", srpm], stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, timeout=600)
+        subprocess.run(["cpio", "-idm", "--quiet"], input=p1.stdout,
+                       cwd=tmp, timeout=600)
+
+        copied = []
+        for f in os.listdir(tmp):
+            if not f.endswith((".tar.gz", ".tar.xz", ".tar.bz2",
+                               ".tgz", ".zip")):
+                continue
+            dst = os.path.join(src_dir, f)
+            if os.path.isfile(dst):
+                continue
+            try:
+                shutil.copy2(os.path.join(tmp, f), dst)
+                copied.append(f)
+            except OSError:
+                pass
+
+        if copied:
+            log("исходники добавлены: " + ", ".join(copied[:3]))
+    except (subprocess.TimeoutExpired, OSError) as e:
+        log("не удалось извлечь исходники: " + str(e)[:100])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def _build_srpm(task, log=None, profile=None):
     """Собирает SRPM из нашего spec. Возвращает путь или None.
 
@@ -324,6 +412,9 @@ def _build_srpm(task, log=None, profile=None):
     cmd = nice_cmd + ["mock", "-r", profile or "darkcube-10-x86_64", "--buildsrpm",
            "--spec", spec, "--sources", src_dir,
            "--resultdir", out_dir]
+
+    # достаём недостающие исходники из SRPM
+    _ensure_sources(task, spec, src_dir, log)
 
     log("сборка SRPM из " + os.path.basename(spec))
     try:
@@ -851,6 +942,128 @@ def _pressure_limit_jobs(log=print):
     return allowed
 
 
+def _wait_cool(log=print, max_wait=1800):
+    """Ждёт, пока температура опустится ниже безопасной.
+
+    Безопасная = max_temp - 10 (запас).
+    Возвращает True, если дождались.
+    """
+    import time
+    from . import sysinfo
+    from .models import BuildSettings
+
+    cfg = BuildSettings.get()
+    if not cfg.throttle or not cfg.max_temp:
+        return True
+
+    safe = max(40, cfg.max_temp - 10)
+    waited = 0
+    warned = False
+
+    while waited < max_wait:
+        snap = sysinfo.snapshot()
+        temp = snap.get("temp")
+        load = snap.get("load1") or 0
+
+        if temp is None or temp <= safe:
+            if warned:
+                log("остыло до %s°C — продолжаю" % temp)
+            return True
+
+        if not warned:
+            log("ЖДУ ОСТЫВАНИЯ: %d°C > %d°C (безопасно)" % (temp, safe))
+            warned = True
+
+        time.sleep(15)
+        waited += 15
+
+    log("ожидание истекло, температура всё ещё высокая")
+    return True
+
+
+def _mock_pids():
+    """PID процессов mock (только обёртка /usr/bin/mock, не libexec)."""
+    try:
+        p = subprocess.run(
+            ["pgrep", "-f", "^/usr/bin/(python3 )?.*mock -r darkcube"],
+            stdout=subprocess.PIPE, text=True, timeout=30)
+        pids = [int(x) for x in (p.stdout or "").split() if x.isdigit()]
+    except (subprocess.TimeoutExpired, OSError, ValueError):
+        pids = []
+
+    if pids:
+        return pids
+
+    # запасной вариант: ищем по cmdline, исключая libexec
+    try:
+        p = subprocess.run(["pgrep", "-f", "mock -r darkcube"],
+                           stdout=subprocess.PIPE, text=True, timeout=30)
+        cands = [int(x) for x in (p.stdout or "").split() if x.isdigit()]
+    except (subprocess.TimeoutExpired, OSError, ValueError):
+        return []
+
+    res = []
+    for pid in cands:
+        try:
+            with open("/proc/%d/cmdline" % pid, "rb") as fh:
+                cmd = fh.read().decode("utf-8", "replace")
+        except OSError:
+            continue
+        if "libexec/mock" in cmd or "libexec/mock/mock" in cmd:
+            continue
+        res.append(pid)
+    return res
+
+
+def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
+    """Сторож: при перегреве ставит паузу и аккуратно останавливает mock.
+
+    Использует SIGTERM (не KILL), чтобы mock успел завершиться
+    корректно и задача не упала с кодом 2.
+    """
+    import time
+    from . import sysinfo
+    from .models import BuildSettings
+
+    paused = False
+    while not stop_flag.is_set():
+        time.sleep(interval)
+        if stop_flag.is_set():
+            break
+
+        cfg = BuildSettings.get()
+        if not cfg.throttle:
+            if paused:
+                pause_flag.clear()
+                paused = False
+            continue
+
+        snap = sysinfo.snapshot()
+        temp = snap.get("temp")
+
+        critical = temp and cfg.max_temp and temp >= cfg.max_temp
+
+        if critical:
+            if not paused:
+                log("СТОРОЖ: %d°C >= %d°C — пауза" % (temp, cfg.max_temp))
+                paused = True
+                pause_flag.set()
+
+            pids = _mock_pids()
+            for pid in pids:
+                try:
+                    os.kill(pid, 15)   # SIGTERM, не KILL
+                except OSError:
+                    pass
+            if pids:
+                log("СТОРОЖ: SIGTERM mock: " + str(len(pids)))
+        else:
+            if paused and temp and temp <= (cfg.max_temp - 5):
+                log("СТОРОЖ: %d°C — норма, продолжаю" % temp)
+                paused = False
+                pause_flag.clear()
+
+
 def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
               batch_size=5, jobs=1):
     """Собирает очередь пулом из jobs воркеров.
@@ -891,6 +1104,15 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
 
     log("пул: %d воркеров, профили: %s" % (jobs, ", ".join(profiles)))
 
+    # сторож температуры и нагрузки (только пауза, без убийства)
+    import threading as _thr
+    guard_stop = _thr.Event()
+    pause_flag = _thr.Event()
+    guard = _thr.Thread(target=_thermal_guard,
+                        args=(guard_stop, pause_flag, log),
+                        daemon=True)
+    guard.start()
+
     q = Queue()
     stop_flag = threading.Event()
     stats = {"built": 0, "failed": 0, "done": 0}
@@ -912,8 +1134,14 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                 task = BuildTask.objects.filter(pk=task_id).first()
                 if not task or task.state != "new":
                     continue
-                # торможение при перегрузке
-                _wait_pressure(log)
+                # ждём, если сторож поставил паузу
+                while pause_flag.is_set() and not stop_flag.is_set():
+                    import time as _t
+                    _t.sleep(5)
+                if stop_flag.is_set():
+                    break
+                # ждём остывания перед запуском
+                _wait_cool(log)
                 ok, err = build_one(task, run=None, profile=prof)
                 with lock:
                     stats["done"] += 1
@@ -981,6 +1209,10 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
 
     finally:
         stop_flag.set()
+        try:
+            guard_stop.set()
+        except Exception:
+            pass
         _release_lock(fh)
         if run_id:
             BuildRun.objects.filter(pk=run_id).update(
@@ -1454,6 +1686,9 @@ def _build_srpm(task, log=None, profile=None):
     cmd = nice_cmd + ["mock", "-r", profile or "darkcube-10-x86_64", "--buildsrpm",
            "--spec", spec, "--sources", src_dir,
            "--resultdir", out_dir]
+
+    # достаём недостающие исходники из SRPM
+    _ensure_sources(task, spec, src_dir, log)
 
     log("сборка SRPM из " + os.path.basename(spec))
     try:
@@ -1991,6 +2226,15 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
 
     log("пул: %d воркеров, профили: %s" % (jobs, ", ".join(profiles)))
 
+    # сторож температуры и нагрузки (только пауза, без убийства)
+    import threading as _thr
+    guard_stop = _thr.Event()
+    pause_flag = _thr.Event()
+    guard = _thr.Thread(target=_thermal_guard,
+                        args=(guard_stop, pause_flag, log),
+                        daemon=True)
+    guard.start()
+
     q = Queue()
     stop_flag = threading.Event()
     stats = {"built": 0, "failed": 0, "done": 0}
@@ -2012,8 +2256,14 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                 task = BuildTask.objects.filter(pk=task_id).first()
                 if not task or task.state != "new":
                     continue
-                # торможение при перегрузке
-                _wait_pressure(log)
+                # ждём, если сторож поставил паузу
+                while pause_flag.is_set() and not stop_flag.is_set():
+                    import time as _t
+                    _t.sleep(5)
+                if stop_flag.is_set():
+                    break
+                # ждём остывания перед запуском
+                _wait_cool(log)
                 ok, err = build_one(task, run=None, profile=prof)
                 with lock:
                     stats["done"] += 1
@@ -2081,6 +2331,10 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
 
     finally:
         stop_flag.set()
+        try:
+            guard_stop.set()
+        except Exception:
+            pass
         _release_lock(fh)
         if run_id:
             BuildRun.objects.filter(pk=run_id).update(

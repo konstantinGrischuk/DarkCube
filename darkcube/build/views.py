@@ -52,9 +52,15 @@ def build_page(request):
     }
 
     # задачи по стадиям
-    tasks = BuildTask.objects.all()[:200]
+    # порядок: собирается → ошибка → в очереди → собрано → пропущено
+    tasks = list(BuildTask.objects.filter(state="building").order_by("package"))
+    tasks += list(BuildTask.objects.filter(state="failed").order_by("-finished_at"))
+    tasks += list(BuildTask.objects.filter(state="new").order_by("priority", "package"))
+    tasks += list(BuildTask.objects.filter(state="built").order_by("-finished_at"))
+    tasks += list(BuildTask.objects.filter(state="skipped").order_by("package"))
+    tasks = tasks[:300]
     counts = {}
-    for t in BuildTask.objects.all().values_list("state", flat=True):
+    for t in BuildTask.objects.values_list("state", flat=True):
         counts[t] = counts.get(t, 0) + 1
 
     total = sum(counts.values())

@@ -21,6 +21,7 @@ BuildRequires:  gcc
 BuildRequires: libibumad-devel, systemd, systemd-units
 BuildRequires: bison, flex, byacc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{__remake_config}
 BuildRequires: libtool, autoconf, automake
 %endif

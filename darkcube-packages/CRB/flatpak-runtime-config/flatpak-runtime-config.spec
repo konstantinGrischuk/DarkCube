@@ -20,6 +20,7 @@ License:        MIT
 BuildRequires:  python3
 BuildRequires:  python3-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       findutils
 Requires:       fontpackages-filesystem

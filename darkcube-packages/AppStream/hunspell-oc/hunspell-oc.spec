@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-oc)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Occitan hunspell dictionaries.
 

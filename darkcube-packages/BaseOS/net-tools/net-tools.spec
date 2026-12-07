@@ -48,6 +48,7 @@ BuildRequires: libselinux-devel
 BuildRequires: systemd
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?systemd_requires}
 
 %description

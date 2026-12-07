@@ -25,6 +25,7 @@ BuildRequires:  perl(warnings)
 # Tests:
 BuildRequires:  perl(Test::More) >= 1.001002
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies:
 Requires:       perl(:MODULE_COMPAT_%(eval "`perl -V:version`"; echo $version))
 

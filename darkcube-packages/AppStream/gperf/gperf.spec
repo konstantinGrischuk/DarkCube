@@ -10,6 +10,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Gperf is a perfect hash function generator written in C++. Simply

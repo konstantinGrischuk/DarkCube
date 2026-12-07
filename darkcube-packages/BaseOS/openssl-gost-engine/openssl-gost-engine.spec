@@ -12,6 +12,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  openssl-devel >= 3.0.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       openssl-libs >= 3.0.0
 

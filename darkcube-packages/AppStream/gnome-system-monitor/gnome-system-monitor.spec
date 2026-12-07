@@ -28,6 +28,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  gettext
 BuildRequires:  itstool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       hicolor-icon-theme
 Requires:       gtk4%{?_isa} >= %{gtk4_version}

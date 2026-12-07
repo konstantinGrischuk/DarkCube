@@ -37,6 +37,7 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_IO_Socket_INET6_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(Test::Pod) >= 1.14

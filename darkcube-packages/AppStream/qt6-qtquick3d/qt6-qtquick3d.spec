@@ -48,6 +48,7 @@ BuildRequires: qt6-qtdeclarative-static
 BuildRequires: qt6-qtquicktimeline-devel
 BuildRequires: qt6-qtshadertools-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?system_assimp}
 BuildRequires: pkgconfig(assimp) >= 5.0.0

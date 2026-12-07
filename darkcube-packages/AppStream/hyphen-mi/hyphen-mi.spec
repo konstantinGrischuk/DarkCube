@@ -16,6 +16,7 @@ Supplements: (hyphen and langpacks-mi)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Maori hyphenation rules.
 

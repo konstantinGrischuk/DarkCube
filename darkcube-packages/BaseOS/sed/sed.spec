@@ -23,6 +23,7 @@ BuildRequires: perl(FileHandle)
 BuildRequires: glibc-langpack-el, glibc-langpack-en
 BuildRequires: glibc-langpack-ru
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %ifarch %{valgrind_arches}
 BuildRequires: valgrind

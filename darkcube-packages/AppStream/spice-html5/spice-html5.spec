@@ -9,6 +9,7 @@ Source0:        https://gitlab.freedesktop.org/spice/spice-html5/-/archive/spice
 
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:      noarch
 
 %description

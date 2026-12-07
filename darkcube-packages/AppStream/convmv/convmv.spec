@@ -20,6 +20,7 @@ BuildRequires: perl(Getopt::Long)
 BuildRequires: perl(Unicode::Normalize)
 BuildRequires: perl(utf8)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains the tool convmv with which you can convert the encodings

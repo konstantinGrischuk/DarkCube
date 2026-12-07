@@ -825,6 +825,7 @@ Summary: Foreign Function Interface
 License:  PHP-3.01
 BuildRequires:  pkgconfig(libffi)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 %if %{with rename}
 Conflicts: php-ffi         < %{major_version}

@@ -23,6 +23,7 @@ BuildArch:      noarch
 BuildRequires:  make
 BuildRequires:  selinux-policy-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?selinux_requires}
 Requires:       selinux-policy-%{selinuxtype}

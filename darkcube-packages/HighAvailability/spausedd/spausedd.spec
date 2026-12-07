@@ -26,6 +26,7 @@ BuildRequires: make
 %{?systemd_requires}
 BuildRequires: systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{defined use_vmguestlib}
 BuildRequires: pkgconfig(vmguestlib)

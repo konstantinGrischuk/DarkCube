@@ -15,6 +15,7 @@ Patch0:         jakarta-%{name}-attach-osgi-manifest.patch
 BuildRequires:  ant
 BuildRequires:  javapackages-local
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:       deprecated()
 

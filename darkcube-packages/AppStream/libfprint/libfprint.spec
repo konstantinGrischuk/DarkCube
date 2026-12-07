@@ -43,6 +43,7 @@ BuildRequires:  gobject-introspection-devel
 BuildRequires:  python3-cairo python3-gobject cairo-devel
 BuildRequires:  umockdev >= 0.13.2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

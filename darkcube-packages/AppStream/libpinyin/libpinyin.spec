@@ -16,6 +16,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  kyotocabinet-devel, glib2-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{name}-data%{?_isa} = %{version}-%{release}
 
 %description

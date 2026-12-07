@@ -26,6 +26,7 @@ BuildRequires:	pkgconfig(libudev)
 BuildRequires:	pkgconfig(upower-glib)
 BuildRequires:	python3-dbusmock >= 0.25.0-1
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:	dbus-bluez-pin-helper
 

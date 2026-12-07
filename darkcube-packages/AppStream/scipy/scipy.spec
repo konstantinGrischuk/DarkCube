@@ -80,6 +80,7 @@ BuildRequires:  python3-devel, python3-numpy-f2py
 BuildRequires:  python3-pytest
 BuildRequires:  python3-pytest-timeout
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ! 0%{?rhel}
 BuildRequires:  python3-pytest-xdist
 %endif

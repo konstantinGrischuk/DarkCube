@@ -108,6 +108,7 @@ BuildRequires: (libgit2 >= %libgit2_lower_bound with libgit2 < %libgit2_upper_bo
 BuildRequires: rpm-libs
 BuildRequires: rpm-build-libs
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 A package and CLI tool to generate RPM release fields and changelogs.}

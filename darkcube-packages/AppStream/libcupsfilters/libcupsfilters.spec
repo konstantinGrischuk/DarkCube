@@ -83,6 +83,7 @@ BuildRequires: pkgconfig(libtiff-4)
 # for pdftoraster filter
 BuildRequires: pkgconfig(poppler-cpp)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # remove once CentOS Stream 10 is released
 Obsoletes: cups-filters-libs < 2.0

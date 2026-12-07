@@ -25,6 +25,7 @@ BuildRequires: make, cmake
 # There isn't any c++ code here, but cmake checks for a working c++ compiler?
 BuildRequires: gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: blas%{?_isa} = %{version}-%{release}
 
 %global _description_lapack %{expand:

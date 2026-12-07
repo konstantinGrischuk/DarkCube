@@ -51,6 +51,7 @@ BuildRequires:  libgsf-devel
 BuildRequires:  vala
 BuildRequires:  bison
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with_validate}
 BuildRequires:  perl-base

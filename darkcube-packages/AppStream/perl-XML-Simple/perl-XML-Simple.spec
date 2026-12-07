@@ -43,6 +43,7 @@ BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(XML::SAX::Base)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_XML_Simple_enables_optional_test}
 # Optional tests only
 BuildRequires:  perl(Tie::IxHash)

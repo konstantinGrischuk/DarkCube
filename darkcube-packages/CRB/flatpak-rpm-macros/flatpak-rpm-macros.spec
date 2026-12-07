@@ -11,6 +11,7 @@ License:        MIT
 # Buildrequire these to satisfy Pyton byte-compilation hooks
 BuildRequires:  python3
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The macros in this package set up the RPM build environment so built

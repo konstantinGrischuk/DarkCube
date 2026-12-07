@@ -27,6 +27,7 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 HttpCore is a set of low level HTTP transport components that can be
 used to build custom client and server side HTTP services with a

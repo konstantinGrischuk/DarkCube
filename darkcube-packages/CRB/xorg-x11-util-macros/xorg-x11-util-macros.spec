@@ -12,6 +12,7 @@ Source0:  https://www.x.org/pub/individual/util/util-macros-%{version}.tar.xz
 
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: autoconf automake pkgconfig
 

@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-sk)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Slovak hunspell dictionaries.
 

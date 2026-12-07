@@ -22,6 +22,9 @@ Arabic, Farsi, Urdu and Sindhi from PakType by Lateef Sagar.
 Source0:        https://sourceforge.net/p/paktype/code/HEAD/tree/Fonts/Release/PakType-Naskh-Basic-%{version}.tar.gz?format=raw#/%{name}-%{version}.tar.gz
 Source10:       55-0-%{fontpkgname}.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg
 
 %prep

@@ -17,6 +17,7 @@ BuildRequires: texinfo
 BuildRequires: gettext-autopoint
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is a library that defines common error values for all GnuPG

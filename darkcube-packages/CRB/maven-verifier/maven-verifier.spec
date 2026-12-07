@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-simple)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Provides a test harness for Maven integration tests.
 

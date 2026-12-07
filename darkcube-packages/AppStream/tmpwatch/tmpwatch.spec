@@ -12,6 +12,7 @@ BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: psmisc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The tmpwatch utility recursively searches through specified

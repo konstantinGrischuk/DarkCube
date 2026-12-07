@@ -22,6 +22,7 @@ BuildRequires:  vala
 BuildRequires:  python3-dbusmock
 BuildRequires:  libxcrypt-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       polkit
 Requires:       shadow-utils

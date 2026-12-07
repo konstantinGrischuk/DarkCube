@@ -122,6 +122,7 @@ BuildRequires:  /usr/bin/update-desktop-database
 # ensure we notice if the GnuTLS soname bumps, so that we can update our patch.
 BuildRequires: gnutls
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?__isa_bits} == 64
 Requires: libgnutls.so.30()(64bit)
 %else

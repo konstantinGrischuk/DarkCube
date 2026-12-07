@@ -23,6 +23,7 @@ BuildRequires:  mvn(org.osgi:osgi.annotation)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 OSGi Core, Interfaces and Classes for use in compiling bundles.
 

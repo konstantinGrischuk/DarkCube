@@ -77,6 +77,7 @@ BuildRequires:  check-devel
 BuildRequires:  ncurses-devel
 BuildRequires:  numactl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # This only works for Intel and Power CPUs
 ExclusiveArch:  x86_64 ppc64le

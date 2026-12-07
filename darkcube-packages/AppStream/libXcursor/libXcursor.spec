@@ -29,6 +29,7 @@ BuildRequires: libXfixes-devel
 BuildRequires: libXrender-devel >= 0.8.2
 BuildRequires: autoconf automake libtool pkgconfig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is  a simple library designed to help locate and load cursors.

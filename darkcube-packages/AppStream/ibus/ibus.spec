@@ -262,6 +262,7 @@ Requires:       setxkbmap
 %endif
 BuildRequires:  libdbusmenu-gtk3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description panel
 This package contains IBus Panel icon using GtkStatusIcon or AppIndicator

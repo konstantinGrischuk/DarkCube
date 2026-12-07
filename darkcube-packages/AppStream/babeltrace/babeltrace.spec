@@ -23,6 +23,7 @@ BuildRequires:  autoconf automake libtool
 BuildRequires:  gnupg2
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       lib%{name}%{?_isa} = %{version}-%{release}
 

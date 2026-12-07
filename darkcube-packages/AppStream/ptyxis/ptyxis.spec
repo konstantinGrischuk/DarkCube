@@ -39,6 +39,7 @@ BuildRequires:	itstool
 BuildRequires:	meson
 BuildRequires:	/usr/bin/appstream-util
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:	glib2%{?_isa} >= %{glib2_version}
 Requires:	gtk4%{?_isa} >= %{gtk4_version}

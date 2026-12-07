@@ -19,6 +19,7 @@ BuildRequires:  perl(Encode::CJKConstants)
 BuildRequires:  perl(Encode::JP::JIS7)
 BuildRequires:  perl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if !0%{?el6}
 BuildRequires:  perl-Encode-devel
 BuildRequires:  perl-generators

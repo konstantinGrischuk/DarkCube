@@ -103,6 +103,7 @@ Summary:  A set of general-purpose font families released by Google as part of A
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 %wordwrap -v common_description
 

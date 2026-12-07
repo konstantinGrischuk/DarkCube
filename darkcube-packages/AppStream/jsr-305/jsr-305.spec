@@ -25,6 +25,7 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package contains reference implementations, test cases, and other
 documents for Java Specification Request 305: Annotations for Software Defect

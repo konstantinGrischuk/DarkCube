@@ -10,6 +10,7 @@ BuildArch:	noarch
 
 BuildRequires:	make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	(ntpsec or chrony)
 # ntpstat was split off from the ntp package
 Conflicts:	ntp < 4.2.8p10-4

@@ -34,6 +34,7 @@ BuildRequires:  perl(XSLoader)
 BuildRequires:  perl(Test::More) >= 0.45
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_IPC_SysV_enables_optional_test} && !%{defined perl_bootstrap}
 # Optional tests:
 BuildRequires:  perl(Pod::Coverage) >= 0.10

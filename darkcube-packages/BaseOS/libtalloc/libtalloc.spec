@@ -27,6 +27,7 @@ BuildRequires: python3-devel
 BuildRequires: doxygen
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: bundled(libreplace)
 Obsoletes: python2-talloc < 2.2.0-1

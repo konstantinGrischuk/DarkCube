@@ -25,6 +25,7 @@ BuildRequires:	cargo-rpm-macros
 %endif
 BuildRequires:	systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

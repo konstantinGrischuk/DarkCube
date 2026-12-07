@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-mi)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Maori hunspell dictionaries.
 

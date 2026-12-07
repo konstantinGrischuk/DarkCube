@@ -17,6 +17,7 @@ BuildRequires: gawk
 BuildRequires: libgpg-error-devel >= 1.8
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is the IPC library used by GnuPG 2, GPGME and a few other

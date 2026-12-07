@@ -23,6 +23,7 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Jakarta Mail API provides a platform-independent and
 protocol-independent framework to build mail and messaging applications.

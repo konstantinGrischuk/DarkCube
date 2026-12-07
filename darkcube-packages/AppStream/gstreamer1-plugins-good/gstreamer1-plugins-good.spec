@@ -114,6 +114,7 @@ BuildRequires:  nasm
 %endif
 BuildRequires:  libgudev-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with amr}
 BuildRequires:  opencore-amr-devel
 %endif

@@ -36,6 +36,7 @@ BuildRequires:  clang
 BuildRequires:  python3-docutils
 BuildRequires:  kernel-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains the bpftool, which allows inspection and simple

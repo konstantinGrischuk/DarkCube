@@ -24,6 +24,7 @@ BuildRequires:  pkgconfig(gobject-2.0)
 # for tests
 BuildRequires:  dbus-x11
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: libvala%{?_isa} = %{version}-%{release}
 

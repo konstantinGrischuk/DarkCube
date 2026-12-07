@@ -132,6 +132,7 @@ BuildRequires:    gettext-devel
 BuildRequires:    systemd-devel
 BuildRequires:    systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?sysusers_requires_compat}
 
 %if 0%{?rc:1}

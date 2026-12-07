@@ -31,6 +31,7 @@ BuildRequires: meson
 BuildRequires: systemd-rpm-macros
 BuildRequires: systemd >= %{systemd_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Recommends: avahi
 

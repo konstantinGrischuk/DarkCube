@@ -22,6 +22,7 @@ BuildRequires: popt-devel
 BuildRequires: rpm-devel
 BuildRequires: sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifarch aarch64 x86_64 %{power64} riscv64
 BuildRequires: grub2-tools-minimal
 Requires: grub2-tools-minimal

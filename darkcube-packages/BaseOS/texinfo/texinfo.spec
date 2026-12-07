@@ -27,6 +27,7 @@ BuildRequires: ncurses-devel, help2man, perl(Data::Dumper)
 BuildRequires: perl(Locale::Messages), perl(Unicode::EastAsianWidth), perl(Text::Unidecode)
 BuildRequires: perl(Storable), perl(Unicode::Normalize), perl(File::Copy)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Texinfo perl packages are not installed in default perl library dirs
 %global __provides_exclude ^perl\\(.*Texinfo.*\\)$

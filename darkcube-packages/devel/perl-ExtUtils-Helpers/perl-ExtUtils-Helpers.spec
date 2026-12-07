@@ -27,6 +27,7 @@ BuildRequires:	perl(Cwd)
 BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 # (none)
 

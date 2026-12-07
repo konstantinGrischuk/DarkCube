@@ -21,6 +21,7 @@ BuildRequires:    mvn(org.jboss:jboss-parent:pom:)
 BuildRequires:    mvn(org.jboss.jdeparser:jdeparser)
 BuildRequires:    mvn(org.jboss.logging:jboss-logging)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This pacakge contains JBoss Logging I18n Annotation Processor

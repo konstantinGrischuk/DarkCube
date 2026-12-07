@@ -25,6 +25,7 @@ BuildRequires:  python3-pip
 BuildRequires:  python3-pytest
 BuildRequires:  pyproject-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Libcpuid provides CPU identification for the x86 (x86_64) and ARM architectures.

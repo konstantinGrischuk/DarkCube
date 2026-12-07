@@ -22,6 +22,7 @@ Patch01:        0002-aarch64-support-PAC-and-BTI.patch
 BuildRequires:  gcc
 BuildRequires:  meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Pixman is a pixel manipulation library for X and Cairo.

@@ -59,6 +59,7 @@ BuildRequires: pkgconfig(libdrm)
 
 BuildRequires: libXext-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}.

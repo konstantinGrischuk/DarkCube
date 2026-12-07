@@ -31,6 +31,7 @@ Requires: coreutils
 BuildRequires: texinfo, gcc, autoconf, automake, less
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts: filesystem < 3
 Provides: /bin/gunzip
 Provides: /bin/gzip

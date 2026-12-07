@@ -13,6 +13,7 @@ BuildRequires:  libtool
 
 BuildRequires:  pkgconfig(x11)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes: xorg-x11-utils < 7.5-39
 

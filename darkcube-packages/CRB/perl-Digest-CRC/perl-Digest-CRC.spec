@@ -24,6 +24,7 @@ BuildRequires:  perl(vars)
 # Tests only
 BuildRequires:  perl(Fcntl)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Requires:       perl(DynaLoader)
 Requires:       perl(Symbol)

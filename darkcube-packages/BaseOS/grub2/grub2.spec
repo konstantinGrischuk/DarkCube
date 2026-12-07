@@ -88,6 +88,7 @@ BuildRequires:	pesign >= 0.99-8
 %endif
 BuildRequires:	system-sb-certs
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
 BuildRequires:	ccache
 %endif

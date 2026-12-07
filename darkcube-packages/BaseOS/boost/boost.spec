@@ -132,6 +132,7 @@ BuildRequires: libquadmath-devel
 BuildRequires: bison
 BuildRequires: libzstd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1541035
 Patch0: boost-1.81.0-build-optflags.patch

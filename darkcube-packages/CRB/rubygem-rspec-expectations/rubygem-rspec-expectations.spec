@@ -27,6 +27,7 @@ Source2:	rspec-related-create-full-tarball.sh
 #BuildRequires:	ruby(release)
 BuildRequires:	rubygems-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{without bootstrap}
 BuildRequires:	rubygem(rspec)
 BuildRequires:	rubygem(rake)

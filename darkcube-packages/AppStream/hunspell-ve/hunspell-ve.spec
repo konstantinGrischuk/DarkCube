@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ve)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Venda hunspell dictionaries.
 

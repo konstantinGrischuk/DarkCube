@@ -30,6 +30,7 @@ BuildRequires: make
 BuildRequires: popt-devel
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: coreutils
 Requires(post): systemd
 Requires(preun): systemd

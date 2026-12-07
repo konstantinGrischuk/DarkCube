@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ts)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tsonga hunspell dictionaries.
 

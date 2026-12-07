@@ -33,6 +33,7 @@ BuildRequires:  systemd
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(pre):  shadow-utils
 %{?systemd_requires}

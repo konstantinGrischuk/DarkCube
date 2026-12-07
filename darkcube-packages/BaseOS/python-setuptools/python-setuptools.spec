@@ -81,6 +81,7 @@ BuildRequires:  gcc
 # The minimal version is for bundled provides verification script to accept multiple files as input
 BuildRequires:  python3-rpm-generators >= 12-8
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{without bootstrap}
 BuildRequires:  pyproject-rpm-macros >= 0-44

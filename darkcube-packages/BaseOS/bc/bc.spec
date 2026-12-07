@@ -12,6 +12,7 @@ BuildRequires:  gcc
 BuildRequires: readline-devel, flex, bison, texinfo, ed
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The bc package includes bc and dc. Bc is an arbitrary precision

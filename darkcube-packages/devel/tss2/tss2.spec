@@ -25,6 +25,7 @@ BuildRequires:  libtool
 BuildRequires:  gcc
 BuildRequires:  openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       openssl
 
 %description

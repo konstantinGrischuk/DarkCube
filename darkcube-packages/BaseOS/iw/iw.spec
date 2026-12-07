@@ -13,6 +13,7 @@ BuildRequires:  libnl3-devel
 BuildRequires:  make
 BuildRequires:  pkgconfig      
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 iw is a new nl80211 based CLI configuration utility for wireless devices.

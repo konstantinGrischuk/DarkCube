@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-fo)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Faroese hyphenation rules.
 

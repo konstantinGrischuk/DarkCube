@@ -13,6 +13,7 @@ BuildRequires: libtool
 BuildRequires: autoconf
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package devel
 Summary: Development files for the Multiple-image Network Graphics library

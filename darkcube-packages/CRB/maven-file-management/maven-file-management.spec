@@ -27,6 +27,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-simple)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Provides a component for plugins to easily resolve project dependencies.
 

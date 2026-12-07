@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-as)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Assamese hyphenation rules.
 

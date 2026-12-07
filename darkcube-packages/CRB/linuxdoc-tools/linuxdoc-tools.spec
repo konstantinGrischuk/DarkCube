@@ -20,6 +20,7 @@ BuildRequires: perl-interpreter >= 4:5.10.1
 BuildRequires: perl-generators
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: jade gawk groff
 Requires(post): %{_bindir}/texconfig-sys
 Requires(postun): %{_bindir}/texconfig-sys

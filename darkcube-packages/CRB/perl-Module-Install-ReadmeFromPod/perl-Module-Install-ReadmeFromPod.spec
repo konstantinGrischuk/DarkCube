@@ -55,6 +55,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Test::InDistDir)
 BuildRequires:  perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Module_Install_ReadmeFromPod_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Test::Pod) >= 1.00

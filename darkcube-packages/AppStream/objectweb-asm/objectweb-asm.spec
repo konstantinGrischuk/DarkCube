@@ -36,6 +36,7 @@ Requires:       javapackages-tools
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 ASM is an all purpose Java bytecode manipulation and analysis
 framework.  It can be used to modify existing classes or dynamically

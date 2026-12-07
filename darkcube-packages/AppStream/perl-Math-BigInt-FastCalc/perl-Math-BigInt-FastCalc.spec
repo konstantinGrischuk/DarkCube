@@ -27,6 +27,7 @@ BuildRequires:  perl(Math::BigFloat)
 BuildRequires:  perl(Math::BigInt) >= 2.003001
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      perl < 4:5.22.0-348
 
 # Filter modules bundled for tests

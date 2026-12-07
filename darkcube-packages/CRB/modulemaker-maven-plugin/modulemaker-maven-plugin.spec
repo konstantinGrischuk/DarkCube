@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.ow2.asm:asm-commons)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This plugin allows the creation of a module-info.class for projects on Java 6
 to Java 8 where a module-info.java file cannot be compiled.

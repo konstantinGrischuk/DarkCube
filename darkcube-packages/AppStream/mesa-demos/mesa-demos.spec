@@ -34,6 +34,7 @@ BuildRequires: wayland-devel
 BuildRequires: wayland-protocols-devel
 BuildRequires: freetype-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package provides some demo applications for testing Mesa.

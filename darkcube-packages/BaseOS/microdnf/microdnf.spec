@@ -18,6 +18,7 @@ BuildRequires:  (pkgconfig(libdnf) >= %{libdnf_version} with pkgconfig(libdnf) <
 BuildRequires:  pkgconfig(smartcols)
 BuildRequires:  help2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       libdnf%{?_isa} >= %{libdnf_version}
 %if 0%{?rhel} > 8 || 0%{?fedora}

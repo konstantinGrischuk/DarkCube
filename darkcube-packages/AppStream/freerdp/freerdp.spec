@@ -176,6 +176,7 @@ BuildRequires:  pkgconfig(libavcodec) >= 57.48.101
 BuildRequires:  pkgconfig(libavutil)
 BuildRequires:  pkgconfig(libswscale)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 }
 
 Provides:       xfreerdp = %{?epoch}:%{version}-%{release}

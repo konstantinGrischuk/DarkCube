@@ -26,6 +26,7 @@ BuildRequires: gettext-devel
 BuildRequires: gtk-doc
 BuildRequires: audit-libs-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Summary: A user and group account administration library
 

@@ -40,6 +40,9 @@ phonetics.
 Source0:  %{name}-%{version}.zip
 Source10: 61-%{fontpkgname0}.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg
 
 %prep

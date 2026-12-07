@@ -29,6 +29,7 @@ BuildRequires:  perl(Test::Harness) >= 3.04
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Author Tests
 %if 0%{!?perl_bootstrap:1}
 # Compress::Zlib (IO-Compress) ⇒ Test::NoWarnings ⇒ Devel::StackTrace ⇒

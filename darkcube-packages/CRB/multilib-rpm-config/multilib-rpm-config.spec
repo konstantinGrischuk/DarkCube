@@ -18,6 +18,7 @@ URL: https://fedoraproject.org/wiki/PackagingDrafts/MultilibTricks
 
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Source0: multilib-fix
 Source1: macros.ml

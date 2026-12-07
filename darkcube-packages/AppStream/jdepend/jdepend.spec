@@ -12,6 +12,7 @@ Source0:        https://github.com/clarkware/jdepend/archive/refs/tags/2.10.tar.
 BuildRequires:  ant
 BuildRequires:  javapackages-local
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # demo subpackages was removed in Fedora 37
 Obsoletes:      %{name}-demo < 2.10

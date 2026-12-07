@@ -22,6 +22,7 @@ BuildRequires: gcc
 BuildRequires: libusb1-devel
 BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: hwdata
 
 %description

@@ -31,6 +31,7 @@ BuildRequires:    python3-fonttools
 BuildRequires:    python3-cffsubr
 BuildRequires:    make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Obsoletes:   smc-rachana-fonts <= 7.0.3
 
 %fontpkg

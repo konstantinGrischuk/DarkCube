@@ -24,6 +24,7 @@ BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A library to support the Internationalised Domain Names in Applications (IDNA)

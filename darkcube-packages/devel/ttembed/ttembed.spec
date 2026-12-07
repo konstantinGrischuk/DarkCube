@@ -9,6 +9,7 @@ Source0:    https://github.com/hisdeedsaredust/ttembed/archive/v%{version}.tar.g
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Remove embedding limitations from TrueType fonts, by setting the fsType field
 in the OS/2 table to zero. That's it; this program is a one-trick pony.

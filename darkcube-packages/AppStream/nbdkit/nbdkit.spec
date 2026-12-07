@@ -196,6 +196,7 @@ BuildRequires:  /usr/bin/stat
 # itself, but it's a simple noarch package so easy to install.
 BuildRequires:  nbdkit-srpm-macros >= 1.30.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?have_mingw}
 BuildRequires:  mingw32-filesystem

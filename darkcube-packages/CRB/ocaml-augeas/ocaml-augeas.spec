@@ -20,6 +20,7 @@ BuildRequires:  ocaml-rpm-macros
 BuildRequires:  augeas-devel >= 0.1.0
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

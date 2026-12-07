@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Numad, a daemon for NUMA (Non-Uniform Memory Architecture) systems,

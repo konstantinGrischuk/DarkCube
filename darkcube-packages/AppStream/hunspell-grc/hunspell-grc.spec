@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-grc)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Ancient Greek hunspell dictionaries.
 

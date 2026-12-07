@@ -124,6 +124,7 @@ BuildRequires:  openssl-devel
 BuildRequires:  net-snmp-devel, openslp-devel
 BuildRequires:  systemd-units systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       net-snmp-libs
 Requires:       %{name}-libs = %{epoch}:%{version}-%{release}
 Requires:       openssl

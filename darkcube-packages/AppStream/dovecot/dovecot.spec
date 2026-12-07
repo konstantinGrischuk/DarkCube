@@ -183,6 +183,7 @@ Requires(postun): systemd-units
 BuildRequires: libcurl-devel expat-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global restart_flag /run/%{name}/%{name}-restart-after-rpm-install
 

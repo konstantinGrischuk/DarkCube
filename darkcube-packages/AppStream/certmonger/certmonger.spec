@@ -84,6 +84,7 @@ BuildRequires:	/usr/bin/which
 BuildRequires:	python3-dbus
 BuildRequires:	popt-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # we need a running system bus
 Requires:	dbus

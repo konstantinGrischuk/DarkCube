@@ -22,6 +22,7 @@ BuildRequires:	make
 BuildRequires:	pkgconfig
 BuildRequires:	sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # systemd-rpm-macros needed for definition of %%{_tmpfilesdir}
 %if (0%{?fedora} && 0%{?fedora} <= 30)
 BuildRequires:	systemd

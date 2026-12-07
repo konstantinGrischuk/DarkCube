@@ -19,6 +19,7 @@ Provides: hunspell-bs = %{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Serbian hunspell dictionaries.
 

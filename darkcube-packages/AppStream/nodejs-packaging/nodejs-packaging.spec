@@ -37,6 +37,7 @@ Source0101: test.tar.gz
 
 BuildRequires:  python3
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       redhat-rpm-config
 

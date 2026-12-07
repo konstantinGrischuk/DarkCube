@@ -24,6 +24,7 @@ BuildRequires:  tcllib
 BuildRequires:  automake
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       bash >= 4.1
 
 %description

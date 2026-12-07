@@ -36,6 +36,7 @@ BuildRequires:  python3dist(rpm)
 BuildRequires:  emacs-common >= 1:22.3-3
 BuildRequires:  bash-completion
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       curl
 Requires:       diffutils
 %if ! 0%{?rhel}

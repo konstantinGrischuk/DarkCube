@@ -55,6 +55,7 @@ BuildRequires: openssl
 %endif
 BuildRequires: openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora} >= 41
 # https://fedoraproject.org/wiki/Changes/OpensslDeprecateEngine
 BuildRequires: openssl-devel-engine

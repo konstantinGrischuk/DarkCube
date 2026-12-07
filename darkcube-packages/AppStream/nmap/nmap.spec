@@ -60,6 +60,7 @@ BuildRequires: pcre2-devel
 BuildRequires: zlib-devel
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{name}-ncat = %{epoch}:%{version}-%{release}
 
 Obsoletes: nmap-frontend < 7.70-1

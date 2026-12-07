@@ -27,6 +27,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %py_provides    python3-%{name}
 

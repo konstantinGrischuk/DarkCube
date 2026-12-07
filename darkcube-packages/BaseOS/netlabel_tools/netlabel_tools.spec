@@ -25,6 +25,7 @@ BuildRequires: libnl3-devel
 BuildRequires: doxygen
 BuildRequires: systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 NetLabel is a kernel subsystem which implements explicit packet labeling

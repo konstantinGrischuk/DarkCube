@@ -46,6 +46,7 @@ Requires: %{?extra_deps}
 
 BuildRequires: automake autoconf libtool gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if "%{_vendor}" == "suse"
 BuildRequires: libnuma-devel
 %else

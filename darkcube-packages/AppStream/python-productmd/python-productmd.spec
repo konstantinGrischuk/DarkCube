@@ -27,6 +27,7 @@ and installation media.
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description %_description
 
 %if 0%{?with_python2}

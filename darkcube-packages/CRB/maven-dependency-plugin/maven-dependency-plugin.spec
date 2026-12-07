@@ -44,6 +44,7 @@ BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The dependency plugin provides the capability to manipulate
 artifacts. It can copy and/or unpack artifacts from local or remote

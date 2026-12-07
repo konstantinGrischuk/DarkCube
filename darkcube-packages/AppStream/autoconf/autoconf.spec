@@ -111,6 +111,7 @@ BuildRequires:      perl(Text::ParseWords)
 BuildRequires:      help2man
 BuildRequires:      make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with check}
 %if %{with autoconf_enables_optional_test}

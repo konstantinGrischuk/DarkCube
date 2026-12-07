@@ -21,6 +21,7 @@ Source0:       https://github.com/tesseract-ocr/tessdata_fast/archive/%{version}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package contains fast integer versions of trained models for the Tesseract
 Open Source OCR Engine.

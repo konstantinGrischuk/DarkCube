@@ -16,6 +16,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.6.27
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Fedora specific patches
 Patch0:         multilib.patch

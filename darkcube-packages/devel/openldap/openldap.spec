@@ -123,6 +123,7 @@ BuildRequires: systemd-rpm-macros
 %{?sysusers_requires_compat}
 BuildRequires: cracklib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # migrationtools (slapadd functionality):
 Provides: ldif2ldbm
 %{?systemd_requires}

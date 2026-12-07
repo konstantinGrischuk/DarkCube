@@ -10,6 +10,7 @@ Source0:        http://downloads.xiph.org/releases/speex/%{name}-%{version}.tar.
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # speexdsp was split from speex in 1.2rc2. As speexdsp does not depend on
 # speex, a versioned conflict is required.
 Conflicts:      speex <= 1.2-0.21.rc1

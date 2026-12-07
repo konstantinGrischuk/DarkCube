@@ -73,6 +73,7 @@ Requires:       python-srpm-macros = %{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package contains the unversioned Python RPM macros, that most
 implementations should rely on.

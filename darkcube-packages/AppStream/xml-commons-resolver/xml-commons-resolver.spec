@@ -20,6 +20,7 @@ BuildRequires:  javapackages-local
 BuildRequires:  ant
 BuildRequires:  apache-parent
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Explicit javapackages-tools requires since scripts use
 # /usr/share/java-utils/java-functions
 Requires:       javapackages-tools

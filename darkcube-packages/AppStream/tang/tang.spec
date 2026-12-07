@@ -45,6 +45,7 @@ BuildRequires:  socat
 BuildRequires:  sed
 BuildRequires:  iproute
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?systemd_ordering}
 Requires:       coreutils

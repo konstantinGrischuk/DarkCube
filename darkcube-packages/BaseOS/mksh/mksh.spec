@@ -28,6 +28,7 @@ BuildRequires:    perl-interpreter
 BuildRequires:    perl(Getopt::Std)
 BuildRequires:    sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 mksh is the MirBSD enhanced version of the Public Domain Korn shell (pdksh),

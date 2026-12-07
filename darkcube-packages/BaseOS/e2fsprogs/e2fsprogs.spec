@@ -38,6 +38,7 @@ BuildRequires: make
 # For gpg verifying the source tarball
 BuildRequires: gnupg2 xz
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch0:	rhelonly-metadata_csum_orphan_file_off.patch
 Patch1: 0002-master-debugfs-byteswap-dirsearch-dirent-buf-on-big-endian-.patch

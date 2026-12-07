@@ -41,6 +41,7 @@ BuildRequires:  pkgconfig(glibmm-2.4) >= %{glibmm24_version}
 BuildRequires:  pkgconfig(gtk+-3.0) >= %{gtk3_version}
 BuildRequires:  pkgconfig(pangomm-1.4) >= %{pangomm_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       atkmm%{?_isa} >= %{atkmm_version}
 Requires:       cairomm%{?_isa} >= %{cairomm_version}

@@ -44,6 +44,7 @@ BuildRequires:  m4
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if "%{_vendor}" == "debbuild"
 BuildRequires:  libjson-c-dev

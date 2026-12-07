@@ -27,6 +27,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(parent)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Text::Balanced) >= 1.97
 Requires:       perl(warnings)
 

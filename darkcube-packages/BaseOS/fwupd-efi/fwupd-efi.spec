@@ -36,6 +36,7 @@ BuildRequires: pesign >= 113-20
 BuildRequires: python3-pefile
 BuildRequires: system-sb-certs
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 fwupd is a project to allow updating device firmware, and this package provides

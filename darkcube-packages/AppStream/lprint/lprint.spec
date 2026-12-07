@@ -37,6 +37,7 @@ BuildRequires: pkgconf-pkg-config
 # for macros in rpm scriptlets
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # lprint server can run as a systemd service, but to don't require systemd by default,
 # require filesystem (provides /usr/lib/systemd/system too)

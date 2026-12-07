@@ -42,6 +42,7 @@ BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Test Suite
 # Avoid circular build deps Test::YAML → Test::Base → YAML when bootstrapping
 %if %{with perl_YAML_enables_test} && !%{defined perl_bootstrap}

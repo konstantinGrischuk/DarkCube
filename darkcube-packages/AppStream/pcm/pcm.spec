@@ -11,6 +11,7 @@ BuildRequires:  make
 BuildRequires:  cmake
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 ExclusiveArch:  %{ix86} x86_64
 
 %description

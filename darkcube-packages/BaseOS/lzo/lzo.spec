@@ -13,6 +13,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 LZO is a portable lossless data compression library written in ANSI C.

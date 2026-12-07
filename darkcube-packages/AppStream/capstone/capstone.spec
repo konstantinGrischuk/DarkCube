@@ -65,6 +65,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with java}
 %ifarch %{java_arches}

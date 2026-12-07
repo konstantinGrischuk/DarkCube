@@ -24,6 +24,7 @@ BuildRequires: make
 BuildRequires: ant
 BuildRequires: javapackages-local
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 ANTLR, ANother Tool for Language Recognition, (formerly PCCTS) is a

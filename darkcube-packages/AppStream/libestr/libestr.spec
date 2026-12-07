@@ -11,6 +11,7 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: autoconf automake libtool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package compiles the string handling essentials library
 used by the Rsyslog daemon.

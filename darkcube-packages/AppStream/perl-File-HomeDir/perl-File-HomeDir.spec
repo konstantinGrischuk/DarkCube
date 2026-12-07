@@ -33,6 +33,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(File::Spec::Functions)
 BuildRequires:  perl(Test::More) >= 0.90
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies:
 Requires:       perl(Cwd) >= 3.12
 Requires:       perl(File::Path) >= 2.01

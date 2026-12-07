@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-gv)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Manx hunspell dictionaries.
 

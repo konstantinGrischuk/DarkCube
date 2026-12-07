@@ -42,6 +42,7 @@ BuildRequires: pkgconfig
 BuildRequires: check-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A meta-package that pulls in libcollection, libdhash, libini_config,

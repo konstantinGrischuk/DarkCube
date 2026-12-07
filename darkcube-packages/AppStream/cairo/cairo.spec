@@ -33,6 +33,7 @@ BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(xcb-render)
 BuildRequires:  pkgconfig(xrender)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Cairo is a 2D graphics library designed to provide high-quality display

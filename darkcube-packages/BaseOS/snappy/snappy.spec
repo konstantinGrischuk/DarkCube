@@ -21,6 +21,7 @@ BuildRequires:  make
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?with_gtest:BuildRequires:  gtest-devel}
 
 %description

@@ -9,6 +9,7 @@ BuildRequires:  gcc, pkgconfig
 BuildRequires:  apr-devel, apr-util-devel, krb5-devel, openssl-devel
 BuildRequires:  zlib-devel, cmake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifnarch %ix86
 BuildRequires: openssl, libfaketime
 %endif

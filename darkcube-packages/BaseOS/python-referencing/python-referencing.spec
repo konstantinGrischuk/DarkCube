@@ -27,6 +27,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pytest-subtests)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 An implementation-agnostic implementation of JSON reference resolution.

@@ -28,6 +28,7 @@ BuildRequires: varnish
 #BuildRequires: libtool
 BuildRequires: %docutils
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: varnish = %varnishver
 

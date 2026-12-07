@@ -19,6 +19,7 @@ BuildRequires: gcc
 BuildRequires: pkgconfig
 BuildRequires: meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 Protocol headers

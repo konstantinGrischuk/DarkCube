@@ -31,6 +31,7 @@ OrderWithRequires: findutils
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Utility script to transfer JDKs configuration files between updates or for
 archiving. With script to fix incorrectly created rpmnew files

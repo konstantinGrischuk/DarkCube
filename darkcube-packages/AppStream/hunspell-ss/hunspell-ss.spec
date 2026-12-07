@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-ss)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Swati hunspell dictionaries.
 

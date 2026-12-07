@@ -22,6 +22,7 @@ BuildRequires:  web-assets-devel
 BuildRequires:  nodejs-packaging
 BuildRequires:  nodejs
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:       jquery = %{version}-%{release}
 Provides:       %{name}-static = %{version}-%{release}

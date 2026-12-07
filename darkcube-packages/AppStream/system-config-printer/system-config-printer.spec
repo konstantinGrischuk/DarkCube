@@ -52,6 +52,7 @@ BuildRequires: systemd-devel
 # for generating manual
 BuildRequires: xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 # for dBUS support in scp-dbus-service

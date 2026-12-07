@@ -24,6 +24,7 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 BuildRequires:  jurand
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Commons-IO contains utility classes, stream implementations,

@@ -21,6 +21,7 @@ BuildRequires: autoconf, automake, gettext-devel, libtool, libtirpc-devel
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?bump_soname}
 BuildRequires: libnsl2 < %{version}
 %endif

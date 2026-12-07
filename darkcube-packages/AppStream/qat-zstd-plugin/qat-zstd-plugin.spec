@@ -28,6 +28,7 @@ BuildRequires:	libzstd-devel
 BuildRequires:	qatlib-devel
 BuildRequires:	numactl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Upstream only supports x86_64
 ExclusiveArch:	x86_64

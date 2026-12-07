@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-de)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 German hyphenation rules.
 

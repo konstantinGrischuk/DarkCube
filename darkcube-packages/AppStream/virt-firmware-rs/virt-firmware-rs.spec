@@ -26,6 +26,7 @@ ExclusiveArch:  x86_64 aarch64 riscv64
 BuildRequires:  cargo rustc
 BuildRequires:  pkgconfig(libudev)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A collection of tools to deal with efi and virtual machine

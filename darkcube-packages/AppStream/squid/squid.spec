@@ -100,6 +100,7 @@ BuildRequires: systemd-rpm-macros
 # systemd notify
 BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?systemd_requires}
 %{?sysusers_requires_compat}

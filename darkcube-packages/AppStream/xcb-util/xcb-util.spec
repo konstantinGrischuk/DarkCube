@@ -9,6 +9,7 @@ BuildRequires:	make
 BuildRequires:	gcc
 BuildRequires:	pkgconfig(xcb) >= 1.4
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

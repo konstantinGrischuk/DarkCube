@@ -32,6 +32,7 @@ BuildRequires: libXres-devel
 BuildRequires: pango-devel
 BuildRequires: startup-notification-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:      startup-notification
 

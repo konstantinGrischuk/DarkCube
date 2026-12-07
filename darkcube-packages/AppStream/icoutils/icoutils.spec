@@ -19,6 +19,7 @@ BuildRequires:  libpng-devel
 BuildRequires:  perl-generators
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Supplements: (kio-extras and wine-core)
 

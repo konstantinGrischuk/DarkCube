@@ -47,6 +47,7 @@ BuildRequires: make
 BuildRequires: autoconf, automake, gettext
 BuildRequires: gettext-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # our downstreamed gnulib bundles some gnulib files, so we need to provide
 # this one. I'm not sure why we have gnulib files there, because upstream

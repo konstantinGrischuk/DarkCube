@@ -86,6 +86,7 @@ Provides:       bundled(golang(gopkg.in/yaml.v3)) = 3.0.1
 # Generate man pages
 BuildRequires:  /usr/bin/asciidoctor
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with check}
 # Tests

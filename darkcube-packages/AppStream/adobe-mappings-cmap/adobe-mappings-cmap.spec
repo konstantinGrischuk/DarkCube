@@ -11,6 +11,7 @@ BuildArch:        noarch
 BuildRequires:    git
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # The cmap-resources package duplicated this one (albeit with different
 # installation paths). It was retired for F36. Provide an upgrade path.

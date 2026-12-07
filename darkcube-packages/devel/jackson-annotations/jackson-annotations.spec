@@ -11,6 +11,7 @@ BuildRequires:  mvn(com.fasterxml.jackson:jackson-parent:pom:) >= 2.14
 BuildRequires:  mvn(junit:junit)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:      noarch
 %if 0%{?fedora}

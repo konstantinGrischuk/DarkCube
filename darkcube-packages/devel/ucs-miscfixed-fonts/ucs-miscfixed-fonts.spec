@@ -17,6 +17,7 @@ Summary: Selected set of bitmap fonts
 BuildRequires: fontpackages-devel
 BuildRequires: mkfontdir bdftopcf fonttosfnt
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts: ucs-miscfixed-opentype-fonts
 
 %description

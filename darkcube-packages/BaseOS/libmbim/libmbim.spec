@@ -15,6 +15,7 @@ BuildRequires: pkgconfig
 BuildRequires: python3
 BuildRequires: help2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

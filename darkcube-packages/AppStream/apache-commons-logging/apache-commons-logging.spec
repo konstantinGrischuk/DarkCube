@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The commons-logging package provides a simple, component oriented
 interface (org.apache.commons.logging.Log) together with wrappers for

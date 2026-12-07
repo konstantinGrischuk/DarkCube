@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-uk)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Ukrainian hunspell dictionaries.
 

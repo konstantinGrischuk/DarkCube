@@ -13,6 +13,7 @@ Source0:        %{url}/archive/%{version}/tomli-w-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 Tomli-W is a Python library for writing TOML. It is a write-only counterpart

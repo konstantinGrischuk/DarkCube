@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(xproto) >= 7.0.20
 BuildRequires:  xkbcomp
 BuildRequires:  git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains configuration data used by the X Keyboard Extension (XKB),

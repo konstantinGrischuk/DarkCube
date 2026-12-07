@@ -49,6 +49,7 @@ BuildRequires: systemd-units
 BuildRequires: docbook-utils
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): systemd-sysv
 Requires(post): systemd
 Requires(preun): systemd

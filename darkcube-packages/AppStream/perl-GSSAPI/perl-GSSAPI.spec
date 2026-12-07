@@ -27,6 +27,7 @@ BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl(strict)
 BuildRequires:  which
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Run-time
 %{?_with_testsuite:BuildRequires: perl(Carp)}
 %{?_with_testsuite:BuildRequires: perl(constant)}

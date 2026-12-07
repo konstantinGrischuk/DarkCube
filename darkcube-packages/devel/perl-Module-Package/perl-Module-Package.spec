@@ -28,6 +28,7 @@ BuildRequires:  perl(Moo) >= 0.009008
 # Tests:
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Data::Dumper)
 Requires:       perl(File::Path)
 

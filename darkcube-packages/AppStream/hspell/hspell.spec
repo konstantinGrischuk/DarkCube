@@ -11,6 +11,7 @@ BuildRequires:  gcc, make, hunspell-devel
 BuildRequires:  perl-generators, perl-interpreter, zlib-devel
 BuildRequires:  perl(Carp), perl(FileHandle)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Hspell is a Hebrew SPELLer and morphological analyzer. It provides a mostly

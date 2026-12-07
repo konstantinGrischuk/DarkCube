@@ -68,6 +68,7 @@ BuildRequires:  fipscheck
 %endif
 BuildRequires:  gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package devel
 Summary:        Development headers for a low-level cryptographic library

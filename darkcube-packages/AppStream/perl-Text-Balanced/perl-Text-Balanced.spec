@@ -25,6 +25,7 @@ BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Perl::MinimumVersion 1.20 not used
 # Pod::Simple 3.07 not used
 # Test::CPAN::Changes not used

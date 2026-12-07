@@ -26,6 +26,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests
 # Test::Pod -> Pod::Simple -> HTML::Entities (HTML::Parser) -> HTML::Tagset
 %if 0%{!?perl_bootstrap:1}

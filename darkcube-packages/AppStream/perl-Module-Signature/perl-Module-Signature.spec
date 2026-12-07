@@ -44,6 +44,7 @@ BuildRequires:  perl(IPC::Run)
 BuildRequires:  perl(Pod::Usage)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Requires:       gnupg2
 Requires:       perl(Digest::SHA)

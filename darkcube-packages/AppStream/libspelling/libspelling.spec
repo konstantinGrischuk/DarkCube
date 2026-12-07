@@ -29,6 +29,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  vala
 BuildRequires:  gi-docgen
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

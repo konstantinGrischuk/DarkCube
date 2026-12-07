@@ -26,6 +26,7 @@ BuildRequires:  mvn(org.hamcrest:hamcrest-all)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This project aims to offer some concurrent data structures
 currently missing from the JDK:

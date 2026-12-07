@@ -30,6 +30,7 @@ BuildRequires:  opus-devel
 BuildRequires:  lame-devel
 BuildRequires:  mpg123-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

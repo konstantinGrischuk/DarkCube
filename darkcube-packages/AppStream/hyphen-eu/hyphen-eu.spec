@@ -11,6 +11,7 @@ License: MIT
 BuildArch: noarch
 BuildRequires: hyphen-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: hyphen
 Supplements: (hyphen and langpacks-eu)
 Patch0: hyphen-eu-cleantex.patch

@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-ln)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Lingala hunspell dictionaries.
 

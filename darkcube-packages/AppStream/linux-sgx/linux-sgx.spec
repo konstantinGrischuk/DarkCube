@@ -482,6 +482,7 @@ BuildRequires: protobuf-compiler
 BuildRequires: protobuf-devel
 BuildRequires: boost-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?rhel}
 BuildRequires: rust-toolset
 %else

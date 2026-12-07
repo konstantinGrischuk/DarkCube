@@ -17,6 +17,7 @@ Patch2:         build-abseil-cpp-from-local-tarbal.patch
 BuildRequires: meson
 BuildRequires: gcc gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #BuildRequires: abseil-cpp-devel
 #BuildRequires: neon-devel
 

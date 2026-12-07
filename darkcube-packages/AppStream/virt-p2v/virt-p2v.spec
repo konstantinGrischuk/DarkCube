@@ -51,6 +51,7 @@ BuildRequires: gnupg2
 # Test suite requirements.
 BuildRequires: nbdkit
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:      gawk
 Requires:      gzip

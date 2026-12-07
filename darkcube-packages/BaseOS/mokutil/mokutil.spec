@@ -20,6 +20,7 @@ BuildRequires:  make
 BuildRequires:  openssl
 BuildRequires:  openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      shim < 0.8-1%{?dist}
 Obsoletes:      mokutil < 1:0.2.0
 

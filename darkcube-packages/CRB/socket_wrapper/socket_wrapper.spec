@@ -16,6 +16,7 @@ BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires:  libcmocka-devel >= 1.1.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Recommends:     cmake
 Recommends:     pkgconfig

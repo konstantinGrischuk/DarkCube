@@ -88,6 +88,7 @@ BuildRequires: gcc, gcc-c++
 BuildRequires: bison, texinfo
 BuildRequires: git, netpbm-progs, perl-generators, psutils, ghostscript
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: nroff-i18n = %{version}-%{release}
 Provides: bundled(gnulib)

@@ -86,6 +86,7 @@ BuildRequires:  libxslt docbook-style-xsl
 BuildRequires:  openssl-devel
 BuildRequires:  make automake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with zstd}
 BuildRequires:  libzstd-devel
 %endif

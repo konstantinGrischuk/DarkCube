@@ -27,6 +27,7 @@ BuildRequires: ant
 BuildRequires: javapackages-local
 BuildRequires: java-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: java-headless
 Requires: javapackages-tools

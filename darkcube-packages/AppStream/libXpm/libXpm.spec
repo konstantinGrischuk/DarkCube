@@ -13,6 +13,7 @@ BuildRequires: gettext
 BuildRequires: pkgconfig(xext) pkgconfig(xt) pkgconfig(xau)
 BuildRequires: ncompress gzip
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 libXpm runtime library

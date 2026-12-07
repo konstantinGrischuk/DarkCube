@@ -18,6 +18,7 @@ BuildRequires:  gtk-doc
 BuildRequires:  meson >= 0.50.1
 BuildRequires:  pkgconfig(gobject-2.0) >= 2.30.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Graphene provides a small set of mathematical types needed to implement graphic

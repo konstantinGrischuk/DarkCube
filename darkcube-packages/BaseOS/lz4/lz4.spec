@@ -15,6 +15,7 @@ BuildRequires: make
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.43
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 LZ4 is an extremely fast loss-less compression algorithm, providing compression

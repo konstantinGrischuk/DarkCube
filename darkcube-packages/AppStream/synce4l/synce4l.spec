@@ -22,6 +22,7 @@ Patch5:		synce4l-stacksize.patch
 BuildRequires:	gcc make systemd
 BuildRequires:	libnl3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?systemd_requires}
 

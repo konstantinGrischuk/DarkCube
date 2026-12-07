@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-ga)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Irish hyphenation rules.
 

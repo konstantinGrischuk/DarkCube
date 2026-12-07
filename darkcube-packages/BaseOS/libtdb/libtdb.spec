@@ -26,6 +26,7 @@ BuildRequires: libxslt
 BuildRequires: docbook-style-xsl
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: bundled(libreplace)
 Obsoletes: python2-tdb < 1.4.2-1

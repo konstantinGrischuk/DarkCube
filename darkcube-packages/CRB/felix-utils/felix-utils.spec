@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.osgi:osgi.core)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Utility classes for OSGi
 

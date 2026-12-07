@@ -699,6 +699,7 @@ Requires: pcp-libs = %{version}-%{release}
 Requires: perl-PCP-LogImport = %{version}-%{release}
 BuildRequires: rrdtool-perl
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description import-ganglia2pcp
 Performance Co-Pilot (PCP) front-end tools for importing ganglia data

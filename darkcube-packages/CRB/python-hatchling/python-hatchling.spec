@@ -29,6 +29,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global common_description %{expand:
 This is the extensible, standards compliant build backend used by Hatch.}

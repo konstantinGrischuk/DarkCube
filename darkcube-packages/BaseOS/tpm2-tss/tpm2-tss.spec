@@ -59,6 +59,7 @@ BuildRequires: systemd
 BuildRequires: systemd-rpm-macros
 BuildRequires: libuuid-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(pre): shadow-utils
 
 %description

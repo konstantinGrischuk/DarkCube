@@ -28,6 +28,7 @@ BuildRequires:  perl(I18N::Langinfo)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(utf8)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Encode) >= 2
 # Encode::HanExtra not yet packaged
 # Recommended:

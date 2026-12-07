@@ -409,6 +409,7 @@ BuildRequires: perl(ExtUtils::MakeMaker)
 BuildRequires: perl(FindBin)
 BuildRequires: perl(Parse::Yapp)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{without includelibs}
 BuildRequires: libtalloc-devel >= %{talloc_version}

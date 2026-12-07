@@ -46,6 +46,7 @@ BuildRequires:  gcc-c++
 # Tests:
 BuildRequires:  perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # vmsish not used
 # C and C++ compilers are highly recommended because compiling code is the
 # purpose of ExtUtils::CBuilder, bug #1547165

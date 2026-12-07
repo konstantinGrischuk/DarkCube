@@ -33,6 +33,7 @@ BuildRequires: make
 BuildRequires: libattr-devel libacl-devel libtool libselinux-devel
 BuildRequires: e2fsprogs-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Star saves many files together into a single tape or disk archive,

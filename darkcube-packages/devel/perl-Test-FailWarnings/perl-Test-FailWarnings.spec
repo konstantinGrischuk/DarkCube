@@ -30,6 +30,7 @@ BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(List::Util)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?perl_default_filter}
 

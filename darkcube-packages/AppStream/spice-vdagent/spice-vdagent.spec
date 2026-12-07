@@ -18,6 +18,7 @@ BuildRequires:  alsa-lib-devel dbus-devel libdrm-devel
 BuildRequires:  automake autoconf
 BuildRequires:  gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?systemd_requires}
 
 %description

@@ -38,6 +38,7 @@ BuildRequires:	perl(Test::More) >= 0.47
 # Optional Tests
 BuildRequires:	perl(Test::Fatal)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ! %{no_test_warnings}
 BuildRequires:	perl(Test::Warnings)
 %endif

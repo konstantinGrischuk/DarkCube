@@ -33,6 +33,7 @@ BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Provides a maven plugin that supports creating an OSGi bundle
 from the contents of the compilation classpath along with its

@@ -20,6 +20,7 @@ BuildRequires:  perl(Net::SMTP)
 # Tests only
 BuildRequires:  perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Implements the same API as Net::SMTP, but uses IO::Socket::SSL for its

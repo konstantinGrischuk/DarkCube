@@ -206,6 +206,7 @@ BuildRequires:    libappstream-glib
 BuildRequires:    git
 BuildRequires:    sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # ---------------
 

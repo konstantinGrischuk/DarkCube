@@ -27,6 +27,7 @@ BuildRequires:  perl(IO::Handle)
 BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Tie::Handle)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # The code defaults to Compress::Zlib, but a user can override it to gzip by
 # importing :gzip_external symbol
 Requires:       gzip

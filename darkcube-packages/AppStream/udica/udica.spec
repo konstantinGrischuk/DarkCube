@@ -23,6 +23,7 @@ Requires: container-selinux >= 2.168.0-2
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tool for generating SELinux security profiles for containers based on
 inspection of container JSON file.

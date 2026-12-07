@@ -60,6 +60,7 @@ BuildRequires:  python3-devel >= 3.7
 # The dependencies needed for testing don’t get auto-generated.
 BuildRequires:  python3dist(pytest)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with xdist}
 BuildRequires:  python3dist(pytest-xdist)
 %endif

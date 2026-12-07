@@ -35,6 +35,7 @@ BuildRequires: make
 BuildRequires: readline-devel
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Trivial File Transfer Protocol (TFTP) is normally used only for

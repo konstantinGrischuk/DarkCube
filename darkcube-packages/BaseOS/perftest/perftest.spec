@@ -29,6 +29,7 @@ BuildRequires:  librdmacm-devel >= 1.0.21
 BuildRequires:  libibumad-devel >= 1.3.10.2
 BuildRequires:  pciutils-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       libibverbs
 Obsoletes:      openib-perftest < 1.3
 ExcludeArch:    s390 %{arm}

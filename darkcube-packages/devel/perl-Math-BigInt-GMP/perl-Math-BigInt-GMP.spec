@@ -29,6 +29,7 @@ BuildRequires:  perl(Storable)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(threads)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?perl_default_filter}
 

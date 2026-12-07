@@ -32,6 +32,7 @@ BuildRequires:  python3-devel
 # For tests
 BuildRequires:  python3-psutil
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n python3-%{modname} %{_description}
 

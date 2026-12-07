@@ -45,6 +45,7 @@ BuildArch:      noarch
 BuildRequires:  /usr/bin/sphinx-build
 BuildRequires:  python3-sphinx_rtd_theme
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description    doc
 Documentation for %{name}.

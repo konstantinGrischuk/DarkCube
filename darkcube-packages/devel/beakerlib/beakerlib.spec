@@ -121,6 +121,7 @@ Requires: vim-common
 BuildRequires: vim-common
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description vim-syntax
 Files for syntax highlighting BeakerLib tests in VIM editor

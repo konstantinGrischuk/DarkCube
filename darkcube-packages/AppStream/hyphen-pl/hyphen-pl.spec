@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-pl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Polish hyphenation rules.
 

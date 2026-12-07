@@ -39,6 +39,7 @@ BuildRequires:  perl(Tie::Hash)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Devel_PPPort_enables_optional_test} && !%{defined %perl_bootstrap}
 # Optional tests:
 # File::Spec not helpful

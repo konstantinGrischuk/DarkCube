@@ -22,6 +22,7 @@ BuildRequires: device-mapper-devel, libselinux-devel
 BuildRequires: lzo-minilzo
 BuildRequires: lzo-devel, libtool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # This Requires is now mandatory because we need to ensure the "disk"
 # group is created before installation (#60461)
 Requires:      setup

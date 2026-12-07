@@ -36,6 +36,7 @@ Requires:       %{_bindir}/keycloak-httpd-client-install
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Keycloak is a federated Identity Provider (IdP). Apache HTTPD supports
 a variety of authentication modules which can be configured to utilize

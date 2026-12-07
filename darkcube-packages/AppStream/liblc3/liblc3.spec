@@ -12,6 +12,7 @@ BuildRequires: gcc
 BuildRequires: meson
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Low Complexity Communication Codec (LC3) is used by

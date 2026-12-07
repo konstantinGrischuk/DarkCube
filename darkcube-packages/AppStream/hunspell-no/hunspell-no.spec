@@ -26,6 +26,7 @@ Patch1:  rhbz959989.badsfxrules.patch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Norwegian hunspell dictionaries.
 

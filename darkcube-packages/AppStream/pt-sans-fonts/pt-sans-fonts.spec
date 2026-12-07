@@ -57,6 +57,7 @@ BuildArch: noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description doc
 This package provides optional documentation files shipped with
 %{source_name}.

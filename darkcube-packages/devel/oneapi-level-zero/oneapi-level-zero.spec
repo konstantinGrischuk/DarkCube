@@ -28,6 +28,7 @@ BuildRequires:  cmake
 BuildRequires:  make
 BuildRequires:  opencl-headers
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The objective of the oneAPI Level-Zero Application Programming Interface

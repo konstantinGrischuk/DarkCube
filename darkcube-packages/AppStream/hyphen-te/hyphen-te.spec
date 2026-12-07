@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-te)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Telugu hyphenation rules.
 

@@ -12,6 +12,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
  
 %global _description \
 The distro (for: Linux Distribution) package provides information about the\

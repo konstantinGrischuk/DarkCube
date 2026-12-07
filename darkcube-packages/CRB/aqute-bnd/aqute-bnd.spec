@@ -68,6 +68,7 @@ Requires:       javapackages-tools
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The bnd tool helps you create and diagnose OSGi bundles.
 The key functions are:

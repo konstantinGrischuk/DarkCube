@@ -70,6 +70,7 @@ BuildRequires:  perl(Module::Install::ExtraTests) >= 0.007
 %endif
 BuildRequires:  perl(utf8)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Archive::Zip) >= 1.37
 Requires:       perl(Carp)
 Requires:       perl(CPAN)

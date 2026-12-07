@@ -37,6 +37,7 @@ BuildRequires:  gettext
 BuildRequires:  make
 BuildRequires:  %{_bindir}/glib-compile-schemas
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?fedora}
 BuildRequires:  sassc

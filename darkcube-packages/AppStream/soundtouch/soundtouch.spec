@@ -8,6 +8,7 @@ Source0:        https://gitlab.com/soundtouch/soundtouch/-/archive/%{version}/%{
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 SoundTouch is a LGPL-licensed open-source audio processing library for

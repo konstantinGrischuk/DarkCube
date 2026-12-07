@@ -16,6 +16,7 @@ BuildRequires: libICE-devel
 BuildRequires: libuuid-devel
 BuildRequires: xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The X.Org X11 SM (Session Management) runtime library.

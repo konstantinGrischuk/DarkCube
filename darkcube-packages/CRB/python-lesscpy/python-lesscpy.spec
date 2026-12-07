@@ -34,6 +34,7 @@ BuildRequires: python3-ply
 BuildRequires: python3-pytest
 BuildRequires: python3-six
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?python_provide:%python_provide python3-lesscpy}
 
 %description -n python3-lesscpy

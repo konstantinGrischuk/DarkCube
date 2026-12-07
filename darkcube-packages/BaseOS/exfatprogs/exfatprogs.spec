@@ -13,6 +13,7 @@ BuildRequires:  gcc
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Utilities for formatting and repairing exFAT filesystems.

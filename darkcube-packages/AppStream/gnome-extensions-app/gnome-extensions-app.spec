@@ -36,6 +36,7 @@ BuildRequires: gjs
 BuildRequires: desktop-file-utils
 BuildRequires: libappstream-glib
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:      gjs%{_isa}
 Requires:      libadwaita%{_isa} >= %{adwaita_version}

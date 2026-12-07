@@ -21,6 +21,9 @@ The Nuosu SIL Font is a single Unicode font for the standardized Yi script used 
 Source0:  https://github.com/silnrsi/font-nuosu/releases/download/v%{version}/NuosuSIL-%{version}.tar.xz
 Source10: 66-sil-nuosu-fonts.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg
 
 %prep

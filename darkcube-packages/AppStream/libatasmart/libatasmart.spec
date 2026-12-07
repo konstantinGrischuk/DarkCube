@@ -10,6 +10,7 @@ BuildRequires:  gcc
 BuildRequires: systemd-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A small and lightweight parser library for ATA S.M.A.R.T. hard disk

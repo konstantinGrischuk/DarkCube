@@ -19,6 +19,7 @@ ExcludeArch:    s390x
 BuildRequires:  cmake3
 BuildRequires:  gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package        devel
 Summary:        Development files for %{name}

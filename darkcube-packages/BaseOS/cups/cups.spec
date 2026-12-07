@@ -178,6 +178,7 @@ BuildRequires: systemd-rpm-macros
 # needed for decompressing functions when reading from gzipped ppds
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{lspp}
 BuildRequires: libselinux-devel

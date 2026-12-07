@@ -22,6 +22,7 @@ BuildRequires:    make
 BuildRequires:    tar
 BuildRequires:    git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:         bundled(libecb) = 1.05
 

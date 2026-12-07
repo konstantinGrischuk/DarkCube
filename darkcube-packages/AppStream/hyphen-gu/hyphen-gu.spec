@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-gu)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Gujarati hyphenation rules.
 

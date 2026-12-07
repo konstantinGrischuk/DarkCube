@@ -31,6 +31,7 @@ Summary:          A libudev binding
 BuildRequires:    python3-devel
 BuildRequires:    python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Needed for libudev, loaded through ctypes
 Requires:         systemd-libs

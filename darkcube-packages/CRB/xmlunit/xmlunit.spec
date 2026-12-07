@@ -36,6 +36,7 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 BuildRequires:  jurand
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 XMLUnit provides you with the tools to verify the XML you emit is the one you

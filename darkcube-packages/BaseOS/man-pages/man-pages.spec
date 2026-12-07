@@ -35,6 +35,7 @@ Source: http://www.kernel.org/pub/linux/docs/man-pages/man-pages-%{version}.tar.
 
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): %{_sbindir}/update-alternatives
 Requires(postun): %{_sbindir}/update-alternatives
 Requires(preun): %{_sbindir}/update-alternatives

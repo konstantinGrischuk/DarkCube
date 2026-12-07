@@ -20,6 +20,7 @@ BuildRequires:	perl(Carp)
 BuildRequires:	perl(common::sense)
 BuildRequires:	perl(overload)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Test Suite
 # (no dependencies)
 # Dependencies

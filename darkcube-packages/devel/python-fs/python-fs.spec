@@ -25,6 +25,7 @@ BuildRequires:  python3-setuptools
 BuildRequires:  python3dist(appdirs)
 BuildRequires:  python3dist(six)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with tests}
 # Required for running tests
 BuildRequires:  python3dist(pytest)

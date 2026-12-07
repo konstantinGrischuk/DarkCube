@@ -36,6 +36,7 @@ BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  pkgconfig(xcb)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Vulkan validation layers

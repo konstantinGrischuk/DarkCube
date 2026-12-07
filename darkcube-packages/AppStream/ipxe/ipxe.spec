@@ -88,6 +88,7 @@ Obsoletes: gpxe-roms-qemu <= 1.0.1
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description bootimgs-x86
 iPXE is an open source network bootloader.
 

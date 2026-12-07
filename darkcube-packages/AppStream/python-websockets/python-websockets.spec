@@ -40,6 +40,7 @@ applications.}
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n python3-%{pypi_name} %{_description}
 

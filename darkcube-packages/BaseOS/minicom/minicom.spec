@@ -26,6 +26,7 @@ BuildRequires: gcc
 # For %%autosetup -S git:
 BuildRequires: git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: lockdev lrzsz
 
 

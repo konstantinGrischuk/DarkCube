@@ -12,6 +12,7 @@ BuildRequires: make
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       openjade
 
 %description

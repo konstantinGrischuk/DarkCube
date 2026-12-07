@@ -84,6 +84,7 @@ BuildRequires:  perl(warnings)
 # Tests:
 BuildRequires:  diffutils
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Only for building
 Provides:       bundled(gnulib)%(perl -ne 'if($. == 1 and /\A(\d+)-(\d+)-(\d+)/) {print qq{ = $1$2$3}}' %{_defaultdocdir}/gnulib/ChangeLog 2>/dev/null)
 # psutils-perl was merged into psutils-2.03-1.fc34

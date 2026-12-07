@@ -26,6 +26,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(Module::Load::Conditional)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Term_Size_Any_enabels_optional_test}
 # Optional tests:
 BuildRequires:  perl(Test::Pod) >= 1.18

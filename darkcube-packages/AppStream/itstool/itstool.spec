@@ -17,6 +17,7 @@ BuildRequires:  python3-libxml2
 BuildRequires:  python3-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       python3-libxml2
 
 %description

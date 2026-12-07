@@ -96,6 +96,7 @@ BuildRequires:  glibc-langpack-de
 BuildRequires:  glibc-langpack-ar
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:  noarch
 # Some test cases fail on ppc64 and s390x (because of some bugs on
 # these platforms I think).  This makes the build fail for no good

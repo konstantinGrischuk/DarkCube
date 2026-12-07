@@ -18,6 +18,7 @@ BuildRequires:  libzstd-devel >= 1.3.6
 BuildRequires:  cmake >= 3.4
 BuildRequires:  mandoc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with tests}
 BuildRequires:  nihtest
 %endif

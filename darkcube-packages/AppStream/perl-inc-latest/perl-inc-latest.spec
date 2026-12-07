@@ -19,6 +19,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(ExtUtils::Installed)
 Conflicts:      perl-Module-Build < 2:0.42.10-4
 

@@ -36,6 +36,7 @@ BuildRequires:	valgrind
 %endif
 BuildRequires:	doxygen
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 RapidJSON is a fast JSON parser and generator for C++.  It was		

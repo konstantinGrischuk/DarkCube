@@ -11,6 +11,7 @@ Source:         https://downloads.xiph.org/releases/ogg/%{name}-%{version}.tar.x
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Libogg is a library for manipulating Ogg bitstream file formats.

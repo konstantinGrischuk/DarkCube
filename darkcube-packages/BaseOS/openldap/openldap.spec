@@ -74,6 +74,7 @@ BuildRequires: cracklib-devel
 BuildRequires: systemd
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?sysusers_requires_compat}
 
 %description

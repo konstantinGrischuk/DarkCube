@@ -24,6 +24,7 @@ BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires:  /usr/bin/desktop-file-validate
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Use gnome-font-viewer, the Font Viewer, to preview fonts and display

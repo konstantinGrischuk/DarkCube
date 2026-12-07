@@ -87,6 +87,7 @@ BuildRequires:  make
 BuildRequires:  gcc-c++
 BuildRequires:  glib2-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?rhel}
 BuildRequires:  libcurl-devel
 BuildRequires:  openssl-devel

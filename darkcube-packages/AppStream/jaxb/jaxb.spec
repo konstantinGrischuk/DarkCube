@@ -37,6 +37,7 @@ BuildRequires:  mvn(org.jvnet.staxex:stax-ex)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 GlassFish JAXB Reference Implementation.
 

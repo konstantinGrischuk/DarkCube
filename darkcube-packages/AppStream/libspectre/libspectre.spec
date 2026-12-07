@@ -10,6 +10,7 @@ Source0:        http://libspectre.freedesktop.org/releases/%{name}-%{version}.ta
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora} > 27
 BuildRequires: libgs-devel
 %else

@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: httpd-devel
 BuildRequires: pkgconfig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: httpd-mmn = %{_httpd_mmn}
 Requires: mod_authnz_pam >= 0.7
 

@@ -22,6 +22,7 @@ Supplements: (hunspell and langpacks-mn)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Mongolian hunspell dictionaries.
 

@@ -30,6 +30,7 @@ BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pytest-lazy-fixture)
 BuildRequires:  python3dist(wcwidth)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

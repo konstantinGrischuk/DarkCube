@@ -48,6 +48,7 @@ Summary:        Documentation for pyasn1
 BuildRequires:  make
 BuildRequires:  python3-sphinx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description doc
 %{summary}.

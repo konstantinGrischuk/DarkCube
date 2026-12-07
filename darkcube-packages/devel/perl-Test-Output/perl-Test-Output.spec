@@ -31,6 +31,7 @@ BuildRequires:  perl(Test::Tester) >= 0.107
 BuildRequires:  perl(Test::Pod) >= 1.14
 BuildRequires:  perl(Test::Pod::Coverage) >= 1.04
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Test::Output provides a simple interface for testing output sent to STDOUT

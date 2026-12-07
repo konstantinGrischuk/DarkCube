@@ -26,6 +26,7 @@ BuildRequires: libcap-devel pcre2-devel libsepol-devel libsepol-static
 BuildRequires: systemd
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: libselinux >= %{libselinuxver}
 Requires: pcre2
 %{?systemd_requires}

@@ -24,6 +24,7 @@ BuildRequires:  git-core
 BuildRequires:  libxml2-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A "Quite Boring" library that provides high-performance, reusable features for client-server

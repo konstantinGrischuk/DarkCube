@@ -15,6 +15,7 @@ BuildRequires: ncurses-devel zlib-devel lzo-devel snappy-devel bison wget patch 
 BuildRequires: make gcc gcc-c++
 BuildRequires: gmp-devel mpfr-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: binutils
 Provides: bundled(libiberty)
 Provides: bundled(gdb) = 16.2

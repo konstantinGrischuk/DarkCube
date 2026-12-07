@@ -34,6 +34,7 @@ BuildRequires:  mvn(org.apache.maven.surefire:surefire-junit4)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 JUnit is a regression testing framework written by Erich Gamma and Kent Beck. 
 It is used by the developer who implements unit tests in Java. JUnit is Open

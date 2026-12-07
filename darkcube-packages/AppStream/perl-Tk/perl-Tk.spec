@@ -52,6 +52,7 @@ BuildRequires:  perl(open)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(Test)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{use_x11_tests}
 # Run-time:

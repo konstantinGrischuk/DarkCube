@@ -14,6 +14,7 @@ BuildRequires: gcc
 BuildRequires: xz-devel
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 #START INSERT
 

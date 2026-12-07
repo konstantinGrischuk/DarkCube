@@ -57,6 +57,7 @@ BuildRequires: sqlite-devel
 Requires: containers-common-extra
 BuildRequires: libseccomp-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: libseccomp >= 2.4.1-0
 Requires: podman-sequoia
 Suggests: cpp

@@ -21,6 +21,7 @@ BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 libgpiod is a C library and tools for interacting with the linux GPIO character 

@@ -12,6 +12,7 @@ BuildArch:     noarch
 
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A small Python module for determining appropriate " + " platform-specific

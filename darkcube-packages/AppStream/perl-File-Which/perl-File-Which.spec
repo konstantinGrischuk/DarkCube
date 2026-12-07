@@ -24,6 +24,7 @@ BuildRequires:  perl(Env)
 BuildRequires:  perl(Config)
 BuildRequires:  perl(Test::More) >= 0.80
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(File::Spec) >= 0.60
 
 # Remove under-specified dependencies

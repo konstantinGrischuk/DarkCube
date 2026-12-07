@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-rw)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Kinyarwanda hunspell dictionaries.
 

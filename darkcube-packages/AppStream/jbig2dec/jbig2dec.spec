@@ -20,6 +20,7 @@ BuildRequires:	libtool
 BuildRequires:	libpng-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 jbig2dec is a decoder implementation of the JBIG2 image compression format.

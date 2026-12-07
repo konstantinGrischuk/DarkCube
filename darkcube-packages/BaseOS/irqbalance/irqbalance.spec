@@ -73,6 +73,7 @@ BuildRequires:  glib2-devel pkgconf libcap-ng-devel
 BuildRequires:  systemd ncurses-devel systemd-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: ncurses-libs
 
 %ifnarch %{arm}

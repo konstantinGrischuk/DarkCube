@@ -66,6 +66,7 @@ ExclusiveArch:  %{java_arches} noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Java Compiler Compiler (JavaCC) is the most popular parser generator for use
 with Java applications. A parser generator is a tool that reads a grammar

@@ -30,6 +30,7 @@ Requires:       mvn(org.moditect:moditect-maven-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Project Object Model files for the apache-commons packages.
 

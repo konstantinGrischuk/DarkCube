@@ -56,6 +56,7 @@ Summary:        Documentation for CFFI
 BuildArch:      noarch
 BuildRequires:  python3-sphinx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description doc
 Documentation for CFFI, the Foreign Function Interface for Python.

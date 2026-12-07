@@ -37,6 +37,9 @@ Source0:  https://github.com/silnrsi/font-padauk/releases/download/v%{version}/p
 Source10: 65-%{fontpkgname0}.conf
 Source11: 66-%{fontpkgname2}.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg -a
 
 %prep

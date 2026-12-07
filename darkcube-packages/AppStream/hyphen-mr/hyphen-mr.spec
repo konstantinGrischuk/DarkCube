@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-mr)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Marathi hyphenation rules.
 

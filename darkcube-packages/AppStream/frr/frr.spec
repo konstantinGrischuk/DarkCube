@@ -63,6 +63,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  texinfo
 BuildRequires:  protobuf-c-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       ncurses
 Requires:       net-snmp

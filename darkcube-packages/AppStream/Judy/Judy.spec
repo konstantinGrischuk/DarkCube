@@ -16,6 +16,7 @@ BuildRequires:	hardlink
 BuildRequires:	make
 BuildRequires:	sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Judy is a C library that provides a state-of-the-art core technology that

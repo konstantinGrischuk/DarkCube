@@ -9,6 +9,7 @@ Source0: https://github.com/jfriesse/%{name}/releases/download/%{version}/%{name
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Omping (Open Multicast Ping) is tool to test IP multicast functionality

@@ -27,6 +27,7 @@ BuildRequires: python3-setuptools
 BuildRequires: python3-setuptools_scm
 BuildRequires: python3-wheel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with_mingw}
 BuildRequires: mingw32-filesystem >= 95

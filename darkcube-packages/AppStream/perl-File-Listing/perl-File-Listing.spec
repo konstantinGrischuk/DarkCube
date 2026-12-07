@@ -23,6 +23,7 @@ BuildRequires:  perl(Config)
 # LWP::Simple not used
 BuildRequires:  perl(Test::More) >= 0.98
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      perl-libwww-perl < 6
 
 # Do not provide private modules

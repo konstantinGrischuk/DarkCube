@@ -24,6 +24,7 @@ Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description -n python3-%{srcname} %{_description}

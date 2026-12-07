@@ -49,6 +49,7 @@ Conflicts: crontabs <= 1.5
 BuildRequires: smtpdaemon
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(post): systemd-units
 Requires(preun): systemd-units

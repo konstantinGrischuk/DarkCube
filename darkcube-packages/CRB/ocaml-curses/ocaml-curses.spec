@@ -15,6 +15,7 @@ BuildRequires:  ocaml-dune >= 2.7
 BuildRequires:  ocaml-dune-configurator-devel
 BuildRequires:  pkgconfig(ncurses)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

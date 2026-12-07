@@ -42,6 +42,7 @@ BuildRequires:  perl(Tie::Scalar)
 BuildRequires:  perl(Tie::StdScalar)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp)
 
 %{?perl_default_filter}

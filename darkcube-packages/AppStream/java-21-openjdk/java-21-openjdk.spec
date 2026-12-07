@@ -1430,6 +1430,7 @@ BuildRequires: systemtap-sdt-devel
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{system_libs}
 BuildRequires: freetype-devel

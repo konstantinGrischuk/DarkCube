@@ -30,6 +30,7 @@ Patch1003:      Add-darkcube-64k-support.patch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 RHEL-specific Lorax templates for creating the boot.iso and live isos are
 placed in %{templatedir}/80-rhel

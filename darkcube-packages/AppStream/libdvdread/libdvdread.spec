@@ -17,6 +17,7 @@ BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:       bundled(md5-gcc)
 
 %description

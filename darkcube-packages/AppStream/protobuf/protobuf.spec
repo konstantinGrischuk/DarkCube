@@ -113,6 +113,7 @@ BuildRequires:  emacs
 %endif
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with java}
 %ifnarch %{java_arches}

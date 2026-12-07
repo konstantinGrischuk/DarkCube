@@ -23,6 +23,7 @@ BuildRequires: python3-docutils
 BuildRequires: systemd-rpm-macros
 BuildRequires: systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: dbus
 Requires: glib2 >= %{glib2_version}

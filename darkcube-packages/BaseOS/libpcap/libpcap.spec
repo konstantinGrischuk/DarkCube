@@ -14,6 +14,7 @@ BuildRequires: gcc
 BuildRequires: git
 BuildRequires: glibc-kernheaders >= 2.2.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #rdma-core-devel not available on arm
 %ifnarch %{arm}
 BuildRequires: rdma-core-devel

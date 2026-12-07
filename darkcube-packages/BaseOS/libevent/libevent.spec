@@ -21,6 +21,7 @@ BuildRequires: doxygen
 BuildRequires: openssl-devel
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Disable network tests
 Patch01: libevent-nonettests.patch

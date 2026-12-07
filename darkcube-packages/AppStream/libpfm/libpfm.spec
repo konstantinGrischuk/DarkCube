@@ -28,6 +28,7 @@ Patch5:		libpfm-monaka-v1.1.patch
 BuildRequires: make
 BuildRequires:	gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with python}
 BuildRequires:	python3
 BuildRequires:	python3-devel

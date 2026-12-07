@@ -80,6 +80,7 @@ BuildRequires: protobuf-c-devel
 
 BuildRequires: postgresql%{pgversion}-server-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %upgrade
 BuildRequires: postgresql%{pgversion}-upgrade-devel

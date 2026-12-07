@@ -12,6 +12,7 @@ BuildRequires:  python3-setuptools
 BuildRequires:  python3
 BuildRequires:  kmod-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description\
 Python module to allow listing, loading, and unloading\

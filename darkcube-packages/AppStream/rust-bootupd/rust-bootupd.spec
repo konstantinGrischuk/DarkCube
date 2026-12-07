@@ -29,6 +29,7 @@ BuildRequires:  cargo-rpm-macros >= 25
 %endif
 BuildRequires:  systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 Bootloader updater}

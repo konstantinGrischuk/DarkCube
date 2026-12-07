@@ -33,6 +33,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Readline library provides a set of functions that allow users to

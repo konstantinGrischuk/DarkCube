@@ -60,6 +60,7 @@ BuildRequires:  ocaml-pp-devel >= 1.2.0
 %endif
 BuildRequires:  ocaml-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with docs}
 BuildRequires:  %{py3_dist sphinx}

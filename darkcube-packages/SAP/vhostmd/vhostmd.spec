@@ -27,6 +27,7 @@ BuildRequires: git
 %{?systemd_requires}
 BuildRequires: systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{have_xen}
 BuildRequires: xen-devel

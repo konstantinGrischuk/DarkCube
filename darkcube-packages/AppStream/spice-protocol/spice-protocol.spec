@@ -13,6 +13,7 @@ BuildArch:      noarch
 BuildRequires:  gnupg2
 BuildRequires:  meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Header files describing the spice protocol

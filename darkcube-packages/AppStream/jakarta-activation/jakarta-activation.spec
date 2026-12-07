@@ -26,6 +26,7 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Jakarta Activation lets you take advantage of standard services to:
 determine the type of an arbitrary piece of data; encapsulate access to

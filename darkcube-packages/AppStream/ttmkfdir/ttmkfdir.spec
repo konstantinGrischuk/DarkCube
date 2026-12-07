@@ -30,6 +30,7 @@ BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
 BuildRequires: gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 ttmkfdir is a utility used to create fonts.scale files in

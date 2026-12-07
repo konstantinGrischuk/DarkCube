@@ -37,6 +37,7 @@ BuildRequires: make
 BuildRequires: git
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %prep
 %autosetup -S git_am

@@ -131,6 +131,7 @@ BuildRequires: findutils
 BuildRequires: systemd-rpm-macros
 BuildRequires: sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?rhel} < 9
 BuildRequires: libnsl2-devel
 %endif

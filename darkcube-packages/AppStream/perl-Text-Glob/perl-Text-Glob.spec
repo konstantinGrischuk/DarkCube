@@ -21,6 +21,7 @@ BuildRequires:  perl(constant)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Text::Glob implements glob(3) style matching that can be used to match

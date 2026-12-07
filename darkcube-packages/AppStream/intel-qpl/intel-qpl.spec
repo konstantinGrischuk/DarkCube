@@ -31,6 +31,7 @@ BuildRequires:	libuuid-devel
 BuildRequires:	libtsan
 BuildRequires:	nasm
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 ExclusiveArch:	x86_64
 

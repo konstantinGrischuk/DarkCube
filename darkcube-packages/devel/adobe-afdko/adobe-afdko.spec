@@ -16,6 +16,7 @@ Patch1: adobe-afdko-c99-2.patch
 BuildRequires:	gcc
 BuildRequires:	make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Adobe Font Development Kit for OpenType (AFDKO).

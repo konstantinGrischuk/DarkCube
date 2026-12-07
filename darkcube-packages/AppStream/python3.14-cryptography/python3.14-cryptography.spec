@@ -106,6 +106,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-setuptools-rust >= 0.11.4
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with tests}
 %if 0%{?fedora}

@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-fur)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Friulian hunspell dictionaries.
 

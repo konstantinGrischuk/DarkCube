@@ -34,6 +34,7 @@ BuildRequires: qt6-qtbase-private-devel
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Qt Charts module provides a set of easy to use chart components. It uses the Qt Graphics View Framework, therefore charts can be easily

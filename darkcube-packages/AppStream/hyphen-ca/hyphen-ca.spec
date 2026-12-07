@@ -14,6 +14,7 @@ Supplements: (hyphen and langpacks-ca)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Catalan hyphenation rules.
 

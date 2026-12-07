@@ -162,6 +162,7 @@ BuildRequires:  perl-interpreter
 BuildRequires:  systemd
 BuildRequires:  xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with doc}
 BuildRequires:  docbook-utils-pdf
 %endif

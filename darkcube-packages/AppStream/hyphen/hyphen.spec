@@ -11,6 +11,7 @@ BuildRequires: valgrind
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Hyphen is a library for high quality hyphenation and justification.

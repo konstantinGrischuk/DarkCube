@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-fy)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Frisian hunspell dictionaries.
 

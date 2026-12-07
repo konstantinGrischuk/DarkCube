@@ -30,6 +30,7 @@ BuildRequires:  cereal-devel
 BuildRequires:  rubygem-asciidoctor
 BuildRequires:  xxd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

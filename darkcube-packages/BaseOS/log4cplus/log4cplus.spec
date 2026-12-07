@@ -37,6 +37,7 @@ BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description devel
 This package contains headers and libraries needed to develop applications

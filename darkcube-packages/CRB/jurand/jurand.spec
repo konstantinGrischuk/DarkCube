@@ -13,6 +13,7 @@ BuildRequires:  diffutils
 BuildRequires:  make
 BuildRequires:  rubygem-asciidoctor
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:      javapackages-extra < 6.2.0
 

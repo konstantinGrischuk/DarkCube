@@ -24,6 +24,7 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-component-metadata)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Apache Maven parent POM file used by other Maven projects.
 

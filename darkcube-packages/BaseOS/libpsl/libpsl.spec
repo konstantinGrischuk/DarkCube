@@ -27,6 +27,7 @@ BuildRequires:  make
 BuildRequires:  publicsuffix-list
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       publicsuffix-list-dafsa
 
 %description

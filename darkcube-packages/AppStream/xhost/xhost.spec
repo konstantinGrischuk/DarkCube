@@ -17,6 +17,7 @@ BuildRequires:  pkgconfig(xau)
 BuildRequires:  pkgconfig(xtrans)
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:  xorg-x11-server-utils < 7.7-40
 

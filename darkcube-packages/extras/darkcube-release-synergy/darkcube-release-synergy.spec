@@ -13,6 +13,7 @@ Provides: darkcube-release-synergy = 10
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 DNF configuration for DarkCube Synergy repo
 

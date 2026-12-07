@@ -10,6 +10,7 @@ BuildArch:      noarch
 
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 FFmpeg version of headers required to interface with Nvidias codec APIs.

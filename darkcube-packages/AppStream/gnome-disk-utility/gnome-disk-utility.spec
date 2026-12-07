@@ -31,6 +31,7 @@ BuildRequires:  docbook-style-xsl
 BuildRequires:  /usr/bin/desktop-file-validate
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       libhandy%{?_isa} >= %{libhandy_version}
 Requires:       udisks2

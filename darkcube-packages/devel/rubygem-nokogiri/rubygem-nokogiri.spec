@@ -56,6 +56,7 @@ BuildRequires:	ruby-devel
 # ruby27 needs this explicitly
 BuildRequires:	rubygem(racc)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	rubygem(racc)
 
 %description

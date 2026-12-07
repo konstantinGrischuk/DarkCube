@@ -16,6 +16,7 @@ Requires:       systemd
 BuildRequires:  libtool autoconf automake
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # noarch, since the package is firmware
 BuildArch:      noarch

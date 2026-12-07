@@ -12,6 +12,7 @@ BuildArch: noarch
 
 BuildRequires: dos2unix
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # rhbz#1173776
 Patch0: cs_CZ.aff.patch

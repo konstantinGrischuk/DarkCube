@@ -18,6 +18,7 @@ BuildRequires:    vala
 BuildRequires:    chrpath
 BuildRequires:    systemd-udev
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 With this program and libraries you can easily create mock udev objects.

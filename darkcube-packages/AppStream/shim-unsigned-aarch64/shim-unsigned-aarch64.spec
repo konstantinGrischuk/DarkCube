@@ -45,6 +45,7 @@ BuildRequires:	pesign >= %{pesign_vre}
 BuildRequires:	dos2unix findutils
 BuildRequires:	efitools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Shim uses OpenSSL, but cannot use the system copy as the UEFI ABI is not
 # compatible with SysV (there's no red zone under UEFI) and there isn't a

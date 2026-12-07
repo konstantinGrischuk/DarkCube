@@ -21,6 +21,7 @@ BuildRequires: pkgconfig(systemd)
 BuildRequires: systemd-devel
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes: ledctl = 0.1-1
 Provides: ledctl = %{version}-%{release}

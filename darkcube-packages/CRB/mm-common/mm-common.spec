@@ -11,6 +11,7 @@ Source0:        https://download.gnome.org/sources/%{name}/1.0/%{name}-%{version
 
 BuildRequires:  meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       doxygen
 Requires:       graphviz

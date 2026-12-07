@@ -26,6 +26,7 @@ BuildRequires:	python%{python3_pkgversion}-setuptools
 BuildRequires:	gcc
 BuildRequires:	libpq-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # For testsuite
 %if %{with tests}

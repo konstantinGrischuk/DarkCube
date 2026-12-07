@@ -32,6 +32,7 @@ Patch3: support-autoconf-mode.patch
 
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: python3
 Requires: NetworkManager

@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ta)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tamil hunspell dictionaries.
 

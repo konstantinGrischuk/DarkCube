@@ -272,6 +272,7 @@ BuildRequires: gmp-devel >= 4.3.2
 BuildRequires: mpfr-devel >= 3.1.0
 BuildRequires: libmpc-devel >= 0.8.1
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{build_libstdcxx_docs}
 BuildRequires: libxml2
 BuildRequires: graphviz

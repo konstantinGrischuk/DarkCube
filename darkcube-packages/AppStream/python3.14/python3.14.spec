@@ -284,6 +284,7 @@ BuildRequires: xz-devel
 BuildRequires: zlib-devel
 BuildRequires: /usr/bin/dtrace
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with tests}
 BuildRequires: gcc-c++

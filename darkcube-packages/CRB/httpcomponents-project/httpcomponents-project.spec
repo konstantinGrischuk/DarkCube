@@ -20,6 +20,7 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Common Maven POM file for HttpComponents. This project should be
 required only for building dependant packages with Maven. Please don't

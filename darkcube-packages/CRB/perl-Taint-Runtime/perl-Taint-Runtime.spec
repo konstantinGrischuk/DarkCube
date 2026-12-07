@@ -23,6 +23,7 @@ BuildRequires:  perl(XSLoader)
 # Tests:
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies:
 Requires:       perl(Carp)
 

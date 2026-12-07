@@ -31,6 +31,7 @@ BuildRequires: libblkid-devel, libselinux-devel, libuser-devel
 BuildRequires: pam-devel, perl-XML-Parser
 BuildRequires: util-linux
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with gtk}
 %package gtk

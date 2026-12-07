@@ -122,6 +122,7 @@ BuildRequires:  python%{python3_pkgversion}-devel, python%{python3_pkgversion}-n
 # for %%pyproject_buildrequires -p:
 BuildRequires:  pyproject-rpm-macros >= 1.15
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %ifarch %{power64}
 # scipy segfaults with netlib/atlas on ppc64le

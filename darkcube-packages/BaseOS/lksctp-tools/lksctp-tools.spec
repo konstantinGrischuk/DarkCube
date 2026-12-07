@@ -10,6 +10,7 @@ URL:     http://lksctp.sourceforge.net
 Source0: https://github.com/sctp/lksctp-tools/archive/%{name}-%{version}.tar.gz
 BuildRequires: libtool, automake, autoconf, make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is the lksctp-tools package for Linux Kernel SCTP (Stream Control

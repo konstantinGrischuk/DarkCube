@@ -38,6 +38,7 @@ BuildRequires:	perl(Test::Builder)
 BuildRequires:	perl(Test::Fatal) >= 0.006
 BuildRequires:	perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Unicode_UTF8_enables_optional_test}
 # Optional Tests
 BuildRequires:	perl(Taint::Runtime) >= 0.03

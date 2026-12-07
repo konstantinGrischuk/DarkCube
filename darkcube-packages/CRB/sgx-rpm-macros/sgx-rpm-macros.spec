@@ -22,6 +22,7 @@ BuildArch: noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 RPM macros for working with the SGX SDK
 

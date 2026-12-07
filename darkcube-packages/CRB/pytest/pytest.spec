@@ -43,6 +43,7 @@ Patch:          https://github.com/pytest-dev/pytest/pull/11611.patch
 BuildRequires:  python3-devel
 BuildRequires:  pyproject-rpm-macros >= 0-51
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with tests}
 # we avoid using %%pyproject_buildrequires -x testing as it mixes optional and non-optional deps

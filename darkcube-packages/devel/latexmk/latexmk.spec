@@ -14,6 +14,7 @@ Source2:        latexmk-README.fedora
 BuildArch:      noarch
 BuildRequires:  perl-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       tex-latex-bin, ghostscript, xdg-utils
 

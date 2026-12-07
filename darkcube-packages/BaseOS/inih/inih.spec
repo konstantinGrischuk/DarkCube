@@ -11,6 +11,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

@@ -41,6 +41,7 @@ BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  pkgconfig(bash-completion)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?sysusers_requires_compat}
 
 %description %{common_description}

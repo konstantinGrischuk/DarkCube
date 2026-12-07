@@ -20,6 +20,7 @@ BuildRequires:  libev-devel
 
 BuildRequires:  git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:      libverto-tevent < 0.3.0-2
 Obsoletes:      libverto-tevent-devel < 0.3.0-2

@@ -322,6 +322,7 @@ BuildRequires:    freeipa-healthcheck-core
 BuildRequires:    nss-tools
 BuildRequires:    openssl
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # description for top-level package (if there is a separate meta package)
 %if "%{name}" != "%{product_id}"

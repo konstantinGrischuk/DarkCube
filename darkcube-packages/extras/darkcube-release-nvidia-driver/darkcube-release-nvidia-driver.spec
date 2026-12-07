@@ -20,6 +20,7 @@ Source110:      https://developer.download.nvidia.com/compute/cuda/repos/rhel10/
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 DNF configuration for DarkCube NVIDIA driver repository
 

@@ -46,6 +46,7 @@ BuildRequires:  perl-generators
 BuildRequires:  systemd
 BuildRequires:  numactl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # rtas_dump explicit dependency
 Requires:       perl(Data::Dumper)

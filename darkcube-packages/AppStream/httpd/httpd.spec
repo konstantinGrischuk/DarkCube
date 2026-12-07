@@ -290,6 +290,7 @@ Requires: httpd-core = 0:%{version}-%{release}, httpd-mmn = %{mmnisa}
 BuildRequires: libxml2-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Epoch: 1
 Obsoletes: mod_proxy_html < 1:2.4.1-2
 

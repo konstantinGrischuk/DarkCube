@@ -13,6 +13,7 @@ BuildRequires:	make
 BuildRequires:	gcc
 BuildRequires:	doxygen
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 xxHash is an Extremely fast Hash algorithm, running at RAM speed

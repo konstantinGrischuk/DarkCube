@@ -171,6 +171,7 @@ BuildRequires: perl(Time::HiRes)
 BuildRequires: perl(Time::Local)
 BuildRequires: perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?fedora}
 # needed for upstream test 1451

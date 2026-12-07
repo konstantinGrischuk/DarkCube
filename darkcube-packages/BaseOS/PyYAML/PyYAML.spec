@@ -26,6 +26,7 @@ BuildRequires:  gcc
 BuildRequires:  libyaml-devel
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %global _description\

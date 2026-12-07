@@ -18,6 +18,7 @@ BuildRequires: make
 BuildRequires: automake, autoconf, libtool, systemd, systemd-devel
 BuildRequires: libtirpc-devel, quota-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(pre): coreutils shadow-utils
 Requires(post): systemd
 Requires(preun): systemd

@@ -49,6 +49,7 @@ BuildRequires:  perl(vars)
 # Optional Tests
 BuildRequires:  perl(CPAN::Meta) >= 2.120900
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_YAML_Tiny_enables_JSON_MaybeX_test}
 BuildRequires:  perl(JSON::MaybeXS) >= 1.001000
 %endif

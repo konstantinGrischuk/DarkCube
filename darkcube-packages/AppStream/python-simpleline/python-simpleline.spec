@@ -19,6 +19,7 @@ BuildRequires: python3-setuptools
 BuildRequires: intltool
 BuildRequires: python3-gobject-base
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Simpleline is a Python library for creating text UI.

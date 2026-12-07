@@ -246,6 +246,7 @@ BuildRequires: libatomic
 BuildRequires: ninja-build
 BuildRequires: unzip
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with bundled_sqlite}
 Provides: bundled(sqlite) = %{sqlite_version}

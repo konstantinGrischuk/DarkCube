@@ -24,6 +24,7 @@ BuildRequires:  mvn(org.apache.commons:commons-parent:pom:)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The scope of this package is to create a package of Java utility methods
 for accessing and modifying the properties of arbitrary JavaBeans.  No

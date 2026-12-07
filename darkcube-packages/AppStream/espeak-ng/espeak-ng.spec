@@ -17,6 +17,7 @@ BuildRequires: rubygem-ronn
 BuildRequires: rubygem-kramdown
 BuildRequires: pcaudiolib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Backported from:
 # https://github.com/espeak-ng/espeak-ng/commit/58f1e0b6a4e6aa55621c6f01118994d01fd6f68c

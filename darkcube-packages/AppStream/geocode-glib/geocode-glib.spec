@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(json-glib-1.0) >= %{json_glib_version}
 BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       json-glib%{?_isa} >= %{json_glib_version}
 

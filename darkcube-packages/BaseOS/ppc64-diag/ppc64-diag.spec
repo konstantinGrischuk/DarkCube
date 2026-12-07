@@ -19,6 +19,7 @@ BuildRequires:  systemd-devel
 BuildRequires:  libtool
 BuildRequires:  bison
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       ppc64-diag-rtas >= 2.7.6
 Requires:       servicelog

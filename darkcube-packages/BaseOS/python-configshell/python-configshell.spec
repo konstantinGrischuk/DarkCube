@@ -14,6 +14,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description\
 A framework to implement simple but nice configuration-oriented\

@@ -54,6 +54,7 @@ BuildRequires:  python3-rpm-macros
 %endif
 BuildRequires:  %{darkcube_certify_python_pkg}-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{darkcube_certify_python_pkg}
 %if 0%{?rhel} != 8

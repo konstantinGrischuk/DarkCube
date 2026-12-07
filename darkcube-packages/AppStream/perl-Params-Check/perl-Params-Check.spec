@@ -24,6 +24,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(constant)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is a generic input parsing/checking mechanism. It allows you to

@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-ku)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Kurdish hunspell dictionaries.
 

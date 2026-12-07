@@ -53,6 +53,7 @@ BuildRequires: gnupg2
 BuildRequires: libcap-ng-devel
 BuildRequires: wayland-protocols-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes: spice-gtk-python < 0.32
 

@@ -35,6 +35,7 @@ BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Qt Data Visualization module provides multiple graph types to visualize data in

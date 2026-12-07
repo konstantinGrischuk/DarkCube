@@ -44,6 +44,7 @@ BuildArch:      noarch
 BuildRequires:  %{_bindir}/appstream-util
 BuildRequires:  fontpackages-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description %{desc}
 

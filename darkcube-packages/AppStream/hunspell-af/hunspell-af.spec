@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-af)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Afrikaans hunspell dictionary
 

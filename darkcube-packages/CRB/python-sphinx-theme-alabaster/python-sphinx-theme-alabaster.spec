@@ -16,6 +16,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 # This BuildRequires is necessary for a successful import check.
 BuildRequires:  python%{python3_pkgversion}-pygments
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 Alabaster is a visually (c)lean, responsive, configurable theme for the Sphinx

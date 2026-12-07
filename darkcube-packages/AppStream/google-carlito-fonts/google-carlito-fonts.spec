@@ -27,6 +27,9 @@ Source0:        http://gsdview.appspot.com/chromeos-localmirror/distfiles/%{arch
 Source1:        30-0-%{fontpkgname}.conf
 Source2:        62-%{fontpkgname}.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg
 
 %prep

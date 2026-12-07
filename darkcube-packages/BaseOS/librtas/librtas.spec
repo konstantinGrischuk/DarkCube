@@ -24,6 +24,7 @@ BuildRequires: autoconf
 BuildRequires: libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 ExclusiveArch: %{power64}
 

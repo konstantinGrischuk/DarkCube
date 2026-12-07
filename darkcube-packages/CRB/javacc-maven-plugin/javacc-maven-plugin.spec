@@ -43,6 +43,7 @@ BuildRequires:  mvn(org.apache.maven.reporting:maven-reporting-impl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Maven Plugin for processing JavaCC grammar files.
 

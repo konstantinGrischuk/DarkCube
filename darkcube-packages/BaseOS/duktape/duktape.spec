@@ -22,6 +22,7 @@ BuildRequires:  gcc
 BuildRequires:  pkgconfig
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Duktape is an embeddable Javascript engine, with a focus on portability and

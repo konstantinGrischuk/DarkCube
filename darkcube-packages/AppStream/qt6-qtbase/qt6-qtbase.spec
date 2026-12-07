@@ -332,6 +332,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 Summary: PostgreSQL driver for Qt6's SQL classes
 BuildRequires: libpq-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description postgresql
 %{summary}.

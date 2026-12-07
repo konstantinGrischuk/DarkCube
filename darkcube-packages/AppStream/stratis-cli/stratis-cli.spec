@@ -10,6 +10,7 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:  python3-devel
 BuildRequires:  %{_bindir}/a2x
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Require the version of stratisd that supports a compatible D-Bus interface
 Requires:       (stratisd >= 3.9.0 with stratisd < 4.0.0)

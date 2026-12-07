@@ -1783,6 +1783,7 @@ BuildRequires: pulseaudio-libs-devel
 BuildRequires: spice-protocol
 BuildRequires: capstone-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{have_spice}
 BuildRequires: spice-server-devel

@@ -32,6 +32,7 @@ BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora}
 BuildRequires:  cargo-rpm-macros >= 24
 %else

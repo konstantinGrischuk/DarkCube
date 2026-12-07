@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-sl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Slovenian hunspell dictionaries.
 

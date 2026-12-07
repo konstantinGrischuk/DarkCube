@@ -27,6 +27,7 @@ BuildRequires:  perl(parent)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Config)
 
 %description

@@ -30,6 +30,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(Test::Tester) >= 0.107
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Runtime
 Requires:       perl(Test::Builder)
 

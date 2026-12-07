@@ -7,6 +7,7 @@ URL:		http://libkeepalive.sourceforge.net/
 BuildRequires:	gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 License:	MIT
 Source0:	http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz

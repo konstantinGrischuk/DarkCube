@@ -125,6 +125,7 @@ BuildRequires:  pkgconfig(modulemd-2.0) >= %{libmodulemd_version}
 BuildRequires:  pkgconfig(smartcols)
 BuildRequires:  gettext
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with sanitizers}
 BuildRequires:  libasan

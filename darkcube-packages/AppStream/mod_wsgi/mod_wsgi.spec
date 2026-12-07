@@ -24,6 +24,7 @@ BuildRequires:  httpd-devel
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Suppress auto-provides for module DSO
 %global __provides_exclude_from %{_httpd_moddir}/.*\\.so$

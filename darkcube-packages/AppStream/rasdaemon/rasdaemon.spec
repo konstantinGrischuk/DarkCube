@@ -92,6 +92,7 @@ BuildRequires:		sqlite-devel
 BuildRequires:		systemd
 BuildRequires:		libtraceevent-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:		bundled(kernel-event-lib)
 Requires:		hwdata
 Requires:		perl-DBD-SQLite

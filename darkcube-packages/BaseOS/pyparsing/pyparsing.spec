@@ -31,6 +31,7 @@ BuildRequires:  python3-rpm-generators
 
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with doc}
 BuildRequires:  python%{python3_pkgversion}-sphinx

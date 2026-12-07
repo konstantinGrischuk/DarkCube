@@ -25,6 +25,7 @@ BuildRequires:	openssl-devel
 BuildRequires:	libgcrypt-devel
 BuildRequires:	autoconf, automake, libtool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:	openssl-libs
 

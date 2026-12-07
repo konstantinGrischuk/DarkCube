@@ -13,6 +13,7 @@ BuildRequires:	meson >= 0.47.0
 BuildRequires:  gcc
 BuildRequires:	gtk-doc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Orc is a library and set of tools for compiling and executing

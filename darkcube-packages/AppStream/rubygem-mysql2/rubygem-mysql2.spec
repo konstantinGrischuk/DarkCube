@@ -29,6 +29,7 @@ BuildRequires: ruby-devel
 BuildRequires: gcc
 BuildRequires: mariadb-connector-c-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with tests}
 BuildRequires: mariadb-server
 BuildRequires: rubygem(rspec)

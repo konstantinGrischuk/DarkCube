@@ -18,6 +18,7 @@ BuildRequires: libXau-devel
 BuildRequires: libXext-devel
 BuildRequires: libXmu-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: xauth
 

@@ -34,6 +34,7 @@ BuildRequires:  mesa-dri-drivers
 %global py_reproducible_pyc_path %{buildroot}%{python3_sitelib}
 BuildRequires:  /usr/bin/marshalparser
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The %{name} package provides a convenient wrapper for the GObject library

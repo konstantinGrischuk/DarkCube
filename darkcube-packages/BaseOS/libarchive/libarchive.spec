@@ -37,6 +37,7 @@ BuildRequires:  xz-devel
 BuildRequires:  zlib-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # When configured against OpenSSL 1.1, the RIPEMD-160 support was not detected,
 # so it was not compiled in previously. With OpenSSL 3.0, it's now detected as

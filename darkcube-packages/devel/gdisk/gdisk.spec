@@ -14,6 +14,7 @@ BuildRequires: make
 BuildRequires: ncurses-devel
 BuildRequires: popt-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 An fdisk-like partitioning tool for GPT disks. GPT fdisk features a

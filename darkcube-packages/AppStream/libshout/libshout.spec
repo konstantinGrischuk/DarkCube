@@ -95,6 +95,7 @@ BuildRequires:  pkgconfig(theora)
 BuildRequires:  sed
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 libshout is a library for communicating with and sending data to an

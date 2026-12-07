@@ -12,6 +12,7 @@ Source0:        https://github.com/tree-sitter/%{name}/archive/v%{version}/%{nam
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

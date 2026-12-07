@@ -42,6 +42,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-simple)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Process resources packaged in JARs that have been deployed to
 a remote repository. The primary use case being satisfied is

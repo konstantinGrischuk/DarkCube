@@ -18,6 +18,7 @@ BuildRequires: gettext
 BuildRequires: readline-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # when -libs subpkg was introduced
 Obsoletes: gdbm < 1:1.14.1-4

@@ -15,6 +15,7 @@ BuildRequires:  cmake >= 3.0.0
 BuildRequires:  ibus-table-devel >= 1.10.0
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       ibus-table >= 1.10.0
 Obsoletes:      ibus-table-yinma < 1.3
 Obsoletes:      ibus-table-xingma < 1.3

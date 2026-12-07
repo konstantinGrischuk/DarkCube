@@ -82,6 +82,7 @@ BuildRequires:  make
 # For tests:
 BuildRequires:  boost-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Based on discussion in
 # https://src.fedoraproject.org/rpms/pangomm/pull-request/2, cairomm will

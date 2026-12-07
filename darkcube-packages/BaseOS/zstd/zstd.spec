@@ -44,6 +44,7 @@ BuildRequires:  zlib-devel
 %endif
 BuildRequires:  execstack
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Zstd, short for Zstandard, is a fast lossless compression algorithm,

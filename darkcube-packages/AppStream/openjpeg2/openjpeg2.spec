@@ -48,6 +48,7 @@ BuildRequires:  libwebp-devel
 BuildRequires:  libzstd-devel
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?optional_components}
 BuildRequires:  java-devel
 BuildRequires:  xerces-j2

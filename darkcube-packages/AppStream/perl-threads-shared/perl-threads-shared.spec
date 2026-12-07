@@ -48,6 +48,7 @@ BuildRequires:  perl(Test::More)
 BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Time::HiRes)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Win32 not needed
 Requires:       perl(Carp)
 Requires:       perl(threads) >= 1.73

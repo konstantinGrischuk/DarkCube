@@ -28,6 +28,7 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 cglib is a powerful, high performance and quality code generation library
 for Java. It is used to extend Java classes and implements interfaces

@@ -24,6 +24,7 @@ BuildRequires:  rubygem(kramdown) >= 2.0.0
 BuildRequires:  rubygem(minitest)
 BuildRequires:  rubygem(rouge)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 kramdown-parser-gfm provides a kramdown parser for the GFM dialect of

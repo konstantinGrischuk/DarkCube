@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-hy)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Armenian hunspell dictionaries.
 

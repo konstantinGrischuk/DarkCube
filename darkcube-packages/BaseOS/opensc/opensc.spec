@@ -35,6 +35,7 @@ BuildRequires:  softhsm
 %endif
 BuildRequires:  openssl
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{name}-libs = %{version}-%{release}
 Requires:       pcsc-lite
 Obsoletes:      mozilla-opensc-signer < 0.12.0

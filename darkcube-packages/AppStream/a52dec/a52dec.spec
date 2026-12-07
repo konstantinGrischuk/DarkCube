@@ -13,6 +13,7 @@ Patch3:     a52dec-configure-c99.patch
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:   liba52%{?_isa} = %{version}-%{release}
 #Multilib transition

@@ -84,6 +84,7 @@ BuildRequires:  perl(Tie::Scalar)
 BuildRequires:  perl(warnings)
 BuildRequires:  perl(XSLoader)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{name} = %{version}-%{release}
 Requires:       perl(Data::UUID)
 

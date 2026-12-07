@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-az)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Azerbaijani hunspell dictionaries.
 

@@ -22,6 +22,7 @@ BuildRequires:  m4
 BuildRequires:  meson
 BuildRequires:  mm-common
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       glibmm24%{?_isa} >= %{glibmm24_version}
 

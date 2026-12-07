@@ -39,6 +39,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

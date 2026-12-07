@@ -14,6 +14,7 @@ BuildRequires:	augeas
 BuildRequires:	python3-pytest
 BuildRequires:	python3-cffi
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 python-augeas is a set of Python bindings around augeas.

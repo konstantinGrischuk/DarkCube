@@ -293,6 +293,7 @@ BuildArch: noarch
 BuildRequires: make
 BuildRequires: nodejs-npm
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: pcs = %{version}-%{release}
 Requires: cockpit-bridge

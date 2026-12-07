@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-kn)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Kannada hyphenation rules.
 

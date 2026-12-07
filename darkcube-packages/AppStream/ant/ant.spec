@@ -58,6 +58,7 @@ Patch:          %{name}-build.xml.patch
 
 BuildRequires:  rubygem-asciidoctor
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with bootstrap}
 BuildRequires:  javapackages-bootstrap

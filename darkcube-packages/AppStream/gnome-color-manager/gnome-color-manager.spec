@@ -18,6 +18,7 @@ BuildRequires: colord-devel >= 0.1.12
 BuildRequires: itstool
 BuildRequires: meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: shared-mime-info
 

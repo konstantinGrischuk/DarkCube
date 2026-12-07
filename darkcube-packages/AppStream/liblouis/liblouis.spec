@@ -24,6 +24,7 @@ BuildRequires:  texlive-eurosym
 BuildRequires:  texlive-xetex
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:       bundled(gnulib)
 

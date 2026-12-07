@@ -20,6 +20,7 @@ BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(dracut)
 BuildRequires:  pkgconfig(udev)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       systemd-udev
 Requires:       dracut
 

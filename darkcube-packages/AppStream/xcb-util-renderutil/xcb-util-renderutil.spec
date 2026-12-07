@@ -10,6 +10,7 @@ BuildRequires:	gcc
 BuildRequires:	pkgconfig(xcb-util) >= 0.3.8
 BuildRequires:	m4
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 XCB util-renderutil module provides the following library:

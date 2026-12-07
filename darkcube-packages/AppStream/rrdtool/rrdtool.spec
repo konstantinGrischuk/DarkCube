@@ -111,6 +111,7 @@ The Perl RRDtool bindings
 Summary: Python RRDtool bindings
 BuildRequires: python3-devel, python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?__python3:Requires: %{__python3}}
 Requires: %{name} = %{version}-%{release}
 

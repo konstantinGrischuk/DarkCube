@@ -33,6 +33,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Config)
 Requires:       perl(Module::CoreList) >= 2.22
 Requires:       perl(Module::Load) >= 0.28

@@ -18,6 +18,7 @@ BuildRequires:  mvn(com.jcraft:jzlib)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
 BuildRequires:  zip
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       jzlib >= 0:1.0.5
 

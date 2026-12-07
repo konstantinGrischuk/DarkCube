@@ -33,6 +33,7 @@ BuildRequires: gcc
 # uses make
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # foomatic is needed for using the filters in CUPS
 Requires: foomatic

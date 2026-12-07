@@ -39,6 +39,7 @@ Source1:        %{archivename}-vendor.tar.bz2
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 go-fdo-client is the device-side implementation of FIDO Device Onboard
 specification in Go. It provides an FDO client that interacts with

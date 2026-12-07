@@ -146,6 +146,7 @@ License: BSD
 BuildRequires: pkgconfig, openldap-devel
 BuildRequires: automake, libtool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: openldap
 
 %description -n libnfsidmap

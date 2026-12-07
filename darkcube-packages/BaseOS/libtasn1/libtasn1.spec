@@ -35,6 +35,7 @@ BuildRequires:	valgrind-devel
 BuildRequires:  make
 BuildRequires:  gtk-doc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Wildcard bundling exception https://fedorahosted.org/fpc/ticket/174
 Provides: bundled(gnulib) = 20130324
 

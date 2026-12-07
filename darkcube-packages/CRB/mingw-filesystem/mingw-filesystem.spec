@@ -55,6 +55,7 @@ BuildRequires:  make
 BuildRequires:  iso-codes
 BuildRequires:  pkgconf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

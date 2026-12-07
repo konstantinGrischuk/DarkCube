@@ -16,6 +16,7 @@ BuildRequires:    gettext
 BuildRequires:    libunistring-devel
 BuildRequires:    texinfo
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:         bundled(gnulib)
 
 %description

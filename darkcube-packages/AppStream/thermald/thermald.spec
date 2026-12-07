@@ -37,6 +37,7 @@ BuildRequires:  upower-devel
 BuildRequires:  libevdev-devel
 BuildRequires:  gtk-doc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:	dbus%{?_isa}
 

@@ -26,6 +26,7 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The CLI library provides a simple and easy to use API for working with the
 command line arguments and options.

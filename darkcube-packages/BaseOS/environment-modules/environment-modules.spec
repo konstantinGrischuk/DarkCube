@@ -31,6 +31,7 @@ BuildRequires:  vim-filesystem
 Requires:       vim-filesystem
 BuildRequires:  emacs-nw
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       emacs-filesystem%{?_emacs_version: >= %{_emacs_version}}
 Requires:       procps-ng
 Requires:       man-db

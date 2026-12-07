@@ -73,6 +73,7 @@ BuildRequires:  pkgconfig(libjxl)
 %endif
 BuildRequires:  pkgconfig(cairo)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Sandboxed and extendable image decoding.

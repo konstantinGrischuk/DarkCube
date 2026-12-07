@@ -28,6 +28,7 @@ BuildRequires:  python3-devel
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

@@ -7,6 +7,7 @@ Summary: Cockpit user interface for rpm-ostree
 License: LGPL-2.1-or-later
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: cockpit-bridge >= 125
 Requires: cockpit-system >= 125
 Requires: rpm-ostree

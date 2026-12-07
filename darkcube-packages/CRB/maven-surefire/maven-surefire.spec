@@ -52,6 +52,7 @@ Requires:       procps-ng
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Surefire is a test framework project.
 

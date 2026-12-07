@@ -16,6 +16,7 @@ URL: http://mtx.sourceforge.net/
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

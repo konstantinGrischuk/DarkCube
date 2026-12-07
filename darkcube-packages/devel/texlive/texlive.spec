@@ -48,6 +48,7 @@ BuildRequires: python3-setuptools
 # RPATH DIE DIE DIE
 BuildRequires: chrpath
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: texlive-scheme-basic
 Requires: texlive-collection-latexrecommended

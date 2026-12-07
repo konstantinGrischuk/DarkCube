@@ -227,6 +227,7 @@ BuildRequires:    perl(Time::localtime)
 BuildRequires:    perl(warnings)
 BuildRequires:    systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Since MySQL 8.0.28
 %{?with_fido:BuildRequires:    libfido2-devel}

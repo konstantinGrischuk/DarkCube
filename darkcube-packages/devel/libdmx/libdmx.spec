@@ -25,6 +25,7 @@ BuildRequires: autoconf automake libtool make
 BuildRequires: xorg-x11-util-macros
 BuildRequires: libX11-devel >= 1.6.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The X.Org X11 DMX (Distributed Multihead X) runtime library.

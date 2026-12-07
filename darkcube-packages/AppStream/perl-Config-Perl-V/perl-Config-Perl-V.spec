@@ -24,6 +24,7 @@ BuildRequires:  perl(Digest::MD5)
 # Tests:
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if !%{defined perl_bootstrap}
 # Building core modules must not require non-core modules when bootstrapping
 BuildRequires:  perl(Test::NoWarnings)

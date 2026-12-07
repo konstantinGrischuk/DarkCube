@@ -32,6 +32,7 @@ BuildRequires:  perl(Test::Requires)
 BuildRequires:  perl(Time::Local)
 BuildRequires:  perl(URI)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Recommends:     perl(Mozilla::PublicSuffix)
 

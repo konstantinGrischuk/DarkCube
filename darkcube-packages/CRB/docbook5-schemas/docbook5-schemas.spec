@@ -19,6 +19,7 @@ BuildRequires: perl-generators
 BuildRequires: unzip
 BuildRequires: libxml2 >= 2.4.8
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch: noarch
 

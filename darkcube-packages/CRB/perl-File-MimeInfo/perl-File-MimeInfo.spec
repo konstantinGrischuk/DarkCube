@@ -51,6 +51,7 @@ BuildRequires:  desktop-file-utils
 # without shared-mime-info database
 BuildRequires:  shared-mime-info 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_File_MimeInfo_enables_optional_test}
 # Optional tests:
 %if !%{defined perl_bootstrap}

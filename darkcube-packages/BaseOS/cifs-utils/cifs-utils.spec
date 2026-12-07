@@ -26,6 +26,7 @@ BuildRequires:  libcap-ng-devel libtalloc-devel krb5-devel keyutils-libs-devel a
 BuildRequires:  python3-docutils
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:        keyutils
 Requires(post):  /usr/sbin/alternatives

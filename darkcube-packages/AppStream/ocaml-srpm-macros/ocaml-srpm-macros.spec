@@ -25,6 +25,7 @@ Source0:        macros.ocaml-srpm
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package contains macros needed by RPM in order to build
 SRPMS.  It does not pull in any other OCaml dependencies.

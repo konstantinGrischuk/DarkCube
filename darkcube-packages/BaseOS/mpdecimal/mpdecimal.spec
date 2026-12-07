@@ -16,6 +16,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  unzip
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The package contains a library libmpdec implementing General Decimal

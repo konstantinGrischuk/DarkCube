@@ -32,6 +32,7 @@ BuildRequires:  perl(Test::Builder)
 BuildRequires:  perl(Test::More) >= 0.94
 BuildRequires:  perl(threads)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      perl-Moo < 2.003000
 Requires:       perl(XString) >= 0.003
 

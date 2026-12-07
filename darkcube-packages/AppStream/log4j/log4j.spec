@@ -76,6 +76,7 @@ Requires:       javapackages-tools
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Log4j is a tool to help the programmer output log statements to a
 variety of output targets.

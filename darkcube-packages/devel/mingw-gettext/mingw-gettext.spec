@@ -28,6 +28,7 @@ BuildRequires: mingw64-binutils
 BuildRequires: mingw64-win-iconv
 BuildRequires: mingw64-termcap
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Possible extra BRs.  These are used if available, but
 # not required just for building.

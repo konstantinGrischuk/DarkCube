@@ -20,6 +20,7 @@ BuildRequires:  umockdev-devel
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # libusbx was removed in F34
 Provides:       libusbx = %{version}-%{release}
 Obsoletes:      libusbx < %{version}-%{release}

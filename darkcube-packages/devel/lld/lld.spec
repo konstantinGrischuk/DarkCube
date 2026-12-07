@@ -88,6 +88,7 @@ BuildRequires:	python3-lit
 # For gpg source verification
 BuildRequires:	gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(post): %{_sbindir}/update-alternatives
 Requires(preun): %{_sbindir}/update-alternatives

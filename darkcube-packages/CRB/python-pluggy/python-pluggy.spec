@@ -14,6 +14,7 @@ Source:         %{pypi_source pluggy}
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with tests}
 # the [testing] extra includes benchmarking dependencies

@@ -12,6 +12,7 @@ BuildRequires:  gcc
 BuildRequires: gettext
 BuildRequires: intltool >= 0.40
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): coreutils
 Requires(postun): coreutils
 

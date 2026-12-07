@@ -37,6 +37,7 @@ BuildRequires:  %{_bindir}/a2x
 BuildRequires:  systemd
 BuildRequires:  dracut
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       xfsprogs
 Requires:       device-mapper-persistent-data

@@ -79,6 +79,7 @@ BuildRequires: /usr/bin/nc, /usr/bin/lsof, /usr/bin/ps
 BuildRequires: python3 python3-cryptography openssl
 BuildRequires: systemd systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?systemd_requires}
 
 %description

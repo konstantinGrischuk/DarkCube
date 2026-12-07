@@ -21,6 +21,7 @@ BuildRequires: python3-devel
 BuildRequires: python3-six
 BuildRequires: python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Python module for the parted library.  It is used for manipulating

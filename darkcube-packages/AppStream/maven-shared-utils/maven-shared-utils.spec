@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This project aims to be a functional replacement for plexus-utils in Maven.
 

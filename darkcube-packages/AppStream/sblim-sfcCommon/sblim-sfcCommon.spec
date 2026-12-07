@@ -11,6 +11,7 @@ BuildRequires: make
 BuildRequires:	sblim-cmpi-devel
 BuildRequires:	gcc gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package provides a common library for functions

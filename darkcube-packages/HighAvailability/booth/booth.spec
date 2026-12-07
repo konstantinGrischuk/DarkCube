@@ -81,6 +81,7 @@ BuildRequires:  systemd
 ## for autosetup
 BuildRequires:  git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?with_run_build_tests}
 # check scriptlet (for perl and ss)
 BuildRequires:  perl-interpreter iproute

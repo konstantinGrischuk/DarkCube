@@ -61,6 +61,7 @@ BuildRequires: pkgconfig(libsystemd)
 BuildRequires: gcc
 BuildRequires: cmake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: glib2
 Requires: libcurl
 Requires: systemd-libs

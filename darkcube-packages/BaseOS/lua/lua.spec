@@ -40,6 +40,7 @@ Patch6:		%{name}-5.3.5-luac-shared-link-fix.patch
 BuildRequires:  automake autoconf libtool readline-devel ncurses-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       lua-libs = %{version}-%{release}
 
 %description

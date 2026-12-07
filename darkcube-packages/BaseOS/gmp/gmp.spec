@@ -43,6 +43,7 @@ BuildRequires: fipscheck
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The gmp package contains GNU MP, a library for arbitrary precision

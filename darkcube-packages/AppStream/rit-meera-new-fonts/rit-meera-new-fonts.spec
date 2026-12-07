@@ -30,6 +30,7 @@ BuildRequires:    python3-fonttools
 BuildRequires:    python3-cffsubr
 BuildRequires:    make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Obsoletes:   smc-meera-fonts <= 7.0.3-5%{?dist}
 
 %fontpkg

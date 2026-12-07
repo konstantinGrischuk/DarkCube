@@ -29,6 +29,7 @@ Provides:       golang(github.com/russross/blackfriday/v2) = 2
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description %{common_description}
 
 %gopkg

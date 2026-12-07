@@ -12,6 +12,7 @@ BuildRequires:  make
 BuildRequires:  pango-devel automake autoconf libtool doxygen cups-devel intltool
 BuildRequires:  fmt-devel gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 ## https://sourceforge.net/tracker/index.php?func=detail&aid=1832897&group_id=153049&atid=786241
 Patch0:         paps-0.6.8-shared.patch
 ## https://sourceforge.net/tracker/index.php?func=detail&aid=1832924&group_id=153049&atid=786241

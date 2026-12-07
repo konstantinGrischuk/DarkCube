@@ -41,6 +41,7 @@ BuildRequires: zlib-devel
 BuildRequires: git-core
 BuildRequires: nettle-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 GNU Wget is a file retrieval utility which can use either the HTTP or

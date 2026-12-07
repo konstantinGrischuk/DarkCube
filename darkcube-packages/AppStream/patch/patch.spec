@@ -44,6 +44,7 @@ BuildRequires: libattr-devel
 BuildRequires: ed
 BuildRequires: autoconf automake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: ed
 

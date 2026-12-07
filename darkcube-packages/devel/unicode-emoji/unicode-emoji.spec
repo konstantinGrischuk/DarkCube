@@ -20,6 +20,7 @@ BuildArch:      noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Unicode Emoji Data Files are the machine-readable
 emoji data files associated with

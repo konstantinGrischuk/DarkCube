@@ -32,6 +32,7 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-assembly-plugin)
 BuildRequires:  mvn(org.jdom:jdom2)
 BuildRequires:  mvn(relaxngDatatype:relaxngDatatype)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Multi Schema Validation toolkit is a Java based toolkit consisting of 8

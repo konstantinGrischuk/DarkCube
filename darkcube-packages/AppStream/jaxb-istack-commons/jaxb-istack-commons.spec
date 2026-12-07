@@ -20,6 +20,7 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-dependency-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-plugin-plugin)
 BuildRequires:  mvn(org.glassfish.jaxb:codemodel)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Code shared between JAXP, JAXB, SAAJ, and JAX-WS projects.

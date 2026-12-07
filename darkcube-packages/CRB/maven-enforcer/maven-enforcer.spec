@@ -39,6 +39,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Enforcer is a build rule execution framework.
 

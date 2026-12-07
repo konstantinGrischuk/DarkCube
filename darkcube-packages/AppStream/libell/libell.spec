@@ -9,6 +9,7 @@ Source0:        https://www.kernel.org/pub/linux/libs/ell/ell-%{version}.tar.xz
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Embedded Linux* Library (ELL) provides core, low-level functionality for

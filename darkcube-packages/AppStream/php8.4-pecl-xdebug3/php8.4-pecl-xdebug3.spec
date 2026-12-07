@@ -48,6 +48,7 @@ BuildRequires:  %{php_base}-xml
 BuildRequires:  %{php_base}-soap
 BuildRequires:  pkgconfig(zlib) >= 1.2.9
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       php(zend-abi) = %{php_zend_api}
 Requires:       php(api) = %{php_core_api}

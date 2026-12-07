@@ -46,6 +46,7 @@ Provides:       %{name}3 = %{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 EasyMock provides Mock Objects for interfaces in JUnit tests by generating
 them on the fly using Java's proxy mechanism. Due to EasyMock's unique style

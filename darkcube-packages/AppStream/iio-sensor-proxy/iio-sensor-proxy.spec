@@ -19,6 +19,7 @@ BuildRequires:  systemd
 BuildRequires:  umockdev
 BuildRequires:  python3-dbusmock
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?systemd_requires}
 
 %description

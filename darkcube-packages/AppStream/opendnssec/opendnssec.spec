@@ -36,6 +36,7 @@ BuildRequires: libmicrohttpd-devel jansson-devel libyaml-devel
 
 BuildRequires: systemd-units
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(pre): shadow-utils
 Requires(post): systemd-units
 Requires(preun): systemd-units

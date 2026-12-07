@@ -59,6 +59,7 @@ BuildRequires:  gtk3-devel
 BuildRequires:  python3-sphinx
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %py_provides python3-fontforge
 %py_provides python3-psMat

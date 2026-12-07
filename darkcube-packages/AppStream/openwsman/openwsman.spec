@@ -71,6 +71,7 @@ BuildRequires:	cmake
 BuildRequires:	systemd-units
 BuildRequires:	gcc gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Openwsman is a project intended to provide an open-source

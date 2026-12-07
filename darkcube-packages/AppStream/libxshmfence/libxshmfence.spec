@@ -12,6 +12,7 @@ BuildRequires:  autoconf automake libtool xorg-x11-util-macros
 BuildRequires:  pkgconfig(xproto)
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #Requires:       
 
 %description

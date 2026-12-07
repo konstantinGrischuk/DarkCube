@@ -55,6 +55,7 @@ Event log parser for crypto-auditing project.}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description %{_description}
 
 %package     -n %{crate}

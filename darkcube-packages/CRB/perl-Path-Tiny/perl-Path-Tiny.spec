@@ -81,6 +81,7 @@ Requires:	perl(PerlIO::utf8_strict) >= 0.003
 %endif
 BuildRequires:	perl(Unicode::UTF8) >= 0.58
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	perl(Unicode::UTF8) >= 0.58
 
 # Remove private test modules

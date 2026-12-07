@@ -25,6 +25,7 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: bzip2-libs%{?_isa} = %{version}-%{release}
 
 %description

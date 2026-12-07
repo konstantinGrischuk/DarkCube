@@ -10,6 +10,7 @@ BuildRequires: make
 BuildRequires: gcc autoconf automake
 BuildRequires: gettext
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifarch ppc ppc64
 BuildRequires: texinfo
 %endif

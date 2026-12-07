@@ -83,6 +83,7 @@ BuildRequires: chrpath
 BuildRequires: zlib-devel
 BuildRequires: make gdbm-devel lmdb-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts: filesystem < 3
 
 # libdb was marked as deprecated in F33:

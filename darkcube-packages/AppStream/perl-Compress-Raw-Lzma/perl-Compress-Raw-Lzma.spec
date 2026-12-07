@@ -38,6 +38,7 @@ BuildRequires:	perl(XSLoader)
 BuildRequires:	perl(File::Path)
 BuildRequires:	perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Compress_Raw_Lzma_enables_optional_test}
 # Optional Tests
 BuildRequires:	perl(Test::CPAN::Meta)

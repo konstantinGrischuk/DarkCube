@@ -17,6 +17,7 @@ BuildRequires:  mvn(org.apache.maven.plugin-tools:maven-plugin-annotations)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-plugin-plugin)
 BuildRequires:  mvn(xerces:xercesImpl)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:     noarch
 ExclusiveArch:  %{java_arches} noarch

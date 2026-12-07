@@ -12,6 +12,7 @@ BuildRequires: make
 BuildRequires:  gcc-c++
 BuildRequires: /usr/bin/make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch0: PEGTL-compiler-warning.patch
 

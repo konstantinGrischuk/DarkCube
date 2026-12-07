@@ -12,6 +12,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifarch %{ix86}
 BuildRequires:  nasm
 %endif

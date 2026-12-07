@@ -28,6 +28,7 @@ BuildRequires: pkgconfig(libcap)
 BuildRequires: pkgconfig(libselinux)
 BuildRequires: /usr/bin/xsltproc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Bubblewrap (/usr/bin/bwrap) is a core execution engine for unprivileged

@@ -36,6 +36,7 @@ BuildRequires:  perl(Test::More)
 # Optional tests:
 BuildRequires:  perl(Test::Pod) >= 1.00
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Filter under-specified symbols
 %global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(MIME::Charset\\)$

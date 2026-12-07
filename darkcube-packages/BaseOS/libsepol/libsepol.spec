@@ -24,6 +24,7 @@ BuildRequires: gcc
 BuildRequires: flex
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Obsoletes: %{name}-compat = 3.1-4
 
 %description

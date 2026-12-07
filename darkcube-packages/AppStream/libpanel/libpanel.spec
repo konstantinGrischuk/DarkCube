@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       hicolor-icon-theme
 

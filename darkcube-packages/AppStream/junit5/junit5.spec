@@ -56,6 +56,7 @@ BuildRequires:  mvn(org.opentest4j:opentest4j)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 JUnit is a popular regression testing framework for Java platform.
 

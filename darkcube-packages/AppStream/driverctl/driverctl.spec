@@ -13,6 +13,7 @@ Source0:	https://gitlab.com/driverctl/driverctl/-/archive/%{version}/driverctl-%
 BuildRequires: systemd
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post,postun): %{_sbindir}/udevadm
 Requires: coreutils udev
 

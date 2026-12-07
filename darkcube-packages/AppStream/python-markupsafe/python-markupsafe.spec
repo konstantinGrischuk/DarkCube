@@ -9,6 +9,7 @@ Source:         https://github.com/pallets/markupsafe/archive/%{version}/markups
 BuildRequires:  gcc
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 MarkupSafe implements a text object that escapes characters so it is

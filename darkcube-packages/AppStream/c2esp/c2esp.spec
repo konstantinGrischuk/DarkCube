@@ -35,6 +35,7 @@ BuildRequires: make
 # postscriptdriver tags
 BuildRequires: python3-cups
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # directory structure
 Requires: cups-filesystem

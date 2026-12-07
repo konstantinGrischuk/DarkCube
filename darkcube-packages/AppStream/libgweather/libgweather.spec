@@ -35,6 +35,7 @@ BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  python3-gobject-base
 BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Renamed in F40
 Obsoletes:      libgweather4 < %{version}-%{release}

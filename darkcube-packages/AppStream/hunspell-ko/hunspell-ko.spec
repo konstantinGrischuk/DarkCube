@@ -16,6 +16,7 @@ BuildRequires: python3
 BuildRequires: hunspell
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ko)
 

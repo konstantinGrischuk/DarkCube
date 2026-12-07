@@ -47,6 +47,7 @@ BuildRequires:  python3-pytest
 BuildRequires:  python3-ptyprocess
 BuildRequires:  zsh
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       python3-ptyprocess
 
 %description -n python3-%{modname}

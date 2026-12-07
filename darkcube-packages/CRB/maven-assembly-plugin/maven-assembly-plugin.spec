@@ -43,6 +43,7 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 A Maven plugin to create archives of your project's sources, classes,
 dependencies etc. from flexible assembly descriptors.

@@ -22,6 +22,7 @@ Supplements: (hunspell and langpacks-mk)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Macedonian hunspell dictionaries.
 

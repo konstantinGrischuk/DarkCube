@@ -32,6 +32,7 @@ BuildRequires: python3-devel
 # from setuptools
 BuildRequires: python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package provides Python bindings for CUPS API,

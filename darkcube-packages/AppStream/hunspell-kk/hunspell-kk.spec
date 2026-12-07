@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-kk)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Kazakh hunspell dictionaries.
 

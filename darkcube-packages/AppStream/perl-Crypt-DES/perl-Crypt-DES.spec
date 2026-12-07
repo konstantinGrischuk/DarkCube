@@ -33,6 +33,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(Benchmark)
 BuildRequires:  perl(Data::Dumper)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Crypt_DES_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Crypt::CBC) > 1.22

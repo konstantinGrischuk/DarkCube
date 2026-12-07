@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The ModiTect project aims at providing productivity tools for working with the
 Java module system ("Jigsaw"). Currently the following tasks are supported:

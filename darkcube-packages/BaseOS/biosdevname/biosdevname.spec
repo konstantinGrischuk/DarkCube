@@ -21,6 +21,7 @@ BuildRequires:  pciutils-devel
 BuildRequires:  zlib-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch1: 0001-Disable-biosdevname-by-default.patch
 Patch2: 0002-Place-udev-rules-to-usr-lib.patch

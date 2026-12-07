@@ -203,6 +203,7 @@ BuildRequires:  libxml2-devel %{nss_devel} %{nspr_devel}
 BuildRequires:  flex bison libuuid-devel
 BuildRequires: %{systemd_units}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 # turn off the brp-python-bytecompile script

@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-sl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Slovenian hyphenation rules.
 

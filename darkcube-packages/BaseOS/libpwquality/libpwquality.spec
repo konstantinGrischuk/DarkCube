@@ -29,6 +29,7 @@ BuildRequires: /usr/bin/pod2man
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is a library for password quality checks and generation

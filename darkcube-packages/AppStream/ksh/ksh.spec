@@ -54,6 +54,7 @@ BuildRequires: procps
 BuildRequires: tzdata
 BuildRequires: util-linux
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(post): grep, coreutils, systemd
 Requires(postun): sed

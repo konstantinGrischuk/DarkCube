@@ -43,6 +43,7 @@ BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(Try::Tiny)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Software_License_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(CPAN::Meta) >= 2.120900

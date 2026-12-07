@@ -24,6 +24,7 @@ BuildArch:      noarch
 BuildRequires:  git-core
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # tests
 %if %{with tests}
 %if ! 0%{?rhel}

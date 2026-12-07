@@ -9,6 +9,7 @@ BuildArch:  noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 These RPM macros are used for building Perl source packages from source
 repositories. They influence build-requires set into the source package.

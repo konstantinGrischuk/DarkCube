@@ -34,6 +34,7 @@ BuildRequires:	automake
 BuildRequires:	cjose-devel
 BuildRequires:	jq-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?_with_hiredis:BuildRequires: hiredis-devel}
 Requires:	httpd-mmn = %{_httpd_mmn}
 

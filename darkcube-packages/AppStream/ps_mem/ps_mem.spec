@@ -14,6 +14,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The ps_mem tool reports how much core memory is used per program

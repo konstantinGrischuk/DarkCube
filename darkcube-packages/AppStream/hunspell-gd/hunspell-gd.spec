@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-gd)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Scots Gaelic hunspell dictionaries.
 

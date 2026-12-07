@@ -12,6 +12,7 @@ BuildRequires:	libsndfile-devel >= 1.0.6
 BuildRequires:	pkgconfig
 BuildRequires:	make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Secret Rabbit Code is a sample rate converter for audio. It is capable

@@ -29,6 +29,7 @@ BuildRequires: openssl-devel
 BuildRequires: pkgconfig
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(preun): %{_sbindir}/alternatives
 Requires(post): coreutils
 Requires(post): %{_sbindir}/alternatives

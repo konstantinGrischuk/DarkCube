@@ -15,6 +15,7 @@ BuildRequires: xorg-x11-xtrans-devel >= 1.0.3-3
 BuildRequires: libfontenc-devel
 BuildRequires: freetype-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch:         0001-bitscale-fix-integer-overflow-in-BitmapScaleBitmaps-.patch
 Patch:         0002-pcfread-validate-bitmap-sizes-and-offsets-against-pe.patch

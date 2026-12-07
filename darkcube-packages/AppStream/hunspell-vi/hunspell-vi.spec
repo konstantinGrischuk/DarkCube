@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-vi)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Vietnamese hunspell dictionaries.
 

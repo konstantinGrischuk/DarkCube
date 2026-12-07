@@ -105,6 +105,7 @@ BuildRequires: libdrm-devel
 # For fu-polkit-test
 BuildRequires: polkit
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?have_modem_manager}
 BuildRequires: ModemManager-glib-devel >= 1.10.0

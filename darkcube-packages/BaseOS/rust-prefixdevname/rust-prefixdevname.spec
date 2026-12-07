@@ -33,6 +33,7 @@ BuildRequires:  rust-packaging >= 23
 %endif
 BuildRequires:  pkgconfig(libudev)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with check}
 BuildRequires:  umockdev-devel
 %endif

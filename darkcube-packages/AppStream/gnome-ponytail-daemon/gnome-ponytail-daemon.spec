@@ -37,6 +37,7 @@ BuildRequires:  pkgconfig(libei-1.0) >= 1.0.0
 %{?systemd_requires}
 BuildRequires:  systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 GNOME Ponytail Daemon is a sort of bridge for dogtail for GNOME on Wayland.

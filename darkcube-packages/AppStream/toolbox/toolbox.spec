@@ -63,6 +63,7 @@ BuildRequires: shadow-utils-subid-devel
 BuildRequires: systemd
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ! 0%{?rhel}
 BuildRequires: pkgconfig(fish)
 # for tests

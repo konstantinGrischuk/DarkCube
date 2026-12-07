@@ -41,6 +41,7 @@ Patch6:         0001-Remove-use-of-the-cgi-module.patch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Requests-FTP is an implementation of a very stupid FTP transport adapter for
 use with the awesome Requests Python library.

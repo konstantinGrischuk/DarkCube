@@ -35,6 +35,7 @@ BuildRequires:  doxygen
 BuildRequires:  autoconf automake libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Advanced Linux Sound Architecture (ALSA) provides audio and MIDI

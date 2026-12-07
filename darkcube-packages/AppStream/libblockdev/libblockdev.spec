@@ -164,6 +164,7 @@ libblockdev in Python3.
 %package utils
 BuildRequires: kmod-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Summary:     A library with utility functions for the libblockdev library
 
 %description utils

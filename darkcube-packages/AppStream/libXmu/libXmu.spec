@@ -17,6 +17,7 @@ BuildRequires: libXext-devel
 BuildRequires: libXt-devel
 BuildRequires: xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 libXmu/libXmuu runtime libraries

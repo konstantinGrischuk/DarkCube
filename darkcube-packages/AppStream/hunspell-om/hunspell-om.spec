@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-om)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Oromo hunspell dictionaries.
 

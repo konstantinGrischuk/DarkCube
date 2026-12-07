@@ -65,6 +65,7 @@ BuildRequires:  perl(XSLoader)
 # Tests:
 BuildRequires:  perl(Test)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_FCGI_enables_client_tests}
 BuildRequires:  perl(FCGI::Client)
 BuildRequires:  perl(File::Temp)

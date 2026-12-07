@@ -25,6 +25,7 @@ Source:		https://passt.top/passt/snapshot/passt-%{git_hash}.tar.xz
 
 BuildRequires:	gcc, make, git, checkpolicy, selinux-policy-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	(%{name}-selinux = %{version}-%{release} if selinux-policy-%{selinuxtype})
 
 %description

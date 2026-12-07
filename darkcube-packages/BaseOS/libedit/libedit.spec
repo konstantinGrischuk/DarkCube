@@ -34,6 +34,7 @@ BuildRequires:	groff-base
 BuildRequires:	make
 BuildRequires:	ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Libedit is an autotool- and libtoolized port of the NetBSD Editline library.

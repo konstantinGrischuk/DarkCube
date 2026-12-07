@@ -25,6 +25,7 @@ BuildRequires:  mvn(org.sonatype.plexus:plexus-cipher)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Plexus Security Dispatcher Component
 

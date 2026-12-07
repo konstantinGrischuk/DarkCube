@@ -24,6 +24,7 @@ BuildRequires: perl(FindBin)
 BuildRequires: perl(lib)
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 ExclusiveArch: s390 s390x
 
 %description

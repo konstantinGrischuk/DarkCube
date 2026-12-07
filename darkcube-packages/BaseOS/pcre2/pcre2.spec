@@ -81,6 +81,7 @@ BuildRequires:  readline-devel
 %endif
 BuildRequires:  sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{name}-syntax = %{version}-%{release}
 Provides:       bundled(sljit)
 

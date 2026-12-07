@@ -32,6 +32,7 @@ BuildRequires: libxcb-devel >= 1.2
 BuildRequires: pkgconfig(xau) pkgconfig(xdmcp)
 BuildRequires: perl(Pod::Usage)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: %{name}-common >= %{version}-%{release}
 

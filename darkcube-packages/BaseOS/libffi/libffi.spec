@@ -20,6 +20,7 @@ Patch0:		0001-Forward-declare-open_temp_exec_file.patch
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{without bootstrap}
 BuildRequires: gcc-c++
 BuildRequires: dejagnu

@@ -53,6 +53,7 @@ BuildRequires:	librdmacm-devel
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Don't create automated dependencies for the fio engines.
 # https://bugzilla.redhat.com/show_bug.cgi?id=1884954

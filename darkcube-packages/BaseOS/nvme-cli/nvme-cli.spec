@@ -28,6 +28,7 @@ BuildRequires:  json-c-devel >= 0.14
 BuildRequires:  asciidoc
 BuildRequires:  xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       util-linux
 

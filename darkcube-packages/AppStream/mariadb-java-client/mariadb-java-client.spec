@@ -23,6 +23,7 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires:  mvn(org.osgi:osgi.cmpn)
 BuildRequires:  mvn(org.osgi:osgi.core)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Since version 2.4.0
 # removing coverage test because of dependencies
 #BuildRequires:  mvn(org.jacoco:jacoco-maven-plugin)

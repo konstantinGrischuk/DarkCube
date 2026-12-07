@@ -36,6 +36,7 @@ BuildArch: noarch
 BuildRequires: aspell, zip, dos2unix, perl-Getopt-Long, gcc-c++
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: hunspell-en-US = %{version}-%{release}
 Requires: hunspell-en-GB = %{version}-%{release}
 %if 0%{?rhel}

@@ -22,6 +22,7 @@ BuildRequires:    mvn(org.junit:junit-bom:pom:)
 BuildRequires:    mvn(org.apache.logging:logging-parent:pom:)
 BuildRequires:    mvn(org.slf4j:slf4j-api)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains the JBoss Logging Framework.

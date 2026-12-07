@@ -36,6 +36,7 @@ BuildRequires:	perl(File::Basename)
 BuildRequires:	perl(Test)
 BuildRequires:	perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_IPC_System_Simple_enables_optional_test}
 # Optional Tests
 BuildRequires:	perl(BSD::Resource)

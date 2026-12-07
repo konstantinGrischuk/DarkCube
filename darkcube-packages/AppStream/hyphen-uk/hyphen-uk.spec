@@ -14,6 +14,7 @@ Supplements: (hyphen and langpacks-uk)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Ukrainian hyphenation rules.
 

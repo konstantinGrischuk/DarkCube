@@ -446,6 +446,7 @@ Autoreq: true
 Requires: glibc >= 2.10.90-7
 BuildRequires: tzdata >= 2017c
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora} > 38 || 0%{?rhel} > 9
 Recommends: tzdata >= 2017c
 %else

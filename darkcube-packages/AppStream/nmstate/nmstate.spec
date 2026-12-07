@@ -43,6 +43,7 @@ BuildRequires:  systemd-devel
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  rust-toolset
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Nmstate is a library with an accompanying command line tool that manages host

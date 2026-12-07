@@ -23,6 +23,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{name} is an implementation of a JSON (http://json.org) reader and writer in

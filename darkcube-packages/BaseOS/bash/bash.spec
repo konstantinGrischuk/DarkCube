@@ -107,6 +107,7 @@ BuildRequires: glibc-all-langpacks
 BuildRequires: make
 BuildRequires: audit-libs-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: filesystem >= 3
 Provides: /bin/sh
 Provides: /bin/bash

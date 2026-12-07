@@ -277,6 +277,7 @@ Requires: util-linux
 # postgresql setup requires runuser from util-linux package
 BuildRequires: util-linux
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Packages which provide postgresql plugins should build-require
 # postgresql-server-devel and require
 # postgresql-server(:MODULE_COMPAT_%%{postgresql_major}).

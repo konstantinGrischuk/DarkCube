@@ -19,6 +19,7 @@ BuildRequires:  python3-Cython
 # For autosetup
 BuildRequires: git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description\
 A set of Python bindings to the GSSAPI C library providing both\

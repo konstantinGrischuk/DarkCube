@@ -75,6 +75,7 @@ BuildRequires: python3-devel python3-setuptools
 # RPATH DIE DIE DIE
 BuildRequires: chrpath
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # need javac to build tex4ht.jar
 %if 0%{?build_tex4ht_java}
 BuildRequires: /usr/bin/javac

@@ -14,6 +14,7 @@ BuildRequires:  gcc
 BuildRequires:  libmnl-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      filesystem < 3
 
 %description

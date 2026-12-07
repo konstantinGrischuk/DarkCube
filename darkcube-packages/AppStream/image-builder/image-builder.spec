@@ -37,6 +37,7 @@ BuildRequires:  libassuan-devel
 BuildRequires:  device-mapper-devel
 BuildRequires:  libxcrypt-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora}
 # Build requirements of 'github.com/containers/storage' package
 BuildRequires:  btrfs-progs-devel

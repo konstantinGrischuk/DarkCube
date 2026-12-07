@@ -19,6 +19,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: groff
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Setserial is a basic system utility for displaying or setting serial

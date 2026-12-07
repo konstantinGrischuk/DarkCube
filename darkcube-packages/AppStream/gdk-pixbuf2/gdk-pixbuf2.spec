@@ -36,6 +36,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  shared-mime-info
 BuildRequires:  /usr/bin/rst2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 # We also need MIME information at runtime

@@ -29,6 +29,7 @@ BuildRequires: automake
 # Older gdb-add-index unfortunately don't support --version.
 BuildRequires: gdb
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # The find-debuginfo.sh script has a couple of tools it needs at runtime.
 # For strip_to_debug, eu-strip

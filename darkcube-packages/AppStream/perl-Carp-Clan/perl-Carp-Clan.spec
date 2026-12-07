@@ -18,6 +18,7 @@ BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if !%{defined perl_bootstrap}
 # Run-time
 BuildRequires:  perl(overload)

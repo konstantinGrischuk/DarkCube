@@ -42,6 +42,7 @@ BuildRequires:  automake gcc gcc-c++
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  dbus-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # NOTE: startx needs xauth in order to run, but that is not picked up
 #       automatically by rpm.  (Bug #173684)

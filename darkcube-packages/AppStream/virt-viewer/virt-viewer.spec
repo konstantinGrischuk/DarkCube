@@ -43,6 +43,7 @@ BuildRequires: pkgconfig(rest-0.7)
 %endif
 BuildRequires: pkgconfig(bash-completion)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

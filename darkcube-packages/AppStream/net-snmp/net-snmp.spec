@@ -181,6 +181,7 @@ Requires: perl-Tk, %{name}-perl-module%{?_isa} = %{epoch}:%{version}-%{release}
 BuildRequires: perl-interpreter
 BuildRequires: perl-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description gui
 The net-snmp-gui package contains tkmib utility, which is a graphical user 

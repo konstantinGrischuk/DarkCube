@@ -36,6 +36,7 @@ BuildRequires: qt6-qtbase-private-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: pkgconfig(xkbcommon) >= 0.4.1
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}

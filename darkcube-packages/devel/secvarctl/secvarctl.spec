@@ -22,6 +22,7 @@ BuildRequires:	cmake
 BuildRequires:	openssl-devel
 BuildRequires:  libasan
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:       bundled(libstb-secvar)
 

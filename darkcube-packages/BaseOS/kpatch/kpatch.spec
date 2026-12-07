@@ -42,6 +42,7 @@ Summary:	kpatch-patch manager plugin for DNF
 Version:	%{version}_%{kpatch_dnf_ver}
 BuildRequires:	python3-devel python3-dnf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	python3-dnf python3-hawkey
 Provides:	kpatch-dnf = %{version}-%{release}
 

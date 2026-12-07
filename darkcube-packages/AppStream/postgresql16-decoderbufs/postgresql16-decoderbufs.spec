@@ -29,6 +29,7 @@ BuildRequires:	gcc
 BuildRequires:	postgresql-server-devel >= 16, postgresql-server-devel < 17
 BuildRequires:	protobuf-c-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:	protobuf-c
 Requires(pre): postgresql-server >= 16, postgresql-server < 17

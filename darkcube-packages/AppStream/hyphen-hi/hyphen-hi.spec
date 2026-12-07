@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-hi)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Hindi hyphenation rules.
 

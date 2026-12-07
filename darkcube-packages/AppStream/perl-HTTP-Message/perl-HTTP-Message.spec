@@ -48,6 +48,7 @@ BuildRequires:  perl(Test::Needs)
 BuildRequires:  perl(Try::Tiny)
 BuildRequires:  perl(URI::URL)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Recommends:     perl(IO::Compress::Brotli)
 Requires:       perl(Clone) => 0.46
 Requires:       perl(Compress::Raw::Zlib) >= 2.062

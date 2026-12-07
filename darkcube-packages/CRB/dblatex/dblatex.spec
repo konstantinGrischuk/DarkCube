@@ -52,6 +52,7 @@ BuildRequires:  texlive-subfigure
 BuildRequires:  texlive-stmaryrd
 BuildRequires:  texlive-wasysym
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       texlive-base
 Requires:       texlive-collection-latex
 Requires:       texlive-collection-xetex

@@ -172,6 +172,7 @@ BuildRequires:  jurand
 BuildRequires:  rpm-devel
 BuildRequires:  rpm-local-generator-support
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       bash
 Requires:       coreutils

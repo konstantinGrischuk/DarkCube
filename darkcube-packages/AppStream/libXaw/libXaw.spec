@@ -15,6 +15,7 @@ BuildRequires: pkgconfig(xproto) pkgconfig(x11) pkgconfig(xt)
 BuildRequires: pkgconfig(xmu) pkgconfig(xpm) pkgconfig(xext)
 BuildRequires: xorg-x11-util-macros xmlto lynx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Xaw is a widget set based on the X Toolkit Intrinsics (Xt) Library.

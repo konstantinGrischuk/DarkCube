@@ -17,6 +17,7 @@ Patch0001: 0001-downsteam-Fix-build-config-for-setuptools-69.patch
 BuildRequires:  git-core
 BuildRequires:  python3dist(pytest)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %generate_buildrequires
 %pyproject_buildrequires

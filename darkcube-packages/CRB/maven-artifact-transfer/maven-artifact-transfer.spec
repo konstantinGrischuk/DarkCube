@@ -38,6 +38,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 An API to either install or deploy artifacts with Maven 3.
 

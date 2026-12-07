@@ -22,6 +22,7 @@ BuildRequires:  libappstream-glib
 %endif
 BuildRequires: gettext
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{defined rebuild_bundle}
 BuildRequires: /usr/bin/node
 BuildRequires: nodejs-esbuild

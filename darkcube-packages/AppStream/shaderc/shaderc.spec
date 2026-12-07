@@ -34,6 +34,7 @@ BuildRequires:  python3-devel
 BuildRequires:  spirv-headers-devel
 BuildRequires:  spirv-tools-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A collection of tools, libraries and tests for shader compilation.

@@ -79,6 +79,7 @@ BuildRequires: systemd
 # For tests
 BuildRequires: skopeo ostree
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Backing storage tooling https://github.com/containers/composefs/issues/125
 Requires: composefs

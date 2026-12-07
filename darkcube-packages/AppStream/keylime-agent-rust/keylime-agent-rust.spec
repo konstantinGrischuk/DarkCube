@@ -81,6 +81,7 @@ BuildRequires:  openssl-devel
 BuildRequires:  systemd
 BuildRequires:  tpm2-tss-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?bundled_rust_deps}
 BuildRequires:  rust-toolset
 %else

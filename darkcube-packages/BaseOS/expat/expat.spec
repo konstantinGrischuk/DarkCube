@@ -57,6 +57,7 @@ BuildRequires: autoconf, libtool, xmlto, gcc-c++
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat

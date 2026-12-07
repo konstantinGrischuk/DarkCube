@@ -39,6 +39,7 @@ BuildRequires:  perl(File::Path)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_strictures_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(indirect)

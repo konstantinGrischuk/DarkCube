@@ -72,6 +72,7 @@ BuildRequires: gstreamer1-plugins-good
 # for man-pages
 BuildRequires: /usr/bin/rst2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:      dbus
 Requires:      geoclue2 >= %{geoclue_version}

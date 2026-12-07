@@ -64,6 +64,7 @@ BuildRequires: /usr/bin/g-ir-scanner
 BuildRequires: dracut
 BuildRequires:  bison
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Runtime requirements
 Requires: dracut

@@ -9,6 +9,7 @@ URL: http://docbook.sourceforge.net/
 BuildRequires: perl-generators
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: docbook-dtds
 Requires: openjade

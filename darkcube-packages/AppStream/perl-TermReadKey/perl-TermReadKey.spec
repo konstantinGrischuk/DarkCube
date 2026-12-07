@@ -29,6 +29,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(Fcntl)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?perl_default_filter}
 

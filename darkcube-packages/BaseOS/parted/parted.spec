@@ -39,6 +39,7 @@ BuildRequires: gperf
 BuildRequires: make
 BuildRequires: check-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # bundled gnulib library exception, as per packaging guidelines
 # https://fedoraproject.org/wiki/Packaging:No_Bundled_Libraries

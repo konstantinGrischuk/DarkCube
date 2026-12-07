@@ -25,6 +25,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       rpm createrepo
 Requires:       /usr/bin/mkisofs

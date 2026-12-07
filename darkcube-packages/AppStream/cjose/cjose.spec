@@ -16,6 +16,7 @@ BuildRequires:  jansson-devel
 BuildRequires:  check-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Implementation of JOSE for C/C++

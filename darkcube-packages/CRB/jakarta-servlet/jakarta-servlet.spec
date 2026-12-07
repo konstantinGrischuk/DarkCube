@@ -26,6 +26,7 @@ Provides:       glassfish-servlet-api = %{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Jakarta Servlet defines a server-side API for handling HTTP requests
 and responses.

@@ -11,6 +11,7 @@ BuildRequires: make
 BuildRequires: systemd
 BuildRequires: bash-completion
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd

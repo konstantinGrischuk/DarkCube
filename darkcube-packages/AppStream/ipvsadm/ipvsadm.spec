@@ -17,6 +17,7 @@ Buildrequires: popt-devel
 BuildRequires: systemd
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(post): systemd
 Requires(preun): systemd

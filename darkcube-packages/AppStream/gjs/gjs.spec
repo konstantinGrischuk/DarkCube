@@ -131,6 +131,7 @@ BuildRequires:  mesa-dri-drivers
 BuildRequires:  mutter
 BuildRequires:  xwayland-run
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}

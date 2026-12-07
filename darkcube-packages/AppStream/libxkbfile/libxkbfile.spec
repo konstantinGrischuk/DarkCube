@@ -11,6 +11,7 @@ BuildRequires: make
 BuildRequires: pkgconfig(xproto) pkgconfig(x11)
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 libxkbfile runtime library

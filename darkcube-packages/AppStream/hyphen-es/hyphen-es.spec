@@ -12,6 +12,7 @@ Supplements: (hyphen and langpacks-es)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Spanish hyphenation rules.
 

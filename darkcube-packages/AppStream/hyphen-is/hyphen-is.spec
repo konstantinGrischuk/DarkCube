@@ -15,6 +15,7 @@ Supplements: (hyphen and langpacks-is)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Icelandic hyphenation rules.
 

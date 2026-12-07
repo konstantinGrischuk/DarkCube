@@ -103,6 +103,7 @@ BuildRequires:  xz-devel
 # -DENABLE_BZIP2_COMPRESSION=ON
 BuildRequires:  bzip2-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with zchunk} || %{with zstd} || %{with apk}
 # -DENABLE_ZSTD_COMPRESSION=ON
 BuildRequires:  libzstd-devel

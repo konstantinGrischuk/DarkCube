@@ -10,6 +10,7 @@ Source0: http://projectmallard.org/download/%{name}-%{version}.tar.bz2
 BuildArch:        noarch
 BuildRequires:    make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post):   /usr/bin/xmlcatalog
 Requires(post):   xml-common
 Requires(postun): /usr/bin/xmlcatalog

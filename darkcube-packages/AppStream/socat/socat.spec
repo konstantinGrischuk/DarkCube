@@ -23,6 +23,7 @@ BuildRequires: autoconf kernel-headers > 2.6.18
 # for make test
 BuildRequires: iproute net-tools coreutils procps-ng openssl iputils
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Socat is a relay for bidirectional data transfer between two independent data

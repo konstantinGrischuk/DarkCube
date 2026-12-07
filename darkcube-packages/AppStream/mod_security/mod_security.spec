@@ -42,6 +42,7 @@ BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(lua)
 BuildRequires: libxcrypt-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with ssdeep}
 BuildRequires: ssdeep-devel
 %endif

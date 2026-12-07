@@ -29,6 +29,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_NTLM_enables_optional_test}
 # Optional tests
 BuildRequires:  perl(Test::Pod)

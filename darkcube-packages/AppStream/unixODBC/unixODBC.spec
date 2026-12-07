@@ -23,6 +23,7 @@ BuildRequires: automake autoconf libtool libtool-ltdl-devel bison flex
 BuildRequires: readline-devel
 BuildRequires: multilib-rpm-config
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Install unixODBC if you want to access databases through ODBC.

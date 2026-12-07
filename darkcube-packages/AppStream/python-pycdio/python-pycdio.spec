@@ -13,6 +13,7 @@ BuildRequires:	python3-setuptools
 BuildRequires:	libcdio-devel
 BuildRequires:	swig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?fedora}
 # For tests

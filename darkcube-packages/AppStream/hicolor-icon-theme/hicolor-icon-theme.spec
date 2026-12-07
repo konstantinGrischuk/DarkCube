@@ -16,6 +16,7 @@ BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Contains the basic directories and files needed for icon theme support.

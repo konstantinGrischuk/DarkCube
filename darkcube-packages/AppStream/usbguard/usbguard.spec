@@ -110,6 +110,7 @@ BuildRequires:  librsvg2-devel
 BuildRequires:  libnotify-devel
 BuildRequires:  execstack
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description    notifier
 The %{name}-notifier package detects usbguard policy modifications as well as

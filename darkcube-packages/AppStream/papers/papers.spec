@@ -90,6 +90,7 @@ BuildRequires:  /usr/bin/appstream-util
 BuildRequires:  /usr/bin/desktop-file-validate
 BuildRequires:  pkgconfig(libspelling-1)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?rhel}
 BuildRequires:  rust-toolset

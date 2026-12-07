@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-tn)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tswana hunspell dictionaries.
 

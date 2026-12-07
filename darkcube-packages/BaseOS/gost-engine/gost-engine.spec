@@ -15,6 +15,7 @@ BuildRequires:  make
 BuildRequires:  openssl-devel
 BuildRequires:  pkgconfig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       openssl-libs
 

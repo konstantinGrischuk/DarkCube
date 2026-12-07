@@ -75,6 +75,7 @@ BuildRequires: python3-cups
 # for systemd unit for upgrade
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with braille}
 Recommends: braille-printer-app

@@ -51,6 +51,7 @@ Source501: brp-kmod-restore-perms
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This packages contains the rpm macro that list what arches
 the full kernel is built on.

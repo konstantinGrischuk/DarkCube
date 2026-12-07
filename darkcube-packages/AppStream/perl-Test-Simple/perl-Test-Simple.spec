@@ -73,6 +73,7 @@ BuildRequires:  perl(Module::Metadata)
 BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Test::Harness) >= 2.03
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if !%{defined perl_bootstrap}
 %if %{with perl_Test_Simple_enables_optional_test}
 BuildRequires:  perl(Test::Class)

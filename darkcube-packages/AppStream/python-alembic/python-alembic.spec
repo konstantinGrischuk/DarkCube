@@ -25,6 +25,7 @@ BuildRequires:    help2man
 BuildRequires:    python3-devel
 BuildRequires:    python3-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{undefined rhel}
 BuildRequires:    python3-pytest-xdist
 %endif

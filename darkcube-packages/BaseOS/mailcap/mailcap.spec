@@ -11,6 +11,7 @@ BuildRequires:  perl-interpreter
 # the test script is written in python
 BuildRequires:  python3
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:      noarch
 
 %description

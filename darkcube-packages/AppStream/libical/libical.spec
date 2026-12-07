@@ -26,6 +26,7 @@ BuildRequires:	python3-gobject
 BuildRequires:	vala
 BuildRequires:	make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	tzdata
 
 %description

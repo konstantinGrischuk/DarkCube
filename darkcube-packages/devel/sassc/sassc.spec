@@ -22,6 +22,7 @@ BuildRequires:  libsass-devel >= 3.4.0
 # For the test suite
 BuildRequires:  ruby
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?epel} && 0%{?epel} <= 7
 BuildRequires:  rubygem-minitest5
 %else

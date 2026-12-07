@@ -44,6 +44,7 @@ BuildRequires: cargo
 BuildRequires: git-core
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{defined rhel}
 # rust-toolset requires the `local` repo enabled on non-koji ELN build environments
 BuildRequires: rust-toolset

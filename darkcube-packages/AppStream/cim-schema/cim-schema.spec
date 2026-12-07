@@ -53,6 +53,7 @@ Summary:        Common Information Model (CIM) Schema documentation
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Common Information Model (CIM) is a model for describing overall
 management information in a network or enterprise environment. CIM

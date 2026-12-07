@@ -39,6 +39,7 @@ Source42:	fbx64.efi
 
 BuildRequires:	pesign >= 0.112-20.fc27
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Right now we're just including all of the parts from them as sources here
 # to make the build+errata process less maddening.  We do this because
 # %%{efi} won't expand before choosing where to make the src.rpm in koji,

@@ -27,6 +27,7 @@ Patch:          support_IPv6_CIDR_in_no_proxy.patch
 BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with tests}
 BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pytest-httpbin)

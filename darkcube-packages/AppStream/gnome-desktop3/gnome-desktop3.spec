@@ -62,6 +62,7 @@ BuildRequires: pkgconfig(xkeyboard-config)
 BuildRequires: python3
 BuildRequires: python3dist(langtable)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Conflicts: shared-mime-info < 2.0-4
 Requires: shared-mime-info

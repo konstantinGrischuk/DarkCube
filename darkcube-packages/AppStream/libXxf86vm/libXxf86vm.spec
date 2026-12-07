@@ -25,6 +25,7 @@ BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig(xext) pkgconfig(xf86vidmodeproto)
 BuildRequires: libX11-devel >= 1.5.99.902
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 libXxf86vm runtime library

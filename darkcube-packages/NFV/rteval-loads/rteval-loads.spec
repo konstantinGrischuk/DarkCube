@@ -13,6 +13,7 @@ BuildArch:	noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package provides source code for system loads used by the rteval package
 

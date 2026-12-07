@@ -11,6 +11,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  %{_bindir}/pod2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Libnet is an API to help with the construction and handling of network

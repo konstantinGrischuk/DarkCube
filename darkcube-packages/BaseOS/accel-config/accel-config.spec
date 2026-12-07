@@ -40,6 +40,7 @@ BuildRequires:	pkgconfig(zlib)
 BuildRequires:	systemd
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # accel-config is for configuring Intel DSA (Data-Streaming
 # Accelerator) subsystem in the Linux kernel. It supports x86_64 only.

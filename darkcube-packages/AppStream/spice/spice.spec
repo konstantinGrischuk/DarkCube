@@ -29,6 +29,7 @@ BuildRequires:  orc-devel
 BuildRequires:  gnupg2
 BuildRequires:  git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Simple Protocol for Independent Computing Environments (SPICE) is

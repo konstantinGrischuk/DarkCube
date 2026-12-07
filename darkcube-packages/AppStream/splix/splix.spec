@@ -34,6 +34,7 @@ BuildRequires: python3-cups, cups
 # JBIG1 lossless image compression
 BuildRequires: jbigkit-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This driver is usable by all printer devices which understand the QPDL

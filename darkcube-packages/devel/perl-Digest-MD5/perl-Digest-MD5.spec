@@ -34,6 +34,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(MIME::Base64)
 BuildRequires:  perl(threads)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Digest::base) >= 1.00
 Requires:       perl(XSLoader)
 

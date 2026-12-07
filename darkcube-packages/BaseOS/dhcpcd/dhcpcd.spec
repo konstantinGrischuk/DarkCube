@@ -42,6 +42,7 @@ BuildRequires: ypbind
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora} || 0%{?rhel} > 8
 BuildRequires: gnupg2
 %endif

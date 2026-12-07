@@ -25,6 +25,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.94
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Filter modules bundled for tests
 %global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}

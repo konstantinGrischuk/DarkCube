@@ -33,6 +33,7 @@ BuildRequires: ocaml-ocamldoc
 BuildRequires: ocaml-rpm-macros
 BuildRequires: tcl-devel, tk-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _desc %{expand:
 labltk or mlTk is a library for interfacing OCaml with the scripting

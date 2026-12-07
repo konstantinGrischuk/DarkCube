@@ -19,6 +19,7 @@ BuildRequires: maven-local
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Plexus project provides a full software stack for creating and
 executing software projects. This package provides parent POM for

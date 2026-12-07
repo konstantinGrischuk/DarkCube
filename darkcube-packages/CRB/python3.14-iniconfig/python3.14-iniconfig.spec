@@ -20,6 +20,7 @@ URL:                http://github.com/RonnyPfannschmidt/iniconfig
 BuildArch:          noarch
 BuildRequires:      python%{python3_pkgversion}-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # pytest 6+ needs this and this uses pytest for tests
 %bcond_with tests

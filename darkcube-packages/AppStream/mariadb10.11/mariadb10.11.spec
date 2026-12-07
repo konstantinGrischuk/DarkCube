@@ -314,6 +314,7 @@ BuildRequires:    perl(warnings)
 # for running some openssl tests rhbz#1189180
 BuildRequires:    openssl openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{!?with_bundled_fmt:BuildRequires: fmt-devel >= 10.2.1-4}
 

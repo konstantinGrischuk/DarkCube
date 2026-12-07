@@ -130,6 +130,7 @@ BuildRequires: userspace-rcu-devel
 BuildRequires: libmount-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{name} provides tools to manage multipath devices by

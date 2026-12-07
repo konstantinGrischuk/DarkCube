@@ -18,6 +18,7 @@ BuildArch: noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 local_generator.attr file enabling RPM dependency generator to be used on .spec
 files, which ships them.

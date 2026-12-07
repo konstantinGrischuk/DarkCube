@@ -31,6 +31,7 @@ Provides:       rhel-drivers = %{epoch}:%{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The radii tool is a command-line utility that provides a consistent
 interface for installing and maintaining third-party AI-accelerator

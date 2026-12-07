@@ -16,6 +16,7 @@ License: AGPL-3.0-or-later AND GPL-2.0-only
 BuildArch: noarch
 BuildRequires: hunspell-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: hunspell
 Supplements: (hunspell and langpacks-sc)

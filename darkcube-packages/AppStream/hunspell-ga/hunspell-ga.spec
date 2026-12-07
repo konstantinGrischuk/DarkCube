@@ -15,6 +15,7 @@ BuildArch: noarch
 BuildRequires: make
 BuildRequires: hunspell-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ga)

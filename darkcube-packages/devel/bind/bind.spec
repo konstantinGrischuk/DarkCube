@@ -139,6 +139,7 @@ BuildRequires:  gnupg2
 %endif
 BuildRequires:  libuv-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with DLZ}
 BuildRequires:  openldap-devel, libpq-devel, sqlite-devel, mariadb-connector-c-devel
 %endif

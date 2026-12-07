@@ -17,6 +17,7 @@ BuildRequires: httpd-devel
 BuildRequires: dbus-devel
 BuildRequires: pkgconfig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: httpd-mmn = %{_httpd_mmn}
 %if 0%{?fedora} || 0%{?rhel} >= 8
 Recommends: sssd-dbus

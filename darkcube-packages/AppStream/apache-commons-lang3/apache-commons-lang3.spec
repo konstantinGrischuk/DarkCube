@@ -28,6 +28,7 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The standard Java libraries fail to provide enough methods for
 manipulation of its core classes. The Commons Lang Component provides

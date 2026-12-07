@@ -27,6 +27,7 @@ Source8:        wsl-setup
 
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Needed for the distribution icon
 Requires:       system-logos

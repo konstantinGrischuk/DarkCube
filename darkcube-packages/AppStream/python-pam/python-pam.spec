@@ -8,6 +8,7 @@ Source0:        https://pypi.python.org/packages/source/p/%{name}/%{name}-%{vers
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch:          0001-internals-Root-conversation-and-closure-data.patch
 

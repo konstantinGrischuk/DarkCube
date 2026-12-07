@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-qu)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Quechua Ecuador hunspell dictionaries.
 

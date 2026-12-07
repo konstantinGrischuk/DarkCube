@@ -23,6 +23,7 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Annotations for use in compiling OSGi bundles. This package is not normally
 needed at run-time.

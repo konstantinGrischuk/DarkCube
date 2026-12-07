@@ -8,6 +8,7 @@ Source: https://codeberg.org/jmoyer/libaio/releases/download/libaio-0.3.112/liba
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Linux-native asynchronous I/O facility ("async I/O", or "aio") has a

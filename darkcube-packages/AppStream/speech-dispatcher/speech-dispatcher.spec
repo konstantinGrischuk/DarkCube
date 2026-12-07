@@ -41,6 +41,7 @@ BuildRequires: python3-setuptools
 BuildRequires: systemd-rpm-macros
 BuildRequires: texinfo
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:      %{name}-espeak-ng%{?_isa} = %{version}-%{release}
 Requires(post): systemd

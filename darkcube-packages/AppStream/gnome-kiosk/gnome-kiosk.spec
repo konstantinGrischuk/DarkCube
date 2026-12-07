@@ -171,6 +171,7 @@ Requires:       python3-gobject
 Requires:       gtk4
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:      noarch
 
 %description a11y

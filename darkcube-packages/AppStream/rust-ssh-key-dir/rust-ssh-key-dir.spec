@@ -27,6 +27,7 @@ sshd AuthorizedKeysCommand to read key files from ~/.ssh/authorized_keys.d.}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description %{_description}
 
 %package     -n %{crate}

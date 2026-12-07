@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-hu)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Hungarian hunspell dictionaries.
 

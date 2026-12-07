@@ -36,6 +36,7 @@ BuildRequires: pkgconfig(libzip) >= 1.0.0
 BuildRequires: zlib-devel
 BuildRequires: php-pear
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:     php(zend-abi) = %{php_zend_api}
 Requires:     php(api) = %{php_core_api}

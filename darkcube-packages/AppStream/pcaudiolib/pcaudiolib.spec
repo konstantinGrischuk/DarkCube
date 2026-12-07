@@ -12,6 +12,7 @@ Source0:        %{url}/archive/%{version}.tar.gz
 BuildRequires:  gcc make autoconf automake libtool pkgconfig
 BuildRequires:  alsa-lib-devel pulseaudio-libs-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Portable C Audio Library (pcaudiolib) provides a C API to different

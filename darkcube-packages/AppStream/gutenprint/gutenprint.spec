@@ -78,6 +78,7 @@ BuildRequires: python3-devel
 # structure
 BuildRequires: sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # the plugin is built only in Fedora, so
 # no need gimp devel files for its ui

@@ -27,6 +27,7 @@ BuildRequires:  ocaml-rpm-macros
 BuildRequires:  m4, ncurses-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       ocaml
 
 # Do not require ocaml-compiler-libs at runtime

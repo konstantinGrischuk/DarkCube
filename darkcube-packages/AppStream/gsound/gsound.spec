@@ -13,6 +13,7 @@ BuildRequires:  vala
 BuildRequires:  gtk-doc
 BuildRequires:  meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

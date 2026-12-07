@@ -49,6 +49,7 @@ Requires:  python3-lxml
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package provides build-stage rpm automation to simplify the creation of
 fonts packages.

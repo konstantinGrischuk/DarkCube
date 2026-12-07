@@ -21,6 +21,7 @@ Source0:        https://github.com/luaposix/luaposix/archive/v%{version}/lua-pos
 BuildRequires:  gcc
 BuildRequires:  lua-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?lua_requires}
 
 %description

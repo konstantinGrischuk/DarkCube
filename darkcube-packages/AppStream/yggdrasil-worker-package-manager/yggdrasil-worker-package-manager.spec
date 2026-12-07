@@ -42,6 +42,7 @@ BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  golang >= 1.21
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description %{common_description}
 

@@ -47,6 +47,7 @@ Requires:       lua-srpm-macros = %{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package contains Lua RPM macros.
 

@@ -24,6 +24,7 @@ BuildRequires:  meson
 BuildRequires:  python3-devel
 BuildRequires:  python3-gobject-base
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       dbus
 Requires:       gnome-shell

@@ -15,6 +15,7 @@ BuildRequires: perl
 BuildRequires: openssl-devel
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:      grub2-efi-x64-modules
 ExclusiveArch: %{ix86} x86_64
 

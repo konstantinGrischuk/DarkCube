@@ -34,6 +34,7 @@ BuildRequires: make
 BuildRequires: python3-devel
 BuildRequires: python3-talloc-devel >= %{talloc_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: bundled(libreplace)
 Obsoletes: python2-tevent < 0.10.0-1

@@ -38,6 +38,7 @@ Patch0:		onig-6.9.9-fix-memleaks-initialize-memory.patch
 BuildRequires:	make
 BuildRequires:	gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?git_snapshot}
 BuildRequires:	automake
 BuildRequires:	libtool

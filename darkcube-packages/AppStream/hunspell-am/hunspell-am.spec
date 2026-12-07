@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-am)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Amharic hunspell dictionaries.
 

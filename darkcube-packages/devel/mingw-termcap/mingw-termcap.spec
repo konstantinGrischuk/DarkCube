@@ -34,6 +34,7 @@ BuildRequires:  mingw64-binutils
 
 BuildRequires:  autoconf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

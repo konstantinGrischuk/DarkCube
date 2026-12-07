@@ -29,6 +29,7 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  /usr/bin/desktop-file-validate
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Tecla is a keyboard layout viewer. It uses GTK/Libadwaita for UI, and

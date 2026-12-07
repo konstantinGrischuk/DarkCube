@@ -84,6 +84,7 @@ BuildRequires: openssl-devel
 # /usr/include/gstreamer-1.0/gst/gl/wayland/gstgldisplay_wayland.h:26:10: fatal error: wayland-client.h: No such file or directory
 BuildRequires: wayland-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Qt Multimedia module provides a rich feature set that enables you to

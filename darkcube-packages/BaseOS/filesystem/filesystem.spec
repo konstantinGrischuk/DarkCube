@@ -19,6 +19,7 @@ Source2: iso_639.sed
 Source3: iso_3166.sed
 BuildRequires: iso-codes
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(pre): setup
 
 Provides:   filesystem-afs = %{version}-%{release}

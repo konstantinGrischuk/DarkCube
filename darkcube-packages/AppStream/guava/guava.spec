@@ -26,6 +26,7 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-enforcer-plugin)
 %endif
 BuildRequires:  jurand
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Guava is a suite of core and expanded libraries that include

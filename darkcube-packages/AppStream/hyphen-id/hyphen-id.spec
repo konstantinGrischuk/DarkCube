@@ -14,6 +14,7 @@ Supplements: (hyphen and langpacks-id)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Indonesian hyphenation rules.
 

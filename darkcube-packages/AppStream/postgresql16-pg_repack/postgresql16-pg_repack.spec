@@ -28,6 +28,7 @@ BuildRequires:  readline-devel, zlib-devel
 BuildRequires:  python3-docutils
 BuildRequires:  libzstd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(pre): postgresql-server >= 16, postgresql-server < 17
 
 %global precise_version %{?epoch:%epoch:}%version-%release

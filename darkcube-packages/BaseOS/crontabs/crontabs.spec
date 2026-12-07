@@ -26,6 +26,7 @@ Requires: cronie
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package is used by Fedora mainly for executing files by cron.
 

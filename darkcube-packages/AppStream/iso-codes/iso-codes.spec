@@ -10,6 +10,7 @@ BuildRequires: gettext
 BuildRequires: python3
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch: noarch
 
 # for /usr/share/xml

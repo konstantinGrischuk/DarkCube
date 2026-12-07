@@ -17,6 +17,7 @@ BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  yelp-tools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains end-user documentation for the GNOME desktop

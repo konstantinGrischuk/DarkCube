@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-nl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Dutch hunspell dictionaries.
 

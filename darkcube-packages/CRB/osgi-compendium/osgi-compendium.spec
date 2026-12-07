@@ -22,6 +22,7 @@ BuildRequires:  mvn(org.osgi:osgi.core)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 OSGi Compendium, Interfaces and Classes for use in compiling bundles.
 

@@ -38,6 +38,7 @@ BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp)
 Requires:       perl(Carp::Heavy)
 Requires:       perl(File::Basename)

@@ -294,6 +294,7 @@ Requires:          perl(constant)
 Summary:           Nginx XSLT module
 BuildRequires:     libxslt-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:          nginx(abi) = %{nginx_abiversion}
 
 %description mod-http-xslt-filter

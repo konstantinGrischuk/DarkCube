@@ -54,6 +54,7 @@ URL:            https://www.nongnu.org/dmidecode/
 BuildRequires:  gcc make
 BuildRequires:  pkgconfig(bash-completion)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64 riscv64
 
 %description

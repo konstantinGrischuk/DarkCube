@@ -11,6 +11,7 @@ BuildArch: noarch
 Requires: hyphen
 BuildRequires: hyphen-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Supplements: (hyphen and langpacks-ru)
 
 %description

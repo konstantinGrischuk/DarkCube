@@ -12,6 +12,7 @@ BuildRequires: systemd
 BuildRequires: systemd-rpm-macros
 BuildRequires: annobin-plugin-gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: pam
 Requires: tuna
 Requires: tuned

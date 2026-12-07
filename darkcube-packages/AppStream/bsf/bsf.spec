@@ -19,6 +19,7 @@ BuildRequires:  apache-parent
 BuildRequires:  xalan-j2
 BuildRequires:  apache-commons-logging
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?javadoc_package}
 

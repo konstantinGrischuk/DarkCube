@@ -36,6 +36,7 @@ BuildRequires: binutils
 BuildRequires: git
 BuildRequires: policycoreutils, checkpolicy, selinux-policy-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(pre): shadow-utils
 Requires(pre): util-linux

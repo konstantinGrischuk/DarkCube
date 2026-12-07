@@ -26,6 +26,7 @@ BuildRequires: make
 BuildRequires: gnutls-devel >= 1.4.0
 BuildRequires: openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description devel
 Librelp is an easy to use library for the RELP protocol. The

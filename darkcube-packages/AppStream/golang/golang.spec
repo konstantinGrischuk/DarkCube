@@ -200,6 +200,7 @@ BuildRequires:  perl
 BuildRequires: libstdc++-devel
 BuildRequires: clang
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:       go = %{version}-%{release}
 

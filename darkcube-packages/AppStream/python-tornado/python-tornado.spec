@@ -25,6 +25,7 @@ BuildRequires:  gcc
 BuildRequires:  git-core
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description %{common_description}
 

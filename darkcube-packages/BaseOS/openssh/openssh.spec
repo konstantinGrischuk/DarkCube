@@ -352,6 +352,7 @@ BuildRequires: gnupg2
 BuildRequires: softhsm
 BuildRequires: openssl
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package clients
 Summary: An open source SSH client applications

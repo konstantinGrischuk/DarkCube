@@ -17,6 +17,7 @@ BuildRequires:  mvn(junit:junit)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This project contains a few extensions to complement JSR-173 StAX API in

@@ -32,6 +32,7 @@ BuildRequires:  %{python_prefix}-lxml
 BuildRequires:  %{python_prefix}-setuptools
 BuildRequires:  %{python_prefix}-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       javapackages-filesystem = %{version}-%{release}
 Requires:       coreutils

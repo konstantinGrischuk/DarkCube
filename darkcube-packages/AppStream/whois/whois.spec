@@ -49,6 +49,7 @@ BuildRequires:  perl(autodie)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora}
 # Extra source verification. devscripts are not in rhel
 BuildRequires:  devscripts

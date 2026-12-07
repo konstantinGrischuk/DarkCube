@@ -71,6 +71,7 @@ BuildRequires: python%{python3_pkgversion}-rpm-macros
 BuildRequires: python%{python3_pkgversion}-setuptools
 BuildRequires: python%{python3_pkgversion}-wheel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: git-core
 Requires: python%{python3_pkgversion}-cryptography

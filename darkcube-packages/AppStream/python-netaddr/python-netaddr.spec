@@ -49,6 +49,7 @@ BuildRequires:  python3-devel
 
 BuildRequires:  python3-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n python3-netaddr
 %{desc}

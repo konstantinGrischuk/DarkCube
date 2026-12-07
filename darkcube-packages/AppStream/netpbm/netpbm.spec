@@ -42,6 +42,7 @@ BuildRequires:   libX11-devel, perl-generators, python3, jasper-devel, libxml2-d
 BuildRequires:   perl(Config), perl(Cwd), perl(English), perl(Fcntl), perl(File::Basename)
 BuildRequires:   perl(strict)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if (0%{?fedora} && 0%{?fedora} < 28) || (0%{?rhel} || 0%{?rhel} <= 7)
 BuildRequires:   ghostscript-core
 %else

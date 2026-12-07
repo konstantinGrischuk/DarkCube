@@ -64,6 +64,7 @@ Supplements: (hunspell and langpacks-es)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Spanish (Spain, Mexico, etc.) hunspell dictionaries.
 

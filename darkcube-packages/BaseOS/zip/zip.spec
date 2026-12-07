@@ -24,6 +24,7 @@ Patch11: zip-3.0-man-strip-extra.patch
 BuildRequires: make
 BuildRequires: bzip2-devel, gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: unzip
 
 %description

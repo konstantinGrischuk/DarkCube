@@ -27,6 +27,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Requires:       perl(Carp)
 Requires:       perl(Class::Method::Modifiers) >= 1.05

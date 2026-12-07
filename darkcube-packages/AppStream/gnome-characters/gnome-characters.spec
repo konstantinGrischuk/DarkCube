@@ -26,6 +26,7 @@ BuildRequires:	pkgconfig(gjs-1.0) >= %{gjs_version}
 BuildRequires:	pkgconfig(gtk4) >= %{gtk4_version}
 BuildRequires:	pkgconfig(libadwaita-1) >= %{libadwaita_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:	gjs >= %{gjs_version}
 Requires:	gnome-desktop4%{_isa}

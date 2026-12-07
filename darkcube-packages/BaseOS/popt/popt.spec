@@ -19,6 +19,7 @@ BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Popt is a C library for parsing command line parameters. Popt was

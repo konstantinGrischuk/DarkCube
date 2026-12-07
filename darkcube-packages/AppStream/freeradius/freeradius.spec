@@ -208,6 +208,7 @@ Requires: %{name} = %{version}-%{release}
 BuildRequires: libcurl-devel
 BuildRequires: json-c-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description rest
 This plugin provides the REST support for the FreeRADIUS server project.

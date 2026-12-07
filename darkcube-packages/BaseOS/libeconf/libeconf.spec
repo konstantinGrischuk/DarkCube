@@ -23,6 +23,7 @@ BuildRequires:  cmake >= 3.12
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 libeconf is a highly flexible and configurable library to parse and manage

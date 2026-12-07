@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-sq)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Albanian hunspell dictionaries.
 

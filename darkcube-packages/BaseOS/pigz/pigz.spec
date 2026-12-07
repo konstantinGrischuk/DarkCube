@@ -21,6 +21,7 @@ BuildRequires:  make
 BuildRequires:  ncompress
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 pigz, which stands for parallel implementation of gzip,

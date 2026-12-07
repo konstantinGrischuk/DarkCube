@@ -22,6 +22,7 @@ BuildArch: noarch
 BuildRequires: make
 BuildRequires: bash tcsh perl-interpreter systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #require system release for saner dependency order
 Requires: system-release
 

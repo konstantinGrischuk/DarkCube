@@ -98,6 +98,7 @@ Patch117:	uuid-len.patch
 BuildRequires:	make
 BuildRequires:  bison patchutils flex gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # The previous iasl package contained only a very small subset of these tools
 # and it produced only the iasl package listed below; further, the pmtools

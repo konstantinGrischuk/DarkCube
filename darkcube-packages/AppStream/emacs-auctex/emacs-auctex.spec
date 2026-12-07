@@ -28,6 +28,7 @@ BuildRequires:  make
 BuildRequires:  tex(latex)
 BuildRequires:  texinfo-tex
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       dvipng
 Requires:       emacs(bin) >= %{?_emacs_version}%{!?_emacs_version:0}

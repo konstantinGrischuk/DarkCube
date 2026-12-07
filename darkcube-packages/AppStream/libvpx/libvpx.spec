@@ -23,6 +23,7 @@ BuildRequires:		nasm
 %endif
 BuildRequires:		doxygen, php-cli, perl(Getopt::Long)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch1:                 0001-vpx_codec_enc_init_multi-fix-double-free-on-init-fai.patch
 Patch2:			0001-write_superframe_index-return-0-if-buffer-is-full.patch

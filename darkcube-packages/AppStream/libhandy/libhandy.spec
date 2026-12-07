@@ -28,6 +28,7 @@ BuildRequires:  mesa-dri-drivers
 BuildRequires:  mutter
 BuildRequires:  rsvg-pixbuf-loader
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Retired in F34
 Obsoletes:      libhandy1 < 1.1.90-2

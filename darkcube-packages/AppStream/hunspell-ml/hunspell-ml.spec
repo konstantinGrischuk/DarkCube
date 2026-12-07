@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-ml)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Malayalam hunspell dictionaries
 

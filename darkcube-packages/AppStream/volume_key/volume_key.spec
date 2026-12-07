@@ -62,6 +62,7 @@ BuildRequires: python2-devel
 # Needed by %%check:
 BuildRequires: nss-tools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global desc_common The main goal of the software is to allow restoring access to an encrypted\
 hard drive if the primary user forgets the passphrase.  The encryption key\

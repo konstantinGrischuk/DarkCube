@@ -34,6 +34,7 @@ BuildRequires:  perl(Config)
 BuildRequires:  perl(Test::More) >= 0.47
 BuildRequires:  perl(Test::Tester) >= 0.107
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Test_NoWarnings_enables_stack_trace}
 Suggests:       perl(Devel::StackTrace)
 %endif

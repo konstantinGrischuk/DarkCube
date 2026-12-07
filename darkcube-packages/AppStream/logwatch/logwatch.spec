@@ -13,6 +13,7 @@ Patch2: logwatch-add-support-for-chronyd.patch
 BuildRequires: perl-generators
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: grep
 Requires: perl(Date::Manip)
 Requires: perl(diagnostics)

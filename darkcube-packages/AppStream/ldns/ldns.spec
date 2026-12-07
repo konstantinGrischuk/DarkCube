@@ -79,6 +79,7 @@ BuildRequires: gcc-c++
 BuildRequires: doxygen
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with python2}
 BuildRequires: python2-devel, swig

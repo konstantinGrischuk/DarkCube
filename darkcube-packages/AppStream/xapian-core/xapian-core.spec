@@ -19,6 +19,7 @@ BuildRequires: libuuid-devel
 BuildRequires: make
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?with_tests}
 BuildRequires: valgrind-devel
 %endif

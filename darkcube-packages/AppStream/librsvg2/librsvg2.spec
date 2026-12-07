@@ -83,6 +83,7 @@ BuildRequires:  pkgconfig(pangoft2)
 BuildRequires:  vala
 BuildRequires:  /usr/bin/rst2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?bundled_rust_deps}
 BuildRequires:  rust-toolset
 %else

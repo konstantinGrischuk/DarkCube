@@ -22,6 +22,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-ply
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # for unit tests
 %if %{with tests}

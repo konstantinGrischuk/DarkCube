@@ -41,6 +41,7 @@ Administrative utility for AMD SEV.}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description %{_description}
 
 %package     -n %{crate}

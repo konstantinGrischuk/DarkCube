@@ -43,6 +43,7 @@ BuildRequires: perl-interpreter
 BuildRequires: python3-sphinx
 BuildRequires: python3-sphinx_rtd_theme
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description doc
 This package contains the reference manual for %{name}.

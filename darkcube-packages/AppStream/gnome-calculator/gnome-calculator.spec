@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  vala
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       gtksourceview5%{?_isa} >= %{gtksourceview_version}
 Requires:       libadwaita%{?_isa} >= %{libadwaita_version}

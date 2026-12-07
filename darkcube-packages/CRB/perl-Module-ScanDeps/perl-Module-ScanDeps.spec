@@ -63,6 +63,7 @@ BuildRequires:  perl(Net::FTP)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Test::Requires)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests:
 %if %{with perl_Module_ScanDeps_enables_optional_tests}
 BuildRequires:  perl(Module::Pluggable)

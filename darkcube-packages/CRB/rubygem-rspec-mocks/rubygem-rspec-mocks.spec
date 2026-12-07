@@ -32,6 +32,7 @@ Patch2:    rubygem-rspec-mocks-3.12.0-display_keyword_hashes-additional.patch
 
 BuildRequires:	rubygems-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{without bootstrap}
 # rspec
 BuildRequires:	rubygem(rspec)

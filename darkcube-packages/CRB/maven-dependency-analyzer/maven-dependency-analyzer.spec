@@ -31,6 +31,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-simple)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Analyzes the dependencies of a project for undeclared or unused artifacts.
 

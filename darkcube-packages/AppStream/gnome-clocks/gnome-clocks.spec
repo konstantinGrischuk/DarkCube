@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(gweather4)
 BuildRequires:  pkgconfig(libgeoclue-2.0) >= %{geoclue2_version}
 BuildRequires:  pkgconfig(libadwaita-1) >= %{libadwaita_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       geoclue2-libs%{?_isa} >= %{geoclue2_version}
 Requires:       gtk4%{?_isa} >= %{gtk4_version}

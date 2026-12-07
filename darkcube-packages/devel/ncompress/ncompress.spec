@@ -43,6 +43,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The ncompress package contains the compress and uncompress file

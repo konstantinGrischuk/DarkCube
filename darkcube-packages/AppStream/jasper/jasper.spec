@@ -33,6 +33,7 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains an implementation of the image compression

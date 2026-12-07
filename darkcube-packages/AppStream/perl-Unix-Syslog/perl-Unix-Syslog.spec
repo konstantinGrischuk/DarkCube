@@ -24,6 +24,7 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Test Suite
 %if %{with test}
 BuildRequires:  syslog

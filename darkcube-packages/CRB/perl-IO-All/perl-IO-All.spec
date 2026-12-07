@@ -71,6 +71,7 @@ BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_IO_All_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(PerlIO::encoding)

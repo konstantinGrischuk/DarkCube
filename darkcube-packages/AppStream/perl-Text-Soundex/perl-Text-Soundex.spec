@@ -25,6 +25,7 @@ BuildRequires:  perl(if)
 # Text::Unidecode not needed for tests
 BuildRequires:  perl(XSLoader)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp)
 Requires:       perl(deprecate)
 Requires:       perl(Text::Unidecode)

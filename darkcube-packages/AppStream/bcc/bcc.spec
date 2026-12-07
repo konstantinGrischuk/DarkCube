@@ -57,6 +57,7 @@ BuildRequires:  pkgconfig(luajit)
 %endif
 BuildRequires:  libbpf-devel >= 2:0.8.0-1, libbpf-static >= 2:0.8.0-1
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       libbpf >= 2:0.8.0-1
 Requires:       tar

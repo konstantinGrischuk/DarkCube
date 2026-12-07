@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(libhandy-1)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       dconf%{?_isa} >= %{dconf_version}
 Requires:       glib2%{?_isa} >= %{glib2_version}

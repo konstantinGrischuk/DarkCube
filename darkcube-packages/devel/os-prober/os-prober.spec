@@ -31,6 +31,7 @@ Requires:       grub2-tools-minimal
 BuildRequires: make
 BuildRequires:  gcc git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package detects other OSes available on a system and outputs the results

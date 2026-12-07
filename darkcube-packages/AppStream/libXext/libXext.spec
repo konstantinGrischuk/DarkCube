@@ -28,6 +28,7 @@ BuildRequires: xorg-x11-util-macros
 BuildRequires: autoconf automake libtool pkgconfig
 BuildRequires: xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 libXext runtime library

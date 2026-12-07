@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-cop)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Coptic hunspell dictionaries.
 

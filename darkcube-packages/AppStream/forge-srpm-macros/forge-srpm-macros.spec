@@ -16,6 +16,7 @@ BuildArch:      noarch
 
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with tests}
 BuildRequires:  python3-pytest
 BuildRequires:  python3-pyyaml

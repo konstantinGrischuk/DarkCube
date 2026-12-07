@@ -28,6 +28,7 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-component-annotations)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-component-metadata)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:      maven-plugin-exec < %{version}-%{release}
 Provides:       maven-plugin-exec = %{version}-%{release}

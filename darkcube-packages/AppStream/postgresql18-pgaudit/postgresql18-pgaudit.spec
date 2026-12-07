@@ -26,6 +26,7 @@ BuildRequires:	gcc
 BuildRequires:	postgresql18-server-devel
 BuildRequires:	openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(pre): postgresql18-server
 

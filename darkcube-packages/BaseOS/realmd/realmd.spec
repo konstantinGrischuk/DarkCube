@@ -54,6 +54,7 @@ BuildRequires: xmlto
 BuildRequires: python3
 BuildRequires: samba-common-tools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: authselect
 Requires: polkit

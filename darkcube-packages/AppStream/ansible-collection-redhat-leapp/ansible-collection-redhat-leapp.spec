@@ -28,6 +28,7 @@ Source1001: ansible-packaging.inc
 
 BuildRequires: ansible-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch: noarch
 Requires: ansible-core

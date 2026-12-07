@@ -104,6 +104,7 @@ BuildRequires: sqlite-devel
 BuildRequires: systemd
 BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: catatonit
 Requires: conmon >= 2:2.1.7-2
 # Podman 6 requires the new config file layout.

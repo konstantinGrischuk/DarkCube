@@ -89,6 +89,7 @@ BuildRequires:  python%{python3_pkgversion}-pytest-timeout
 
 BuildRequires:  %{_bindir}/rst2html
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:      noarch
 

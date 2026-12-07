@@ -13,6 +13,7 @@ BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig(compositeproto) >= 0.4
 BuildRequires: pkgconfig(xfixes) pkgconfig(xext)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X Composite Extension library

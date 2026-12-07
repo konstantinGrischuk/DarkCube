@@ -27,6 +27,7 @@ BuildRequires: libzstd-devel
 BuildRequires: git-core
 BuildRequires: %{__python3}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ! 0%{?rhel} >= 10
 BuildRequires: xxhash-devel
 %endif

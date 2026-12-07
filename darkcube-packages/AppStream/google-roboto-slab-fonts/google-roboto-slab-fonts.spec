@@ -31,6 +31,9 @@ Source3:       https://raw.githubusercontent.com/google/fonts/%{commit0}/apache/
 Source4:       https://raw.githubusercontent.com/google/fonts/%{commit0}/apache/robotoslab/LICENSE.txt
 Source5:       64-%{fontpkgname}.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg
 
 %prep

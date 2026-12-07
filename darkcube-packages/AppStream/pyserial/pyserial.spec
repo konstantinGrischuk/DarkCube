@@ -8,6 +8,7 @@ URL: http://pypi.python.org/pypi/pyserial
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch: noarch
 
 %global _description\

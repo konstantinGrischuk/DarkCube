@@ -88,6 +88,7 @@ BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifnarch s390 s390x
 BuildRequires:  pkgconfig(libwacom) >= 0.7
 %endif

@@ -30,6 +30,7 @@ BuildRequires:  pkgconfig(libsubunit)
 %endif
 BuildRequires:  texinfo, texlive-tex, graphviz
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with mingw}
 BuildRequires: mingw32-filesystem >= 95

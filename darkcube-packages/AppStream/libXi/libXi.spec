@@ -39,6 +39,7 @@ BuildRequires: libX11-devel >= 1.5.99.902
 BuildRequires: libXext-devel libXfixes-devel
 BuildRequires: xmlto asciidoc >= 8.4.5
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: libX11 >= 1.5.99.902
 

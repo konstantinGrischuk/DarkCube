@@ -15,6 +15,7 @@ BuildRequires:  doxygen
 BuildRequires:  sg3_utils-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): grep sed
 
 %description

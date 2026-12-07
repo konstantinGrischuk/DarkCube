@@ -21,6 +21,7 @@ BuildRequires: make
 # uses autosetup
 BuildRequires: git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       jbigkit-libs%{?_isa} = %{version}-%{release}
 

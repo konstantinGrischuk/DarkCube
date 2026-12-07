@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-sv)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Swedish hunspell dictionaries.
 

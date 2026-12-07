@@ -12,6 +12,7 @@ BuildRequires: make
 BuildRequires:  gcc
 BuildRequires:	docbook-style-xsl, libxslt, glib2-devel, polkit-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # To ensure the polkitd group already exists when this is installed
 Requires(pre): polkit
 

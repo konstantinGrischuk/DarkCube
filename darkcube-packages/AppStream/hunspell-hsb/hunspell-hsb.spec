@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-hsb)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Upper Sorbian hunspell dictionaries.
 

@@ -41,6 +41,7 @@ BuildRequires:  perl(Test::More)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests:
 # Text::Diff not helpful, used only in case of a failure
 

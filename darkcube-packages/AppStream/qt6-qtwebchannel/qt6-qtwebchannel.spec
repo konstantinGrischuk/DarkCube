@@ -41,6 +41,7 @@ BuildRequires: qt6-qtwebsockets-devel
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires: openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Qt WebChannel module provides a library for seamless integration of C++

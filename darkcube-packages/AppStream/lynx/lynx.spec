@@ -43,6 +43,7 @@ BuildRequires: unzip
 BuildRequires: zip
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # provides /usr/share/doc/HTML/en-US/index.html used as STARTFILE on RHEL
 %if 0%{?rhel} && !0%{?eln}

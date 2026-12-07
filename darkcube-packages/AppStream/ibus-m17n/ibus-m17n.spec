@@ -27,6 +27,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:   ibus >= %{require_ibus_version}
 Requires:   m17n-lib

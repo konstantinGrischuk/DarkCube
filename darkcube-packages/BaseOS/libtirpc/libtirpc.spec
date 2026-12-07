@@ -13,6 +13,7 @@ BuildRequires:		krb5-devel
 BuildRequires:		gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains SunLib's implementation of transport-independent

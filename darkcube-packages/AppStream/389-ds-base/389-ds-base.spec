@@ -263,6 +263,7 @@ BuildRequires:    libcmocka-devel
 # For lib389 and related components.
 BuildRequires:    python%{python3_pkgversion}-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # For cockpit
 %if %{with cockpit}

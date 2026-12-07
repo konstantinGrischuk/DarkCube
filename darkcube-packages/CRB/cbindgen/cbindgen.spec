@@ -56,6 +56,7 @@ Source1:        cbindgen-%{version}-vendor.tar.xz
 
 BuildRequires:  rust-toolset
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with check}
 BuildRequires:  /usr/bin/cython
 BuildRequires:  /usr/bin/gcc

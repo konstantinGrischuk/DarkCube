@@ -32,6 +32,7 @@ BuildRequires:  python3-setuptools_scm
 BuildRequires:  python3-Cython
 BuildRequires:  gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       python3-brotli
 Requires:       python3-lxml

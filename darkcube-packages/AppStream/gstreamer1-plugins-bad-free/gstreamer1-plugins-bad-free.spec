@@ -114,6 +114,7 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(vulkan)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with aom}
 BuildRequires:  pkgconfig(aom)
 %endif

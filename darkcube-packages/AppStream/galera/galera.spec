@@ -17,6 +17,7 @@ Source0:        http://releases.galeracluster.com/source/%{name}-%{version}.tar.
 
 BuildRequires:  boost-devel check-devel openssl-devel cmake systemd gcc-c++ asio-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       nmap-ncat
 Requires:       procps-ng
 

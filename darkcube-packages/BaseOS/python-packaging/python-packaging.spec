@@ -35,6 +35,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  unzip
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with bootstrap}
 BuildRequires:  python%{python3_pkgversion}-flit-core

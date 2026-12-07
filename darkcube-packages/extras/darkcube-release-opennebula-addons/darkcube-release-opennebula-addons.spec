@@ -11,6 +11,7 @@ Requires:       darkcube-release
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 OpenNebula addons packages as delivered via the DarkCube Cloud SIG.
 

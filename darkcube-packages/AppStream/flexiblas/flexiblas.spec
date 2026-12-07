@@ -34,6 +34,7 @@ BuildRequires:  make, cmake, python
 BuildRequires:  gcc, gcc-fortran
 BuildRequires:  multilib-rpm-config
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with system_lapack}
 BuildRequires:  blas-static, lapack-static
 %endif

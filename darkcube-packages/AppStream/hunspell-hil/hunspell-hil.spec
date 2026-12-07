@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-hil)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Hiligaynon hunspell dictionaries.
 

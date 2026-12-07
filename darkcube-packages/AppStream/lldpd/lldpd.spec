@@ -22,6 +22,7 @@ BuildRequires: net-snmp-devel
 BuildRequires: readline-devel
 BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?systemd_requires}
 
 Requires(pre): shadow-utils

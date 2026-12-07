@@ -11,6 +11,7 @@ Provides: darkcube-release-devel = 10
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 DNF configuration for DarkCube devel repo
 Not for production. For buildroot use only

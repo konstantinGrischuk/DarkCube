@@ -11,6 +11,7 @@ Patch0:         byaccj-c99.patch
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 BYACC/J is an extension of the Berkeley v 1.8 YACC-compatible 

@@ -29,6 +29,7 @@ BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Do not export private DB module stub
 %global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(DB\\)

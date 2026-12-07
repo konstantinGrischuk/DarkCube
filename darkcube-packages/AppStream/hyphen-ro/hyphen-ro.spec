@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-ro)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Romanian hyphenation rules.
 

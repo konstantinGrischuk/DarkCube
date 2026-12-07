@@ -34,6 +34,7 @@ BuildRequires: gcc
 BuildRequires: cmake
 BuildRequires: git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package devel
 Summary: Libraries, includes, etc to develop with YAJL

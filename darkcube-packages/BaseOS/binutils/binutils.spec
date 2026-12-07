@@ -452,6 +452,7 @@ BuildRequires: autoconf, automake, perl, sed, coreutils, make
 # on the build architecture.
 BuildRequires: bison
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with clang}
 BuildRequires: clang compiler-rt

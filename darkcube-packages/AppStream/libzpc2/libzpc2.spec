@@ -28,6 +28,7 @@ BuildRequires:	clang-tools-extra
 BuildRequires:	json-c-devel
 BuildRequires:	openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

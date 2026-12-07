@@ -12,6 +12,7 @@ Supplements: (hyphen and langpacks-gl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Galician hyphenation rules.
 

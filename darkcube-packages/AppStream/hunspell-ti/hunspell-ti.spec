@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ti)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tigrigna hunspell dictionaries.
 

@@ -236,6 +236,7 @@ BuildRequires:  tcsh
 %endif
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # For tests
 %if %{with test}

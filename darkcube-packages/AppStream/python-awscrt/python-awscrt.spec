@@ -42,6 +42,7 @@ BuildRequires:  cmake
 BuildRequires:  openssl-devel
 BuildRequires:  python%{python3_pkgversion}-websockets
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

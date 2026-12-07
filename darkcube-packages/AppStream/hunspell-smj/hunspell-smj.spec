@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-smj)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Lule Saami hunspell dictionaries.
 

@@ -9,6 +9,7 @@ License: MIT
 BuildArch: noarch
 BuildRequires: hyphen-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: hyphen
 Supplements: (hyphen and langpacks-tk)
 Patch0: hyphen-tk-cleantex.patch

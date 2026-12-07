@@ -15,6 +15,7 @@ Requires:       coreutils
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 A wrapper around the DarkCube remote signing service, providing
 an rpm-sign compatible interface for signing kernel modules and

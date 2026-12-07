@@ -32,6 +32,7 @@ BuildRequires:  systemd
 BuildRequires:  meson >= 0.56
 BuildRequires:  json-c-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with_bpf}
 BuildRequires:  clang

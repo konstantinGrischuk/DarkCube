@@ -45,6 +45,7 @@ BuildRequires:  mvn(org.jsoup:jsoup)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Maven Plugin Tools contains the necessary tools to be able to produce Maven
 Plugins in a variety of languages.

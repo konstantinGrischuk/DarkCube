@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-xh)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Xhosa hunspell dictionaries.
 

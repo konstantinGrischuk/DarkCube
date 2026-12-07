@@ -22,6 +22,7 @@ BuildRequires:  systemd systemd-devel
 BuildRequires:  git-core
 BuildRequires:  libxml2-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{name}-data = %{version}-%{release}
 

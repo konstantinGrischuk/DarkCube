@@ -20,6 +20,7 @@ Summary:        Python %{python3_pkgversion} library to retrieve information abo
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 
 %description -n python%{python3_pkgversion}-%{pypi_name}

@@ -31,6 +31,7 @@ BuildRequires:  rust-toolset
 BuildRequires:  /usr/bin/pkg-config
 BuildRequires:  openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 Administrative utility for AMD SEV-SNP.}

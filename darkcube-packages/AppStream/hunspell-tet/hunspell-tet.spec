@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-tet)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tetum hunspell dictionaries.
 

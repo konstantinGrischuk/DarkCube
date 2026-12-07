@@ -8,6 +8,7 @@ Source: https://github.com/fedora-sysv/chkconfig/archive/%{version}.tar.gz#/%{na
 
 BuildRequires: gcc gettext libselinux-devel make newt-devel popt-devel pkgconfig(systemd)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # beakerlib might not be available on CentOS Stream any more
 %if 0%{?fedora}
 BuildRequires: beakerlib

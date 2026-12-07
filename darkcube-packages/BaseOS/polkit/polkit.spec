@@ -27,6 +27,7 @@ BuildRequires: pkgconfig(duktape)
 BuildRequires: meson
 BuildRequires: git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: dbus
 Recommends: polkit-pkla-compat

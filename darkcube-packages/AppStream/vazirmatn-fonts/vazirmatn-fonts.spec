@@ -177,6 +177,9 @@ Source15: 55-%{fontpkgname5}.conf
 Source16: 62-%{fontpkgname6}.conf
 Source17: 62-%{fontpkgname7}.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 # Generate the font subpackage headers
 %fontpkg -a
 

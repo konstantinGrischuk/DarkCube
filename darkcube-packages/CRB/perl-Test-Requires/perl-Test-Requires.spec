@@ -21,6 +21,7 @@ BuildRequires:	perl(warnings)
 BuildRequires:	perl(Data::Dumper)
 BuildRequires:	perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Runtime
 
 %description

@@ -21,6 +21,7 @@ Requires: ansible-core >= 1:2.14.0
 BuildRequires: ansible-core >= 1:2.14.0
 BuildRequires: python
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides: ansible-collection-%{collection_namespace}-%{collection_name} = %{version}-%{release}
 Provides: ansible-freeipa-tests
 Obsoletes: ansible-freeipa-tests <= %{version}

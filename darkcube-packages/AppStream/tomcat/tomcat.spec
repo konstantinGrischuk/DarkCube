@@ -98,6 +98,7 @@ BuildRequires: systemd
 BuildRequires: tomcat-jakartaee-migration
 BuildRequires: java-25-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:      (java-headless or java-25-headless)
 Requires:      javapackages-tools

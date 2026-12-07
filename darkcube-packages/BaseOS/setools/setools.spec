@@ -26,6 +26,7 @@ BuildRequires:  python3-Cython
 BuildRequires:  python3-devel
 BuildRequires:  libselinux-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{name}-console = %{version}-%{release}
 Requires:       %{name}-console-analyses = %{version}-%{release}

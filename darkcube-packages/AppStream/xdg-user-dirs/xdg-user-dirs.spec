@@ -24,6 +24,7 @@ BuildRequires:	docbook-style-xsl
 BuildRequires:	libxslt
 BuildRequires:	systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	%{_sysconfdir}/xdg/autostart
 
 %description

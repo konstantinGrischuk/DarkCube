@@ -23,6 +23,7 @@ BuildRequires: iptables, ebtables, ipset
 BuildRequires: python3-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Recommends: iptables, ebtables, ipset
 Suggests: iptables-nft
 Requires(post): systemd

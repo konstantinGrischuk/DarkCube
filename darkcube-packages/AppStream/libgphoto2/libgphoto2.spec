@@ -44,6 +44,7 @@ BuildRequires:  pkgconfig(libusb-1.0)
 # Temporarily required for patch3
 BuildRequires: autoconf automake libtool gettext-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 libgphoto2 is a library that can be used by applications to access

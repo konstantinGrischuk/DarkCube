@@ -62,6 +62,7 @@ Obsoletes: %{scl_prefix}dockerfiles < %{version}-%{release}
 BuildRequires: iso-codes
 BuildRequires: help2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?rhel} >= 8
 BuildRequires: python3-devel
 %endif

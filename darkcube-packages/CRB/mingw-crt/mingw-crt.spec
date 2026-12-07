@@ -61,6 +61,7 @@ BuildRequires:  ucrt64-binutils
 BuildRequires:  ucrt64-headers
 BuildRequires:  ucrt64-gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 MinGW Windows cross-compiler runtime, base libraries.

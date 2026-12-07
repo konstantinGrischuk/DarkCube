@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-eu)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Basque hunspell dictionaries.
 

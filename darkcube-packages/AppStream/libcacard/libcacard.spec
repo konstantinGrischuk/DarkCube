@@ -25,6 +25,7 @@ BuildRequires:  meson
 BuildRequires:  gcc-c++
 BuildRequires:  pcsc-lite-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      qemu-common < 2:2.5.0
 
 %description

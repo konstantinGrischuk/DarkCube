@@ -40,6 +40,7 @@ BuildRequires: libjpeg-devel
 BuildRequires: libpng-devel
 BuildRequires: libtiff-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with java}
 BuildRequires: java-devel
 BuildRequires: jpackage-utils

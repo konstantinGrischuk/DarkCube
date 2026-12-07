@@ -27,6 +27,7 @@ BuildRequires:  perl(HTTP::Response)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(URI)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp)
 Requires:       perl(HTTP::Date) >= 6
 Requires:       perl(HTTP::Headers::Util) >= 6

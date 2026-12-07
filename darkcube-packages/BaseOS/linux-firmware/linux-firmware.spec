@@ -17,6 +17,7 @@ BuildRequires:	git-core
 BuildRequires:	make
 BuildRequires:	python3
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Not required but de-dupes FW so reduces size
 # Disabled for now: we use 'make COPYOPTS="--ignore-duplicates" install'
 #BuildRequires:	rdfind

@@ -28,6 +28,7 @@ Source0:       %pypi_source argcomplete
 
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with check}
 BuildRequires: tcsh

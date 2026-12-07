@@ -29,6 +29,7 @@ BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  readline-devel
 BuildRequires:  ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package c++
 Summary:        C++ libraries for xmlrpc-c

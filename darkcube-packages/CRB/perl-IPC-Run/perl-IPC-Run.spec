@@ -54,6 +54,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(IO::Tty)
 BuildRequires:  perl(Test::More) >= 0.47
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_IPC_Run_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(Readonly)

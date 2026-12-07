@@ -12,6 +12,7 @@ BuildArch:	noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package provides some directories required by packages which use OpenCL.
 

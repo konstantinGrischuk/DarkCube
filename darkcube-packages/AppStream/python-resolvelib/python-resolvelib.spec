@@ -19,6 +19,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 ResolveLib at the highest level provides a Resolver class that

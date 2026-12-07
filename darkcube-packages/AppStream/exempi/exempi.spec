@@ -11,6 +11,7 @@ BuildRequires:	boost-devel expat-devel zlib-devel pkgconfig
 BuildRequires:	autoconf automake libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:	bundled(md5-polstra)
 
 %description

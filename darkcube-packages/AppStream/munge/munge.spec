@@ -32,6 +32,7 @@ BuildRequires:  gnupg2
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  zlib-devel bzip2-devel openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       munge-libs = %{version}-%{release}
 Requires:       logrotate
 

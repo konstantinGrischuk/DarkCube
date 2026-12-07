@@ -79,6 +79,7 @@ BuildRequires: sed
 # uses systemd macros in %%files
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

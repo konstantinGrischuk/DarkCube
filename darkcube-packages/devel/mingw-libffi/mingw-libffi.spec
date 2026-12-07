@@ -21,6 +21,7 @@ BuildRequires:	mingw64-filesystem >= 95
 BuildRequires:	mingw64-binutils
 BuildRequires:	mingw64-gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

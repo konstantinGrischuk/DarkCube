@@ -11,6 +11,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: libsndfile-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 %description

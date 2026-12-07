@@ -23,6 +23,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(utf8)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This module provides things that are useful in decoding Pod E<...> sequences.

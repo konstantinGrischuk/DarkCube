@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Plexus Languages is a set of Plexus components that maintain shared
 language features.

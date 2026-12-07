@@ -58,6 +58,7 @@ BuildRequires:  perl(Hash::Util)
 # core Storable.
 BuildRequires:  perl(Tie::Hash)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Config)
 # Fcntl is optional, but locking is good
 Requires:       perl(Fcntl)

@@ -13,6 +13,7 @@ BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig(xfixes)
 BuildRequires: pkgconfig(damageproto) >= 1.1.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 libXdamage runtime library.

@@ -21,6 +21,7 @@ BuildRequires:  gettext-devel
 BuildRequires:  libtool
 BuildRequires:  gtk-doc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?python_support}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools

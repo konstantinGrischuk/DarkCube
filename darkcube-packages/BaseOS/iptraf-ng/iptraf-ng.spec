@@ -21,6 +21,7 @@ BuildRequires:  gcc
 BuildRequires:  ncurses-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       logrotate
 Obsoletes:      iptraf < 3.1
 Provides:       iptraf = 3.1

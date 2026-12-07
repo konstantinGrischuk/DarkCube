@@ -39,6 +39,7 @@ BuildRequires: nodejs-devel npm
 # for autosetup -S git_am
 BuildRequires: git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # This package bundles it's own copy of llhttp
 Provides:   bundled(llhttp) = %{llhttp_version_major}.%{llhttp_version_minor}.%{llhttp_version_patch}

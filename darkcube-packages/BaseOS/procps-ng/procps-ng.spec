@@ -30,6 +30,7 @@ BuildRequires: systemd-devel
 BuildRequires: git
 BuildRequires: po4a
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{tests_enabled}
 BuildRequires: dejagnu

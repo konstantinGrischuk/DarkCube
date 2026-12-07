@@ -41,6 +41,7 @@ BuildRequires:  make
 BuildRequires:  meson
 BuildRequires:  git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Disable pkgconfig autodep
 %global __requires_exclude ^/usr/bin/pkg-config$

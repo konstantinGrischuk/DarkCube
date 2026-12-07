@@ -24,6 +24,7 @@ URL: http://www.gnu.org/software/%{name}/
 BuildRequires: m4 >= 1.4
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #java-1.7.0-openjdk-devel
 Requires: m4 >= 1.4
 

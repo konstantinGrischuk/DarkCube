@@ -19,6 +19,7 @@ BuildRequires: autoconf automake
 BuildRequires: gcc
 BuildRequires: git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

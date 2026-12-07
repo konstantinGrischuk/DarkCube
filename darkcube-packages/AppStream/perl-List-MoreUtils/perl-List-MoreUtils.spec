@@ -46,6 +46,7 @@ BuildRequires:	perl(Test::Builder::Module)
 BuildRequires:	perl(Test::More) >= 0.96
 BuildRequires:	perl(Tie::Array)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional Tests
 %if ! ( 0%{?rhel} )
 BuildRequires:	perl(Test::LeakTrace)

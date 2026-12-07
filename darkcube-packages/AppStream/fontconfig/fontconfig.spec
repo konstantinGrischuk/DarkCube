@@ -957,6 +957,7 @@ fi
   BuildRequires: for docbook-utils and docbook-utils-pdf.
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 - Drop code to iconv and custom install man pages, upstream does the
   right thing now.

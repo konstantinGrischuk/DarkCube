@@ -31,6 +31,7 @@ BuildRequires:	pciutils-devel
 BuildRequires:	systemd
 BuildRequires:	zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifarch %{ix86} x86_64 aarch64
 BuildRequires:	dmidecode
 Requires:	dmidecode

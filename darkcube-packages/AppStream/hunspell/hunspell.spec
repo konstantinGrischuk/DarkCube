@@ -18,6 +18,7 @@ BuildRequires: words
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:  hunspell-en-US
 Requires:  hunspell-filesystem = %{version}-%{release}
 

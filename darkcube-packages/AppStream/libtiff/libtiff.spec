@@ -39,6 +39,7 @@ BuildRequires: libtool automake autoconf pkgconfig
 BuildRequires: python3-sphinx
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The libtiff package contains a library of functions for manipulating

@@ -18,6 +18,7 @@ Source0:        %{source}.tar.xz
 BuildRequires:  gcc elfutils-libelf-devel elfutils-devel python3
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # This package supersedes libbpf from kernel-tools,
 # which has default Epoch: 0. By having Epoch: > 0

@@ -87,6 +87,7 @@ URL: http://infozip.sourceforge.net
 BuildRequires: make
 BuildRequires:  bzip2-devel, gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The unzip utility is used to list, test, or extract files from a zip

@@ -27,6 +27,7 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(liburing)
 BuildRequires: pkgconfig(sysprof-capture-4)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Dex is a library supporting "Deferred Execution" with the explicit goal

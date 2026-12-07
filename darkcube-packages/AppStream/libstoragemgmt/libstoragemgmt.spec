@@ -37,6 +37,7 @@ BuildRequires:  systemd systemd-devel
 BuildRequires:  chrpath
 BuildRequires:  valgrind
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The libStorageMgmt library will provide a vendor agnostic open source storage

@@ -13,6 +13,7 @@ BuildRequires: meson
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Patch0: fribidi-drop-bundled-gnulib.patch
 
 %description

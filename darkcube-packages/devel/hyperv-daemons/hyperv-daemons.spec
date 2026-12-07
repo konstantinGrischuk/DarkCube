@@ -132,6 +132,7 @@ Summary: Hyper-V VSS daemon
 Requires: %{name}-license = %{version}-%{release}
 BuildRequires: systemd, kernel-headers
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post):   systemd
 Requires(preun):  systemd
 Requires(postun): systemd

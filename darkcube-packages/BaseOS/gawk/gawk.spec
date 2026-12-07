@@ -104,6 +104,7 @@ BuildRequires:    bison
 BuildRequires:    automake
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # =============================================================================
 

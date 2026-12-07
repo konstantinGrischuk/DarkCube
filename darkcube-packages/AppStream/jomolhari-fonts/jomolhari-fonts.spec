@@ -22,6 +22,9 @@ The font supports the standard combinations used in most texts.}
 Source0: http://chris.fynn.googlepages.com/%{archivename}.zip
 Source1:        65-0-%{fontpkgname}.conf 
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg
 
 %prep

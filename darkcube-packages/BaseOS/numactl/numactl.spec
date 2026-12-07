@@ -11,6 +11,7 @@ Source0:	%{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires: make
 BuildRequires: libtool automake autoconf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 ExcludeArch: s390 %{arm}
 

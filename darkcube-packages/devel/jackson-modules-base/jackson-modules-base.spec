@@ -26,6 +26,7 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.mockito:mockito-all)
 BuildRequires:  mvn(org.ow2.asm:asm)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:      noarch
 %if 0%{?fedora} || 0%{?rhel} >= 10

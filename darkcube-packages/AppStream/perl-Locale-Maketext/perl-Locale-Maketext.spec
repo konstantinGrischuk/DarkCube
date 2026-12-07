@@ -39,6 +39,7 @@ BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(utf8)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests:
 %if %{with perl_Locale_Maketext_enables_optional_test} && !%{defined perl_bootstrap}
 BuildRequires:  perl(Test::Pod) >= 1.14

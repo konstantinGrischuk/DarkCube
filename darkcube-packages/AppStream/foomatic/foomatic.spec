@@ -33,6 +33,7 @@ BuildRequires:  dbus-devel
 # bootstrapping a new architecture.
 BuildRequires:  python3-cups, cups
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{!?perl_bootstrap:1}
 BuildRequires:  foomatic, foomatic-db
 %endif

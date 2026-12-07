@@ -11,6 +11,7 @@ BuildRequires:  gcc
 BuildRequires: ncurses-devel libXres-devel libXext-devel libX11-devel
 BuildRequires: libXau-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A utility to monitor application usage of X resources in the X Server, and

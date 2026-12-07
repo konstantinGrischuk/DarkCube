@@ -720,6 +720,7 @@ BuildRequires: python%{python3_pkgversion}-nanobind-devel
 # This is required because we need "ps" when running LLDB tests
 BuildRequires: procps-ng
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # For reproducible pyc file generation
 # See https://docs.fedoraproject.org/en-US/packaging-guidelines/Python_Appendix/#_byte_compilation_reproducibility

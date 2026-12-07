@@ -21,6 +21,7 @@ BuildRequires:	perl(strict)
 BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More) >= 0.40
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 
 # Remove private test modules

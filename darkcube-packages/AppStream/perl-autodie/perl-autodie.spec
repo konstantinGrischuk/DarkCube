@@ -46,6 +46,7 @@ BuildRequires:  perl(open)
 BuildRequires:  perl(Socket)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Test::Perl::Critic not used
 # Test::Pod 1.41 not used
 # Test::Pod::Coverage 1.08 not used

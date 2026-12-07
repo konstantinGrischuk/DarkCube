@@ -36,6 +36,7 @@ BuildRequires: make
 BuildRequires: libxml2
 BuildRequires: automake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{_bindir}/basename
 
 %description

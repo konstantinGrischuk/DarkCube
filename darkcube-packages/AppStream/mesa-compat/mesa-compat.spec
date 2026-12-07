@@ -55,6 +55,7 @@ BuildRequires:  python3-mako
 BuildRequires:  python3-pycparser
 BuildRequires:  python3-pyyaml
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}.

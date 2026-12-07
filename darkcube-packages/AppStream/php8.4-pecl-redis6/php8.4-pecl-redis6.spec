@@ -64,6 +64,7 @@ BuildRequires: pkgconfig(liblzf)
 BuildRequires: pkgconfig(libzstd) >= 1.3.0
 BuildRequires: pkgconfig(liblz4)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # to run Test suite
 %if %{with tests}
 %if %{with valkey}

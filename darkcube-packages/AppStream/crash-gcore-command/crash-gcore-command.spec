@@ -12,6 +12,7 @@ ExclusiveArch: aarch64 ppc64le x86_64
 BuildRequires: crash-devel >= 5.1.5
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: crash >= 5.1.5
 
 Patch0: crash-gcore-1.6.4-coredump-fix-building-failure-due-to-undefined-macro.patch

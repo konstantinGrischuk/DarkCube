@@ -29,6 +29,7 @@ BuildRequires: gettext-devel
 BuildRequires: systemd-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: sound-theme-freedesktop
 Requires: pulseaudio-libs >= 0.9.15
 

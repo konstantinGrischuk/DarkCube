@@ -23,6 +23,7 @@ BuildRequires:  perl(Text::ParseWords)
 BuildRequires:  perl(Text::Tabs)
 BuildRequires:  perl(strict)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?with_nls:BuildRequires: perl(Locale::gettext) /usr/bin/msgfmt}
 %{?with_nls:BuildRequires: perl(Encode)}
 %{?with_nls:BuildRequires: perl(I18N::Langinfo)}

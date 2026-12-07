@@ -48,6 +48,7 @@ BuildRequires:  perl(FileHandle)
 BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests:
 %if !%{defined perl_bootstrap} && %{with perl_Sys_Syslog_enables_optional_test}
 %if !0%{?rhel}

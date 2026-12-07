@@ -19,6 +19,7 @@ Source: ftp://invisible-island.net/byacc/byacc-%{byaccdate}.tgz
 BuildRequires:  gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package provides a parser generator utility that reads a grammar

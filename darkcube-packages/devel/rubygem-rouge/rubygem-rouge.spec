@@ -21,6 +21,7 @@ BuildRequires:  help2man
 BuildRequires:  rubygem(minitest)
 BuildRequires:  rubygem(rake)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:      noarch
 

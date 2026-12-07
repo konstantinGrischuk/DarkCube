@@ -14,6 +14,7 @@ License: GPL-2.0-or-later
 BuildArch: noarch
 BuildRequires: hunspell-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: hunspell
 Supplements: (hunspell and langpacks-shs)

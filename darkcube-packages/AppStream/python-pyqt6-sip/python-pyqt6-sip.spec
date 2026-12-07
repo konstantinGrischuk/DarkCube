@@ -18,6 +18,7 @@ BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist setuptools} >= 30.3
 BuildRequires:  %{py3_dist wheel}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 The sip extension module provides support for the PyQt6 package.

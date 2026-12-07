@@ -12,6 +12,7 @@ BuildRequires:  git-core
 BuildRequires:  meson gcc
 BuildRequires:  python3 python3-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{name} is a library to wrap kernel evdev devices and provide a proper API

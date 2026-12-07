@@ -73,6 +73,7 @@ Requires: rhel-system-roles
 # Requirements for galaxy_transform.py
 BuildRequires: python3-ruamel-yaml
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: python3-jmespath
 Requires: python3-netaddr
 

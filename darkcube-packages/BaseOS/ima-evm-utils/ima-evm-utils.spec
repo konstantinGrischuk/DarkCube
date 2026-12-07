@@ -41,6 +41,7 @@ BuildRequires: make
 BuildRequires: openssl-devel
 BuildRequires: tpm2-tss-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: keyutils
 Requires: attr
 

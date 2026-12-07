@@ -42,6 +42,7 @@ BuildRequires:  doxygen
 BuildRequires:  graphviz
 BuildRequires:  libxslt
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{name}-libs%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 

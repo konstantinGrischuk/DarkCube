@@ -24,6 +24,7 @@ BuildRequires: systemd
 BuildRequires: zlib-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

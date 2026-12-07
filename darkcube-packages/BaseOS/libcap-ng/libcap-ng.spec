@@ -44,6 +44,7 @@ License: LGPL-2.0-or-later
 BuildRequires: python3-devel python-setuptools swig
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description python3

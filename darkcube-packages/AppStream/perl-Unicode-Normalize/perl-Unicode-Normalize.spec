@@ -30,6 +30,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(XSLoader)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      perl < 4:5.22.0-347
 
 %description

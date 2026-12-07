@@ -123,6 +123,7 @@ BuildRequires:  perl(Pod::Usage)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(version)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with perl_CPAN_enables_optional_test}
 # Optional tests:

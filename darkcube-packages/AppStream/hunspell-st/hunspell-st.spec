@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-st)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Southern Sotho hunspell dictionaries.
 

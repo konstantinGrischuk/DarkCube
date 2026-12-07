@@ -20,6 +20,7 @@ BuildArch:  noarch
 BuildRequires:  fontpackages-devel
 BuildRequires:  ttembed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:   fontpackages-filesystem
 
 %description

@@ -50,6 +50,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(open)
 BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(bytes)
 Requires:       perl(Carp)
 Requires:       perl(Fcntl)

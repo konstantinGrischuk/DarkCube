@@ -40,6 +40,7 @@ BuildRequires:  pkgconfig(pangoft2)
 BuildRequires:  pkgconfig(sysprof-capture-4)
 BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: glib2%{?_isa} >= %{glib_version}
 Requires: gtk4%{?_isa} >= %{gtk_version}

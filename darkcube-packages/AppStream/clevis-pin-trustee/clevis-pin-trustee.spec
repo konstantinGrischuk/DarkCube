@@ -47,6 +47,7 @@ BuildRequires:  rust-packaging >= 25
 %endif
 BuildRequires:  openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Runtime dependencies
 Requires:       clevis

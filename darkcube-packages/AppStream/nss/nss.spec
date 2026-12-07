@@ -349,6 +349,7 @@ Requires:       nspr%{?_isa} = %{nspr_version}-%{nspr_release}%{?dist}
 Requires:       pkgconfig
 BuildRequires:  xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      filesystem < 3
 
 %description -n nspr-devel

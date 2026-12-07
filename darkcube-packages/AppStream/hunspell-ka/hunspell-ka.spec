@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-ka)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Georgian hunspell dictionaries.
 

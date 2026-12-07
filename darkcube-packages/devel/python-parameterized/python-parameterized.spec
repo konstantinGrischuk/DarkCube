@@ -38,6 +38,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3dist(nose2)
 BuildRequires:  python3dist(pytest)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}.

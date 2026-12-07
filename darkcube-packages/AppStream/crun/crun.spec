@@ -69,6 +69,7 @@ BuildRequires: wasmedge-devel
 %endif
 BuildRequires: python
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides: oci-runtime
 
 %description

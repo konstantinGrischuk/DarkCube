@@ -21,6 +21,7 @@ Patch1:         %{name}-sgml-dcl.patch
 BuildArch:      noarch
 BuildRequires:  libxml2 >= 2.4.8
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       libxml2 >= 2.4.8
 Requires:       xml-common
 Requires:       sgml-common

@@ -15,6 +15,7 @@ BuildArch: noarch
 BuildRequires: dos2unix
 BuildRequires: grep
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 #428582 - linux.words contains misspelled word "flourescent"
 #440146 - misspelled word in /usr/share/dict/words (architecure)

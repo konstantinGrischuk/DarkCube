@@ -28,6 +28,7 @@ BuildRequires:    automake
 BuildRequires:    autoconf
 BuildRequires:    libtool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The FreeIPMI project provides "Remote-Console" (out-of-band) and

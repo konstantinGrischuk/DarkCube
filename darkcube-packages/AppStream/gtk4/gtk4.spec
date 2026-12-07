@@ -102,6 +102,7 @@ BuildRequires:  pkgconfig(xrender)
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires:  /usr/bin/rst2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # standard icons
 Requires: adwaita-icon-theme

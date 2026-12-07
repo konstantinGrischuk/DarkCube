@@ -23,6 +23,7 @@ BuildRequires:  make
 BuildRequires:	libtool, gettext, gawk, autoconf, automake
 BuildRequires:	help2man, tar, gnupg2, perl-interpreter
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: bundled(gnulib)
 

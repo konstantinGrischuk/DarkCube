@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-as)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Assamese hunspell dictionaries.
 

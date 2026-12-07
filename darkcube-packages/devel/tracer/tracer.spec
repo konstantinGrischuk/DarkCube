@@ -34,6 +34,7 @@ BuildRequires:  asciidoc
 BuildRequires:  gettext
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description \
 Tracer determines which applications use outdated files and prints them. For\

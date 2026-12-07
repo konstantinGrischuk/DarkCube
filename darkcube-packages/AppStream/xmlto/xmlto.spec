@@ -17,6 +17,7 @@ BuildRequires: libxslt
 BuildRequires: util-linux, flex
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # We rely heavily on the DocBook XSL stylesheets!
 Requires: docbook-xsl

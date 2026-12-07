@@ -24,6 +24,7 @@ BuildRequires:  ocaml-ocamldoc
 BuildRequires:  gawk
 BuildRequires:  autoconf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Ignore all generated modules *except* CalendarLib, since everything
 # now appears in that namespace.

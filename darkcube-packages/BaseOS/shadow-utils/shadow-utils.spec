@@ -76,6 +76,7 @@ BuildRequires: libxslt
 BuildRequires: make
 BuildRequires: pam-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 ### Provides ###
 Provides: shadow = %{epoch}:%{version}-%{release}

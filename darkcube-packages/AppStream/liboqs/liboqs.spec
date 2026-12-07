@@ -31,6 +31,7 @@ BuildRequires: graphviz
 BuildRequires: python3-yaml
 BuildRequires: valgrind
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 liboqs provides:

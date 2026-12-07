@@ -49,6 +49,7 @@ BuildRequires:  pkgconfig(yaml-0.1)
 BuildRequires:  /usr/bin/xmlto
 BuildRequires:  /usr/bin/xsltproc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       appstream-compose >= %{appstream_version}
 Requires:       debugedit >= %{debugedit_version}

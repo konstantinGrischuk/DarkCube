@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-or)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Odia hyphenation rules.
 

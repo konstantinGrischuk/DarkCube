@@ -11,6 +11,7 @@ BuildRequires: make
 BuildRequires:  libservicelog-devel >= 1.1.9-2
 BuildRequires:  autoconf libtool librtas-devel help2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # because of librtas-devel in libservicelog
 ExclusiveArch: ppc %{power64}

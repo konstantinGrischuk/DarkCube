@@ -44,6 +44,7 @@ URL:            http://jakarta.apache.org/oro
 BuildRequires:  javapackages-local
 BuildRequires:  ant
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch

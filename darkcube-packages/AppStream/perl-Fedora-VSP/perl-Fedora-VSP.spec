@@ -23,6 +23,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(version)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{defined perl_bootstrap}
 # Break build cycle: perl-Fedora-VSP → perl-generators → perl-Fedora-VSP
 Requires:       perl(strict)

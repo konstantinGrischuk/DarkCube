@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: btrfs-progs-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 compsize takes a list of files (given as arguments) on a btrfs filesystem and

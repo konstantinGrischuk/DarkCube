@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-th)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Thai hunspell dictionaries.
 

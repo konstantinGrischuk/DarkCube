@@ -39,6 +39,7 @@ BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: openssl-devel
 BuildRequires: hunspell-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # version unknown
 Provides: bundled(libpinyin)

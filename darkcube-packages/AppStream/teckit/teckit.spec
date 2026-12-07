@@ -63,6 +63,7 @@ BuildRequires:  perl-interpreter
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:       bundels(graphite2)
 
 %description

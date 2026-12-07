@@ -20,6 +20,7 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Tests only
 Requires:       perl(Carp)
 Requires:       perl(Getopt::Long)

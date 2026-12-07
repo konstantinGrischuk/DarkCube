@@ -39,6 +39,7 @@ BuildArch:  noarch
 
 BuildRequires: perl-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:   resource-agents-sap >= 4.8.0
 Requires:   perl-interpreter

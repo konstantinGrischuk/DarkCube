@@ -26,6 +26,7 @@ BuildRequires:  clang-devel
 BuildRequires:  openssl-devel
 BuildRequires:  tpm2-tss-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with check}
 BuildRequires:  swtpm
 BuildRequires:  swtpm-tools

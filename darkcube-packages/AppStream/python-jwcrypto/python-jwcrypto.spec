@@ -28,6 +28,7 @@ BuildRequires:  python%{python3_pkgversion}-cryptography >= 39.0.0
 BuildRequires:  python%{python3_pkgversion}-pytest
 BuildRequires:  python%{python3_pkgversion}-typing-extensions
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Implements JWK, JWS, JWE specifications using python-cryptography

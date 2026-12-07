@@ -39,6 +39,7 @@ BuildRequires:  perl(Cwd)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # sudo not used
 %if %{with perl_Net_Ping_enables_optional_test}
 # Optional tests:

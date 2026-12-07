@@ -14,6 +14,7 @@ BuildRequires: ncurses-devel
 BuildRequires: python3-devel
 BuildRequires: readline-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # do not update currency.units from network during build
 Patch1: 0001-units-2.22-no-network.patch

@@ -29,6 +29,7 @@ BuildRequires: gcc-c++
 BuildRequires: graphviz
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 CppUnit is the C++ port of the famous JUnit framework for unit testing.

@@ -12,6 +12,7 @@ BuildRequires: gcc
 BuildRequires: xz
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The diff command compares files line by line.  Diffstat reads the

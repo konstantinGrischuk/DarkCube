@@ -36,6 +36,7 @@ BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Sisu Plugin for Maven provides mojos to generate
 META-INF/sisu/javax.inject.Named index files for the Sisu container.

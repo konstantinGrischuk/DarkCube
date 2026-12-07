@@ -23,6 +23,7 @@ Provides:       glassfish-annotation-api = %{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Jakarta Annotations defines a collection of annotations representing
 common semantic concepts that enable a declarative style of programming

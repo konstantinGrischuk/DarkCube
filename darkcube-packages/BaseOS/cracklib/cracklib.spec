@@ -60,6 +60,7 @@ Summary: The standard CrackLib dictionaries
 BuildRequires: words >= 2-13
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: cracklib = %{version}-%{release}
 
 %description dicts

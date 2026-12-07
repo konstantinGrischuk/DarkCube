@@ -36,6 +36,7 @@ BuildRequires:  pkgconfig(udev)
 BuildRequires:  python3-rpm-macros
 BuildRequires:  check-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 libinput is a library that handles input devices for display servers and other

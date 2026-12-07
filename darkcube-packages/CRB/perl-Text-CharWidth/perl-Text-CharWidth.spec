@@ -21,6 +21,7 @@ BuildRequires:  perl(XSLoader)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %{?perl_default_filter}

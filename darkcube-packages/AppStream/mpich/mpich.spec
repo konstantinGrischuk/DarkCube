@@ -64,6 +64,7 @@ BuildRequires:  valgrind-devel
 BuildRequires:  python3-devel
 BuildRequires:  rpm-mpi-hooks
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:       mpi
 Provides:       mpich2 = %{version}
 Obsoletes:      mpich2 < 3.0

@@ -27,6 +27,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  asciidoc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 %description

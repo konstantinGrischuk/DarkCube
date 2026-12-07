@@ -9,6 +9,7 @@ Source0: https://github.com/tylertreat/%{name}/archive/%{version}/%{name}-%{vers
 BuildRequires: gcc autoconf automake libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #Requires:       
 
 %description

@@ -125,6 +125,7 @@ BuildRequires: haproxy
 %endif
 BuildRequires: nghttp2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Varnish actually needs gcc installed to work. It uses the C compiler
 # at runtime to compile the VCL configuration files. This is by design.

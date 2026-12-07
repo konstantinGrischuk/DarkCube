@@ -49,6 +49,7 @@ BuildRequires: texinfo, autoconf, automake, gettext, gettext-devel, rmt
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 GNU cpio copies files into or out of a cpio or tar archive.  Archives

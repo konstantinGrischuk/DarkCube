@@ -40,6 +40,7 @@ Patch1:         hwmixvolume-python.patch
 BuildRequires:  gcc gcc-c++
 BuildRequires:  alsa-lib-devel >= %{version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{!?_without_tools:1}
 BuildRequires:  gtk2-devel
 BuildRequires:  gtk3-devel

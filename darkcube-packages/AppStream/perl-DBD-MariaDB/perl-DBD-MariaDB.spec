@@ -61,6 +61,7 @@ BuildRequires:  perl(Test::More) >= 0.90
 BuildRequires:  perl(Time::HiRes)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests
 %if %{with perl_DBD_MariaDB_enables_net_ssleay_test}
 BuildRequires:  perl(Net::SSLeay)

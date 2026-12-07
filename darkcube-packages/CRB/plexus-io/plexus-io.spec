@@ -32,6 +32,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-simple)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Plexus IO is a set of plexus components, which are designed for use
 in I/O operations.

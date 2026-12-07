@@ -10,6 +10,7 @@ Patch1:         kyotocabinet-1.2.76-8-byte-atomics.patch
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 BuildRequires:  gcc-c++, zlib-devel, lzo-devel, xz-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Kyoto Cabinet is a library of routines for managing a database. The

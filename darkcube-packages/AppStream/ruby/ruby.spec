@@ -333,6 +333,7 @@ BuildRequires: multilib-rpm-config
 # Needed to pass test_set_program_name(TestRubyOptions)
 BuildRequires: procps
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Neede by `Socket.gethostname returns the host name ERROR`
 %{?with_hostname:BuildRequires: %{_bindir}/hostname}
 

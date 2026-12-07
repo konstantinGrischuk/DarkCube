@@ -26,6 +26,9 @@ Source1:        30-0-%{fontpkgname}.conf
 Source2:        62-%{fontpkgname}.conf
 Source3:        https://www.apache.org/licenses/LICENSE-2.0.txt
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %global fontpkgheader     %{expand:
 Obsoletes: ht-caladea-fonts < 1:1.001-10.20200428git336a529
 }

@@ -37,6 +37,7 @@ BuildRequires:  pkgconfig(libproxy-1.0)
 BuildRequires:  pkgconfig(p11-kit-1)
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       ca-certificates
 Requires:       glib2%{?_isa} >= %{glib2_version}

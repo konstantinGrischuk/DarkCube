@@ -19,6 +19,7 @@ BuildRequires:  pkgconfig(wayland-cursor)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(gtk+-3.0)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Libdecor provides a small helper library for providing client side decoration

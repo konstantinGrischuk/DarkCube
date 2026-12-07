@@ -60,6 +60,7 @@ BuildRequires:  git
 BuildRequires:  pkgconfig(libbpf) bpftool
 BuildRequires:  pkgconfig(libudev)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       systemd-udev
 Requires:       %{name}-stable%{?_isa} = %{version}-%{release}

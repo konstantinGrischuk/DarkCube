@@ -68,6 +68,7 @@ BuildRequires: openldap-devel
 BuildRequires: python3 nss_wrapper socket_wrapper krb5-server
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(pre): /usr/sbin/useradd /usr/sbin/groupadd
 Requires(postun): /usr/sbin/userdel /usr/sbin/groupdel
 Requires: /sbin/nologin

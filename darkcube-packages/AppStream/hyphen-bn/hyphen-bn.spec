@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-bn)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Bengali hyphenation rules.
 

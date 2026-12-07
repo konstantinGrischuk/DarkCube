@@ -52,6 +52,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies:
 Requires:       perl(ExtUtils::MM::Utils)
 Requires:       perl(FileHandle)

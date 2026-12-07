@@ -37,6 +37,7 @@ BuildRequires:  make
 BuildRequires:  python3dist(sphinx)
 BuildRequires:  python3dist(sphinx-rtd-theme)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
  
 # For tests
 %if %{with tests}

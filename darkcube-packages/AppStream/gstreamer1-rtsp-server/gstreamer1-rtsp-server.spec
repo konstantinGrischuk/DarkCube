@@ -16,6 +16,7 @@ BuildRequires:  gstreamer1-plugins-base-devel >= %{version}
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  chrpath
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       gstreamer1%{?_isa} >= %{version}
 Requires:       gstreamer1-plugins-base%{?_isa} >= %{version}

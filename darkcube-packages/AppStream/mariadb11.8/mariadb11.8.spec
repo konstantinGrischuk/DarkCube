@@ -342,6 +342,7 @@ BuildRequires:    openssl openssl-devel
 
 BuildRequires:      systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{!?with_bundled_fmt:BuildRequires: fmt-devel >= 11.1.4-1}
 

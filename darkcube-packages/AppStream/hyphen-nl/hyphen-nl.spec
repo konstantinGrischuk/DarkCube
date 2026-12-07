@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-nl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Dutch hyphenation rules.
 

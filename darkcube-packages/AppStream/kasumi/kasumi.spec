@@ -17,6 +17,7 @@ BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: gtk3-devel anthy-unicode-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{name}-common = %{version}-%{release}
 Source0: http://jaist.dl.sourceforge.jp/kasumi/41436/%{name}-%{version}.tar.gz
 Patch0: kasumi-853099-manpage.patch

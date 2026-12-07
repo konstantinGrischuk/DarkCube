@@ -26,6 +26,7 @@ BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby(rubygems)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ! 0%{?rhel}
 # Dependencies aren't available on EPEL
 BuildRequires: rubygem(coderay)

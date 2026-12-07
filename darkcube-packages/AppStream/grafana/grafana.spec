@@ -874,6 +874,7 @@ Requires(post):      selinux-policy-any, /usr/sbin/semanage
 Requires(postun):    /usr/sbin/semanage
 BuildRequires:       selinux-policy-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description selinux
 SELinux policy module supporting grafana

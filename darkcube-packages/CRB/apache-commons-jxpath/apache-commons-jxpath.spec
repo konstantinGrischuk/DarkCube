@@ -25,6 +25,7 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-assembly-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Defines a simple interpreter of an expression language called XPath.
 JXPath applies XPath expressions to graphs of objects of all kinds:

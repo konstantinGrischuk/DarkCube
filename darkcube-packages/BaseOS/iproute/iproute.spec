@@ -32,6 +32,7 @@ BuildRequires:      libselinux-devel
 BuildRequires:      make
 BuildRequires:      pkgconfig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ! 0%{?_module_build}
 %if 0%{?fedora}
 BuildRequires:      linux-atm-libs-devel

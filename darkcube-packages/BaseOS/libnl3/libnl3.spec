@@ -27,6 +27,7 @@ BuildRequires: flex
 BuildRequires: libtool
 BuildRequires: swig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

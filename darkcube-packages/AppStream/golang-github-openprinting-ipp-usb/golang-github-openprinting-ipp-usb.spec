@@ -44,6 +44,7 @@ BuildRequires:  pkgconf-pkg-config
 # for macros in rpm scriptlets
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %package -n ipp-usb

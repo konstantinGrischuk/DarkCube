@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-bg)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Bulgarian hunspell dictionaries.
 

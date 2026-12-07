@@ -95,6 +95,7 @@ BuildRequires: unixODBC-devel
 BuildRequires: xz-devel
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?fedora}
 # Fedora dependencies

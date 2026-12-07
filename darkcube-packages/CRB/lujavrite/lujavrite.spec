@@ -12,6 +12,7 @@ BuildRequires:  gcc
 BuildRequires:  lua-devel
 BuildRequires:  java-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?lua_requires}
 

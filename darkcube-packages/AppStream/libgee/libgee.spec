@@ -12,6 +12,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  vala
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 libgee is a collection library providing GObject-based interfaces and

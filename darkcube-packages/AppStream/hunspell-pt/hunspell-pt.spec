@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-pt)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Portuguese hunspell dictionaries.
 

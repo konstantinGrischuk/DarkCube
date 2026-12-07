@@ -32,6 +32,7 @@ BuildRequires: swtpm
 BuildRequires: tpm2-abrmd tpm2-abrmd-selinux
 BuildRequires: tpm2-tools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: tpm2-abrmd
 

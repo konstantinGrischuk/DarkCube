@@ -33,6 +33,7 @@ Source:         %{pypi_source flit_core}
 BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{without bootstrap}
 BuildRequires:  python%{python3_pkgversion}-pip
 %endif

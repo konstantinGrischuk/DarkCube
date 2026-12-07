@@ -60,6 +60,7 @@ BuildRequires:  clang-devel
 BuildRequires:  openssl-devel
 BuildRequires:  libcurl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifarch aarch64
 BuildRequires:  libfdt-devel
 %endif

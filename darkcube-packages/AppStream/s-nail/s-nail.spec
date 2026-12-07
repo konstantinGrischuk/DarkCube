@@ -23,6 +23,7 @@ BuildRequires:  krb5-devel
 BuildRequires:  libidn2-devel
 BuildRequires:  ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(pre):  %{_sbindir}/update-alternatives
 

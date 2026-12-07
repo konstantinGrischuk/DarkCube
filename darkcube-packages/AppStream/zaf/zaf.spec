@@ -13,6 +13,7 @@ BuildArch: noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 South Africa hyphenation rules.
 

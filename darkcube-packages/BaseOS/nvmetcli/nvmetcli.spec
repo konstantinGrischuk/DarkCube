@@ -9,6 +9,7 @@ BuildArch:      noarch
 BuildRequires: make
 BuildRequires:  python3-devel python3-setuptools systemd-units asciidoc xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       python3-configshell python3-kmod
 Requires(post): systemd
 Requires(preun): systemd

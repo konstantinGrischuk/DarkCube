@@ -44,6 +44,7 @@ BuildRequires: docbook-style-xsl
 BuildRequires: texlive-epstopdf
 BuildRequires: ghostscript
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: polkit
 Requires: font(notosans)
 

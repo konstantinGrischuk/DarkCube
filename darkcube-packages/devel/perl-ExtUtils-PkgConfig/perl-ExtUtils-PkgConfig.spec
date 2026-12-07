@@ -24,6 +24,7 @@ BuildRequires:  pkgconfig
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Requires:       pkgconfig
 

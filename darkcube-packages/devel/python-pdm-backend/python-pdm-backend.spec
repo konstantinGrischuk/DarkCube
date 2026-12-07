@@ -33,6 +33,7 @@ BuildRequires:  python3-editables
 BuildRequires:  python3-pytest
 BuildRequires:  python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %global _description %{expand:

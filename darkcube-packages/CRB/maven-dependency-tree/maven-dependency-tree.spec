@@ -26,6 +26,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Apache Maven dependency tree artifact. Originally part of maven-shared.
 

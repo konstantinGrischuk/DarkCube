@@ -50,6 +50,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  unzip
 BuildRequires:  zip
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Exporter)
 Requires:       perl(File::Spec) >= 0.80
 

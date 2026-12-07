@@ -27,6 +27,7 @@ BuildRequires:  libappstream-glib
 BuildRequires:  make
 BuildRequires: gettext
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?rhel} && 0%{?rhel} <= 8
 BuildRequires: libappstream-glib-devel
 %endif

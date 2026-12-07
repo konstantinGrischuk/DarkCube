@@ -29,6 +29,7 @@ Requires: xorg-x11-proto-devel
 Requires: pkgconfig
 BuildRequires: xorg-x11-proto-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description devel
 X.Org X11 libXau development package

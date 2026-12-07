@@ -29,6 +29,7 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Plexus Compiler adds support for using various compilers from a
 unified api. Support for javac is available in main package. For

@@ -27,6 +27,7 @@ BuildRequires:  itstool
 BuildRequires:  meson
 BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       gtk4%{?_isa} >= %{libadwaita_version}
 Requires:       libadwaita%{?_isa} >= %{libadwaita_version}

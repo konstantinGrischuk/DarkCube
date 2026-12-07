@@ -52,6 +52,7 @@ Summary: PPDs from printer manufacturers
 # We ship a symlink in a directory owned by cups
 BuildRequires: cups
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: cups
 Requires: sed
 Requires: %{name}-filesystem = %{version}-%{release}

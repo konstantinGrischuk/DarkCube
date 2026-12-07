@@ -29,6 +29,7 @@ BuildRequires: gnutls-utils
 BuildRequires: gpgme-devel
 BuildRequires: vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 

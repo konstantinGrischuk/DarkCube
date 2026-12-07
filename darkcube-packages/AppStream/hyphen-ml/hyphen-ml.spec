@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-ml)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Malayalam hyphenation rules.
 

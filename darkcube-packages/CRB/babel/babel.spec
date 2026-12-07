@@ -27,6 +27,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{without bootstrap}
 BuildRequires:  coreutils

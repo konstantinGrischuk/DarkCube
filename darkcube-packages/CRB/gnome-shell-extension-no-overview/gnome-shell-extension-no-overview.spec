@@ -29,6 +29,7 @@ BuildArch:      noarch
 Recommends:     gnome-extensions-app
 BuildRequires:  git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

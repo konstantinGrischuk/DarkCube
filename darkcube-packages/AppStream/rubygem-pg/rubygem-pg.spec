@@ -42,6 +42,7 @@ BuildRequires: postgresql-server libpq-devel
 BuildRequires: rubygem(bigdecimal)
 BuildRequires: rubygem(rspec)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is the extension library to access a PostgreSQL database from Ruby.

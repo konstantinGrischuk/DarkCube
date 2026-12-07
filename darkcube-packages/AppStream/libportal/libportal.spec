@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(Qt6Gui)
 BuildRequires:  pkgconfig(Qt6Widgets)
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with qt5}
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Gui)

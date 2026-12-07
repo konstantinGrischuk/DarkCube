@@ -13,6 +13,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Source:         https://github.com/ryncsn/memstrack/archive/%{gitcommit}/memstrack-%{gitshortcommit}.tar.gz
 

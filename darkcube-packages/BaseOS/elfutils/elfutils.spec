@@ -271,6 +271,7 @@ BuildRequires: systemd-rpm-macros
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post):   systemd
 Requires(preun):  systemd
 Requires(postun): systemd

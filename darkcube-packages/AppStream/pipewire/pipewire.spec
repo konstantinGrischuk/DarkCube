@@ -149,6 +149,7 @@ BuildRequires:  libebur128-devel
 %endif
 BuildRequires:  fftw-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       systemd

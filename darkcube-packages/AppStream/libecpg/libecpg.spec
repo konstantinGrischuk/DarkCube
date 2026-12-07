@@ -31,6 +31,7 @@ BuildRequires: multilib-rpm-config
 BuildRequires: make
 BuildRequires: libicu-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: libpgtypes = %{version}-%{release}
 

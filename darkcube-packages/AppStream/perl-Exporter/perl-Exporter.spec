@@ -21,6 +21,7 @@ BuildRequires:  perl(warnings)
 # Tests:
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp) >= 1.05
 Requires:       perl(warnings)
 

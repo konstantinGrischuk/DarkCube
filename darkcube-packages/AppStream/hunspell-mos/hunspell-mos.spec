@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-mos)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Mossi hunspell dictionaries.
 

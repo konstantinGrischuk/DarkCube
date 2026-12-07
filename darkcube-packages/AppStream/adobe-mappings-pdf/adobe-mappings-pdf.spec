@@ -11,6 +11,7 @@ BuildArch:        noarch
 BuildRequires:    git
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Mapping resources for PDF have a variety of functions, such as mapping CIDs

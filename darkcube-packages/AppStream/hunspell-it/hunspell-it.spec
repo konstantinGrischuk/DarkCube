@@ -31,6 +31,7 @@ Supplements:  (hunspell and langpacks-it)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Italian hunspell dictionaries.
 

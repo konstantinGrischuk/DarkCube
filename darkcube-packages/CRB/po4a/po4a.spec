@@ -70,6 +70,7 @@ BuildRequires: perl(Unicode::GCString)
 BuildRequires: perl(Test::More)
 BuildRequires: perl(YAML::Tiny)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 Requires: /usr/bin/xsltproc

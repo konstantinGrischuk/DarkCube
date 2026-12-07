@@ -33,6 +33,7 @@ BuildRequires:  mvn(org.apache:apache-jar-resource-bundle)
 %endif
 BuildRequires:  jurand
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:      guice-multibindings < 5
 

@@ -135,6 +135,7 @@ Recommends: %{?scl_prefix}valgrind-gdb = %{epoch}:%{version}-%{release}
 # Some of the python scripts require python 3.9+
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?scl:Requires:%scl_runtime}
 

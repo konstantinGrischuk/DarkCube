@@ -26,6 +26,7 @@ BuildRequires:  mingw64-gcc
 BuildRequires:  ucrt64-filesystem >= 95
 BuildRequires:  ucrt64-gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

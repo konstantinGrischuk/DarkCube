@@ -43,6 +43,7 @@ BuildRequires:  libfido2-devel
 BuildRequires:  openssh-sk-dummy
 BuildRequires:  hostname
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{name}-config = %{version}-%{release}
 

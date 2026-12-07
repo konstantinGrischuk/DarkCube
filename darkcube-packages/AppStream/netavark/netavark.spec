@@ -67,6 +67,7 @@ BuildRequires: git-core
 BuildRequires: systemd
 BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}

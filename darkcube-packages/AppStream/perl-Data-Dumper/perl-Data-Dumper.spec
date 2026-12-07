@@ -25,6 +25,7 @@ BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # perl-Test-Simple is in cycle with perl-Data-Dumper
 %if !%{defined perl_bootstrap}
 # Run-time:

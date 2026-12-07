@@ -13,6 +13,7 @@ Patch0:         catch1-sigstksz.patch
 
 BuildRequires:  cmake make gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Catch stands for C++ Automated Test Cases in Headers and is a

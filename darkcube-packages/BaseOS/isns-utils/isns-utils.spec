@@ -16,6 +16,7 @@ BuildRequires:  gcc
 BuildRequires:  pkgconfig systemd-devel systemd
 BuildRequires:  meson ninja-build
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units

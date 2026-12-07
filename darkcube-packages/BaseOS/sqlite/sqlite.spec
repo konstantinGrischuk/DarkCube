@@ -55,6 +55,7 @@ BuildRequires: gcc
 BuildRequires: ncurses-devel readline-devel glibc-devel
 BuildRequires: autoconf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with tcl}
 BuildRequires: /usr/bin/tclsh
 BuildRequires: tcl-devel

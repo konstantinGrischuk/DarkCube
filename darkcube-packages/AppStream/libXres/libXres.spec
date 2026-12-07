@@ -29,6 +29,7 @@ BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig(xext)
 BuildRequires: pkgconfig(x11) >= 1.5.99.902
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X-Resource is an extension that allows a client to query

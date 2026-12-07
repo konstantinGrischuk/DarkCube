@@ -33,6 +33,7 @@ BuildRequires: perl(File::Compare)
 BuildRequires: perl(Test::More)
 BuildRequires: perl(Test::Simple)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Perl module for TrueType font hacking. Supports reading, processing and writing

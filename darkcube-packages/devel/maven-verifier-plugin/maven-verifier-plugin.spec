@@ -18,6 +18,7 @@ BuildRequires: mvn(org.apache.maven.plugins:maven-plugins:pom:)
 BuildRequires: mvn(org.codehaus.modello:modello-maven-plugin)
 BuildRequires: mvn(org.codehaus.plexus:plexus-utils)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Assists in integration testing by means of evaluating 

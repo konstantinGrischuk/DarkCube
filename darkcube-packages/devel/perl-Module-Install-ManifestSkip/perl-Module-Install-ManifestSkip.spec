@@ -23,6 +23,7 @@ BuildRequires:  perl(Module::Install::Base)
 # inc::Module::Install not used, the t/sample1 is used by xt tests only
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Module::Manifest::Skip) >= 0.18
 Requires:       perl(warnings)
 

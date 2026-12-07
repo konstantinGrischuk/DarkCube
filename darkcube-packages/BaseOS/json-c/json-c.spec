@@ -64,6 +64,7 @@ Summary:        Reference manual for json-c
 BuildRequires:  doxygen
 BuildRequires:  hardlink
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{name} = %{version}-%{release}
 
 %description    doc

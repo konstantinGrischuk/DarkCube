@@ -18,6 +18,7 @@ Source1: AntennaHouse-COPYRIGHT
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 These XSL stylesheets allow you to transform any XHTML document to FO.
 With a XSL:FO processor you could create PDF versions of XHTML documents.

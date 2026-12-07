@@ -24,6 +24,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Text::Wrap)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Remove private test modules
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(Text::Unidecode::x00\\)$

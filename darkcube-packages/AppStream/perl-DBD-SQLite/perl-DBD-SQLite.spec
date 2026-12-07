@@ -68,6 +68,7 @@ BuildRequires:  perl(Test::More)
 # Test::FailWarnings not used
 BuildRequires:  perl(Time::HiRes)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Win32 not used
 %if %{with perl_DBD_SQLite_enables_optional_test}
 # Optional tests

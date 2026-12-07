@@ -17,6 +17,7 @@ BuildRequires:  mvn(junit:junit)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Jakarta XML Binding provides an API and tools that automate the mapping

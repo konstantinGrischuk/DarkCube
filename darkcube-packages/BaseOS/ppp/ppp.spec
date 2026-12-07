@@ -55,6 +55,7 @@ BuildRequires: systemd-devel
 BuildRequires: glib2-devel
 BuildRequires: openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{defined rhel}
 Provides: bundled(linux-atm) = 2.4.1
 %else

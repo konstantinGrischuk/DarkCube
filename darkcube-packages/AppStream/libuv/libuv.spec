@@ -50,6 +50,7 @@ BuildRequires:  gnupg2
 BuildRequires:  make
 BuildRequires:  python3-sphinx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

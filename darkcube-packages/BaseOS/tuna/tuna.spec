@@ -15,6 +15,7 @@ BuildRequires: python3-setuptools
 BuildRequires: python3-wheel
 BuildRequires: gettext
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # This really should be a Suggests...
 # Requires: python-inet_diag
 

@@ -29,6 +29,7 @@ Source3:        https://github.com/thesofproject/sof-bin/releases/download/v%{so
 BuildRequires:  alsa-topology >= %{tplg_version}
 BuildRequires:  alsa-topology-utils >= %{tplg_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Conflicts:      alsa-firmware <= 1.2.1-6
 
 # noarch, since the package is firmware

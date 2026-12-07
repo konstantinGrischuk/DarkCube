@@ -30,6 +30,7 @@ BuildRequires:	perl(warnings)
 BuildRequires:	perl(IO::Socket)
 BuildRequires:	perl(Test)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Requires:	perl(Time::HiRes)
 

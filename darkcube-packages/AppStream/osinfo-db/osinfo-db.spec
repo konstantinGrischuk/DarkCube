@@ -21,6 +21,7 @@ BuildRequires: make
 BuildRequires: python3-pytest
 BuildRequires: python3-lxml
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch: noarch
 Requires: hwdata
 

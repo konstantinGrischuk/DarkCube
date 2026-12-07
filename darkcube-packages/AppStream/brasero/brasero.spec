@@ -57,6 +57,7 @@ BuildRequires:  libappstream-glib
 BuildRequires:  make
 BuildRequires:  yelp-tools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?with_dvdrwtools:Requires:  dvd+rw-tools}
 %{?with_cdrkit:Requires:  wodim}

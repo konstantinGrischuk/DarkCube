@@ -29,6 +29,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Test::Warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Recommends:     perl(PerlIO::utf8_strict)
 
 %description

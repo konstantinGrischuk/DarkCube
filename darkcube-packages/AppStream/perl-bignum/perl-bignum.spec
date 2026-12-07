@@ -28,6 +28,7 @@ BuildRequires:  perl(overload)
 # Tests:
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests:
 %if !%{defined perl_bootstrap}
 # Module::Signature not used and not helpful

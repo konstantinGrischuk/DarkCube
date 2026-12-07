@@ -40,6 +40,7 @@ buildrequires:  perl(warnings)
 BuildRequires:  perl(IO::Socket::INET)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_IO_Socket_IP_enables_optional_test} && !%{defined perl_bootstrap}
 # Optional tests only
 BuildRequires:  perl(Test::Pod) >= 1.00

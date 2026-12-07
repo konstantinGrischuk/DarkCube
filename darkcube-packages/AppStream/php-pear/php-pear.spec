@@ -56,6 +56,7 @@ BuildRequires: %{_bindir}/gpg
 # For pecl_xmldir macro
 BuildRequires: php-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with_tests}
 BuildRequires:  %{_bindir}/phpunit
 %endif

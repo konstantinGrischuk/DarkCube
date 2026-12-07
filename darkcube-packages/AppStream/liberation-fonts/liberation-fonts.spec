@@ -32,6 +32,7 @@ BuildRequires:    python3
 BuildRequires:    python3-fonttools
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:         %{fontname}-mono-fonts = %{epoch}:%{version}-%{release}
 Requires:         %{fontname}-sans-fonts = %{epoch}:%{version}-%{release}

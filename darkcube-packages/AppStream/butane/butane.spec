@@ -68,6 +68,7 @@ Provides: bundled(golang(gopkg.in/yaml.v3)) = 3.0.1
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 %{common_description}
 

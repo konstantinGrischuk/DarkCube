@@ -14,6 +14,7 @@ BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: dos2unix
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Intel SGPIO enclosure management utility

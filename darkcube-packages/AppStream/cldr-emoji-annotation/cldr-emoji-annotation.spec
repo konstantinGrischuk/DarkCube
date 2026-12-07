@@ -32,6 +32,7 @@ Source0:    https://github.com/unicode-org/cldr/archive/refs/tags/%{tag_version}
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:  noarch
 Requires:  %{name}-dtd
 

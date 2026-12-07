@@ -27,6 +27,7 @@ Buildrequires: tcl-devel >= %{tcltkver}, tk-devel >= %{tcltkver}
 BuildRequires: libX11-devel
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Tix, the Tk Interface eXtension, is a powerful set of user interface

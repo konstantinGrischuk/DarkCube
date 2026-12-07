@@ -31,6 +31,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 BuildRequires:  python3-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n python3-%{name}
 The libiptcdata-python package contains a Python module that allows Python

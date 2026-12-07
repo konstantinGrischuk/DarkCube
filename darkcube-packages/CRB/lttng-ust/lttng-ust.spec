@@ -60,6 +60,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?python_provide:%python_provide python3-lttngust}
 
 %description -n python3-lttngust

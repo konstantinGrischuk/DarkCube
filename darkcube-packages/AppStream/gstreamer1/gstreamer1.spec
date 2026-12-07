@@ -60,6 +60,7 @@ BuildRequires: bash-completion
 %endif
 BuildRequires:  rustc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 GStreamer is a streaming media framework, based on graphs of filters which

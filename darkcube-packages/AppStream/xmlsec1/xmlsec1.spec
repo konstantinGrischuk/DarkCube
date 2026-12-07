@@ -22,6 +22,7 @@ BuildRequires: automake
 BuildRequires: gettext-devel
 BuildRequires: libtool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # BuildRequires: openssl-devel-engine
 
 %description

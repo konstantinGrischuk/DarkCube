@@ -94,6 +94,7 @@ BuildRequires: libacl-devel
 BuildRequires: make
 BuildRequires: texinfo
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with check}
 # cover needs of tar's testsuite

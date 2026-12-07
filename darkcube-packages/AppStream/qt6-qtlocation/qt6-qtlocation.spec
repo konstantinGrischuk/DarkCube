@@ -44,6 +44,7 @@ BuildRequires: qt6-qtpositioning-devel >= %{version}
 BuildRequires: qt6-qtshadertools-devel >= %{version}
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

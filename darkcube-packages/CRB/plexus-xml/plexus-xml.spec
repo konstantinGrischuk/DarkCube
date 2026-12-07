@@ -24,6 +24,7 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus:pom:)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 A collection of various utility classes to ease working with XML.
 

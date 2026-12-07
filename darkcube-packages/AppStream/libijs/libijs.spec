@@ -71,6 +71,7 @@ Requires:         %{name}%{?_isa} = %{version}-%{release}
 BuildRequires:    pkgconfig
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description devel
 This subpackage provides /usr/include/ijs/ijs.h header file, as well as ijs.pc

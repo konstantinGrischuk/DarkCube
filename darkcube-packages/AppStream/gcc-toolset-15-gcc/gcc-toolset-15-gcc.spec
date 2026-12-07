@@ -524,6 +524,7 @@ Summary: Documentation for embedding GCC inside programs and libraries
 Group: Development/Libraries
 BuildRequires: python3-sphinx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 

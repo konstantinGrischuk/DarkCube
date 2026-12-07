@@ -71,6 +71,7 @@ BuildRequires:	gnupg2
 BuildRequires: llvm-devel
 BuildRequires: llvm-cmake-utils
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: elfutils-libelf%{?isa}
 

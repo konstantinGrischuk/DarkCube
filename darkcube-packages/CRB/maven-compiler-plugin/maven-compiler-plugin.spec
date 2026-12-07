@@ -38,6 +38,7 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Compiler Plugin is used to compile the sources of your project.
 

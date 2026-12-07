@@ -16,6 +16,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-PyYAML
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ( 0%{?rhel} && 0%{?rhel} <= 9 )
 BuildRequires:  python3-importlib-metadata >= 4.4
 Requires:       python3-importlib-metadata >= 4.4

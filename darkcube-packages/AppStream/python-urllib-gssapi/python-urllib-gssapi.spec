@@ -19,6 +19,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-gssapi
 BuildRequires:  python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description\
 urllib_gssapi is a backend for urllib.  It provides GSSAPI/SPNEGO\

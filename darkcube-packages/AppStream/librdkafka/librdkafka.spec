@@ -18,6 +18,7 @@ BuildRequires:	cyrus-sasl-devel
 BuildRequires:	zlib-devel
 BuildRequires:	rapidjson-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch0: disable-ssl-engine.patch
 

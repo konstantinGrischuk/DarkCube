@@ -19,6 +19,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3dist(setuptools)
 BuildRequires:  pkgconfig(libzstd) >= %{zstd_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Simple Python bindings for the Zstd compression library.

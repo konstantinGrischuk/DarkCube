@@ -40,6 +40,7 @@ BuildRequires:  protobuf-compiler
 # html doc generation
 BuildRequires:  /usr/bin/sphinx-build
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 YARA is a tool aimed at (but not limited to) helping malware researchers to

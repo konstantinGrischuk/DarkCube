@@ -23,6 +23,7 @@ BuildRequires:	perl-generators
 BuildRequires:	perl(encoding) perl(open)
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:	noarch
 
 %description

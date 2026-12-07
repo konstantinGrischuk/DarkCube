@@ -29,6 +29,7 @@ BuildRequires:	perl(Test::More) >= 0.42
 BuildRequires:	perl(vars)
 BuildRequires:	perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:	noarch
 

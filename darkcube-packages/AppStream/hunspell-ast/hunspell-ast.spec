@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ast)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Asturian hunspell dictionaries.
 

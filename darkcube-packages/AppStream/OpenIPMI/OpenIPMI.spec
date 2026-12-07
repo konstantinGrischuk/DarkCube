@@ -38,6 +38,7 @@ BuildRequires:    libtool
 %{?systemd_requires}
 BuildRequires:    systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:         %{name}-libs%{?_isa} = %{version}-%{release}
 

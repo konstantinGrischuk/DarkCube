@@ -77,6 +77,7 @@ BuildRequires:  git-core
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with i18n}
 BuildRequires: gettext
 %endif

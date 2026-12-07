@@ -20,6 +20,7 @@ Summary:	Python bindings to the libevdev evdev device wrapper library
 
 BuildRequires:	python3-devel python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	libevdev
 
 %{?python_provide:%python_provide python3-libevdev}

@@ -23,6 +23,7 @@ BuildRequires:  libgcrypt-devel
 %endif
 BuildRequires:  chrpath
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch0:         0001-doc-Don-t-document-internal-endian-macros.patch
 # https://github.com/libmtp/libmtp/issues/346

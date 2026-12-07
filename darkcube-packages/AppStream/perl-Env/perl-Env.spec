@@ -25,6 +25,7 @@ BuildRequires:  perl(Tie::Array)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Perl maintains environment variables in a special hash named %%ENV. For when

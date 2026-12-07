@@ -67,6 +67,7 @@ Requires:       clang-libs
 # We also need it to run `bindgen` library tests.
 BuildRequires:  clang-libs
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n %{crate} %{_description}
 

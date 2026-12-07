@@ -28,6 +28,7 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(File::ShareDir)
 Requires:       perl(File::Spec)
 Requires:       perl(Moo) >= 0.091013

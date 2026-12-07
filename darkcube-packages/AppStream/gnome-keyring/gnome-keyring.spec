@@ -49,6 +49,7 @@ BuildRequires:  /usr/bin/ssh-agent
 %endif
 BuildRequires:  /usr/bin/xsltproc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with ssh_agent}
 Requires: /usr/bin/ssh-add

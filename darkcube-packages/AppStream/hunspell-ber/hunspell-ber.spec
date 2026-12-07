@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ber)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Amazigh hunspell dictionaries.
 

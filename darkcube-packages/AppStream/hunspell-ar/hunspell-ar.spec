@@ -22,6 +22,7 @@ Supplements: (hunspell and langpacks-ar)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Arabic (Egypt, Algeria, etc.) hunspell dictionaries.
 

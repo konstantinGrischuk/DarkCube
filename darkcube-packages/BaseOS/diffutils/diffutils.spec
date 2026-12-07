@@ -15,6 +15,7 @@ BuildRequires: help2man
 BuildRequires: autoconf, automake, texinfo
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Diffutils includes four utilities: diff, cmp, diff3 and sdiff. Diff

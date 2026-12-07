@@ -1482,6 +1482,7 @@ BuildRequires: make
 BuildRequires: nss-devel
 BuildRequires: nss-softokn-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{system_libs}
 BuildRequires: freetype-devel

@@ -36,6 +36,7 @@ BuildRequires:  python3-devel
 # generation or testing.
 BuildRequires:  python3dist(pytest)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with doc}
 BuildRequires:  make

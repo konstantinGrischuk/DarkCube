@@ -20,6 +20,7 @@ BuildRequires:  perl(Fcntl)
 BuildRequires:  perl(URI) >= 1.10
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Tests:
 # LWP::RobotUA not used
 # URI::URL not used

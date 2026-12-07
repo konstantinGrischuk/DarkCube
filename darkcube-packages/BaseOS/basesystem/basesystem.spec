@@ -11,6 +11,7 @@ BuildArch: noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Basesystem defines the components of a basic %{distroname} system 
 (for example, the package installation order to use during bootstrapping).

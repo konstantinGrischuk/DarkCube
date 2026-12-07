@@ -8,6 +8,7 @@ Source0: https://github.com/HdrHistogram/%{name}/archive/%{version}/%{name}-%{ve
 
 BuildRequires: gcc g++ cmake zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 C port of High Dynamic Range (HDR) Histogram.

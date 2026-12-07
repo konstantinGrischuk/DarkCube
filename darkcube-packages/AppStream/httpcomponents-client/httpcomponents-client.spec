@@ -35,6 +35,7 @@ Requires:          publicsuffix-list
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 HttpClient is a HTTP/1.1 compliant HTTP agent implementation based on
 httpcomponents HttpCore. It also provides reusable components for

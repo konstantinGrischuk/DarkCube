@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ak)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Akan hunspell dictionaries.
 

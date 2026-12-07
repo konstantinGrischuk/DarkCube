@@ -78,6 +78,7 @@ BuildRequires:  pkgconfig(udev)
 %endif
 BuildRequires:  chrpath
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # hardcode the 666 instead of 660 for device nodes
 Patch1001:      libdrm-make-dri-perms-okay.patch

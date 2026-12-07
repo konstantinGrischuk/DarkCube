@@ -23,6 +23,7 @@ BuildRequires: gcc
 BuildRequires: libzstd-devel
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with check}
 BuildRequires: python3dist(pytest)
 %endif

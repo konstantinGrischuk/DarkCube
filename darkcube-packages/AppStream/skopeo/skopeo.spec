@@ -76,6 +76,7 @@ BuildRequires: make
 BuildRequires: shadow-utils-subid-devel
 BuildRequires: sqlite-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: containers-common >= 4:1-21
 %if %{defined sequoia}
 Requires: podman-sequoia

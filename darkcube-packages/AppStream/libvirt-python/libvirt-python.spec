@@ -29,6 +29,7 @@ BuildRequires: python3-lxml
 BuildRequires: python3-setuptools
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Don't want provides for python shared objects
 %{?filter_provides_in: %filter_provides_in %{python3_sitearch}/.*\.so}

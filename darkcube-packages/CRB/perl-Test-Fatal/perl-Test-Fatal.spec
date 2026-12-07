@@ -37,6 +37,7 @@ BuildRequires:	perl(overload)
 BuildRequires:	perl(Test::Builder::Tester)
 BuildRequires:	perl(Test::More) >= 0.65
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Test_Fatal_enables_optional_test}
 # Optional Tests
 BuildRequires:	perl(CPAN::Meta) >= 2.120900

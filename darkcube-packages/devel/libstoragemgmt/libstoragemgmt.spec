@@ -75,6 +75,7 @@ Summary:        Files for SMI-S generic array support for %{name}
 BuildRequires:  python3-pywbem
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       python3-pywbem
 BuildArch:      noarch
 Provides:       %{name}-ibm-v7k-plugin <= 2:1.9.3-4

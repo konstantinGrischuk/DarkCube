@@ -47,6 +47,7 @@ BuildRequires: python3
 BuildRequires: python3-pytest
 BuildRequires: python3-requests
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with_mingw}
 BuildRequires: mingw32-filesystem

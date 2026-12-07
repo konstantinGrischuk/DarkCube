@@ -204,6 +204,7 @@ BuildRequires:		make
 BuildRequires:		poppler-glib-devel
 BuildRequires:		freeglut-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{SMYRNA}
 BuildRequires:		libglade2-devel
 BuildRequires:		gtkglext-devel

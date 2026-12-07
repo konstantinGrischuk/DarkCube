@@ -54,6 +54,7 @@ BuildArch:      noarch
 BuildRequires:  make
 BuildRequires:  sed
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with python2}
 BuildRequires:  python2-devel

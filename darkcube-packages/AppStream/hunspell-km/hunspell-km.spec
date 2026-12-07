@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-km)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Khmer hunspell dictionaries.
 

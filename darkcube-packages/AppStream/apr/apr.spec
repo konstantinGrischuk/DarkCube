@@ -34,6 +34,7 @@ Patch5: RHEL-107890.patch
 BuildRequires: gcc, autoconf, libtool, libuuid-devel, python3
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The mission of the Apache Portable Runtime (APR) is to provide a

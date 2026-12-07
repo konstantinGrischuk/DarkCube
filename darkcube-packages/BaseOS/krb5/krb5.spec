@@ -238,6 +238,7 @@ Requires: words
 # for run-time, and for parts of the test suite
 BuildRequires: libverto-module-base
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: libverto-module-base
 Requires: libkadm5%{?_isa} = %{version}-%{release}
 Provides: krb5-kdb-version = %{kdbversion}

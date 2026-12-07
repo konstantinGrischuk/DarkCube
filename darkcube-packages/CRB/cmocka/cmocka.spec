@@ -16,6 +16,7 @@ BuildRequires:  doxygen
 BuildRequires:  glibc-devel
 BuildRequires:  gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:      libcmocka-static < %{version}
 

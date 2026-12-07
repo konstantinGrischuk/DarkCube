@@ -14,6 +14,7 @@ BuildRequires:	gcc
 BuildRequires:	python3-sphinx
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Small library for parsing and writing JSON documents.

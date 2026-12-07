@@ -31,6 +31,7 @@ BuildRequires: qt6-qtbase-devel
 BuildRequires: qt6-linguist
 BuildRequires: qt6-qttools-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # help system-config-language and dnf/yum langpacks pull these in
 %if 0%{?_qt6:1}

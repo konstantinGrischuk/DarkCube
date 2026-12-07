@@ -20,6 +20,7 @@ BuildRequires:  gcc
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with_mingw}
 BuildRequires: mingw32-filesystem >= 95

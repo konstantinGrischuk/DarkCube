@@ -14,6 +14,7 @@ BuildRequires:	libtool, gettext, gawk
 BuildRequires:	xfsprogs-devel, libuuid-devel, libattr-devel ncurses-devel
 BuildRequires:	gnupg2, xz
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	xfsprogs >= 2.6.30, attr >= 2.0.0
 
 Patch0: xfsdump-3.3.0-xfsrestore-only-process-subtrees-that-are-selected.patch

@@ -44,6 +44,7 @@ BuildRequires: sed
 BuildRequires: texi2html
 BuildRequires: texinfo
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): grep
 Requires(postun): coreutils grep
 

@@ -17,6 +17,7 @@ BuildRequires: mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires: mvn(org.jboss:jboss-parent:pom:)
 BuildRequires: mvn(jakarta.xml.bind:jakarta.xml.bind-api)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 BuildArch:     noarch
 %if 0%{?fedora} || 0%{?rhel} >= 10

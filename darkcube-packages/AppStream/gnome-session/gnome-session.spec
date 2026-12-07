@@ -72,6 +72,7 @@ BuildRequires:  intltool
 BuildRequires:  xmlto
 BuildRequires:  /usr/bin/xsltproc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # an artificial requires to make sure we get dconf, for now
 Requires: dconf

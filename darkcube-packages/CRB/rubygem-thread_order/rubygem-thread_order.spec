@@ -13,6 +13,7 @@ BuildRequires:	ruby(release)
 BuildRequires:	rubygems-devel
 BuildRequires:	rubygem(rspec) >= 3
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:	noarch
 
 %description

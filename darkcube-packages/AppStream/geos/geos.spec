@@ -19,6 +19,7 @@ BuildRequires: cmake
 BuildRequires: doxygen
 BuildRequires: gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with mingw}
 BuildRequires: mingw32-filesystem >= 95

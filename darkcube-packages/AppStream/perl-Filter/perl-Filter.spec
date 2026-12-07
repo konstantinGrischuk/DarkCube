@@ -37,6 +37,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(perl5db.pl)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with perl_Filter_enables_optional_test}
 # Optional tests
 BuildRequires:  m4

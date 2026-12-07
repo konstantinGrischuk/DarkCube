@@ -29,6 +29,7 @@ BuildRequires: pulseaudio-libs-devel
 BuildRequires: /usr/bin/pod2man
 BuildRequires: meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with_mingw}
 BuildRequires: mingw32-filesystem >= 95

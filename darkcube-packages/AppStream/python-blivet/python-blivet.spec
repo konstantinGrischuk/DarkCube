@@ -59,6 +59,7 @@ Summary: A python3 package for examining and modifying storage configuration.
 BuildRequires: gettext
 BuildRequires: python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: python3-pyudev >= %{pyudevver}
 Requires: parted >= %{partedver}

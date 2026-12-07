@@ -14,6 +14,7 @@ BuildRequires:  perl-interpreter perl-generators libxslt openjade texinfo %{_bin
 BuildRequires:  perl(XML::SAX::ParserFactory)
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # rpmlint isn't happy with libxslt, but we need xsltproc
 Requires:       libxslt openjade texinfo %{_bindir}/sgml2xml
 # Required by bin/* scripts, who does know why rpmbuild does not generate

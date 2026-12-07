@@ -15,6 +15,7 @@ Supplements: (hunspell and langpacks-de)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 German (Germany, Switzerland, etc.) hunspell dictionaries.
 

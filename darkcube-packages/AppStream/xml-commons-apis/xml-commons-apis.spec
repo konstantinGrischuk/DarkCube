@@ -20,6 +20,7 @@ BuildRequires: javapackages-local
 BuildRequires: ant
 BuildRequires: apache-parent
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:      xml-commons = %{version}-%{release}
 

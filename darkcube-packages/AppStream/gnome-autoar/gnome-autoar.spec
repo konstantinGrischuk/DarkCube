@@ -19,6 +19,7 @@ BuildRequires:  pkgconfig(gtk+-3.0)
 BuildRequires:  pkgconfig(libarchive)
 BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 gnome-autoar is a GObject based library for handling archives.

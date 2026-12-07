@@ -23,6 +23,7 @@ BuildRequires: ruby >= 1.8.6
 BuildRequires: rubygem(test-unit)
 BuildRequires: rubygem(rspec)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with shoulda}
 BuildRequires: rubygem(shoulda-context)
 %endif

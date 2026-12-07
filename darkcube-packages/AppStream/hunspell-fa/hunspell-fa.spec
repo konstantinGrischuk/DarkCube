@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-fa)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Farsi hunspell dictionaries.
 

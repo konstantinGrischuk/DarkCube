@@ -16,6 +16,7 @@ Source4:   normlang.py
 # to split up the AppStream file
 BuildRequires: libappstream-glib >= 0.5.10
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Langpack meta-package to provide individual langpacks packages.

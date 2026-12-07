@@ -53,6 +53,7 @@ BuildRequires: pkgconfig(libssl)
 BuildRequires: pkgconfig(libcrypto)
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

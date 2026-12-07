@@ -26,6 +26,7 @@ Provides:       hyphen-la = %{version}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Italian hyphenation rules.
 

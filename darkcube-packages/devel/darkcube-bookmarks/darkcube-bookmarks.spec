@@ -14,6 +14,7 @@ Provides:       system-bookmarks
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package contains the default bookmarks for DarkCube
 

@@ -218,6 +218,7 @@ BuildRequires:    make
 # Since MySQL 8.0.28
 BuildRequires:    libfido2-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:         bash coreutils grep
 Requires:         %{pkgname}-common = %{sameevr}

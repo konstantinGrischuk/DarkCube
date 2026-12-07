@@ -21,6 +21,7 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-assembly-plugin)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Codehaus MOJO parent project pom file
 

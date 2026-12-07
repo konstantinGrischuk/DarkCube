@@ -24,6 +24,7 @@ BuildRequires:  zlib-devel
 BuildRequires:  meson
 BuildRequires:  git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       libgcab1%{?_isa} = %{version}-%{release}
 

@@ -26,6 +26,7 @@ BuildRequires:  lua-devel, boost-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?filter_setup:
 %filter_from_provides /^perl(/d;

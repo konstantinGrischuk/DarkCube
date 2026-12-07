@@ -73,6 +73,7 @@ BuildRequires: glibc-langpack-tr
 BuildRequires: glibc-langpack-zh
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides: bundled(gnulib)
 Requires: %{name}-runtime = %{version}-%{release}
 %if %{with libtextstyle}

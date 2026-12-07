@@ -27,6 +27,7 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-params)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Commons Codec is an attempt to provide definitive implementations of
 commonly used encoders and decoders. Examples include Base64, Hex,

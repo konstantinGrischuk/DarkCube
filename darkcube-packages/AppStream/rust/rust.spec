@@ -588,6 +588,7 @@ Provides:       bundled(sqlite) = %{bundled_sqlite3_version}
 # For tests:
 BuildRequires:  git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Cargo is not much use without Rust, and it's worth keeping the versions
 # in sync since some feature development depends on them together.
 Requires:       %{name} = %{version}-%{release}

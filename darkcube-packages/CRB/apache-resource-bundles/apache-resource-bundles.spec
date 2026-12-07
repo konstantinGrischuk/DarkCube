@@ -28,6 +28,7 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 An archive which contains templates for generating the necessary license files
 and notices for all Apache releases.

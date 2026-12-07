@@ -9,6 +9,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: perl-interpreter
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 utf8proc is a library for processing UTF-8 encoded Unicode strings.

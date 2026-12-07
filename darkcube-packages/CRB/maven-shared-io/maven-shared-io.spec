@@ -32,6 +32,7 @@ BuildRequires:  mvn(org.easymock:easymock)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 API for I/O support like logging, download or file scanning.
 

@@ -16,6 +16,7 @@ BuildRequires:	sqlite-devel
 BuildRequires: systemd-devel
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 ExclusiveArch:	%{power64}
 

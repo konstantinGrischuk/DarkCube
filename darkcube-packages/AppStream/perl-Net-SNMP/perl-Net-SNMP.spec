@@ -42,6 +42,7 @@ BuildRequires:  perl(Socket)
 # Tests:
 BuildRequires:  perl(Test)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp)
 Requires:       perl(Crypt::DES) >= 2.03
 Requires:       perl(Digest::HMAC_MD5) => 1.01

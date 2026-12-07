@@ -13,6 +13,7 @@ BuildRequires:  libglvnd-devel
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides: libGLU
 
 %description

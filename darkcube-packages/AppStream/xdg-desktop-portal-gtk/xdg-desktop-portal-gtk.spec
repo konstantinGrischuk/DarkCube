@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(gtk+-unix-print-3.0)
 BuildRequires:  pkgconfig(xdg-desktop-portal) >= %{xdg_desktop_portal_version}
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       dbus
 Requires:       gsettings-desktop-schemas
 Requires:       xdg-desktop-portal >= %{xdg_desktop_portal_version}

@@ -102,6 +102,7 @@ BuildRequires: ostree-devel
 BuildRequires: systemd
 BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: catatonit
 Requires: conmon >= 2:2.1.7-2
 %if %{defined fedora} && 0%{?fedora} >= 40

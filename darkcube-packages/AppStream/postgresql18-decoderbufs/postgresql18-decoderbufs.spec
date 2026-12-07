@@ -29,6 +29,7 @@ BuildRequires:	gcc
 BuildRequires:	postgresql18-server-devel
 BuildRequires:	protobuf-c-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:	protobuf-c
 Requires(pre): postgresql18-server

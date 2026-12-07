@@ -80,6 +80,7 @@ BuildRequires: cmake(Qt6Xml)
 %endif
 BuildRequires: boost-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: poppler-data
 

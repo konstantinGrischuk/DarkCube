@@ -40,6 +40,7 @@ BuildRequires:	perl(Test::More) >= 0.88
 BuildRequires:	perl(Test::Pod) >= 1.41
 BuildRequires:	perl(XSLoader)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Requires:	perl(DynaLoader)
 Requires:	perl(ExtUtils::CBuilder)

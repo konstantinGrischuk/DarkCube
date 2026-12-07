@@ -19,6 +19,7 @@ Source6:    xorg-x11-fonts-update-dirs.1
 BuildRequires:  gcc make libtool
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:   font-util = %{font_util}
 

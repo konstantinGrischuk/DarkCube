@@ -22,6 +22,7 @@ Supplements: (hunspell and langpacks-tr)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Turkish hunspell dictionaries.
 

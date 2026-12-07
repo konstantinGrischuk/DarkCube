@@ -40,6 +40,7 @@ BuildRequires:  mvn(org.eclipse.sisu:org.eclipse.sisu.plexus)
 BuildRequires:  google-guice
 BuildRequires:  maven-plugin-testing-harness
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This plugin provides the capability to package the artifact in an

@@ -54,6 +54,7 @@ BuildRequires:  perl(Pod::Perldoc)
 BuildRequires:  gawk
 BuildRequires:  gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

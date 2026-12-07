@@ -84,6 +84,7 @@ Requires:       ca-certificates
 # There has historically been a manual hard dependency on python3-idna.
 BuildRequires:  %{py3_dist idna}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{py3_dist idna}
 
 # grep __version__ src/urllib3/packages/six.py

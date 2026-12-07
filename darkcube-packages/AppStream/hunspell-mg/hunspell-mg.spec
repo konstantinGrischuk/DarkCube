@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-mg)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Malagasy hunspell dictionaries.
 

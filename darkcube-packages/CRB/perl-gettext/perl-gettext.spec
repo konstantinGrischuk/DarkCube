@@ -34,6 +34,7 @@ BuildRequires:  perl(Test)
 # Testsuite fails w/ LANG=C.UTF-8 on fedora >= 40
 BuildRequires:  glibc-langpack-en
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Filter modules bundled for tests
 %global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}

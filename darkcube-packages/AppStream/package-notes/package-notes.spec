@@ -23,6 +23,7 @@ BuildArch:      noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package provides a generator of linker scripts that insert a section with
 an ELF note with a JSON payload that describes the package the binary was built

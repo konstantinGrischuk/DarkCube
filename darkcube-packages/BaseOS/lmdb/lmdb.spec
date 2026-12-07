@@ -33,6 +33,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  doxygen
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 LMDB is an ultra-fast, ultra-compact key-value embedded data

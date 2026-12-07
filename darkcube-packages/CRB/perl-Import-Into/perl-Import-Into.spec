@@ -23,6 +23,7 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 # (none)
 

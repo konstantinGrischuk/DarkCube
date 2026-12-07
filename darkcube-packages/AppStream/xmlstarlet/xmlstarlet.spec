@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: xmlto automake autoconf libxslt-devel
 BuildRequires: libxml2-devel >= 2.6.23
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

@@ -34,6 +34,7 @@ BuildRequires:  python3-devel
 # For config-gnome
 BuildRequires:  pkgconfig(gsettings-desktop-schemas)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Folded into main package in 0.5.0. Remove in F41.
 Provides: python3-%{name} = %{version}-%{release}

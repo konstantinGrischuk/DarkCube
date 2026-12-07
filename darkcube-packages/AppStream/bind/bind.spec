@@ -236,6 +236,7 @@ BuildRequires:  gnupg2
 %endif
 BuildRequires:  libuv-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with UNITTEST}
 # make unit dependencies
 BuildRequires:  libcmocka-devel

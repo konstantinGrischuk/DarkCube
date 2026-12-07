@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-da)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Danish hunspell dictionaries.
 

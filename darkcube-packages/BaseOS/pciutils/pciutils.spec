@@ -20,6 +20,7 @@ Requires:	hwdata
 Requires:	%{name}-libs = %{version}-%{release}
 BuildRequires:	gcc make sed kmod-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:	/sbin/lspci /sbin/setpci
 Provides:	/bin/lspci
 

@@ -48,6 +48,7 @@ BuildRequires:  go-rpm-macros
 # Systemd units
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Sysusers
 %{?sysusers_requires_compat}
 

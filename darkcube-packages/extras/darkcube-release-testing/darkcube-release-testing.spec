@@ -12,6 +12,7 @@ Provides: darkcube-release-testing = 10
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 DNF configuration for DarkCube Testing repo
 

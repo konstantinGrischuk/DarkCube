@@ -35,6 +35,7 @@ BuildRequires: libwebp-devel
 BuildRequires: make
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Needed for several tests
 %if %{with gnuplot}

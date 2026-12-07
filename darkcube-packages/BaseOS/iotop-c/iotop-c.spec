@@ -21,6 +21,7 @@ BuildRequires:  ncurses-devel
 BuildRequires:  make
 BuildRequires:  pkgconfig(ncursesw)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 iotop-c does for I/O usage what top(1) does for CPU usage. It watches I/O

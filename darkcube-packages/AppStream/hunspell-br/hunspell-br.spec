@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-br)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Breton hunspell dictionaries.
 

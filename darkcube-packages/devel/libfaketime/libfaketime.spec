@@ -19,6 +19,7 @@ BuildRequires:  perl-interpreter
 BuildRequires:  perl-Time-HiRes
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?fedora} >= 36 || 0%{?rhel} >= 10
 Excludearch: %{ix86} %{arm}
 %endif

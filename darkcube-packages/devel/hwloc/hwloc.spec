@@ -41,6 +41,7 @@ BuildRequires: systemd
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The Portable Hardware Locality (hwloc) software package provides

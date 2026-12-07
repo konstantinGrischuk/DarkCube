@@ -24,6 +24,7 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Plexus Testing contains the necessary classes to be able to test
 Plexus components.

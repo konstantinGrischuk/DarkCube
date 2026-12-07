@@ -25,6 +25,7 @@ Source:         https://github.com/cython/cython/archive/%{version}/Cython-%{ver
 
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with tests}
 BuildRequires:  gcc-c++

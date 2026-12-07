@@ -21,6 +21,7 @@ BuildRequires: pandoc
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 ExclusiveArch: %{ix86} x86_64
 
 %description

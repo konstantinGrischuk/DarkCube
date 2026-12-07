@@ -26,6 +26,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 IO::HTML provides an easy way to open a file containing HTML while

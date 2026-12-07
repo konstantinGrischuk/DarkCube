@@ -62,6 +62,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 BuildRequires: avahi-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description devel
 This package provides the PAPPL headers and development environment.

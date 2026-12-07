@@ -16,6 +16,7 @@ BuildRequires:  ocaml-dune
 BuildRequires:  ocaml-findlib
 BuildRequires:  ocaml-ocamlbuild
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Cppo is an equivalent of the C preprocessor targeted at the OCaml

@@ -60,6 +60,7 @@ BuildRequires: systemd-units
 BuildRequires: systemd-rpm-macros
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global __find_requires %{SOURCE3}
 %global __find_provides %{SOURCE6}

@@ -95,6 +95,7 @@ BuildRequires: openssl
 BuildRequires: asciidoc
 BuildRequires: xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains the set of CA certificates chosen by the

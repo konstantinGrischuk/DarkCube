@@ -53,6 +53,7 @@ To activate, install %{crate}-defaults subpackage.}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description %{_description}
 
 %package     -n %{crate}

@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-ia)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Interlingua hunspell dictionaries.
 

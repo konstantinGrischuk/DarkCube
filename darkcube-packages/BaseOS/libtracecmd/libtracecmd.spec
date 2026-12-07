@@ -32,6 +32,7 @@ BuildRequires: libtracefs-devel >= 1.8.0
 BuildRequires: chrpath
 BuildRequires: libzstd-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A library containing functions for getting information and reading

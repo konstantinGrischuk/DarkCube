@@ -28,6 +28,7 @@ BuildRequires:  perl(Test::Builder::Tester)
 BuildRequires:  perl(Test::Harness)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Dependencies
 Requires:       perl(Carp)
 

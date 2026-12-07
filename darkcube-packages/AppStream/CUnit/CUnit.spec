@@ -14,6 +14,7 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description 
 CUnit is a lightweight system for writing, administering,

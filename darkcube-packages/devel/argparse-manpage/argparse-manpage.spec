@@ -75,6 +75,7 @@ Requires: python2-%name = %version-%release
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 %desc
 

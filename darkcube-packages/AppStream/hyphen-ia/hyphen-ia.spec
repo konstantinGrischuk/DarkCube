@@ -9,6 +9,7 @@ License: LPPL-1.3a
 BuildArch: noarch
 BuildRequires: hyphen-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: hyphen
 Supplements: (hyphen and langpacks-ia)
 Patch0: hyphen-ia-cleantex.patch

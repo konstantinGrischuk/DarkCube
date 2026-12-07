@@ -11,6 +11,7 @@ BuildRequires:  meson gcc
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:  xorg-x11-server-utils < 7.7-40
 

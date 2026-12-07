@@ -33,6 +33,7 @@ BuildRequires:  dos2unix
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 Python bindings to the Rust rpds crate.}

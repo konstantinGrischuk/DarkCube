@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-fr)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 French (France, Belgium, etc.) hunspell dictionaries.
 

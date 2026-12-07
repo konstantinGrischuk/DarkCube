@@ -20,6 +20,7 @@ BuildRequires:  gnutls-devel
 BuildRequires:  doxygen graphviz
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): info
 Requires(preun): info
 

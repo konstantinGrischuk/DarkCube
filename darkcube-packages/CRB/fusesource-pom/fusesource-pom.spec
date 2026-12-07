@@ -21,6 +21,7 @@ BuildRequires:    maven-local
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This is a shared POM parent for FuseSource Maven projects
 

@@ -20,6 +20,7 @@ BuildRequires:  ant
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 A complete implementation of XZ data compression in Java.
 

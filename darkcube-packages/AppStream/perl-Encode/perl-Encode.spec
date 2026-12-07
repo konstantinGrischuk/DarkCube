@@ -74,6 +74,7 @@ BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Tie::Scalar)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(parent) >= 0.221
 
 %{?perl_default_filter}

@@ -14,6 +14,7 @@ Source1:        https://github.com/mdevctl/mdevctl/releases/download/v%{version}
 
 BuildRequires: make systemd python3-docutils
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?rhel}
 BuildRequires:  rust-toolset
 %else

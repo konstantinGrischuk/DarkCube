@@ -144,6 +144,7 @@ BuildRequires:  tar
 BuildRequires:  util-linux
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 # The tracing support in CoreCLR is optional. It has a run-time

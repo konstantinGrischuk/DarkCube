@@ -22,6 +22,7 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Classworlds is a framework for container developers who require complex
 manipulation of Java's ClassLoaders. Java's native ClassLoader mechanisms and

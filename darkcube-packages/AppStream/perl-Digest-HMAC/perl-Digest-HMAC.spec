@@ -20,6 +20,7 @@ BuildRequires:  perl(Digest::SHA) >= 1
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Tests:
 # Config not used on Linux
 Requires:       perl(Digest::MD5) >= 2

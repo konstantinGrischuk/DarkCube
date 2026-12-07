@@ -27,6 +27,7 @@ BuildRequires:  ruby rubygems
 BuildRequires:  asciidoc
 BuildRequires:  xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}.

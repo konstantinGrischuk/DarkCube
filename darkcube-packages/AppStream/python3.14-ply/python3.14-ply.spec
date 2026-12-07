@@ -18,6 +18,7 @@ BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 PLY is a straightforward lex/yacc implementation. Here is a list of its 

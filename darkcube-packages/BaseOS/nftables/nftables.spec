@@ -77,6 +77,7 @@ BuildRequires: jansson-devel
 BuildRequires: python3-devel
 BuildRequires: readline-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: libnftnl >= 1.3.0-3
 

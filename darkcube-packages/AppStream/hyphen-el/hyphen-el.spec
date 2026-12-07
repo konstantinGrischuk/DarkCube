@@ -14,6 +14,7 @@ Supplements: (hyphen and langpacks-el)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Greek hyphenation rules.
 

@@ -58,6 +58,7 @@ BuildRequires:  perl(Scalar::Util)
 %endif
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Runtime
 Requires:       perl(XSLoader)
 

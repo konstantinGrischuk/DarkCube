@@ -27,6 +27,7 @@ BuildRequires:  perl(File::Spec)
 # Tests:
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       ca-certificates
 
 %description

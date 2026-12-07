@@ -24,6 +24,7 @@ BuildRequires: ncurses-devel
 BuildRequires: autoconf automake libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The less utility is a text file browser that resembles more, but has

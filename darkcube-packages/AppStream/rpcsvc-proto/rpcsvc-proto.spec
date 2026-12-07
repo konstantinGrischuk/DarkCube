@@ -31,6 +31,7 @@ BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: automake, autoconf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The rpcsvc-proto package includes several rpcsvc header files

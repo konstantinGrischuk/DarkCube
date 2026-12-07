@@ -74,6 +74,7 @@ BuildArch: noarch
 BuildRequires: python3
 BuildRequires: python%{python3_pkgversion}-ruamel-yaml
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This RPM installs the %{collection_namespace}.%{collection_name} Ansible

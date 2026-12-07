@@ -20,6 +20,7 @@ BuildRequires: xwayland-run
 BuildRequires: mutter
 BuildRequires: mesa-dri-drivers
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Zenity lets you display Gtk+ dialog boxes from the command line and through

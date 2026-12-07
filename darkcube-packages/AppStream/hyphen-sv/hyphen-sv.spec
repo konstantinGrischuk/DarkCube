@@ -12,6 +12,7 @@ Supplements: (hyphen and langpacks-sv)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Swedish hyphenation rules.
 

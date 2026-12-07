@@ -27,6 +27,7 @@ BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests:
 # Perl::API not yet packaged and does not work since perl 5.8.8
 Conflicts:      perl < 4:5.22.0-347

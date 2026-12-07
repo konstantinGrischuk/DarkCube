@@ -22,6 +22,7 @@ Supplements: (hunspell and langpacks-ur)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Urdu hunspell dictionaries.
 

@@ -59,6 +59,7 @@ Summary:          Devel files for %{name}
 Requires:         %{name} = %{version}-%{release}
 BuildRequires:    pkgconfig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description devel
 This sub-package currently contains only pkgconfig file, which can be used with

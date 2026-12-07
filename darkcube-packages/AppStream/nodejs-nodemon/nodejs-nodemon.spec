@@ -33,6 +33,7 @@ BuildRequires: nodejs-devel
 BuildRequires: nodejs-packaging
 BuildRequires: npm
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Let the nodemon work with any nodejs version available
 %global __requires_exclude ^\/usr\/bin\/node

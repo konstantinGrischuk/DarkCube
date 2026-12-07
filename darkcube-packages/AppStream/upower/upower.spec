@@ -33,6 +33,7 @@ BuildRequires:  gtk-doc
 BuildRequires:  polkit-devel
 BuildRequires:  systemd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       udev

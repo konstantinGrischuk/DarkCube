@@ -33,6 +33,7 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Maven Plugin Testing contains the necessary modules
 to be able to test Maven Plugins.

@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-tl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tagalog hunspell dictionaries.
 

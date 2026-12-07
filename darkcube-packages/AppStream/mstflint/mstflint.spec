@@ -28,6 +28,7 @@ BuildRequires:  libcurl-devel, boost-devel, libxml2-devel
 BuildRequires:  openssl-devel
 BuildRequires:  expat-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{__remake_config}
 BuildRequires:  libtool, autoconf, automake
 %endif

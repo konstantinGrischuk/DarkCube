@@ -27,6 +27,7 @@ BuildRequires:  mvn(org.opentest4j:opentest4j)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 A rich and intuitive set of strongly-typed assertions to use for unit testing
 (either with JUnit or TestNG).

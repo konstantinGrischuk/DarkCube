@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-bg)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Bulgarian hyphenation rules.
 

@@ -10,6 +10,7 @@ BuildRequires:	gcc
 BuildRequires:	pkgconfig(ogg)
 BuildRequires:	pkgconfig(speexdsp)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Patch0:		speex-1.2.0-guard-against-invalid-channel-numbers.patch
 
 %description

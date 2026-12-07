@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-mai)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Maithili hunspell dictionaries.
 

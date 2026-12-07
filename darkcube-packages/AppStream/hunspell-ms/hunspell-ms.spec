@@ -22,6 +22,7 @@ Supplements: (hunspell and langpacks-ms)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Malay hunspell dictionaries.
 

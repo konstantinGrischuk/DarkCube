@@ -79,6 +79,7 @@ BuildRequires: pkgconfig(wayland-cursor) >= 1.0
 BuildRequires: pkgconfig(wayland-egl) >= 9.0
 BuildRequires: pkgconfig(wayland-protocols) >= 1.15
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       iso-codes
 

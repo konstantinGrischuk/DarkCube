@@ -14,6 +14,7 @@ BuildRequires: make
 BuildRequires:  gcc
 BuildRequires:  ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # mutt packages before 5:1.5.16-2 included urlview
 Conflicts:      mutt < 5:1.5.16-2

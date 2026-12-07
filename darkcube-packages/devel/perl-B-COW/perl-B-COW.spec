@@ -29,6 +29,7 @@ BuildRequires:	perl(Test::More) >= 0.88
 BuildRequires:	perl(CPAN::Meta) >= 2.120900
 BuildRequires:	perl(CPAN::Meta::Prereqs)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Runtime
 
 # Don't "provide" private Perl libs

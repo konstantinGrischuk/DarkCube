@@ -24,6 +24,7 @@ BuildRequires:  perl-generators
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 ExcludeArch:    s390 s390x
 Obsoletes:      i2c-tools-eepromer < 4.2-2
 

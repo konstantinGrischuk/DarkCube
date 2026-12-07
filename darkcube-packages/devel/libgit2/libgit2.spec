@@ -41,6 +41,7 @@ BuildRequires:  pcre2-devel
 BuildRequires:  python3
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides:       bundled(libxdiff)
 %if 0%{?fedora} >= 38
 Obsoletes:      libgit2_1.3 < 1.3.2-3

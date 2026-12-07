@@ -12,6 +12,7 @@ BuildArch: noarch
 BuildRequires: hyphen-devel
 BuildRequires: glibc-langpack-el
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: hyphen
 Supplements: (hyphen and langpacks-grc)

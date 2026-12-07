@@ -70,6 +70,7 @@ BuildRequires: %{_py}-mock
 %endif
 BuildRequires: %{_py}-pyudev
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{_py}-pyudev
 Requires: %{_py}-linux-procfs
 Requires: %{_py}-inotify

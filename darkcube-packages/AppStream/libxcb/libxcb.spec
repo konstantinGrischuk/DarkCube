@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(xcb-proto) >= 1.17
 BuildRequires:  pkgconfig(xorg-macros) >= 1.18
 BuildRequires:  python3 python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The X protocol C-language Binding (XCB) is a replacement for Xlib featuring a

@@ -15,6 +15,7 @@ BuildRequires: xmlto
 BuildRequires: automake
 BuildRequires: autoconf
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is a collection of programs that can manipulate patch files in

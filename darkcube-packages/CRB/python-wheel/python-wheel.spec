@@ -36,6 +36,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 # adds the dependency on python3-rpm-generators, so we require it manually
 BuildRequires:  python3-rpm-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Needed to manually build and unpack the wheel
 %if %{with bootstrap}

@@ -14,6 +14,7 @@ URL: https://gitorious.org/hunspell_dictionaries/hunspell_dictionaries.git
 Source0: http://anishpatil.fedorapeople.org/or_in.%{version}.tar.gz
 BuildRequires:  hunspell-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       hunspell
 Supplements: (hunspell and langpacks-or)
 BuildArch: noarch

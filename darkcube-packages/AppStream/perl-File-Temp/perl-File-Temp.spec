@@ -41,6 +41,7 @@ BuildRequires:  perl(FileHandle)
 # Symbol not needed
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(POSIX)
 
 # Filter unused dependencies

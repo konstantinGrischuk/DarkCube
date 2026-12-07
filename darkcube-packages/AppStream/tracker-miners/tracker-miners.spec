@@ -85,6 +85,7 @@ BuildRequires:  pkgconfig(totem-plparser)
 BuildRequires:  pkgconfig(tracker-sparql-3.0) >= %{tracker_version}
 BuildRequires:  pkgconfig(vorbisfile)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if !0%{?flatpak}
 BuildRequires:  pkgconfig(libosinfo-1.0)
 BuildRequires:  pkgconfig(libnm)

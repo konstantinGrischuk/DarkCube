@@ -131,6 +131,7 @@ BuildRequires:  font(redhatmonovf)
 BuildRequires:  font(redhattext)
 BuildRequires:  font(redhattextmedium)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Unbundling fonts:
 Requires:       gi-docgen-fonts = %{version}-%{release}

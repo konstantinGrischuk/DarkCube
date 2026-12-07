@@ -12,6 +12,7 @@ Summary:	Hangul input library
 BuildRequires:	  gettext-devel, automake, libtool
 BuildRequires:	  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

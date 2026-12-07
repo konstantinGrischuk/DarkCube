@@ -33,6 +33,7 @@ BuildRequires:  perl(FileHandle)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # VMS::Filespec not used
 Requires:       perl(Pod::Simple) >= 3.28
 

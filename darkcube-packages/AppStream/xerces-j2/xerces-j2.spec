@@ -41,6 +41,7 @@ BuildRequires: apache-parent
 BuildRequires: xml-commons-apis >= 1.4.01
 BuildRequires: xml-commons-resolver >= 1.2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:      xml-commons-apis >= 1.4.01
 Requires:      xml-commons-resolver >= 1.2

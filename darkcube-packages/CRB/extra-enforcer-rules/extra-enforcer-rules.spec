@@ -28,6 +28,7 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Apache's Maven Enforcer Plugin is used to apply and enforce rules on Maven
 projects. The Enforcer plugin ships with a set of standard rules. This project

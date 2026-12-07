@@ -69,6 +69,7 @@ BuildRequires:  perl(Test::More)
 # Perl6::Slurp not used
 BuildRequires:  perl(PerlIO::encoding)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Test::CPAN::Changes not used
 # Test::MinimumVersion not used
 # Test::Pod not used

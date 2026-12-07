@@ -51,6 +51,7 @@ BuildRequires:  perl(List::Util)
 BuildRequires:  perl(Test::Harness)
 BuildRequires:  perl(Test::More) >= 0.45
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests
 %if %{with perl_version_enables_optional_test} && ! %{defined perl_bootstrap}
 BuildRequires:  perl(Test::Taint)

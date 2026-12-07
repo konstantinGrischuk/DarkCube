@@ -13,6 +13,7 @@ BuildRequires:  meson
 BuildRequires:  gcc
 BuildRequires:  glib2-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Patch0000: 0001-ip-Enforce-strict-aliasing.patch
 

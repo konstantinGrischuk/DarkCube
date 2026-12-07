@@ -19,6 +19,7 @@ Requires: m4
 BuildRequires: gettext gettext-devel bison m4 help2man gcc gcc-c++ automake libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes: flex-doc < 2.6.4-8
 Provides: flex-doc = %{version}-%{release}

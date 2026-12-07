@@ -31,6 +31,7 @@ BuildRequires:  tpm2-tss-devel
 BuildRequires:  sqlite-devel
 BuildRequires:  libpq-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}.

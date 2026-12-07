@@ -23,6 +23,7 @@ BuildRequires: perl(File::Copy), perl(FindBin), perl(IO::File), perl(Sys::Hostna
 BuildRequires: perl(Unicode::Collate::Locale), perl(lib), perl(strict), perl(vars)
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch: noarch
 
 %description

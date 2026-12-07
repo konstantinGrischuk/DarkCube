@@ -70,6 +70,7 @@ BuildRequires: systemd
 # for _unitdir macro
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: %{name}-core-libs = %{version}-%{release}
 Requires: %{name}-scripts = %{version}-%{release}

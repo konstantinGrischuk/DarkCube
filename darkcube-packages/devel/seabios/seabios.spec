@@ -28,6 +28,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: python3
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 ExclusiveArch: x86_64
 

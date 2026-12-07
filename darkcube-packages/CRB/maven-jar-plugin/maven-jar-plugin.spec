@@ -32,6 +32,7 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Builds a Java Archive (JAR) file from the compiled
 project classes and resources.

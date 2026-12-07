@@ -10,6 +10,7 @@ BuildRequires:	make
 BuildRequires:	/usr/bin/pod2man
 BuildRequires:	gcc, perl-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	ppp >= 2.4.2, /sbin/ip
 Requires:	systemd-units
 # Patch sent upstream

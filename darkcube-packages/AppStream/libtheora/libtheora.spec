@@ -22,6 +22,7 @@ BuildRequires:  libogg-devel >= 2:1.1
 BuildRequires:  libvorbis-devel
 BuildRequires:  SDL-devel libpng-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?bootstrap}
 Obsoletes: %{name}-devel-docs < %{epoch}:%{version}-%{release}
 %else

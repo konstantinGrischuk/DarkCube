@@ -100,6 +100,7 @@ BuildRequires:  pkgconfig(glib-2.0) >= %{glib_version}
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(gtk4) >= %{gtk_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       gtk4%{?_isa} >= %{gtk_version}
 

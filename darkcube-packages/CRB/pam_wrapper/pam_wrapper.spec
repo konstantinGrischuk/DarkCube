@@ -22,6 +22,7 @@ BuildRequires:  pam-devel
 BuildRequires:  doxygen
 BuildRequires:  git
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Recommends:     cmake
 Recommends:     pkgconfig

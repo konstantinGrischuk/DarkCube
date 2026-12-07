@@ -16,6 +16,7 @@ Patch0:         python3.13-pipes.patch
 BuildRequires:  gcc-c++
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{without bootstrap}
 BuildRequires:  asciidoc
 BuildRequires:  gtest-devel

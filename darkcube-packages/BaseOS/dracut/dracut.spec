@@ -163,6 +163,7 @@ BuildRequires: systemd
 BuildRequires: bash-completion
 BuildRequires: openssl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with doc}
 BuildRequires: docbook-style-xsl docbook-dtds libxslt

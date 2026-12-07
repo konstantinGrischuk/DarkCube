@@ -28,6 +28,7 @@ BuildRequires: systemd
 BuildRequires: git
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: logrotate
 

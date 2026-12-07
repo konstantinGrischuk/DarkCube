@@ -44,6 +44,7 @@ BuildRequires:  perl(Test::More) >= 0.98
 BuildRequires:  perl(Test::Needs)
 BuildRequires:  perl(URI)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests:
 %if %{with perl_HTTP_Daemon_enables_optional_test} && !%{defined %perl_bootstrap}
 BuildRequires:  perl(LWP::RobotUA)

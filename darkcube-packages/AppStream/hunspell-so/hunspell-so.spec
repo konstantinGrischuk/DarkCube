@@ -17,6 +17,7 @@ Supplements: (hunspell and langpacks-so)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Somali hunspell dictionaries.
 

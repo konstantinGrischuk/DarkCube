@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-eo)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Esperanto hunspell dictionaries.
 

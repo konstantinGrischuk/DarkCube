@@ -29,6 +29,7 @@ Source0: https://github.com/docbook/xslt10-stylesheets/releases/download/release
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 These XSL namespace aware stylesheets allow you to transform any
 DocBook 5 document to other formats, such as HTML, manpages, FO,

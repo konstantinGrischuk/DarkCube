@@ -20,6 +20,7 @@ BuildRequires: make
 BuildRequires: curl-devel chrpath
 BuildRequires: gcc gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %Description
 Small Footprint CIM Client Library Runtime Libraries

@@ -16,6 +16,7 @@ BuildRequires: libjpeg-devel
 BuildRequires: lcms2-devel
 BuildRequires: jasper-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides: bundled(dcraw)
 
 %description

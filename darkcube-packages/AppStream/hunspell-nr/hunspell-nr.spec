@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-nr)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Southern Ndebele hunspell dictionaries.
 

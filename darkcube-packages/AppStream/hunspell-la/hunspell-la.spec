@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-la)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Latin hunspell dictionaries.
 

@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-hr)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Croatian hunspell dictionaries.
 

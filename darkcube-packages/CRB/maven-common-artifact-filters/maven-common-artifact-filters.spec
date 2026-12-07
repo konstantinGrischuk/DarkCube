@@ -31,6 +31,7 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 A collection of ready-made filters to control inclusion/exclusion of artifacts
 during dependency resolution.

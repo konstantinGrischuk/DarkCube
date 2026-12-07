@@ -12,6 +12,7 @@ BuildRequires:  gcc
 BuildRequires:	pkgconfig(ogg) >= 1.0
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Ogg Vorbis is a fully open, non-proprietary, patent- and royalty-free,

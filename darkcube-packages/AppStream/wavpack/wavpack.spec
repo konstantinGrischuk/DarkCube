@@ -12,6 +12,7 @@ BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  gettext-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 WavPack is a completely open audio compression format providing lossless,

@@ -22,6 +22,7 @@ BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::Builder::Tester) >= 1.02
 BuildRequires:  perl(Test::More) >= 0.62
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(File::Find)
 Requires:       perl(Pod::Simple) >= 3.05
 Requires:       perl(Test::More) >= 0.62

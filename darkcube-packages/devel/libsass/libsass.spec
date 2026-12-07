@@ -12,6 +12,7 @@ BuildRequires:  autoconf
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

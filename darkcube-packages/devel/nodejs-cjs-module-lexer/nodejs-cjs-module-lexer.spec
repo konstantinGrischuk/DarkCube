@@ -44,6 +44,7 @@ BuildRequires: nodejs-devel npm
 # for autosetup -S git_am
 BuildRequires: git-core
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A very fast JS CommonJS module syntax lexer used to detect the most likely list

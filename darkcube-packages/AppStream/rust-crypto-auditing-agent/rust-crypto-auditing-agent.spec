@@ -58,6 +58,7 @@ BuildRequires:  libbpf-devel
 BuildRequires:  bpftool
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Neither kernel-devel nor kernel-tools (bpftool) supports 32-bit arches
 ExcludeArch: i386 i686

@@ -38,6 +38,7 @@ BuildRequires:  pkgconfig(libhandy-1)
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(fuse3)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       hicolor-icon-theme
 

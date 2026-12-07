@@ -11,6 +11,7 @@ License: GPL-2.0-only
 BuildArch: noarch
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: hyphen
 Supplements: (hyphen and langpacks-hu)
 

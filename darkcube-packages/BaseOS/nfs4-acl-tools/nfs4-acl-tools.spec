@@ -10,6 +10,7 @@ BuildRequires: make
 BuildRequires: libtool
 BuildRequires: libattr-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains commandline ACL utilities for the Linux

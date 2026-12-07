@@ -54,6 +54,7 @@ BuildRequires: msitools >= 0.93.93
 BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Qemu Guest Agent for Windows.

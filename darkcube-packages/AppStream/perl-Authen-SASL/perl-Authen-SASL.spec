@@ -28,6 +28,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Tie::Handle)
 
 %description

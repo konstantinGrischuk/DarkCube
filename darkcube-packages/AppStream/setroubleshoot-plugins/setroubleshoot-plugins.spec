@@ -23,6 +23,7 @@ BuildRequires: make
 BuildRequires: perl-XML-Parser
 BuildRequires: intltool gettext python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Support for multiple commands in fix_cmd
 Conflicts: setroubleshoot-server < 3.3.37
 

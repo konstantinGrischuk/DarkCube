@@ -34,6 +34,7 @@ BuildRequires:    autoconf
 BuildRequires:    gettext-devel
 BuildRequires:    ncurses-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # =============================================================================
 

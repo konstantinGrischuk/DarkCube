@@ -261,6 +261,7 @@ BuildRequires: python%{python3_pkgversion}-ruamel-yaml
 # Requirements for release_collection.py
 BuildRequires: python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # We must put %%description within the if block to avoid empty lines showing up.
 %if 0%{?rhel}

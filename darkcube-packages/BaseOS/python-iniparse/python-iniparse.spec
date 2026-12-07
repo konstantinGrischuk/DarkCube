@@ -24,6 +24,7 @@ BuildArch: noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-test
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand: \
 iniparse is an INI parser for Python which is API compatible with the standard

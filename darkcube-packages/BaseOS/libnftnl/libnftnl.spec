@@ -25,6 +25,7 @@ BuildRequires:  libmnl-devel
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #BuildRequires:  autoconf
 #BuildRequires:  automake
 

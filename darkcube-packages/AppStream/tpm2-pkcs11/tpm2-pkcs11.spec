@@ -40,6 +40,7 @@ BuildRequires:	python3-bcrypt
 # for tarball signature verification
 BuildRequires:	gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 PKCS #11 is a Public-Key Cryptography Standard that defines a standard method

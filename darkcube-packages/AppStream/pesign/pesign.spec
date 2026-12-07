@@ -29,6 +29,7 @@ BuildRequires: python3-rpm-macros
 BuildRequires: tar
 BuildRequires: xz
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?rhel} >= 7 || 0%{?fedora} >= 17
 BuildRequires: systemd-rpm-macros
 %endif

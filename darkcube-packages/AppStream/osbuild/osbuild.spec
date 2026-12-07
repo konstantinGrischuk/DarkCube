@@ -155,6 +155,7 @@ Requires(post): container-selinux
 BuildRequires:  selinux-policy-devel
 BuildRequires:  selinux-policy-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?selinux_requires}
 
 %description    container-selinux

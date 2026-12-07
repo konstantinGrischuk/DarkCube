@@ -97,6 +97,7 @@ BuildRequires: perl(Win::Hivex)
 BuildRequires: perl(Win::Hivex::Regedit)
 BuildRequires: perl-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{verify_tarball_signature}
 BuildRequires: gnupg2

@@ -24,6 +24,7 @@ BuildRequires:   libXt-devel
 BuildRequires:   libXext-devel
 BuildRequires:   byacc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The GNU plotutils package contains software for both programmers and

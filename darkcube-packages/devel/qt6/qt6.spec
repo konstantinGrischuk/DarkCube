@@ -48,6 +48,7 @@ Requires: qt6-qtwebsockets
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 %{summary}.
 

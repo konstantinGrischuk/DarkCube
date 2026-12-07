@@ -14,6 +14,7 @@ Patch0:         jzlib-javadoc-fixes.patch
 BuildRequires:  maven-local
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The zlib is designed to be a free, general-purpose, legally unencumbered 

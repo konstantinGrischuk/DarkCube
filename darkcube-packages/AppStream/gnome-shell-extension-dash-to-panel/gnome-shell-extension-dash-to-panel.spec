@@ -13,6 +13,7 @@ BuildRequires:  gettext
 BuildRequires:  make
 BuildRequires:  %{_bindir}/glib-compile-schemas
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       gnome-shell >= 47~alpha
 
 %description

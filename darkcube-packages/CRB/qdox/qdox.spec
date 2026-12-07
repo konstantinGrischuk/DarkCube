@@ -19,6 +19,7 @@ Patch0:         qdox-port-tests-to-java-21.patch
 
 BuildRequires:  byaccj
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with bootstrap}
 BuildRequires:  javapackages-bootstrap
 %else

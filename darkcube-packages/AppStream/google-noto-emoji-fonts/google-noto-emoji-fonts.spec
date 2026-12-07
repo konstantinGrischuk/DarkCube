@@ -26,6 +26,7 @@ BuildRequires:  cairo-devel
 %endif
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Version: 20231130
 Release: 3%{?dist}

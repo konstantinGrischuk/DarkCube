@@ -40,6 +40,7 @@ Patch0:		rubygem-rspec-core-3.10.1-Filter-content-of-usr-share-ruby.patch
 #BuildRequires:	ruby(release)
 BuildRequires:	rubygems-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{without bootstrap}
 BuildRequires:	rubygem(minitest)
 BuildRequires:	rubygem(rake)

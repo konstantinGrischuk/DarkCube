@@ -37,6 +37,7 @@ Patch:          Fix-pointer-use-after-buffer-deallocation-in-double-conversion.p
 
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with tests}
 BuildRequires:  gcc-c++

@@ -45,6 +45,7 @@ BuildRequires:      python%{python3_pkgversion}-devel
 BuildRequires:      python-unversioned-command
 BuildRequires:      procps-ng
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
  
 Recommends:         groff
  

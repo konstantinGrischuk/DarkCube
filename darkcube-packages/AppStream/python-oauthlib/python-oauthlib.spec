@@ -31,6 +31,7 @@ Summary:            %{summary}
 BuildRequires:      python3-devel
 BuildRequires:      python3-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n python3-oauthlib
 OAuthLib is a generic utility which implements the logic of OAuth without

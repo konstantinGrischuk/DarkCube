@@ -22,6 +22,7 @@ BuildRequires:  python3-devel
 BuildRequires:  make help2man
 BuildRequires:  systemd systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %generate_buildrequires
 %pyproject_buildrequires

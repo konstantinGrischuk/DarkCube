@@ -124,6 +124,7 @@ BuildRequires:  ucx-devel
 %endif
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if !0%{?el7}
 BuildRequires:  rpm-mpi-hooks
 %endif

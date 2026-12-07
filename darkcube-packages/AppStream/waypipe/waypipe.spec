@@ -29,6 +29,7 @@ BuildRequires:	pkgconfig(wayland-protocols)
 BuildRequires:	pkgconfig(wayland-client)
 BuildRequires:	pkgconfig(wayland-server)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Waypipe is a proxy for Wayland clients. It forwards Wayland messages and

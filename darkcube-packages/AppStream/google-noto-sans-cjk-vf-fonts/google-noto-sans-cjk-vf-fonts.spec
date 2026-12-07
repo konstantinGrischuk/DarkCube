@@ -68,6 +68,9 @@ Source1:  genfontconf.py
 Source10: 65-%{fontpkgname0}.conf
 Source11: 65-%{fontpkgname1}.conf
 
+BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
+
 %fontpkg -a
 
 %prep

@@ -12,6 +12,7 @@ Requires:  rpm
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package provides some directories that are required/used to store color. 
 

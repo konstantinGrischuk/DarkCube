@@ -11,6 +11,7 @@ Requires:         ibus-table
 BuildRequires:    ibus-table-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The package contains various IBus-Tables which include languages of \

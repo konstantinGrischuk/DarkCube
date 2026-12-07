@@ -17,6 +17,7 @@ BuildRequires:  make
 BuildRequires:	xdg-user-dirs
 BuildRequires:	pkgconfig(gtk+-3.0)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:	xdg-user-dirs
 

@@ -18,6 +18,7 @@ BuildRequires:  cmake
 BuildRequires:  libcmocka-devel
 BuildRequires:  socket_wrapper
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Recommends:     cmake
 Recommends:     pkgconfig

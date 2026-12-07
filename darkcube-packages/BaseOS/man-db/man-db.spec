@@ -34,6 +34,7 @@ BuildRequires: gdbm-devel, gettext, groff, less, libpipeline-devel, zlib-devel
 BuildRequires: po4a, perl-interpreter, perl-version
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Recommends: glibc-gconv-extra
 
 Requires(post): %{_sbindir}/update-alternatives

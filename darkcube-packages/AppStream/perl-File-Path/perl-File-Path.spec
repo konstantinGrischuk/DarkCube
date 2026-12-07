@@ -32,6 +32,7 @@ BuildRequires:  perl(SelectSaver)
 BuildRequires:  perl(Test::More) >= 0.44
 BuildRequires:  perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp)
 
 # Filter modules bundled for tests

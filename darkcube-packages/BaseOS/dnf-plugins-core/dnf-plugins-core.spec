@@ -65,6 +65,7 @@ BuildArch:      noarch
 BuildRequires:  cmake
 BuildRequires:  gettext
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Documentation
 %if %{with python3}
 BuildRequires:  %{_bindir}/sphinx-build-3

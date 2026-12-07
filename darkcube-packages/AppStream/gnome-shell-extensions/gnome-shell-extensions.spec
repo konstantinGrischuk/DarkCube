@@ -35,6 +35,7 @@ BuildRequires:  git
 BuildRequires:  gettext >= 0.19.6
 BuildRequires:  glib2%{?_isa}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       gnome-shell >= %{min_gs_version}
 BuildArch:      noarch
 

@@ -45,6 +45,7 @@ Requires:         javapackages-tools
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Modello is a Data Model toolkit in use by the Apache Maven Project.
 

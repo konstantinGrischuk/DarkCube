@@ -176,6 +176,7 @@ BuildRequires: unbound-devel unbound-libs
 %endif
 BuildRequires: make gtk-doc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with mingw}
 BuildRequires:  mingw32-filesystem >= 95

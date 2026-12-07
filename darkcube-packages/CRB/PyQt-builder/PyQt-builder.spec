@@ -15,6 +15,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 PyQt-builder is the PEP 517 compliant build system for PyQt and projects that

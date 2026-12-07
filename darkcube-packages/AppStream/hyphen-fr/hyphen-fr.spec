@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-fr)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 French hyphenation rules.
 

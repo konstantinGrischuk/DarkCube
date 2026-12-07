@@ -132,6 +132,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  which
 BuildRequires:  yelp-tools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: service(graphical-login) = %{name}
 

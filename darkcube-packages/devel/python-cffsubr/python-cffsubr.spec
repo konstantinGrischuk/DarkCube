@@ -30,6 +30,7 @@ BuildRequires:  python3dist(setuptools-scm)
 BuildRequires:  adobe-afdko
 BuildRequires:  symlinks
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Standalone CFF subroutinizer based on the AFDKO tx tool.

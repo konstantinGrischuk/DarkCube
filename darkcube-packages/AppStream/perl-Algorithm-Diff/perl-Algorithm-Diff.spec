@@ -30,6 +30,7 @@ BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Explicit requirements:
 Requires:       perl(Carp)
 

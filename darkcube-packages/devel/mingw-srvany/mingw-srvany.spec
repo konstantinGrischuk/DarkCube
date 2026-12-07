@@ -24,6 +24,7 @@ BuildRequires:  mingw32-filesystem
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw32-gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

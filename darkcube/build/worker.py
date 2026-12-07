@@ -564,31 +564,77 @@ def reset_lock(log=print):
 
 
 def _clean_chroot_proc(profile):
-    """Агрессивно чистит proc, sys, dev внутри chroot.
+    """Размонтирует и чистит proc/sys внутри chroot.
 
-    mock не может размонтировать proc, если внутри лежат обычные
-    файлы или точки монтирования от прошлых запусков.
-    Удаляем ВСЁ содержимое proc и sys рекурсивно.
+    Порядок КРИТИЧЕН:
+      1. umount -l -f proc/sys/dev (несколько попыток);
+      2. проверить что размонтировано;
+      3. потом удалять файлы (dma, kmsg и т.п.).
+
+    Если удалять файлы ВНУТРИ смонтированного proc — не получится,
+    mock упадёт с "Operation not permitted: /proc/dma".
     """
     import shutil as _shutil
+    import time as _time
 
     base = os.path.join("/var/lib/mock", profile or "darkcube-10-x86_64",
                         "root")
     if not os.path.isdir(base):
         return
 
+    # ── 1. размонтируем ВСЁ внутри chroot (несколько проходов) ──
+    for attempt in range(4):
+        mounts = []
+        try:
+            with open("/proc/mounts", "r", encoding="utf-8") as fh:
+                for line in fh:
+                    parts = line.split()
+                    if len(parts) >= 2 and parts[1].startswith(base + "/"):
+                        mounts.append(parts[1])
+        except OSError:
+            pass
+
+        if not mounts:
+            break
+
+        # сортируем по глубине (глубже — раньше)
+        mounts.sort(key=lambda m: m.count("/"), reverse=True)
+        for mnt in mounts:
+            for flags in (["-l", "-f"], ["-l"], ["-f"], []):
+                try:
+                    p = subprocess.run(["umount"] + flags + [mnt],
+                                       stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, timeout=30)
+                    if p.returncode == 0:
+                        break
+                except (subprocess.TimeoutExpired, OSError):
+                    pass
+        _time.sleep(1)
+
+    # ── 2. чистим proc/sys как обычные каталоги ──
     for sub in ("proc", "sys"):
         d = os.path.join(base, sub)
         if not os.path.isdir(d):
             continue
+
+        # проверяем что не смонтирован
+        try:
+            with open("/proc/mounts", "r", encoding="utf-8") as fh:
+                still = any(line.split()[1] == d
+                            for line in fh if len(line.split()) >= 2)
+            if still:
+                continue
+        except OSError:
+            pass
+
         try:
             for name in os.listdir(d):
                 p = os.path.join(d, name)
                 try:
-                    if os.path.isdir(p):
-                        _shutil.rmtree(p, ignore_errors=True)
-                    else:
+                    if os.path.islink(p) or os.path.isfile(p):
                         os.unlink(p)
+                    elif os.path.isdir(p):
+                        _shutil.rmtree(p, ignore_errors=True)
                 except OSError:
                     pass
         except OSError:

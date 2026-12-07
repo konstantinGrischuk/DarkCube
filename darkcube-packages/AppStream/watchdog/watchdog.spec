@@ -26,6 +26,7 @@ BuildRequires:    systemd-units
 # Required because patches touch configure.ac and Makefile.am:
 BuildRequires:    autoconf, automake
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires(post): systemd
 Requires(preun): systemd

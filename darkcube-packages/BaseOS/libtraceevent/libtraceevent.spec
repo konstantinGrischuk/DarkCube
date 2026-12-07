@@ -21,6 +21,7 @@ BuildRequires:  gcc
 BuildRequires: xmlto
 BuildRequires: asciidoc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global __provides_exclude_from ^%{_libdir}/traceevent/plugins
 

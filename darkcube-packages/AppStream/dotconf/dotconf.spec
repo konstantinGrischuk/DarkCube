@@ -12,6 +12,7 @@ BuildRequires:	gcc
 BuildRequires:	glibc-common
 BuildRequires:	make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Dotconf is a library used to handle configuration files.

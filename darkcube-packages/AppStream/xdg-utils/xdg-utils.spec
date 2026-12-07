@@ -21,6 +21,7 @@ BuildRequires: make
 BuildRequires: gawk
 BuildRequires: xmlto lynx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: coreutils
 Requires: desktop-file-utils

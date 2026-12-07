@@ -276,6 +276,7 @@ BuildRequires: zerofree
 %endif
 BuildRequires: zstd
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Main package requires the appliance.  This allows the appliance to
 # be replaced if there exists a package called

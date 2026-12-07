@@ -28,6 +28,7 @@ BuildRequires:  gobject-introspection-devel
 BuildRequires:  python3-lxml doxygen
 BuildRequires:  systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?systemd_ordering}
 
 # Make sure that we have -libs package in the same version

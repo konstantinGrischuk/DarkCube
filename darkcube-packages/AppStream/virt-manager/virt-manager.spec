@@ -73,6 +73,7 @@ BuildRequires: python3-devel
 BuildRequires: python3-docutils
 BuildRequires: meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

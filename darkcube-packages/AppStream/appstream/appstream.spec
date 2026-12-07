@@ -48,6 +48,7 @@ BuildRequires: sed
 BuildRequires: vala
 BuildRequires: xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: appstream-data
 

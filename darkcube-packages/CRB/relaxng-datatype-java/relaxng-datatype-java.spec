@@ -15,6 +15,7 @@ Source1:        copying.txt
 
 BuildRequires:  maven-local
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Interface between RELAX NG validators and datatype libraries.

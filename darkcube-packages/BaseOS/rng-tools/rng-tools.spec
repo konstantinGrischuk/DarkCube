@@ -31,6 +31,7 @@ BuildRequires: jitterentropy-devel
 BuildRequires: jansson-devel
 BuildRequires: libcap-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with rtlsdr}
 BuildRequires: rtl-sdr-devel
 %endif

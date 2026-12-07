@@ -10,6 +10,7 @@ BuildRequires: make
 BuildRequires:	sblim-cmpi-devel 
 BuildRequires:	gcc gcc-c++
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains a developer library for helping out when writing

@@ -22,6 +22,7 @@ BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(xtst)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       dbus
 # For xwayland-session-scriptlet

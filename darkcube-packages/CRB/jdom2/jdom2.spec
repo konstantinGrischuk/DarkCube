@@ -30,6 +30,7 @@ ExclusiveArch: %{java_arches} noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 JDOM is a Java-oriented object model which models XML documents.
 It provides a Java-centric means of generating and manipulating

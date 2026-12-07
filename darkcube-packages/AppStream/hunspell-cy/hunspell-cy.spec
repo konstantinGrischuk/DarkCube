@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-cy)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Welsh hunspell dictionaries.
 

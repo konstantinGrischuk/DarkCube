@@ -17,6 +17,7 @@ BuildArch:      noarch
 BuildRequires:  git-core
 BuildRequires:  python3-pytest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %generate_buildrequires
 %pyproject_buildrequires

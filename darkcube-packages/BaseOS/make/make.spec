@@ -56,6 +56,7 @@ BuildRequires: pkgconfig(guile-3.0)
 %endif
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if "%{name}" != "make"
 # We're still on the make-latest package

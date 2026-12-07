@@ -25,6 +25,7 @@ BuildRequires:	mkfontscale mkfontdir
 BuildRequires:	fontforge
 BuildRequires:	libappstream-glib
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	fontpackages-filesystem
 
 %description

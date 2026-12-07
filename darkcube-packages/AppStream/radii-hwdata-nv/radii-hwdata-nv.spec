@@ -20,6 +20,7 @@ Source:         https://github.com/mizdebsk/radii-hwdata-nv/releases/download/%{
 
 BuildRequires:  jq
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Hardware database for NVIDIA GPU chips.

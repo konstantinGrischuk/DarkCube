@@ -18,6 +18,7 @@ BuildRequires:    maven-local
 BuildRequires:    mvn(junit:junit)
 BuildRequires:    mvn(org.jboss:jboss-parent:pom:)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This project is a fork of Sun's (now Oracle's) com.sun.codemodel project. We

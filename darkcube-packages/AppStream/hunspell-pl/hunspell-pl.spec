@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-pl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Polish hunspell dictionaries.
 

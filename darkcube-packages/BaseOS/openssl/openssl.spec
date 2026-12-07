@@ -116,6 +116,7 @@ BuildRequires: perl(FindBin), perl(lib), perl(File::Compare), perl(File::Copy), 
 BuildRequires: git-core
 BuildRequires: systemtap-sdt-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: coreutils
 Requires: %{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes: oqsprovider < 0.9.0

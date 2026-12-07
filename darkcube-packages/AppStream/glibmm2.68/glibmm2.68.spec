@@ -36,6 +36,7 @@ BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(Getopt::Long)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       glib2%{?_isa} >= %{glib2_version}
 Requires:       libsigc++30%{?_isa} >= %{libsigc_version}

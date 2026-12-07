@@ -116,6 +116,7 @@ BuildRequires:  pkgconfig(gstreamer-1.0) >= 1.16.0
 BuildRequires:  pkgconfig(gstreamer-app-1.0) >= 1.16.0
 BuildRequires:  pkgconfig(gstreamer-rtp-1.0) >= 1.16.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # retired along with -libs-zeroconf, add Obsoletes here for lack of anything better
 Obsoletes:      padevchooser < 1.0

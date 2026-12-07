@@ -23,6 +23,7 @@ BuildRequires: python3-lxml
 BuildRequires: itstool
 BuildRequires: libxslt
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: /usr/bin/itstool
 Requires: /usr/bin/xmllint

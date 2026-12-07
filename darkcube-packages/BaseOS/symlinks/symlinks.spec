@@ -11,6 +11,7 @@ Source1: symlinks-LICENSE.txt
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The symlinks utility performs maintenance on symbolic links.  Symlinks

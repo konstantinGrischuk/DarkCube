@@ -22,6 +22,7 @@ BuildArch:      noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Unicode Character Database (UCD) consists of a number of data files listing
 Unicode character properties and related data. It also includes data files

@@ -124,6 +124,7 @@ Source3: prebuilt_dcap_%{dcap_version}-repacked.tar.gz
 
 BuildRequires: sgx-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # SGX is a technology that only exists in Intel x86 CPUs
 ExclusiveArch: x86_64

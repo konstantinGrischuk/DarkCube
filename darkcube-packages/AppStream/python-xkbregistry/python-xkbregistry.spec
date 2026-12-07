@@ -21,6 +21,7 @@ BuildRequires:  python3-devel
 BuildRequires:  gcc
 BuildRequires:  libxkbcommon-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:  libxkbcommon
 

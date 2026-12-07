@@ -22,6 +22,7 @@ Summary:    A small library for precise conversion between arbitrary bases
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n python3-%{srcname}
 A small library for precise conversion between arbitrary bases and native

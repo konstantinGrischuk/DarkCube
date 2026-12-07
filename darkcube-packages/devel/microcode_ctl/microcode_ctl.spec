@@ -94,6 +94,7 @@ BuildRequires:  coreutils util-linux /usr/bin/xxd
 # gen_updates2.py requires python interpreter
 BuildRequires:  /usr/bin/python3
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       coreutils
 Requires(post): systemd coreutils
 Requires(preun): systemd coreutils

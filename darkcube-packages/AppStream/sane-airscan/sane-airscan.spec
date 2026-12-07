@@ -43,6 +43,7 @@ BuildRequires:  pkgconf-pkg-config
 # devices, strings, words (bytes) and backend itself
 BuildRequires:  sane-backends-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if 0%{?fedora} >= 38 || 0%{?rhel} >= 9
 Recommends: ipp-usb

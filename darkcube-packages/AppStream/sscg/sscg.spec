@@ -35,6 +35,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  help2man
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 # For backwards-compatibility in RHEL, revert the 4.0 patch that disables

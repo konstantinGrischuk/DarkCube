@@ -50,6 +50,7 @@ BuildRequires: go-rpm-macros
 %endif
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{defined copr_username}
 Obsoletes: podman-gvproxy < 102:4.7.0-1
 %else

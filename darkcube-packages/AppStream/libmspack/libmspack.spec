@@ -12,6 +12,7 @@ BuildRequires:  doxygen
 BuildRequires:  gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Temporarily while building from github tarball:
 #BuildRequires:  autoconf, automake, libtool

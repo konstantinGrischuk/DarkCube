@@ -353,6 +353,7 @@ BuildRequires:	xmlstarlet
 BuildRequires:	nasm
 BuildRequires:	lua-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{with seastar} || 0%{with jaeger}
 BuildRequires:	yaml-cpp-devel >= 0.6
 %endif

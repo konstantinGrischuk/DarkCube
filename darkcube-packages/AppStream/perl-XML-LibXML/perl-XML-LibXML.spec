@@ -77,6 +77,7 @@ BuildRequires:  perl(threads::shared)
 BuildRequires:  perl(URI::file)
 BuildRequires:  perl(utf8)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Author test - Test::CPAN::Changes
 # Author test - Test::Pod
 # Author test - Test::Kwalitee

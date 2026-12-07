@@ -36,6 +36,7 @@ BuildRequires:	perl(vars)
 BuildRequires:	perl(Test::More) >= 0.47
 BuildRequires:	perl(File::Spec::Functions)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %{?perl_default_filter}
 

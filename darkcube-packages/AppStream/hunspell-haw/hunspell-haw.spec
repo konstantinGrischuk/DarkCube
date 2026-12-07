@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-haw)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Hawaiian hunspell dictionaries.
 

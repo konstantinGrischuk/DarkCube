@@ -27,6 +27,7 @@ Requires:	%{name}-vcs-run
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This package provides a useful set of utilities for managing cloud images.
 

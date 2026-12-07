@@ -33,6 +33,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests
 %if %{with perl_Term_ANSIColor_enables_optional_test} && !%{defined perl_bootstrap}
 BuildRequires:  perl(IPC::System::Simple)

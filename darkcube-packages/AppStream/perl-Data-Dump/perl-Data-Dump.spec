@@ -30,6 +30,7 @@ BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Really optional
 Suggests:       perl(MIME::Base64)
 

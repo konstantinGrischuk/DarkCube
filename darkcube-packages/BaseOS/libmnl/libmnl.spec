@@ -13,6 +13,7 @@ BuildRequires: gcc
 BuildRequires: gnupg2
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 libmnl is a minimalistic user-space library oriented to Netlink developers.

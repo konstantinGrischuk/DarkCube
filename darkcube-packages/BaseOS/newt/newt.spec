@@ -16,6 +16,7 @@ BuildRequires: docbook-utils
 # Prefer lynx over other packages providing text-www-browser
 BuildRequires: lynx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package devel
 Summary: Newt windowing toolkit development files

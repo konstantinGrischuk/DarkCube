@@ -32,6 +32,7 @@ Provides:       maven-wagon-providers = %{version}-%{release}
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Maven Wagon is a transport abstraction that is used in Maven's
 artifact and repository handling code. Currently wagon has the

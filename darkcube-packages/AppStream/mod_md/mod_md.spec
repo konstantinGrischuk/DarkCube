@@ -17,6 +17,7 @@ Patch3:         mod_md-2.4.26-CVE-2026-29168.patch
 BuildRequires:  make, gcc
 BuildRequires:  pkgconfig, httpd-devel >= 2.4.41, openssl-devel >= 1.1.0, jansson-devel, libcurl-devel, xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       httpd-mmn = %{_httpd_mmn}, mod_ssl >= 1:2.4.41
 Conflicts:      httpd < 2.4.39-7
 Epoch:          1

@@ -12,6 +12,7 @@ BuildRequires:  gcc
 BuildRequires:  libnl3-devel
 BuildRequires:  bash-completion
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %ifarch s390 s390x
 # for smc_chk

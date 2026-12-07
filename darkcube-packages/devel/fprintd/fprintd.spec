@@ -34,6 +34,7 @@ BuildRequires:	pkgconfig(systemd)
 BuildRequires:	python3-dbusmock
 BuildRequires:	python3-libpamtest
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 D-Bus service to access fingerprint readers.

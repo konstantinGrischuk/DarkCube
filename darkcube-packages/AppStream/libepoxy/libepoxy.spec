@@ -23,6 +23,7 @@ BuildRequires: mesa-dri-drivers
 BuildRequires: mutter
 BuildRequires: xwayland-run
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 A library for handling OpenGL function pointer management.

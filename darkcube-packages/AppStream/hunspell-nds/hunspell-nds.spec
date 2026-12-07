@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-nds)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Lowlands Saxon hunspell dictionaries.
 

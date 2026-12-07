@@ -35,6 +35,7 @@ BuildRequires: python3-parameterized
 BuildRequires: python3-lxml
 BuildRequires: yelp-tools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Following are not automatically installed
 Requires: docbook-utils /usr/bin/xsltproc docbook-style-xsl

@@ -41,6 +41,7 @@ BuildRequires:	perl(Test::More) >= 0.96
 # Optional tests
 BuildRequires:	perl(CPAN::Meta) >= 2.120900
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Extra tests
 %if %{with perl_Sub_Exporter_enables_extra_test}
 BuildRequires:	perl(Encode)

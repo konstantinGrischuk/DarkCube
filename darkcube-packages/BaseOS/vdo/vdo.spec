@@ -24,6 +24,7 @@ BuildRequires: valgrind-devel
 %endif
 BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Disable an automatic dependency due to a file in examples/monitor.
 %global __requires_exclude perl

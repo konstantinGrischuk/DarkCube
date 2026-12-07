@@ -85,6 +85,7 @@ BuildRequires:  /usr/bin/pkg-config
 BuildRequires:  openssl-devel
 BuildRequires:  tpm2-tss-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %global _description %{expand:

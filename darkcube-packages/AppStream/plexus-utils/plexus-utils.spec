@@ -30,6 +30,7 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus:pom:)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 The Plexus project seeks to create end-to-end developer tools for
 writing applications. At the core is the container, which can be

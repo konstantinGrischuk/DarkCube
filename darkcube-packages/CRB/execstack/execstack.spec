@@ -32,6 +32,7 @@ BuildRequires: libselinux-devel, libselinux-utils
 BuildRequires: git
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: glibc >= 2.2.4-18, coreutils, findutils
 Requires: util-linux, gawk, grep
 

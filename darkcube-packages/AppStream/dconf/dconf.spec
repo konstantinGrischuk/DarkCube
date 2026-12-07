@@ -24,6 +24,7 @@ BuildRequires:  pkgconfig(systemd)
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       dbus
 Requires:       glib2%{?_isa} >= %{glib2_version}

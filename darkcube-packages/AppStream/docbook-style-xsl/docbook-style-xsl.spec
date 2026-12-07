@@ -18,6 +18,7 @@ Requires(postun): libxml2 >= 2.4.8
 Conflicts: passivetex < 1.21
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 BuildArch: noarch

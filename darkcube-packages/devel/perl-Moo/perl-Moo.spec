@@ -56,6 +56,7 @@ BuildRequires:  perl(threads)
 # Optional tests:
 BuildRequires:  perl(CPAN::Meta::Requirements)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(Carp)
 Requires:       perl(Class::Method::Modifiers) >= 1.10
 Requires:       perl(Devel::GlobalDestruction) >= 0.11

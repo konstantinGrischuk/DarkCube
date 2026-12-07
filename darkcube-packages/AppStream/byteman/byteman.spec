@@ -47,6 +47,7 @@ BuildRequires:    junit
 BuildRequires:    junit5
 BuildRequires:    testng
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides:         bundled(objectweb-asm) = 9.1
 Provides:         bundled(java_cup) = 1:0.11b-17

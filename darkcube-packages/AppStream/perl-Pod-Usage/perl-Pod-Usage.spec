@@ -41,6 +41,7 @@ BuildRequires:  perl(Pod::PlainText)
 BuildRequires:  perl(Test::More) >= 0.6
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # VMS::Filespec not used
 # Optional tests:
 # CPAN::Meta not helpful

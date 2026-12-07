@@ -20,6 +20,7 @@ BuildRequires:  perl(Carp)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Parse::Yapp (Yet Another Perl Parser compiler) is a collection of modules that

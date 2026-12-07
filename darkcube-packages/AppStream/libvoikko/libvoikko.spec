@@ -36,6 +36,7 @@ BuildRequires:  python3-devel
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This is libvoikko, library for spellcheckers and hyphenators using Malaga

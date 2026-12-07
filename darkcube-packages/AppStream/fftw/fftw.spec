@@ -63,6 +63,7 @@ BuildRequires:  environment-modules
 %endif
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       %{name}-libs-single%{?_isa} = %{version}-%{release}
 Requires:       %{name}-libs-double%{?_isa} = %{version}-%{release}

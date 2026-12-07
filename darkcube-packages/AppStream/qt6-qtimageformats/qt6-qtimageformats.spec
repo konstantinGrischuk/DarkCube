@@ -38,6 +38,7 @@ BuildRequires: jasper-devel
 BuildRequires: pkgconfig(libmng)
 BuildRequires: pkgconfig(libwebp)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # filter plugin provides
 %global __provides_exclude_from ^%{_qt6_plugindir}/.*\\.so$

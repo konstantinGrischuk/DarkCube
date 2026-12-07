@@ -9,6 +9,7 @@ Url: http://0pointer.de/lennart/projects/libasyncns/
 BuildRequires:  gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 A small and lightweight library that implements easy to use asynchronous
 wrappers around the libc NSS functions getaddrinfo(), res_query() and related.

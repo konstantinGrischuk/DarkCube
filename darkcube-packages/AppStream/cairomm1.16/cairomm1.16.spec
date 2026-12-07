@@ -82,6 +82,7 @@ BuildRequires:  make
 # For tests:
 BuildRequires:  boost-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This library provides a C++ interface to cairo.

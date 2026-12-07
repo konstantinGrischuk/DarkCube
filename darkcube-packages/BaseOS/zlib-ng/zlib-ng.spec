@@ -32,6 +32,7 @@ BuildRequires:	gcc-c++
 BuildRequires:	cmake(GTest)
 BuildRequires:	libabigail
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 zlib-ng is a zlib replacement that provides optimizations for "next generation"

@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-pa)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Punjabi hunspell dictionaries.
 

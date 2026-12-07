@@ -16,6 +16,7 @@ BuildRequires: gcc, libaio-devel, librsvg2-devel
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Upstream: blktrace-1.3.0-5-g1836be5
 Patch0: for-next-fix-hang-when-BLKTRACESETUP-fails-and-o-is-used.patch

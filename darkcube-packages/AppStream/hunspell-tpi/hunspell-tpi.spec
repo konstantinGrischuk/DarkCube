@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-tpi)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tok Pisin hunspell dictionaries.
 

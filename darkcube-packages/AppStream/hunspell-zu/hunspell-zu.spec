@@ -23,6 +23,7 @@ Supplements: (hunspell and langpacks-zu)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Zulu hunspell dictionaries.
 

@@ -34,6 +34,7 @@ Obsoletes:      maven-plugin-build-helper < 3.3.0-4
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 This plugin contains various small independent goals to assist with
 Maven build lifecycle.

@@ -16,6 +16,7 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires:  mvn(org.codehaus.mojo:exec-maven-plugin)
 BuildRequires:  mvn(org.slf4j:slf4j-simple)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:  noarch
 ExclusiveArch:  %{java_arches} noarch
 

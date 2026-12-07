@@ -13,6 +13,7 @@ ExclusiveArch:  %{java_arches} noarch
 BuildRequires:  maven-local
 BuildRequires:  mvn(org.apache:apache:pom:)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # jboss-logging packages now use this parent rather than jboss-parent
 Obsoletes: jboss-parent = 20

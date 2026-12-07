@@ -30,6 +30,7 @@ BuildRequires:  make
 BuildRequires:  libtiff-devel
 BuildRequires:  sqlite-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with mingw}
 BuildRequires: mingw32-curl

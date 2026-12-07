@@ -46,6 +46,7 @@ BuildRequires: glibc-devel, readline-devel, ncurses-devel
 BuildRequires: perl-interpreter, gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The ftp package provides the standard UNIX command-line FTP (File

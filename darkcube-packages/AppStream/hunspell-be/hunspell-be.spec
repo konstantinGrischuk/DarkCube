@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-be)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Belarusian hunspell dictionaries.
 

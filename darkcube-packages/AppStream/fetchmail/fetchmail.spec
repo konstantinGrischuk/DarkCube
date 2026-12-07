@@ -17,6 +17,7 @@ License: GPL-2.0-or-later AND LicenseRef-Fedora-Public-Domain
 BuildRequires: gcc gettext-devel krb5-devel openssl-devel python3-devel
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Fetchmail is a remote mail retrieval and forwarding utility intended

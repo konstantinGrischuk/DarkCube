@@ -26,6 +26,7 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Plexus interpolator is the outgrowth of multiple iterations of development
 focused on providing a more modular, flexible interpolation framework for

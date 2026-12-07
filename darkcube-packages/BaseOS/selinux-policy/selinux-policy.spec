@@ -69,6 +69,7 @@ BuildRequires: make
 BuildRequires: systemd-rpm-macros
 BuildRequires: groff
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(pre): policycoreutils >= %{POLICYCOREUTILSVER}
 Requires(post): /bin/awk /usr/bin/sha512sum
 Requires(meta): (rpm-plugin-selinux if rpm-libs)

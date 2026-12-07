@@ -34,6 +34,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-rpm-macros
 BuildRequires:  spirv-headers-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description

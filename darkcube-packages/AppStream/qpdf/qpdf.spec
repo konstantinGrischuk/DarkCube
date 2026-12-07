@@ -65,6 +65,7 @@ Summary: QPDF Manual
 BuildArch: noarch
 BuildRequires: unzip
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{name}-libs = %{version}-%{release}
 
 %description

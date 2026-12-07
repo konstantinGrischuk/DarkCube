@@ -221,6 +221,7 @@ BuildRequires:  python3-pyyaml
 BuildRequires:  vulkan-headers
 BuildRequires:  glslang
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if 0%{?with_vulkan_hw}
 BuildRequires:  pkgconfig(vulkan)
 %endif

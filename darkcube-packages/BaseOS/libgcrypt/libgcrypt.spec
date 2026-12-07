@@ -49,6 +49,7 @@ BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: annobin-annocheck binutils
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %package devel
 Summary: Development files for the %{name} package

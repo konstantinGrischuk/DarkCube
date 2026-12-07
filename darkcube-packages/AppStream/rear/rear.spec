@@ -22,6 +22,7 @@ BuildRequires: efi-srpm-macros
 BuildRequires: git-core
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 ######################
 # upstream backports #

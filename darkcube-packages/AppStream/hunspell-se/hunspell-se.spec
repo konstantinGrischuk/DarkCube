@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-se)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Northern Saami hunspell dictionaries.
 

@@ -191,6 +191,7 @@ Version: %{api_version}
 Requires: brlapi%{?_isa} = %{api_version}-%{release}
 BuildRequires: tcl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Summary: Tcl binding for BrlAPI
 %description -n tcl-brlapi
 This package provides the Tcl binding for BrlAPI.

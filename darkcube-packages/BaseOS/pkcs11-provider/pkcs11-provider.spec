@@ -50,6 +50,7 @@ BuildRequires: gnutls-utils
 BuildRequires: xz
 BuildRequires: expect
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

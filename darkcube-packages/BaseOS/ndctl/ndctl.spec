@@ -36,6 +36,7 @@ BuildRequires:	systemd-rpm-macros
 BuildRequires:	iniparser-devel
 BuildRequires:	meson
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Utility library for managing the "libnvdimm" subsystem.  The "libnvdimm"

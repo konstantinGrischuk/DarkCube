@@ -38,6 +38,7 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(Test::Inter) >= 1.09
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Test::Pod 1.00 not used
 # Test::Pod::Coverage 1.00 not used
 Requires:       perl(Cwd)

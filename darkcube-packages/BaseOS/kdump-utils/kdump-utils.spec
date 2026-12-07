@@ -37,6 +37,7 @@ Recommends: hostname
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %ifnarch s390x
 Requires: systemd-udev%{?_isa}

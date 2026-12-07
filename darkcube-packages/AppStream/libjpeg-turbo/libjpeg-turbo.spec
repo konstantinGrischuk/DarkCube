@@ -14,6 +14,7 @@ BuildRequires:  cmake
 BuildRequires:  libtool
 BuildRequires:  nasm
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Obsoletes:      libjpeg < 6b-47
 # add provides (even if it not needed) to workaround bad packages, like

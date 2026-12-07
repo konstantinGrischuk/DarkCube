@@ -97,6 +97,7 @@ BuildRequires: python3-pyelftools
 BuildRequires: gcc, zlib-devel, numactl-devel, libarchive-devel
 BuildRequires: doxygen, python3-sphinx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %ifarch aarch64 x86_64
 BuildRequires: rdma-core-devel >= 44
 %endif

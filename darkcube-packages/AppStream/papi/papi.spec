@@ -50,6 +50,7 @@ BuildRequires: pcp-libs-devel
 %endif
 BuildRequires: perl-generators
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 #Right now libpfm does not know anything about s390 and will fail
 ExcludeArch: s390 s390x
 

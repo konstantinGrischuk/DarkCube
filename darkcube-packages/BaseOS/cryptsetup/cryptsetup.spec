@@ -11,6 +11,7 @@ BuildRequires: libpwquality-devel, libblkid-devel
 BuildRequires: make
 BuildRequires: asciidoctor
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: cryptsetup-libs = %{version}-%{release}
 Requires: libpwquality >= 1.2.0
 Obsoletes: %{name}-reencrypt <= %{version}

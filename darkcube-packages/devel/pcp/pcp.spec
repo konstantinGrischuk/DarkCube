@@ -1524,6 +1524,7 @@ URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 BuildRequires: device-mapper-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description pmda-dm
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Device Mapper Cache and Thin Client.

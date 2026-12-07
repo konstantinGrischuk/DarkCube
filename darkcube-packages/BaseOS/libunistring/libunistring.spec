@@ -19,6 +19,7 @@ Source0: https://ftp.gnu.org/gnu/libunistring/%{name}-%{version}.tar.xz
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Provides: bundled(gnulib)
 
 %description

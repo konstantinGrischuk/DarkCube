@@ -27,6 +27,7 @@ BuildRequires: xorg-x11-proto-devel
 BuildRequires: libX11-devel >= 1.5.99.902
 BuildRequires: libXext-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 X.Org X11 libXinerama runtime library

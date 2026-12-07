@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-mr)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Marathi hunspell dictionaries.
 

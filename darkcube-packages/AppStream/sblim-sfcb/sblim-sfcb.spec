@@ -63,6 +63,7 @@ BuildRequires: sblim-sfcCommon-devel
 BuildRequires: openslp-devel
 BuildRequires: gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units

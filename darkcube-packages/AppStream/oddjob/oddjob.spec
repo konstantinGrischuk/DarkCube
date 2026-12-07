@@ -38,6 +38,7 @@ BuildRequires: pam-devel, pkgconfig
 BuildRequires: cyrus-sasl-devel, krb5-devel, openldap-devel
 BuildRequires: docbook-dtds, xmlto
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{systemd}
 BuildRequires:	systemd-units
 Requires(post):	systemd-units

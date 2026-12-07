@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-si)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Sinhala hunspell dictionaries.
 

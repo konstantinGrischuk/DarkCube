@@ -18,6 +18,7 @@ Source0:        https://github.com/containers/composefs/releases/download/v%{ver
 
 BuildRequires:  gcc meson openssl-devel fuse3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if %{with man}
 BuildRequires:  go-md2man
 %endif

@@ -35,6 +35,7 @@ BuildRequires:  m4
 BuildRequires:  meson
 BuildRequires:  mm-common
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:       glibmm2.68%{?_isa} >= %{glibmm_version}
 Requires:       cairomm1.16%{?_isa} >= %{cairomm_version}

@@ -10,6 +10,7 @@ BuildRequires:  gcc
 BuildRequires:  meson
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: flatpak-spawn%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 

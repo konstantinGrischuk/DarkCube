@@ -62,6 +62,7 @@ BuildRequires: automake
 BuildRequires: libtool
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The iptables utility controls the network packet filtering code in the

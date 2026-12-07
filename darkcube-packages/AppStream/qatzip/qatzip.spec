@@ -16,6 +16,7 @@ BuildRequires:  zlib-devel >= 1.2.7
 BuildRequires:  qatlib-devel >= 23.08.0
 BuildRequires:  autoconf autoconf-archive automake libtool make lz4-devel numactl-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # The purpose of the package is to support hardware that only exists on x86_64 platforms
 # https://bugzilla.redhat.com/show_bug.cgi?id=1987280
 ExclusiveArch:  x86_64

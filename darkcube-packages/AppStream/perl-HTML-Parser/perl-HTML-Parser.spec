@@ -31,6 +31,7 @@ BuildRequires:  perl(SelectSaver)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(threads)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       perl(HTML::Tagset) >= 3
 Requires:       perl(HTTP::Headers)
 Requires:       perl(IO::File)

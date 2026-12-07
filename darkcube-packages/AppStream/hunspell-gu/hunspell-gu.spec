@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-gu)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Gujarati hunspell dictionaries.
 

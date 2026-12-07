@@ -74,6 +74,7 @@ BuildRequires: libtool
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The file command is used to identify a particular file according to the

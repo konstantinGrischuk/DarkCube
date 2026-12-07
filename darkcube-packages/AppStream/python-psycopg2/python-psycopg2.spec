@@ -66,6 +66,7 @@ BuildRequires:	gcc
 BuildRequires:	libpq-devel
 BuildRequires:	python-sphinx
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # For testsuite
 %if %{with tests}

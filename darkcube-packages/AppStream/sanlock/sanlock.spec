@@ -13,6 +13,7 @@ BuildRequires:  device-mapper-devel
 BuildRequires:  make
 BuildRequires:  systemd-units
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       %{name}-lib = %{version}-%{release}
 Requires(post): systemd-units
 Requires(post): systemd-sysv

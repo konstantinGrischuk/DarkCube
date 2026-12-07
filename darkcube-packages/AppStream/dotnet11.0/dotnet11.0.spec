@@ -175,6 +175,7 @@ BuildRequires:  rapidjson-devel
 BuildRequires:  tar
 BuildRequires:  util-linux
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %if ! %{use_bundled_zlib}
 BuildRequires:  zlib-devel
 %endif

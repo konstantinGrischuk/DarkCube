@@ -25,6 +25,7 @@ BuildRequires: umockdev-devel
 BuildRequires: meson
 BuildRequires: vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 GUsb is a GObject wrapper for libusb1 that makes it easy to do

@@ -17,6 +17,7 @@ BuildRequires: perl-Test-Simple
 # for gpg signature verification
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Provides: unix2dos = %{version}-%{release}
 Obsoletes: unix2dos < 5.1-1

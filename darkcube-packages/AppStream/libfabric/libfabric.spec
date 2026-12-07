@@ -26,6 +26,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  libnl3-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # RDMA not available on 32-bit ARM: #1484155
 %ifnarch %{arm}
 BuildRequires:  libibverbs-devel

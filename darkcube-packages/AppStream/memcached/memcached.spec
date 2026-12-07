@@ -65,6 +65,7 @@ Summary: Selinux policy module
 License: GPL-2.0-only
 BuildRequires: selinux-policy
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?selinux_requires}
 
 %description selinux

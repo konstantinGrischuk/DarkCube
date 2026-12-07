@@ -36,6 +36,7 @@ BuildRequires:	libtool
 BuildRequires:	flex, bison
 BuildRequires:	make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	gawk, wget
 
 %description

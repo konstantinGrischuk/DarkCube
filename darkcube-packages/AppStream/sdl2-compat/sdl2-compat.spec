@@ -38,6 +38,7 @@ BuildRequires:  SDL3-devel >= %{sdl3_minver}
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  mesa-libGLU-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # This replaces SDL2
 Obsoletes:      SDL2 < 2.30.11-2
 Conflicts:      SDL2 < 2.32.50~

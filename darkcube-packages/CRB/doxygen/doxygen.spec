@@ -85,6 +85,7 @@ BuildRequires: cmake
 BuildRequires: git
 BuildRequires: gcc-c++ gcc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: perl-interpreter
 Requires: graphviz

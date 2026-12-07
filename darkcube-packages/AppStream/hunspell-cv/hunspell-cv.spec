@@ -18,6 +18,7 @@ Supplements: (hunspell and langpacks-cv)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Chuvash hunspell dictionaries.
 

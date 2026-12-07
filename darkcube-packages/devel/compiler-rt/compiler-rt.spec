@@ -77,6 +77,7 @@ BuildRequires:	zlib-devel
 # For gpg source verification
 BuildRequires:	gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires: clang-resource-filesystem%{?isa} = %{version}
 Provides: %{name}(major) = %{maj_ver}

@@ -28,6 +28,7 @@ BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(Test::More)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This module includes a number of smaller modules suited for

@@ -19,6 +19,7 @@ BuildRequires:  mvn(org.apache:apache:pom:)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Parent POM file for Apache Felix Specs.
 

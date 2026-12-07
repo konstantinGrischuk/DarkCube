@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-csb)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Kashubian hunspell dictionaries.
 

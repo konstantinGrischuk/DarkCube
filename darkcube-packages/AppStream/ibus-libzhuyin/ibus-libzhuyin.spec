@@ -23,6 +23,7 @@ BuildRequires:  python3-devel
 BuildRequires:  libpinyin-tools
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # Requires(post): sqlite
 

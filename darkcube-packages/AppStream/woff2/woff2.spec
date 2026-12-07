@@ -16,6 +16,7 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  brotli-devel >= 1.0
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Web Open Font Format (WOFF) 2.0 is an update to the existing WOFF 1.0 with

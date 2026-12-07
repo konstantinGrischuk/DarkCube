@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-ne)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Nepali hunspell dictionaries.
 

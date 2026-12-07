@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-ht)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Haitian Creole hunspell dictionaries.
 

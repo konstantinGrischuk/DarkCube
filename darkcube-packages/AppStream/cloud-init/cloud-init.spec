@@ -48,6 +48,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  pkgconfig(systemd)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with tests}
 BuildRequires:  iproute

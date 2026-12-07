@@ -16,6 +16,7 @@ BuildArch:      noarch
 BuildRequires:  gnupg2
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:       autoconf
 
 %description

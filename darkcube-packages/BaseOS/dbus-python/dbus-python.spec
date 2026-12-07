@@ -38,6 +38,7 @@ BuildRequires: python3dist(setuptools-scm)
 BuildRequires: python3dist(wheel)
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description -n python%{python3_pkgversion}-dbus
 %{summary}.

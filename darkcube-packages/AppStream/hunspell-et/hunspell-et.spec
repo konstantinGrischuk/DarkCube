@@ -22,6 +22,7 @@ Obsoletes: hunspell-ee < 0.20030606-4
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Estonian hunspell dictionaries.
 

@@ -32,6 +32,7 @@ BuildRequires:	python%{python3_pkgversion}-jinja2
 BuildRequires:	python%{python3_pkgversion}-PyYAML
 BuildRequires:	python%{python3_pkgversion}-setuptools
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires:	xml-common, openscap-scanner >= 1.2.5
 
 %description

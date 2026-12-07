@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-lt)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Lithuanian hunspell dictionaries.
 

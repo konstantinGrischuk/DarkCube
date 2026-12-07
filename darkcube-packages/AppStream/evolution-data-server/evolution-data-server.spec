@@ -118,6 +118,7 @@ BuildRequires: pkgconfig(webkitgtk-6.0) >= %{webkit2gtk4_version}
 BuildRequires: pkgconfig(json-glib-1.0) >= %{json_glib_version}
 BuildRequires: pkgconfig(libcanberra-gtk3)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{ldap_support}
 BuildRequires: openldap-devel >= 2.0.11

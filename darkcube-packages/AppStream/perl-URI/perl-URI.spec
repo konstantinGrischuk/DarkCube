@@ -53,6 +53,7 @@ BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(Test::Needs)
 BuildRequires:  perl(Test::Warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional Tests
 # Geo::Point not (yet) available in Fedora
 #BuildRequires:  perl(Geo::Point)

@@ -9,6 +9,7 @@ BuildRequires:  gcc
 BuildRequires:  lzo-devel
 BuildRequires:  make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 lzop is a compression utility which is designed to be a companion to gzip.

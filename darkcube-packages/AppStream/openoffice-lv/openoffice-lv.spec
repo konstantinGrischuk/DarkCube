@@ -16,6 +16,7 @@ BuildArch: noarch
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Latvian linguistic dictionaries.
 

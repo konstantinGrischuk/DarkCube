@@ -16,6 +16,7 @@ BuildRequires: make
 BuildRequires: glibc-static
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %ifarch %{golang_arches}
 BuildRequires: golang >= 1.22

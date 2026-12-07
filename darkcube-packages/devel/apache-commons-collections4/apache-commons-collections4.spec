@@ -17,6 +17,7 @@ BuildRequires:  mvn(org.apache.commons:commons-parent:pom:)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-antrun-plugin)
 BuildRequires:  mvn(org.easymock:easymock)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Commons-Collections seek to build upon the JDK classes by providing

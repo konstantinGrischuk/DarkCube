@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-hi)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Hindi hunspell dictionaries.
 

@@ -23,6 +23,7 @@ BuildRequires:  gnupg2
 BuildRequires:  flex
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires(post): systemd
 Requires(postun): systemd
 Requires:       pcsc-lite%{?_isa} >= %{pcsc_lite_ver}

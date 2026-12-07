@@ -13,6 +13,7 @@ Supplements: (hyphen and langpacks-ta)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Tamil hyphenation rules.
 

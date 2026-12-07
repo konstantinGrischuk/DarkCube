@@ -12,6 +12,7 @@ BuildRequires: make
 BuildRequires:  perl-generators
 BuildRequires:  perl(XML::Parser)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:      noarch
 
 %description

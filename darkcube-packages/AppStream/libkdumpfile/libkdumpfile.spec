@@ -32,6 +32,7 @@ BuildRequires:  python3-setuptools
 BuildRequires:  snappy-devel
 BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %global _description %{expand:
 libkdumpfile is a library to read kdump-compressed kernel core dumps.}

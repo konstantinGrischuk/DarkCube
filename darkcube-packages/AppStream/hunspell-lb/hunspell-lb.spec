@@ -19,6 +19,7 @@ Supplements: (hunspell and langpacks-lb)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Luxembourgish hunspell dictionaries.
 

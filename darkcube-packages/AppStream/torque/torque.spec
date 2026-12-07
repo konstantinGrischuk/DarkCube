@@ -180,6 +180,7 @@ BuildRequires:  tex(newunicodechar.sty)
 BuildRequires:  tex(stackengine.sty)
 BuildRequires:  tex(ulem.sty)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 Requires:        munge
 Requires(post): %{_bindir}/grep %{_bindir}/cat /etc/services

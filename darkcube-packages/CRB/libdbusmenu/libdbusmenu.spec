@@ -53,6 +53,7 @@ BuildRequires:  pkgconfig(json-glib-1.0) >= 0.13.4
 BuildRequires:  pkgconfig(x11) >= 1.3
 BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 # pkgconfig file is checked for valgrind, but is actually only used for tests
 # https://bugzilla.redhat.com/show_bug.cgi?id=1262274

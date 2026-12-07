@@ -21,6 +21,7 @@ Supplements: (hunspell and langpacks-ky)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Kirghiz hunspell dictionaries.
 

@@ -61,6 +61,7 @@ Source84: README.md
 
 BuildRequires: /usr/bin/mkisofs
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 
 %description

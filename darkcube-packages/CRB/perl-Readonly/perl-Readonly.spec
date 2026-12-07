@@ -25,6 +25,7 @@ BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More) >= 0.88
 BuildRequires:	perl(warnings)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Runtime
 Requires:	perl(Carp)
 Requires:	perl(Storable)

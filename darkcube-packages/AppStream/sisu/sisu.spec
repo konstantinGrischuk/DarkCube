@@ -52,6 +52,7 @@ Obsoletes:      plexus-containers-container-default < 2.2.0
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Java dependency injection framework with backward support for plexus and bean
 style dependency injection.

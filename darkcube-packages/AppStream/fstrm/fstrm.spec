@@ -57,6 +57,7 @@ BuildArch: noarch
 BuildRequires: doxygen
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 Requires: %{name} = %{version}-%{release}
 
 %description doc

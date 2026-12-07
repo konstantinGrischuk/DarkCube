@@ -22,6 +22,7 @@ BuildRequires: vala
 BuildRequires: gettext
 BuildRequires: gtk-doc
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %if %{with_mingw}
 BuildRequires:  mingw32-filesystem

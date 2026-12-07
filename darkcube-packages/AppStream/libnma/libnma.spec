@@ -44,6 +44,7 @@ BuildRequires:  iso-codes-devel
 BuildRequires:  gcr-devel
 BuildRequires:  mobile-broadband-provider-info-devel >= %{mbp_version}
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 This package contains the library used for integrating GUI tools with

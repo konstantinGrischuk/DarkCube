@@ -20,6 +20,7 @@ BuildRequires:  rubygem(mustache)
 BuildRequires:  rubygem(nokogiri)
 BuildRequires:  rubygem(test-unit)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 BuildArch:      noarch
 
 Requires:       /usr/bin/groff

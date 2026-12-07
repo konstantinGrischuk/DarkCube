@@ -19,6 +19,7 @@ Url: http://www.ohse.de/uwe/software/lrzsz.html
 BuildRequires: gcc gettext
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 Lrzsz (consisting of lrz and lsz) is a cosmetically modified

@@ -20,6 +20,7 @@ Supplements: (hunspell and langpacks-gl)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Galician hunspell dictionaries.
 

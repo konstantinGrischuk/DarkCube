@@ -14,6 +14,7 @@ Supplements: (hyphen and langpacks-sk)
 
 
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %description
 Slovak hyphenation rules.
 

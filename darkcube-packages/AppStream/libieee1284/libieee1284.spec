@@ -11,6 +11,7 @@ BuildRequires: xmlto
 BuildRequires: make
 BuildRequires: libtool
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 The libieee1284 library is for communicating with parallel port devices.

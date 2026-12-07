@@ -21,6 +21,7 @@ BuildRequires:  gnupg2
 BuildRequires:  meson >= 0.57
 BuildRequires:  pkgconfig(hwdata)
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 
 %description
 %{summary}.

@@ -33,6 +33,7 @@ Patch5:         chrony-tests.patch
 BuildRequires:  gnutls-devel libcap-devel libedit-devel pps-tools-devel
 BuildRequires:  gcc gcc-c++ make bison systemd gnupg2
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 %{?with_nts:BuildRequires: gnutls-utils}
 %{?with_seccomp:BuildRequires: libseccomp-devel}
 

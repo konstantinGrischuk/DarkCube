@@ -28,6 +28,7 @@ BuildRequires:	perl(constant)
 BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(Test::More) >= 0.88
 BuildRequires: darkcube-rpm-config
+BuildRequires: darkcube-release
 # Optional tests, not run for this dual-lived module when bootstrapping
 # Also not run for EPEL builds due to package unavailability
 %if !%{defined perl_bootstrap} && 0%{?fedora} && %{with perl_Perl_OSType_enables_optional_test}

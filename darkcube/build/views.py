@@ -248,6 +248,59 @@ def build_clear_done(request):
 
 
 @login_required
+@require_http_methods(["POST"])
+def build_clear_all(request):
+    """Полностью очищает очередь.
+
+    Останавливает сборку, если идёт, и удаляет ВСЕ задачи
+    (new, building, built, failed, skipped).
+    """
+    from . import worker
+
+    # что удаляем
+    counts = {}
+    for st, n in ((s, BuildTask.objects.filter(state=s).count())
+                  for s in ("new", "building", "built", "failed", "skipped")):
+        if n:
+            counts[st] = n
+
+    total = sum(counts.values())
+    if not total:
+        messages.info(request, "Очередь уже пуста")
+        return redirect("build_page")
+
+    # если идёт сборка — останавливаем
+    stopped = False
+    info = worker.lock_info()
+    if info.get("locked"):
+        try:
+            worker.stop_build(log=_log_write)
+            stopped = True
+        except Exception as e:
+            messages.warning(request, "не удалось остановить: " + str(e)[:100])
+
+    # удаляем всё
+    deleted = BuildTask.objects.all().delete()[0]
+
+    # закрываем прогоны
+    from django.utils import timezone
+    BuildRun.objects.filter(active=True).update(
+        active=False, finished_at=timezone.now())
+
+    detail = ", ".join("%s=%d" % (k, v) for k, v in sorted(counts.items()))
+    msg = "Очередь очищена: удалено %d задач" % deleted
+    if stopped:
+        msg += " (сборка остановлена)"
+
+    messages.success(request, msg)
+
+    _audit(request, "task", "clear_all", target="queue",
+           detail=detail + ("; сборка остановлена" if stopped else ""),
+           level="warn")
+
+    return redirect("build_page")
+
+
 def build_progress(request):
     """JSON с прогрессом сборки."""
     from django.http import JsonResponse

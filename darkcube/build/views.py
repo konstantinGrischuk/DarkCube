@@ -39,6 +39,23 @@ def _log_write(text):
 
 
 @login_required
+def worker_pids():
+    """PID процессов сборки (run_queue / mock)."""
+    import subprocess
+
+    pids = []
+    for pat in ("run_queue", "mock -r darkcube"):
+        try:
+            p = subprocess.run(["pgrep", "-f", pat],
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.DEVNULL,
+                               text=True, timeout=15)
+            pids.extend(x for x in (p.stdout or "").split() if x.isdigit())
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+    return pids
+
+
 def build_page(request):
     """Страница сборки: состояние, очередь, настройка."""
     from repo import mocksetup
@@ -78,9 +95,17 @@ def build_page(request):
     # последние прогоны
     runs = BuildRun.objects.all()[:10]
 
+    # идёт ли что-то прямо сейчас
+    building_count = counts.get("building", 0)
+    is_running = bool((lock.get("locked") and lock.get("alive"))
+                      or building_count > 0
+                      or worker_pids())
+
     return render(request, "build/build.html", {
         "env": env,
         "tasks": tasks,
+        "is_running": is_running,
+        "building_count": building_count,
         "counts": counts,
         "total": total,
         "built_count": built,

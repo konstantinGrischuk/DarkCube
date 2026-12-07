@@ -62,7 +62,7 @@
 Name:              nginx
 Epoch:             2
 Version:           1.26.3
-Release:           16%{?dist}.1.darkcube.1
+Release:           16%{?dist}
 
 Summary:           A high performance web server and reverse proxy server
 License:           BSD-2-Clause

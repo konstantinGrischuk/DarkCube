@@ -4,7 +4,7 @@
 
 Name:           lorax
 Version:        40.5.19
-Release:        1%{?dist}.darkcube.1
+Release:        1%{?dist}
 Summary:        Tool for creating the anaconda install images
 
 License:        GPL-2.0-or-later

@@ -45,7 +45,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          10.02.1
-Release:          16%{?dist}.3.darkcube.1
+Release:          16%{?dist}
 
 License:          AGPL-3.0-or-later
 

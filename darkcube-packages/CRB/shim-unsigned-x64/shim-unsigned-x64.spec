@@ -19,7 +19,7 @@
 
 Name:		shim-unsigned-%{efiarch}
 Version:	16.1
-Release:	1%{?dist}.darkcube.1
+Release:	1%{?dist}
 Summary:	First-stage UEFI bootloader
 ExclusiveArch:	x86_64
 License:	BSD

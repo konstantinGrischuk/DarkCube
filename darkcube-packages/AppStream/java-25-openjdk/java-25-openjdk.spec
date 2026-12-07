@@ -58,7 +58,7 @@
 
 Name:    %{compatiblename}
 Version: %{newjavaver}.%{buildver}
-Release: %{?eaprefix}%{portablerelease}.%{rpmrelease}%{?extraver}%{?dist}.darkcube.1
+Release: %{?eaprefix}%{portablerelease}.%{rpmrelease}%{?extraver}%{?dist}
 
 %global fullversion     %{compatiblename}-%{version}-%{release}
 

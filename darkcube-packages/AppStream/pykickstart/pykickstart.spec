@@ -5,7 +5,7 @@
 
 Name:      pykickstart
 Version:   3.52.13
-Release:   1%{?dist}.darkcube.1
+Release:   1%{?dist}
 License:   GPL-2.0-only
 Summary:   Python utilities for manipulating kickstart files.
 Url:       http://fedoraproject.org/wiki/pykickstart

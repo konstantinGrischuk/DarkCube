@@ -264,6 +264,42 @@ def _ensure_sources(task, spec, src_dir, log=None):
     except OSError:
         return
 
+    # достаём Version и Release из spec для раскрытия макросов
+    ver = ""
+    rel = ""
+    for line in text.splitlines():
+        ls = line.strip()
+        if ls.startswith("Version:") and not ver:
+            ver = ls.split(":", 1)[1].strip()
+            ver = ver.replace("%{?dist}", "").replace("%{?prever}", "")
+            # убираем ~ и макросы
+            ver = re.sub(r"%\{[^}]*\}", "", ver).strip("~. ")
+        elif ls.startswith("Release:") and not rel:
+            rel = ls.split(":", 1)[1].strip()
+
+    ver_no_tilde = ver.replace("~", "")
+    short_ver = ver_no_tilde.split(".")[0] if ver_no_tilde else ""
+
+    MACROS = [
+        ("%{name}", task.package),
+        ("%{version}", ver),
+        ("%{realver}", ver),
+        ("%{version_no_tilde}", ver_no_tilde),
+        ("%{ver}", ver),
+        ("%{shortver}", short_ver),
+        ("%{majorver}", short_ver),
+        ("%{releasenumber}", ""),
+        ("%{release}", ""),
+        ("%{?dist}", ""),
+        ("%{dist}", ""),
+        ("%{?prerelease}", ""),
+        ("%{prerelease}", ""),
+        ("%{?prever}", ""),
+        ("%{prever}", ""),
+        ("%{snapshot}", ""),
+        ("%{?snapshot}", ""),
+    ]
+
     # Source: / SourceN: с URL или именем файла
     needed = []
     for line in text.splitlines():
@@ -274,18 +310,25 @@ def _ensure_sources(task, spec, src_dir, log=None):
         if len(parts) < 2:
             continue
         val = parts[1].strip()
-        # раскрываем простые макросы
-        for macro, repl in (("%{name}", task.package),
-                            ("%{version}", ""),
-                            ("%{realver}", "")):
-            val = val.replace(macro, repl)
+        # раскрываем макросы (два прохода для вложенных)
+        for _pass in range(2):
+            for macro, repl in MACROS:
+                val = val.replace(macro, repl)
+            # условные макросы вида %{?foo:bar}
+            val = re.sub(r"%\{\?[^:}]+:([^}]*)\}", r"\1", val)
+            val = re.sub(r"%\{\?[^}]*\}", "", val)
+
         fname = os.path.basename(val)
-        if not fname or "%" in fname:
+        if not fname:
+            continue
+        # остались нераскрытые макросы — пропускаем
+        if "%" in fname:
             continue
         if not fname.endswith((".tar.gz", ".tar.xz", ".tar.bz2",
-                               ".tgz", ".zip")):
+                               ".tar.zst", ".tgz", ".zip")):
             continue
-        needed.append(fname)
+        if fname not in needed:
+            needed.append(fname)
 
     missing = [f for f in needed if f not in have]
     if not missing:

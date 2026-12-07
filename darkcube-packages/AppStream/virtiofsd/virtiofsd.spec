@@ -1,6 +1,6 @@
 Name:           virtiofsd
 Version:        1.13.3
-Release:        2%{?dist}.darkcube.1
+Release:        2%{?dist}
 Summary:        Virtio-fs vhost-user device daemon (Rust version)
 
 License:        Apache-2.0 AND BSD-3-Clause

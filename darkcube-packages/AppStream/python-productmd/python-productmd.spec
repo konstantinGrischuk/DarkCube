@@ -9,7 +9,7 @@
 
 Name:           python-%{srcname}
 Version:        1.38
-Release:        5%{?dist}.darkcube.1
+Release:        5%{?dist}
 Summary:        Library providing parsers for metadata related to OS installation
 
 License:        LGPL-2.1-only

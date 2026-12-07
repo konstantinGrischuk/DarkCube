@@ -37,7 +37,7 @@
 
 Name: texlive
 Version: %{source_date}
-Release: 6%{?dist}.darkcube.1
+Release: 6%{?dist}
 Epoch: %{tl_epoch}
 Summary: TeX formatting system
 Group: Applications/Publishing

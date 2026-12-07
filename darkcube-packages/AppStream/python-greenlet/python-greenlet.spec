@@ -7,7 +7,7 @@
 
 Name:           python-%{modname}
 Version:        3.0.3
-Release:        5%{?dist}.darkcube.1
+Release:        5%{?dist}
 Summary:        Lightweight in-process concurrent programming
 License:        MIT AND PSF-2.0
 URL:            https://github.com/python-greenlet/greenlet

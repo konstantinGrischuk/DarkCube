@@ -92,7 +92,7 @@
 
 Name:        libblockdev
 Version:     3.4.0
-Release:     3%{?dist}.darkcube.1
+Release:     3%{?dist}
 Summary:     A library for low-level manipulation with block devices
 License:     LGPL-2.1-or-later
 URL:         https://github.com/storaged-project/libblockdev

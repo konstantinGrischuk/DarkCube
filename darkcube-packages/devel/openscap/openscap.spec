@@ -1,6 +1,6 @@
 Name:           openscap
 Version:        1.3.10
-Release:        3%{?dist}.darkcube.1
+Release:        3%{?dist}
 Epoch:          1
 Summary:        Set of open source libraries enabling integration of the SCAP line of standards
 License:        LGPL-2.1-or-later

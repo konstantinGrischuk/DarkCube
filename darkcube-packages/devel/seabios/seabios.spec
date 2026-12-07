@@ -1,6 +1,6 @@
 Name:           seabios
 Version:        1.17.0
-Release:        1%{?dist}.darkcube.1
+Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPL-3.0-only

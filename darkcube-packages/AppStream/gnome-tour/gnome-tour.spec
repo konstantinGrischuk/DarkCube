@@ -8,7 +8,7 @@
 
 Name:           gnome-tour
 Version:        46.0
-Release:        4%{?dist}.darkcube.1
+Release:        4%{?dist}
 Summary:        GNOME Tour and Greeter
 
 # * gnome-tour source code is GPL-3.0-or-later

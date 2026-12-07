@@ -4,7 +4,7 @@
 
 Name:		shim
 Version:	16.1
-Release:	4%{?dist}.darkcube.1
+Release:	4%{?dist}
 Summary:	First-stage UEFI bootloader
 License:	BSD
 URL:		https://github.com/rhboot/shim/

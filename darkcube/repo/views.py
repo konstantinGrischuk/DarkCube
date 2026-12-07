@@ -1218,20 +1218,60 @@ def branding_page(request):
         "result": result,
     })
 
+def _build_priority(package):
+    """Приоритет пакета: чем важнее для сборки — тем меньше число."""
+    WAVE1 = {
+        "darkcube-rpm-config", "basesystem", "filesystem", "setup",
+        "glibc", "bash", "coreutils", "sed", "grep", "gawk",
+        "gzip", "bzip2", "xz", "zstd", "tar", "cpio", "findutils",
+        "diffutils", "patch", "make", "gcc", "binutils",
+        "rpm", "dnf", "python3.12", "python3",
+        "openssl", "ca-certificates", "crypto-policies",
+        "perl", "m4", "bison", "flex", "autoconf", "automake", "libtool",
+        "pkgconf", "which", "util-linux", "shadow-utils",
+        "ncurses", "readline", "zlib-ng", "sqlite",
+        "elfutils", "libselinux", "popt", "lua", "libxml2", "libcap",
+        "audit", "gmp", "mpfr", "libmpc", "libxcrypt",
+    }
+    WAVE2 = {
+        "systemd", "kmod", "dracut", "e2fsprogs", "xfsprogs",
+        "iproute", "iputils", "openssh", "curl", "wget",
+        "procps-ng", "psmisc", "less", "sudo",
+        "chrony", "logrotate", "rsyslog", "cronie",
+        "passwd", "pam", "acl", "attr",
+        "dbus", "dbus-broker", "expat", "pcre2", "glib2",
+        "krb5", "libcurl", "libssh", "openldap", "cyrus-sasl",
+        "nspr", "nss", "libffi", "libyaml", "json-c",
+        "device-mapper", "lvm2", "cryptsetup", "libaio",
+        "parted", "gdisk", "dosfstools", "squashfs-tools",
+        "grub2", "shim", "efi-rpm-macros", "kernel",
+    }
+    if package in WAVE1:
+        return 5
+    if package in WAVE2:
+        return 20
+    return 50
+
+
 @login_required
 @require_http_methods(["POST"])
 def repo_to_build(request, rid):
-    """Добавляет все пакеты репозитория в очередь сборки."""
+    """Добавляет все пакеты репозитория в очередь сборки.
+
+    Приоритеты расставляются автоматически:
+      5  — тулчейн (glibc, gcc, binutils, rpm, dnf...)
+      20 — системные утилиты (systemd, openssh, curl...)
+      50 — остальные
+    """
     from build.models import BuildTask
-    from django.conf import settings
 
     repo = get_object_or_404(Repository, pk=rid)
     root = getattr(settings, "PACKAGES_ROOT",
                    "/home/user/PycharmProjects/DarkCube/darkcube-packages")
 
-    # ищем каталоги пакетов этого компонента
     comp_dir = os.path.join(root, repo.component)
     added = skipped = 0
+    prio_count = {}
 
     if os.path.isdir(comp_dir):
         for pkg in sorted(os.listdir(comp_dir)):
@@ -1241,40 +1281,49 @@ def repo_to_build(request, rid):
             if not any(f.endswith(".spec") for f in os.listdir(pkg_dir)):
                 continue
 
-            _, created = BuildTask.objects.get_or_create(
+            prio = _build_priority(pkg)
+            task, created = BuildTask.objects.get_or_create(
                 package=pkg, component=repo.component,
-                defaults={"priority": 100,
+                defaults={"priority": prio, "state": "new",
                           "user": request.user.username})
             if created:
                 added += 1
+                prio_count[prio] = prio_count.get(prio, 0) + 1
             else:
                 skipped += 1
     else:
-        # запасной вариант — по именам SRPM в репозитории
         tree = repo.tree_dir
         if os.path.isdir(tree):
             for f in sorted(os.listdir(tree)):
                 if not f.endswith(".src.rpm"):
                     continue
                 pkg = f.rsplit("-", 2)[0]
-                query = BuildTask.objects.filter(
-                    package=pkg, component=repo.component)
-                if query.exists():
+                if BuildTask.objects.filter(
+                        package=pkg, component=repo.component).exists():
                     skipped += 1
-                else:
-                    BuildTask.objects.create(
-                        package=pkg, component=repo.component,
-                        priority=100, user=request.user.username)
-                    added += 1
+                    continue
+                prio = _build_priority(pkg)
+                BuildTask.objects.create(
+                    package=pkg, component=repo.component,
+                    priority=prio, state="new",
+                    user=request.user.username)
+                added += 1
+                prio_count[prio] = prio_count.get(prio, 0) + 1
 
     Run.objects.create(repo=repo, action="to-build",
                        note=f"добавлено {added}, уже было {skipped}")
+
     if added:
+        parts = ", ".join("%d: %d" % (k, v)
+                          for k, v in sorted(prio_count.items()))
         messages.success(
             request,
-            f"{repo.url_path}: в очередь добавлено {added} пакетов")
+            f"{repo.url_path}: добавлено {added} пакетов "
+            f"(приоритеты {parts})")
     else:
         messages.info(
             request,
             f"{repo.url_path}: новых пакетов нет (уже {skipped} в очереди)")
+
     return redirect("repo_page")
+

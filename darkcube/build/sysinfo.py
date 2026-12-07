@@ -95,24 +95,45 @@ def chroots():
         path = os.path.join(base, name)
         if not os.path.isdir(path):
             continue
-        # размер root
+        # размер root (без вложенных монтирований: -x и -l)
         size = 0
         root = os.path.join(path, "root")
         try:
-            p = subprocess.run(["du", "-sm", root],
+            p = subprocess.run(["du", "-sm", "-x", root],
                                stdout=subprocess.PIPE,
                                stderr=subprocess.DEVNULL,
-                               text=True, timeout=60)
-            if p.returncode == 0:
+                               text=True, timeout=120)
+            if p.returncode == 0 and p.stdout.strip():
                 size = int(p.stdout.split()[0])
+            elif os.path.isdir(root):
+                # fallback: считаем сами без монтирований
+                total = 0
+                for dp, dirs, files in os.walk(root, onerror=lambda e: None):
+                    # пропускаем каталоги-монтирования
+                    if dp.startswith(root + "/proc") or \
+                       dp.startswith(root + "/sys") or \
+                       dp.startswith(root + "/dev"):
+                        dirs[:] = []
+                        continue
+                    for f in files:
+                        try:
+                            total += os.path.getsize(os.path.join(dp, f))
+                        except OSError:
+                            pass
+                size = total // (1024 * 1024)
         except (subprocess.TimeoutExpired, OSError, ValueError, IndexError):
             pass
-        # монтирования
+        # монтирования (точное совпадение пути, не подстрока!)
         mounted = 0
         try:
             with open("/proc/mounts", "r") as fh:
                 for line in fh:
-                    if path in line:
+                    parts = line.split()
+                    if len(parts) < 2:
+                        continue
+                    target = parts[1]
+                    # путь монтирования должен начинаться с path + "/"
+                    if target == path or target.startswith(path + "/"):
                         mounted += 1
         except OSError:
             pass

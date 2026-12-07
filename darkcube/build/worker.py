@@ -515,14 +515,21 @@ def reset_lock(log=print):
 
 
 def _clean_profile_mounts(profile, log=None):
-    """Размонтирует зависшие монтирования в chroot профиля.
+    """Размонтирует зависшие монтирования и чистит proc в chroot.
 
-    Вызывается перед сборкой: mock падает с 'Operation not permitted'
-    на /proc/dma, если в chroot остались старые монтирования.
+    Причины падений mock:
+    1. зависшие монтирования (/proc, /sys) в chroot;
+    2. обычные файлы внутри proc/ (например dma) — остаются после
+       аварийных остановок, и mock падает с
+       'Operation not permitted: /proc/dma'.
     """
     log = log or (lambda s: None)
     root = os.path.join("/var/lib/mock", profile or "darkcube-10-x86_64", "root")
 
+    if not os.path.isdir(root):
+        return 0
+
+    # ── 1. размонтируем ─────────────────────────────────────
     mounts = []
     try:
         with open("/proc/mounts", "r", encoding="utf-8") as fh:
@@ -531,12 +538,7 @@ def _clean_profile_mounts(profile, log=None):
                 if len(parts) >= 2 and root in parts[1]:
                     mounts.append(parts[1])
     except OSError:
-        return 0
-
-    if not mounts:
-        return 0
-
-    log("чищу монтирования chroot: " + str(len(mounts)))
+        mounts = []
 
     unmounted = 0
     for mnt in sorted(mounts, reverse=True):
@@ -553,7 +555,35 @@ def _clean_profile_mounts(profile, log=None):
 
     if unmounted:
         log("размонтировано: " + str(unmounted))
-    return unmounted
+
+    # ── 2. чистим proc от обычных файлов ────────────────────
+    proc_dir = os.path.join(root, "proc")
+    cleaned = 0
+    if os.path.isdir(proc_dir):
+        try:
+            for name in os.listdir(proc_dir):
+                p = os.path.join(proc_dir, name)
+                if os.path.isfile(p) or os.path.islink(p):
+                    try:
+                        os.unlink(p)
+                        cleaned += 1
+                    except OSError:
+                        pass
+                elif os.path.isdir(p):
+                    # пустые подкаталоги тоже убираем
+                    try:
+                        if not os.listdir(p):
+                            os.rmdir(p)
+                            cleaned += 1
+                    except OSError:
+                        pass
+        except OSError:
+            pass
+
+    if cleaned:
+        log("очищено файлов в proc: " + str(cleaned))
+
+    return unmounted + cleaned
 
 
 def _reset_profile_chroot(profile, log=None):

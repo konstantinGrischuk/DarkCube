@@ -19,6 +19,7 @@ from django.views.decorators.http import require_http_methods
 
 from . import store
 from .models import Blob, Repository, Run, TreeFile, store_root
+from build.models import audit
 
 RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")
 
@@ -84,17 +85,113 @@ def repo_add(request):
 @login_required
 @require_http_methods(["POST"])
 def repo_delete(request, rid):
-    """Удаляет репозиторий из хранилища."""
+    """Удаляет репозиторий полностью: файлы, БД-запись и блобы.
+
+    Что делается:
+      1. размонтируем chroot, если сборка идёт;
+      2. удаляем каталог trees/<url_path> (с проверкой пути);
+      3. удаляем все TreeFile;
+      4. удаляем Repository (не помечаем!);
+      5. собираем мусор: блобы без ссылок -> удалить из blobs/.
+    """
     repo = get_object_or_404(Repository, pk=rid)
     name = repo.url_path
-    shutil.rmtree(repo.tree_dir, ignore_errors=True)
+
+    root = store_root()
+    trees_root = os.path.abspath(os.path.join(root, "trees"))
+    tree_dir = os.path.abspath(os.path.join(trees_root,
+                                            name.strip("/")))
+
+    # защита от выхода за пределы хранилища
+    if not tree_dir.startswith(trees_root + os.sep):
+        messages.error(request, "путь вне хранилища: " + name)
+        return redirect("repo_page")
+
+    # 1. проверяем, не занят ли каталог сборкой
+    busy = False
+    try:
+        with open("/proc/mounts", "r") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) >= 2 and parts[1].startswith(tree_dir):
+                    busy = True
+                    break
+    except OSError:
+        pass
+
+    if busy:
+        messages.error(request,
+                       "репозиторий используется mock (есть монтирования) — "
+                       "остановите сборку")
+        return redirect("repo_page")
+
+    # 2. удаляем файлы
+    files_gone = 0
+    if os.path.isdir(tree_dir):
+        for dp, _ds, fs in os.walk(tree_dir):
+            files_gone += len(fs)
+        # удаляем содержимое, не сам каталог (может быть смонтирован)
+        for entry in os.listdir(tree_dir):
+            p = os.path.join(tree_dir, entry)
+            try:
+                if os.path.isdir(p):
+                    shutil.rmtree(p, ignore_errors=False)
+                else:
+                    os.unlink(p)
+            except OSError as e:
+                messages.warning(request, "не удалось удалить %s: %s" % (entry, e))
+
+    # 3. TreeFile
+    tf_gone = repo.treefile_set.count()
     repo.treefile_set.all().delete()
-    repo.removed = True
-    repo.files = 0
-    repo.bytes_ = 0
-    repo.save()
-    Run.objects.create(repo=repo, action="remove", note=f"удалён {name}")
-    messages.success(request, f"Репозиторий {name} удалён")
+
+    # 4. сама запись (полное удаление!)
+    try:
+        repo.delete()
+    except Exception as e:
+        # если есть FK-связи — помечаем
+        repo.removed = True
+        repo.files = 0
+        repo.size_total = 0
+        repo.save()
+        messages.warning(request, "запись помечена удалённой: " + str(e)[:80])
+
+    # 5. мусор: блобы без ссылок
+    freed = 0
+    freed_n = 0
+    for b in Blob.objects.filter(treefile__isnull=True).iterator():
+        try:
+            if os.path.exists(b.path):
+                freed += os.path.getsize(b.path)
+                os.unlink(b.path)
+        except OSError:
+            pass
+        b.delete()
+        freed_n += 1
+
+    # 6. чистим пустые каталоги
+    if os.path.isdir(tree_dir):
+        try:
+            os.rmdir(tree_dir)
+        except OSError:
+            pass
+
+    try:
+        Run.objects.create(repo=None, action="remove",
+                           note="удалён %s (файлов %d, blobs %d, %.1f МБ)"
+                                % (name, tf_gone, freed_n, freed / 2**20))
+    except Exception:
+        pass
+
+    audit(kind="repo", action="delete", target=name,
+          detail="файлов: %d, blobs: %d, освобождено: %.1f МБ"
+                 % (tf_gone, freed_n, freed / 2**20),
+          level="warn", user=getattr(request.user, "username", ""))
+
+    messages.success(request,
+                     "Репозиторий %s удалён: файлов %d, blobs %d, "
+                     "освобождено %.1f МБ" % (name, tf_gone, freed_n,
+                                              freed / 2**20))
     return redirect("repo_page")
 
 

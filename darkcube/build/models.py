@@ -153,3 +153,53 @@ def audit(kind="other", action="", target="", detail="", level="info",
             detail=detail, level=level, user=user[:150])
     except Exception:
         return None
+
+class BuildSettings(models.Model):
+    """Настройки пула сборки (единственная запись)."""
+
+    jobs = models.PositiveSmallIntegerField(
+        default=0,
+        help_text="Размер пула. 0 = авто (по числу ядер)")
+    max_load = models.FloatField(
+        default=0.0,
+        help_text="Максимальная load average. 0 = авто (ядра × 0.9)")
+    max_temp = models.PositiveSmallIntegerField(
+        default=85,
+        help_text="Максимальная температура CPU (°C), выше — пауза")
+    max_mem_percent = models.PositiveSmallIntegerField(
+        default=85,
+        help_text="Максимальный процент занятой памяти")
+    throttle = models.BooleanField(
+        default=True,
+        help_text="Приостанавливать сборку при перегрузке")
+    nice = models.PositiveSmallIntegerField(
+        default=10,
+        help_text="Приоритет nice для mock (0-19)")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "настройки сборки"
+        verbose_name_plural = "настройки сборки"
+
+    @classmethod
+    def get(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    def effective_jobs(self):
+        """Реальный размер пула с учётом авто-режима."""
+        import os
+        cores = os.cpu_count() or 4
+        if self.jobs and self.jobs > 0:
+            return min(self.jobs, cores)
+        # авто: половина ядер, но не больше 8 и не меньше 2
+        auto = max(2, min(8, cores // 2))
+        return auto
+
+    def effective_load(self):
+        """Реальный порог load average."""
+        import os
+        cores = os.cpu_count() or 4
+        if self.max_load and self.max_load > 0:
+            return self.max_load
+        return cores * 0.9

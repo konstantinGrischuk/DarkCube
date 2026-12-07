@@ -1,0 +1,267 @@
+{% extends "build/base.html" %}
+{% block title %}DarkCube · Пул сборки{% endblock %}
+{% block content %}
+<style>
+  .pcard { background: rgba(14,21,35,.7); border: 1px solid #24304a;
+           border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  .pcard h3 { margin: 0 0 14px; font-size: 15px; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+             gap: 12px; }
+  .metric { background: rgba(8,12,22,.6); border: 1px solid #1e2841;
+            border-radius: 10px; padding: 12px 14px; }
+  .metric .lbl { font-size: 10.5px; color: #7d8dab; text-transform: uppercase;
+                 letter-spacing: .4px; margin-bottom: 6px; }
+  .metric .val { font-size: 20px; font-weight: 700; }
+  .metric .sub { font-size: 11px; color: #8fa2c4; margin-top: 4px; }
+  .ok { color: #7ee2a8; } .warn { color: #ffb347; } .bad { color: #ff9a9a; }
+  .gauge { height: 6px; background: #1a2130; border-radius: 3px;
+           margin-top: 8px; overflow: hidden; }
+  .gauge-fill { height: 100%; border-radius: 3px; transition: width .3s; }
+  .pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+               gap: 10px; }
+  .pool-item { background: rgba(8,12,22,.6); border: 1px solid #1e2841;
+               border-radius: 9px; padding: 10px 12px; font-size: 12px; }
+  .pool-item.busy { border-color: #3d6aa8; background: rgba(47,107,255,.08); }
+  .pool-item.ready { border-color: #2a6647; }
+  .pool-name { font-weight: 600; font-family: ui-monospace, monospace;
+               font-size: 11px; margin-bottom: 4px; }
+  .pool-meta { font-size: 10.5px; color: #7d8dab; }
+  .cfg-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+              gap: 14px; align-items: end; }
+  .cfg-form label { font-size: 10.5px; }
+  .slider-row { display: flex; align-items: center; gap: 10px; }
+  .slider-row input[type=range] { flex: 1; }
+  .slider-val { min-width: 32px; text-align: right; font-weight: 600;
+                font-size: 13px; }
+  .alert { padding: 10px 14px; border-radius: 9px; font-size: 12.5px;
+           margin-bottom: 12px; }
+  .alert-bad { background: rgba(255,80,80,.12); border: 1px solid #5a2a2a;
+               color: #ffb3b3; }
+  .alert-warn { background: rgba(255,193,7,.10); border: 1px solid #6b5a2a;
+                color: #ffd98a; }
+</style>
+
+<h1>Пул сборки</h1>
+<p class="sub">Параллельная сборка · нагрузка · chroot-каталоги</p>
+
+{% if messages %}
+  {% for m in messages %}
+  <div class="alert {% if m.tags == 'error' %}alert-bad{% else %}alert-warn{% endif %}">
+    {{ m }}</div>
+  {% endfor %}
+{% endif %}
+
+<!-- ── состояние системы ──────────────────────────────────── -->
+<div class="pcard">
+  <h3>Состояние системы</h3>
+  <div class="metrics">
+    <div class="metric">
+      <div class="lbl">Загрузка CPU</div>
+      <div class="val" id="mLoad">{{ snap.load1 }}</div>
+      <div class="sub" id="mLoadSub">{{ snap.cores }} ядер · лимит {{ auto_load }}</div>
+      <div class="gauge"><div class="gauge-fill" id="gLoad"
+        style="width:{{ snap.load_percent }}%;background:{% if snap.load_percent > 90 %}#ff6b6b{% elif snap.load_percent > 70 %}#ffb347{% else %}#4d8dff{% endif %}"></div></div>
+    </div>
+    <div class="metric">
+      <div class="lbl">Память</div>
+      <div class="val" id="mMem">{{ snap.mem.percent }}%</div>
+      <div class="sub" id="mMemSub">{{ snap.mem.used }} / {{ snap.mem.total }} МБ</div>
+      <div class="gauge"><div class="gauge-fill" id="gMem"
+        style="width:{{ snap.mem.percent }}%;background:{% if snap.mem.percent > 85 %}#ff6b6b{% elif snap.mem.percent > 70 %}#ffb347{% else %}#4d8dff{% endif %}"></div></div>
+    </div>
+    <div class="metric">
+      <div class="lbl">Температура</div>
+      <div class="val" id="mTemp">{% if snap.temp %}{{ snap.temp }}°{% else %}—{% endif %}</div>
+      <div class="sub" id="mTempSub">лимит {{ cfg.max_temp }}°</div>
+    </div>
+    <div class="metric">
+      <div class="lbl">Диск</div>
+      <div class="val">{{ snap.disk_free }} ГБ</div>
+      <div class="sub">из {{ snap.disk_total }} ГБ</div>
+    </div>
+    <div class="metric">
+      <div class="lbl">Процессов mock</div>
+      <div class="val" id="mMock">{{ snap.mock_procs }}</div>
+      <div class="sub">пул: {{ auto_jobs }} воркеров</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── настройки пула ─────────────────────────────────────── -->
+<div class="pcard">
+  <h3>Настройки пула</h3>
+  <form method="post" action="/build/pool/save/">
+    {% csrf_token %}
+    <div class="cfg-form">
+      <div>
+        <label>Размер пула (0 = авто)</label>
+        <div class="slider-row">
+          <input type="range" name="jobs" min="0" max="16" value="{{ cfg.jobs }}"
+                 oninput="document.getElementById('jobsVal').textContent=this.value">
+          <span class="slider-val" id="jobsVal">{{ cfg.jobs }}</span>
+        </div>
+        <div class="sub" style="font-size:10.5px;color:#7d8dab">
+          авто = {{ auto_jobs }} ({{ snap.cores }} ядер)
+        </div>
+      </div>
+      <div>
+        <label>Макс. load average (0 = авто)</label>
+        <input class="input" name="max_load" value="{{ cfg.max_load }}">
+      </div>
+      <div>
+        <label>Макс. температура °C</label>
+        <input class="input" name="max_temp" value="{{ cfg.max_temp }}">
+      </div>
+      <div>
+        <label>Макс. память %</label>
+        <input class="input" name="max_mem_percent" value="{{ cfg.max_mem_percent }}">
+      </div>
+      <div>
+        <label>nice для mock</label>
+        <input class="input" name="nice" value="{{ cfg.nice }}">
+      </div>
+      <div>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" name="throttle" {% if cfg.throttle %}checked{% endif %}
+                 style="width:auto">
+          притормаживать при перегрузке
+        </label>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" type="submit">Сохранить</button>
+    </div>
+  </form>
+
+  <div style="margin-top:14px;padding-top:14px;border-top:1px solid #1e2841;
+              display:flex;gap:10px;flex-wrap:wrap">
+    <form method="post" action="/build/pool/apply/" style="margin:0"
+          onsubmit="return confirm('Применить размер пула? Создаст/удалит профили mock и chroot.')">
+      {% csrf_token %}
+      <button class="btn" type="submit">Применить пул ({{ auto_jobs }})</button>
+    </form>
+    <form method="post" action="/build/pool/init/" style="margin:0"
+          onsubmit="return confirm('Инициализировать chroot всех профилей? Это займёт время (mock --init для каждого).')">
+      {% csrf_token %}
+      <button class="btn" type="submit"
+              {% if ready_count == total_count and total_count > 0 %}disabled
+              style="opacity:.5"{% endif %}>
+        Инициализировать chroot ({{ ready_count }}/{{ total_count }})
+      </button>
+    </form>
+    <form method="post" action="/build/pool/clean/" style="margin:0"
+          onsubmit="return confirm('Очистить chroot пула? Это освободит место, но chroot придётся создавать заново.')">
+      {% csrf_token %}
+      <button class="btn-ghost" type="submit">Очистить chroot</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── профили пула ───────────────────────────────────────── -->
+<div class="pcard">
+  <h3>Профили пула ({{ pool|length }})</h3>
+  <div class="hint" style="font-size:11.5px;margin-bottom:10px">
+    Готовы: {{ ready_count }} из {{ total_count }}.
+    Пустой chroot создаётся автоматически при первой сборке.
+  </div>
+  <div class="pool-grid">
+    {% for p in pool %}
+    <div class="pool-item {% if p.ready and p.size_mb > 10 %}ready{% endif %}">
+      <div class="pool-name">{{ p.name }}</div>
+      <div class="pool-meta">
+        {% if p.ready and p.size_mb > 10 %}
+          <span class="ok">chroot готов</span> · {{ p.size_mb }} МБ
+        {% elif p.ready %}
+          <span class="warn">chroot пуст</span> · init не выполнялся
+        {% else %}
+          <span class="warn">каталога нет</span>
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="hint">профилей пула нет — нажмите «Применить пул»</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ── chroot-каталоги ────────────────────────────────────── -->
+<div class="pcard">
+  <h3>chroot-каталоги</h3>
+  <div class="pool-grid">
+    {% for c in chroots %}
+    <div class="pool-item {% if c.busy %}busy{% endif %}">
+      <div class="pool-name">{{ c.name }}</div>
+      <div class="pool-meta">
+        {{ c.size_mb }} МБ
+        {% if c.mounted %}· <span class="warn">{{ c.mounted }} монтирований</span>{% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="hint">chroot-каталогов нет</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ── активная сборка ────────────────────────────────────── -->
+<div class="pcard">
+  <h3>Активная сборка</h3>
+  {% if active %}
+    <div style="font-size:12.5px;margin-bottom:10px">
+      прогон с {{ active.started_at|date:"H:i" }}
+      · воркеров {{ active.jobs }}
+      · собрано <b class="ok">{{ active.built }}</b>
+      · ошибок <b class="bad">{{ active.failed }}</b>
+    </div>
+  {% endif %}
+  <div id="buildingList">
+  {% for t in building %}
+    <div style="font-size:12px;padding:4px 0">
+      <b>{{ t.package }}</b> <span class="hint">{{ t.component }}</span>
+      — {{ t.percent }}%
+    </div>
+  {% empty %}
+    <div class="hint">сейчас ничего не собирается</div>
+  {% endfor %}
+  </div>
+</div>
+
+<script>
+function refresh(){
+  fetch("/build/pool/status/").then(function(r){return r.json();}).then(function(d){
+    if(!d.ok) return;
+    var s = d.snap;
+    document.getElementById('mLoad').textContent = s.load1;
+    document.getElementById('mLoadSub').textContent =
+      s.cores + ' ядер · лимит ' + d.load_limit;
+    var gl = document.getElementById('gLoad');
+    gl.style.width = Math.min(100, s.load_percent) + '%';
+    gl.style.background = s.load_percent > 90 ? '#ff6b6b'
+      : (s.load_percent > 70 ? '#ffb347' : '#4d8dff');
+
+    document.getElementById('mMem').textContent = s.mem.percent + '%';
+    document.getElementById('mMemSub').textContent =
+      s.mem.used + ' / ' + s.mem.total + ' МБ';
+    var gm = document.getElementById('gMem');
+    gm.style.width = s.mem.percent + '%';
+    gm.style.background = s.mem.percent > 85 ? '#ff6b6b'
+      : (s.mem.percent > 70 ? '#ffb347' : '#4d8dff');
+
+    if(s.temp) document.getElementById('mTemp').textContent = s.temp + '°';
+    document.getElementById('mMock').textContent = s.mock_procs;
+
+    var bl = document.getElementById('buildingList');
+    if(d.building.length){
+      var html = '';
+      d.building.forEach(function(b){
+        html += '<div style="font-size:12px;padding:4px 0"><b>' + b.package +
+          '</b> <span class="hint">' + b.component + '</span> — ' +
+          b.percent + '%</div>';
+      });
+      bl.innerHTML = html;
+    }
+  }).catch(function(){});
+}
+setInterval(refresh, 4000);
+</script>
+
+{% endblock %}

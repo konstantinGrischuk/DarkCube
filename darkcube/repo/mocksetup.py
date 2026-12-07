@@ -309,7 +309,220 @@ def pool_profiles(count=6, log=print):
     return names
 
 
-def pool_roots(count=6):
-    """Список root-каталогов пула (для очистки)."""
-    return [os.path.join("/var/lib/mock", PROFILE_NAME + "-" + str(i))
-            for i in range(1, count + 1)]
+def pool_roots(count=None, ready_only=False):
+    """Все root-каталоги chroot (базовый + пул).
+
+    Возвращает пути вида /var/lib/mock/<name>/root.
+    ready_only=True — только те, где распакован chroot (есть usr).
+    """
+    roots = []
+
+    base = chroot_root()
+    if os.path.isdir(base) and (not ready_only
+                                or os.path.isdir(os.path.join(base, "usr"))):
+        roots.append(base)
+
+    import glob
+    pattern = os.path.join("/var/lib/mock", PROFILE_NAME + "-*", "root")
+    for p in sorted(glob.glob(pattern)):
+        if not os.path.isdir(p):
+            continue
+        if ready_only and not os.path.isdir(os.path.join(p, "usr")):
+            continue
+        if p not in roots:
+            roots.append(p)
+    return roots
+
+
+def pool_status(log=print):
+    """Статус пула: какие профили есть, какие chroot готовы."""
+    import glob
+
+    profiles = sorted(glob.glob(os.path.join(MOCK_DIR,
+                                             PROFILE_NAME + "-*.cfg")))
+    res = []
+    for p in profiles:
+        name = os.path.basename(p)[:-4]
+        chroot = os.path.join("/var/lib/mock", name, "root")
+        ready = os.path.isdir(chroot)
+        size = 0
+        if ready:
+            try:
+                import subprocess
+                r = subprocess.run(["du", "-sm", chroot],
+                                   stdout=subprocess.PIPE,
+                                   stderr=subprocess.DEVNULL,
+                                   text=True, timeout=60)
+                if r.returncode == 0:
+                    size = int(r.stdout.split()[0])
+            except Exception:
+                pass
+        res.append({
+            "name": name,
+            "profile": p,
+            "chroot": chroot,
+            "ready": ready,
+            "size_mb": size,
+        })
+    return res
+
+
+def pool_resize(count, log=print):
+    """Приводит пул к нужному числу профилей.
+
+    Создаёт недостающие, удаляет лишние (с chroot).
+    """
+    import glob
+    import shutil
+
+    count = max(1, min(16, int(count)))
+    log("пул: целевой размер " + str(count))
+
+    # создаём/обновляем профили
+    names = pool_profiles(count=count, log=log)
+
+    # удаляем лишние
+    existing = sorted(glob.glob(os.path.join(MOCK_DIR,
+                                             PROFILE_NAME + "-*.cfg")))
+    removed = 0
+    for p in existing:
+        name = os.path.basename(p)[:-4]
+        try:
+            idx = int(name.rsplit("-", 1)[1])
+        except (ValueError, IndexError):
+            continue
+        if idx > count:
+            # удаляем chroot
+            chroot_dir = os.path.join("/var/lib/mock", name)
+            if os.path.isdir(chroot_dir):
+                # размонтируем
+                try:
+                    with open("/proc/mounts", "r") as fh:
+                        for line in fh:
+                            parts = line.split()
+                            if len(parts) >= 2 and chroot_dir in parts[1]:
+                                import subprocess
+                                subprocess.run(["umount", "-l", parts[1]],
+                                               stdout=subprocess.DEVNULL,
+                                               stderr=subprocess.DEVNULL,
+                                               timeout=60)
+                except OSError:
+                    pass
+                shutil.rmtree(chroot_dir, ignore_errors=True)
+            # удаляем кэш
+            cache = os.path.join("/var/cache/mock", name)
+            if os.path.isdir(cache):
+                shutil.rmtree(cache, ignore_errors=True)
+            # удаляем профиль
+            try:
+                os.unlink(p)
+            except OSError:
+                pass
+            removed += 1
+
+    log("пул: создано " + str(len(names)) + ", удалено " + str(removed))
+    return {"ok": True, "count": count, "created": names, "removed": removed}
+
+
+def pool_clean(log=print):
+    """Чистит chroot-каталоги пула (размонтирует и удаляет root)."""
+    import glob
+    import shutil
+
+    freed = 0
+    cleaned = 0
+
+    for prof in glob.glob(os.path.join(MOCK_DIR, PROFILE_NAME + "-*.cfg")):
+        name = os.path.basename(prof)[:-4]
+        chroot_dir = os.path.join("/var/lib/mock", name)
+        if not os.path.isdir(chroot_dir):
+            continue
+
+        # размонтируем
+        try:
+            with open("/proc/mounts", "r") as fh:
+                mounts = [ln.split()[1] for ln in fh
+                          if len(ln.split()) >= 2 and chroot_dir in ln.split()[1]]
+        except OSError:
+            mounts = []
+
+        import subprocess
+        for m in sorted(mounts, reverse=True):
+            for flags in (["-l"], [], ["-f"]):
+                try:
+                    p = subprocess.run(["umount"] + flags + [m],
+                                       stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, timeout=60)
+                    if p.returncode == 0:
+                        break
+                except Exception:
+                    pass
+
+        # размер до удаления
+        try:
+            r = subprocess.run(["du", "-sm", chroot_dir],
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.DEVNULL,
+                               text=True, timeout=120)
+            if r.returncode == 0:
+                freed += int(r.stdout.split()[0])
+        except Exception:
+            pass
+
+        shutil.rmtree(chroot_dir, ignore_errors=True)
+        cleaned += 1
+
+    log("пул: очищено " + str(cleaned) + " chroot, освобождено "
+        + str(freed) + " МБ")
+    return {"ok": True, "cleaned": cleaned, "freed_mb": freed}
+
+def chroot_root(profile=None):
+    """Путь к root указанного профиля."""
+    return os.path.join("/var/lib/mock", profile or PROFILE_NAME, "root")
+
+
+def chroot_ready_for(profile=None):
+    """Готов ли chroot указанного профиля."""
+    root = chroot_root(profile)
+    return os.path.isdir(root) and os.path.isdir(os.path.join(root, "usr"))
+
+
+def chroot_init(profile=None, log=print, timeout=3600):
+    """Инициализирует chroot через mock --init.
+
+    Идемпотентно: если chroot уже готов — ничего не делает.
+    """
+    prof = profile or PROFILE_NAME
+
+    if chroot_ready_for(prof):
+        return {"ok": True, "already": True, "profile": prof}
+
+    log("инициализация chroot: " + prof)
+
+    cmd = ["mock", "-r", prof, "--init"]
+
+    env = dict(os.environ)
+    env["LANG"] = "C.UTF-8"
+
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True,
+                           timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "таймаут инициализации", "profile": prof}
+    except OSError as e:
+        return {"ok": False, "error": str(e), "profile": prof}
+
+    out = p.stdout or ""
+    for line in out.splitlines()[-6:]:
+        log("  " + line.strip())
+
+    if p.returncode != 0:
+        return {"ok": False,
+                "error": "mock --init код " + str(p.returncode),
+                "profile": prof,
+                "tail": out[-800:]}
+
+    ok = chroot_ready_for(prof)
+    log("chroot готов: " + prof if ok else "chroot не создан: " + prof)
+    return {"ok": ok, "profile": prof, "created": ok}

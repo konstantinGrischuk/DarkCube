@@ -275,14 +275,19 @@ def build_run(request):
         messages.warning(request, "Очередь пуста — добавьте пакеты")
         return redirect("build_page")
 
+    # размер пула из настроек
+    from .models import BuildSettings
+    jobs = BuildSettings.get().effective_jobs()
+
     try:
         run, pid = worker.start_background(
             limit=limit, priority_max=priority_max,
-            user=request.user.username)
+            user=request.user.username, jobs=jobs)
         messages.success(
             request,
             "Сборка запущена: до " + str(limit) + " пакетов из "
-            + str(queued) + " в очереди (PID " + str(pid) + ")")
+            + str(queued) + " в очереди, воркеров " + str(jobs)
+            + " (PID " + str(pid) + ")")
         _audit(request, "build", "run", target="",
                detail="limit=%d, в очереди=%d, PID=%s" % (limit, queued, pid))
     except Exception as e:

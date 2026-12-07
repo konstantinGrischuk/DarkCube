@@ -29,7 +29,7 @@ def profile_text(local_repos=None):
                % (q, q, q, q))
     out.append("config_opts[%sreleasever%s] = %s10%s" % (q, q, q, q))
     out.append("config_opts[%spackage_manager%s] = %sdnf%s" % (q, q, q, q))
-    out.append("config_opts[%sdist%s] = %s.p10%s" % (q, q, q, q))
+    out.append("config_opts[%sdist%s] = %s.p10.darkcube.1%s" % (q, q, q, q))
     out.append("")
 
     # chroot не удалять при ошибке — иначе теряем распакованное
@@ -92,8 +92,8 @@ def profile_text(local_repos=None):
                % (q, q, q, q))
     out.append("    %s%%_vendor%s: %sdarkcube%s," % (q, q, q, q))
     out.append("    %s%%efi_vendor%s: %sdarkcube%s," % (q, q, q, q))
-    out.append("    %s%%dist%s: %s.p10%s," % (q, q, q, q))
-    out.append("    %s%%distcore%s: %s.p10%s," % (q, q, q, q))
+    out.append("    %s%%dist%s: %s.p10.darkcube.1%s," % (q, q, q, q))
+    out.append("    %s%%distcore%s: %s.p10.darkcube.1%s," % (q, q, q, q))
     out.append("    %s%%dist_name%s: %sDarkCube%s," % (q, q, q, q))
     out.append("    %s%%dist_vendor%s: %sDarkCube Project%s,"
                % (q, q, q, q))
@@ -124,14 +124,22 @@ def profile_text(local_repos=None):
     out.append("")
 
     # наши собранные пакеты — высший приоритет
+    # пустые репозитории (без repodata) ОТКЛЮЧАЕМ:
+    # иначе dnf падает с "Unable to find a match"
     for rid, url in local_repos:
+        # проверяем есть ли repodata
+        path = url.replace("file://", "")
+        has_repo = os.path.isfile(
+            os.path.join(path, "repodata", "repomd.xml"))
+
         out.append("[" + rid + "]")
         out.append("name=DarkCube " + rid)
         out.append("baseurl=" + url)
-        out.append("enabled=1")
+        out.append("enabled=" + ("1" if has_repo else "0"))
         out.append("gpgcheck=0")
-        out.append("priority=1")
+        out.append("priority=1" if has_repo else "priority=99")
         out.append("metadata_expire=0")
+        out.append("skip_if_unavailable=1")
         out.append("")
 
     # upstream AlmaLinux — для инструментов сборки

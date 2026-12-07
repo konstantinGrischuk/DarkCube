@@ -339,6 +339,12 @@ def _build_srpm(task, log=None, profile=None):
         log("spec не найден, используем готовый SRPM")
         return None
 
+    # чистим chroot от зависших монтирований и файлов в proc
+    try:
+        _clean_profile_mounts(profile, log)
+    except Exception:
+        pass
+
     pkg_dir = os.path.dirname(spec)
     src_dir = os.path.join(pkg_dir, "sources")
     if not os.path.isdir(src_dir):

@@ -563,6 +563,38 @@ def reset_lock(log=print):
         return {"ok": False, "error": str(e)}
 
 
+def _clean_chroot_proc(profile):
+    """Агрессивно чистит proc, sys, dev внутри chroot.
+
+    mock не может размонтировать proc, если внутри лежат обычные
+    файлы или точки монтирования от прошлых запусков.
+    Удаляем ВСЁ содержимое proc и sys рекурсивно.
+    """
+    import shutil as _shutil
+
+    base = os.path.join("/var/lib/mock", profile or "darkcube-10-x86_64",
+                        "root")
+    if not os.path.isdir(base):
+        return
+
+    for sub in ("proc", "sys"):
+        d = os.path.join(base, sub)
+        if not os.path.isdir(d):
+            continue
+        try:
+            for name in os.listdir(d):
+                p = os.path.join(d, name)
+                try:
+                    if os.path.isdir(p):
+                        _shutil.rmtree(p, ignore_errors=True)
+                    else:
+                        os.unlink(p)
+                except OSError:
+                    pass
+        except OSError:
+            pass
+
+
 def _clean_profile_mounts(profile, log=None):
     """Размонтирует зависшие монтирования и чистит proc в chroot.
 
@@ -992,6 +1024,11 @@ def build_one(task, run=None, profile="darkcube-10-x86_64"):
 
     # чистим RPMS в chroot — чтобы забрать только новые
     clear_rpms_dir(profile)
+
+    # КРИТИЧНО: чистим proc/sys перед каждым запуском mock,
+    # иначе падает с "Operation not permitted: /proc/dma"
+    _clean_profile_mounts(profile, _log)
+    _clean_chroot_proc(profile)
 
     cmd = ["mock", "-r", profile, "--rebuild", srpm,
            "--resultdir", out_dir]

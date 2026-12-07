@@ -278,6 +278,7 @@ BuildRequires: %{python_name}-sphinx
 
 # Creation of Users / Groups
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 %{?sysusers_requires_compat}
 
 # Booth requires this

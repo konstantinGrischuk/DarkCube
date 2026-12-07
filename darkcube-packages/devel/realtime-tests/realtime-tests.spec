@@ -11,6 +11,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: numactl-devel
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 # Architectures we build tools/cpupower on
 %ifarch i686 x86_64 ppc64le aarch64
 BuildRequires: kernel-tools-libs-devel

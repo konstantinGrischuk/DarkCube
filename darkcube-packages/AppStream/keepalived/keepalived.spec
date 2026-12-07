@@ -42,6 +42,7 @@ BuildRequires: libnl3-devel
 BuildRequires: libnfnetlink-devel
 BuildRequires: file-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Keepalived provides simple and robust facilities for load balancing

@@ -14,6 +14,7 @@ Source3:        httpd-web-assets.conf
 Source4:        nginx-web-assets.conf
 BuildArch:      noarch
 BuildRequires:  coreutils
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

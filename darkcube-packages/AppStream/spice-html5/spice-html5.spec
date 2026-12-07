@@ -8,6 +8,7 @@ URL:            http://www.spice-space.org
 Source0:        https://gitlab.freedesktop.org/spice/spice-html5/-/archive/spice-html5-%{version}/spice-html5-spice-html5-%{version}.tar.bz2
 
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch
 
 %description

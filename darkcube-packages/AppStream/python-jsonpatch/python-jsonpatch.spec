@@ -23,6 +23,7 @@ Summary:        Applying JSON Patches in Python 3
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-jsonpointer
+BuildRequires: darkcube-rpm-config
 Requires:       python3-jsonpointer
 
 %{?python_provide:%python_provide python3-%{pypi_name}}

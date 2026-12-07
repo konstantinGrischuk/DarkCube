@@ -17,6 +17,7 @@ BuildRequires: docbook-utils
 BuildRequires: colord-devel >= 0.1.12
 BuildRequires: itstool
 BuildRequires: meson
+BuildRequires: darkcube-rpm-config
 
 Requires: shared-mime-info
 

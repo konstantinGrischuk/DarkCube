@@ -21,6 +21,9 @@ Source2:        https://geolite.maxmind.com/download/geoip/database/GeoLite2-Cou
 BuildArch:      noarch
 
 
+
+
+BuildRequires: darkcube-rpm-config
 %description %{common_description}
 
 

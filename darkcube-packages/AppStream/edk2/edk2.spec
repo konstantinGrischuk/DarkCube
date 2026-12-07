@@ -120,6 +120,7 @@ BuildRequires:  qemu-img
 
 # secure boot enrollment
 BuildRequires:  python3dist(virt-firmware) >= 25.4
+BuildRequires: darkcube-rpm-config
 
 %if %{build_ovmf}
 # Only OVMF includes 80x86 assembly files (*.nasm*).

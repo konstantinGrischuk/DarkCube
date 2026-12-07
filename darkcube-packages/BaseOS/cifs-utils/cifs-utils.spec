@@ -25,6 +25,7 @@ BuildRequires:  gcc
 BuildRequires:  libcap-ng-devel libtalloc-devel krb5-devel keyutils-libs-devel autoconf automake libwbclient-devel pam-devel
 BuildRequires:  python3-docutils
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Requires:        keyutils
 Requires(post):  /usr/sbin/alternatives

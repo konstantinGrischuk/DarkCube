@@ -35,6 +35,7 @@ BuildRequires:  libxslt
 BuildRequires:  m4
 BuildRequires:  meson
 BuildRequires:  mm-common
+BuildRequires: darkcube-rpm-config
 
 Requires:       glibmm2.4%{?_isa} >= %{glibmm_version}
 Requires:       cairomm1.0%{?_isa} >= %{cairomm_version}

@@ -33,6 +33,7 @@ BuildRequires: vulkan-loader-devel
 BuildRequires: wayland-devel
 BuildRequires: wayland-protocols-devel
 BuildRequires: freetype-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 This package provides some demo applications for testing Mesa.

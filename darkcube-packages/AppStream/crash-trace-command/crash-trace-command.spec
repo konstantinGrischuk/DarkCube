@@ -11,6 +11,7 @@ ExclusiveOS: Linux
 ExclusiveArch: aarch64 ppc64le s390x x86_64
 BuildRequires: crash-devel >= 7.2.0-2
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 Requires: trace-cmd
 Requires: crash >= 7.2.0-2
 

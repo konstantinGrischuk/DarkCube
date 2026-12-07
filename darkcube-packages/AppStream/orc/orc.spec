@@ -12,6 +12,7 @@ Patch0001:	0001-powerpc-fix-div255w-which-still-used-the-inexact-sub.patch
 BuildRequires:	meson >= 0.47.0
 BuildRequires:  gcc
 BuildRequires:	gtk-doc
+BuildRequires: darkcube-rpm-config
 
 %description
 Orc is a library and set of tools for compiling and executing

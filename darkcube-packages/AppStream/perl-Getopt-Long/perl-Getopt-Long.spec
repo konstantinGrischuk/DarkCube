@@ -24,6 +24,7 @@ BuildRequires:  perl(Text::ParseWords)
 BuildRequires:  perl(warnings)
 # Tests
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Text::ParseWords)
 # Recommended:
 Requires:       perl(Pod::Usage) >= 1.14

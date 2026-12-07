@@ -38,6 +38,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::More) >= 0.47
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Exporter) >= 5.57
 
 # Remove under-specified dependencies

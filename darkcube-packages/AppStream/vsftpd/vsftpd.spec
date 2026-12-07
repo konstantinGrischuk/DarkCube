@@ -27,6 +27,7 @@ BuildRequires: openssl-devel
 BuildRequires: systemd
 BuildRequires: git
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 Requires: logrotate
 

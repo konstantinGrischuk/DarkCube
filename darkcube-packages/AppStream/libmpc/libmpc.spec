@@ -19,6 +19,7 @@ BuildRequires: gcc
 BuildRequires: gmp-devel >= 5.0.0
 BuildRequires: mpfr-devel >= 4.1.0
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?bootstrap} == 0
 Obsoletes: compat-libmpc < %{version}-1

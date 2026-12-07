@@ -35,6 +35,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 # layer; we need to actually have the mime type database.
 BuildRequires:  shared-mime-info
 BuildRequires:  /usr/bin/rst2man
+BuildRequires: darkcube-rpm-config
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 # We also need MIME information at runtime

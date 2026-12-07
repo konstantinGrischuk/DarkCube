@@ -35,6 +35,9 @@ Source1:        glide.yaml
 Source2:        glide.lock
 
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{common_description}
 

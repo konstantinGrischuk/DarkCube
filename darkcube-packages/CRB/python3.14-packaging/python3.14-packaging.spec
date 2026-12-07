@@ -40,6 +40,7 @@ BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  unzip
+BuildRequires: darkcube-rpm-config
 
 %if %{with bootstrap}
 BuildRequires:  python%{python3_pkgversion}-flit-core

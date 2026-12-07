@@ -14,6 +14,7 @@ BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires:  libdvdread-devel >= 6.0.0
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 libdvdnav provides a simple library for reading DVD video discs.

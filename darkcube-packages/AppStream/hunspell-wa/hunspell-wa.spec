@@ -15,6 +15,7 @@ BuildArch: noarch
 Patch0: hunspell-wa-0.4.15-buildfix.patch
 
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-wa)

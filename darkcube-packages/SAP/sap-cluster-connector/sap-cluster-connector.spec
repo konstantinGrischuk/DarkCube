@@ -38,6 +38,7 @@ Source0:    %{sap_script_prefix}-%{sap_script_hash}.tar.gz
 BuildArch:  noarch
 
 BuildRequires: perl-generators
+BuildRequires: darkcube-rpm-config
 
 Requires:   resource-agents-sap >= 4.8.0
 Requires:   perl-interpreter

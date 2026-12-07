@@ -67,6 +67,7 @@ BuildRequires:  perl(Cwd)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_libnet_enables_optional_test}
 # Optional tests:
 %if %{with perl_libnet_enables_ssl} && !%{defined perl_bootstrap}

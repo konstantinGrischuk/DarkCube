@@ -66,6 +66,7 @@ BuildRequires: pkgconfig(libpsl)
 BuildRequires: pkgconfig(sqlite3)
 BuildRequires: pkgconfig(sysprof-capture-4)
 BuildRequires: /usr/bin/ntlm_auth
+BuildRequires: darkcube-rpm-config
 
 Recommends: glib-networking%{?_isa} >= %{glib2_version}
 

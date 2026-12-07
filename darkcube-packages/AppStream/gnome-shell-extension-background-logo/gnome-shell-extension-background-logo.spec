@@ -27,6 +27,7 @@ BuildArch:      noarch
 BuildRequires:  meson
 BuildRequires:  glib2-devel
 BuildRequires:  git
+BuildRequires: darkcube-rpm-config
 
 Requires:       gnome-shell(api) = %{shell_version}
 Requires:       system-logos

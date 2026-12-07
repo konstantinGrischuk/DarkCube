@@ -32,6 +32,7 @@ BuildRequires: automake
 BuildRequires: gcc
 # uses make
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # foomatic is needed for using the filters in CUPS
 Requires: foomatic

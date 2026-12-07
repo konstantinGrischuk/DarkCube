@@ -34,6 +34,7 @@ BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(ExtUtils::MM)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Unbundled tests:
 # Test::Builder not used
 # Optional tests:

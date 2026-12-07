@@ -23,6 +23,7 @@ Patch0:         0001-Remove-hatch-vcs.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description %{common_description}
 

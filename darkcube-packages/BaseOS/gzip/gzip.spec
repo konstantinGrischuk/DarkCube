@@ -30,6 +30,7 @@ URL: https://www.gzip.org/
 Requires: coreutils 
 BuildRequires: texinfo, gcc, autoconf, automake, less
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Conflicts: filesystem < 3
 Provides: /bin/gunzip
 Provides: /bin/gzip

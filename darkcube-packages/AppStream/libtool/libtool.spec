@@ -100,6 +100,7 @@ BuildRequires: libstdc++-devel, gcc-gfortran
 
 BuildRequires: gcc, gcc-c++
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 
 %description

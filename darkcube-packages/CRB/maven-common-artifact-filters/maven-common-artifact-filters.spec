@@ -29,6 +29,8 @@ BuildRequires:  mvn(org.apache.maven.shared:maven-shared-utils)
 BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 A collection of ready-made filters to control inclusion/exclusion of artifacts
 during dependency resolution.

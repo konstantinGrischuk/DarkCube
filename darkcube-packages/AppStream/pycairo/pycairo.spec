@@ -12,6 +12,7 @@ BuildRequires: pkgconfig(cairo)
 BuildRequires: python3-devel
 BuildRequires: python3-pytest
 BuildRequires: python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 %description
 Python bindings for the cairo library.

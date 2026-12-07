@@ -71,6 +71,7 @@ BuildRequires:  gettext
 BuildRequires:  intltool
 BuildRequires:  xmlto
 BuildRequires:  /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 # an artificial requires to make sure we get dconf, for now
 Requires: dconf

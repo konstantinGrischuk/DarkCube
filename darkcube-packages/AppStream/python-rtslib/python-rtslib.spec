@@ -45,6 +45,7 @@ BuildRequires:  python3-setuptools
 BuildRequires:  python3-kmod
 BuildRequires:  python3-six
 BuildRequires:  python3-pyudev
+BuildRequires: darkcube-rpm-config
 
 Requires:       python3-kmod
 Requires:       python3-six

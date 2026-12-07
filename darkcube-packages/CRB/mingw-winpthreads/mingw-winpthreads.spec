@@ -30,6 +30,7 @@ BuildRequires:  mingw64-crt
 BuildRequires:  ucrt64-filesystem >= 133
 BuildRequires:  ucrt64-gcc-c++
 BuildRequires:  ucrt64-crt
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?enable_tests}
 BuildRequires:  wine-wow

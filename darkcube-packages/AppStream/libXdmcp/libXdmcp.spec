@@ -12,6 +12,7 @@ BuildRequires: xorg-x11-util-macros
 BuildRequires: autoconf automake libtool
 BuildRequires: xorg-x11-proto-devel
 BuildRequires: xmlto
+BuildRequires: darkcube-rpm-config
 
 %description
 X Display Manager Control Protocol library.

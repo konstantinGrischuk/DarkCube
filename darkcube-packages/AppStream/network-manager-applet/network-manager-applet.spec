@@ -54,6 +54,7 @@ BuildRequires: jansson-devel
 BuildRequires: gcr-devel
 BuildRequires: libselinux-devel
 BuildRequires: mobile-broadband-provider-info-devel
+BuildRequires: darkcube-rpm-config
 %if %{with appindicator}
 BuildRequires: libappindicator-gtk3-devel
 %endif

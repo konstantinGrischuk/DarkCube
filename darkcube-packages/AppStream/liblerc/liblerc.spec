@@ -14,6 +14,7 @@ Patch0:         lerc-dllver.patch
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with mingw}
 BuildRequires: mingw32-filesystem >= 95

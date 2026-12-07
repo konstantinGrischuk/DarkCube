@@ -27,6 +27,7 @@ BuildRequires:	perl(utf8)
 BuildRequires:	perl(warnings)
 BuildRequires:	/usr/bin/pod2man
 BuildRequires:	/usr/bin/pod2text
+BuildRequires: darkcube-rpm-config
 # Module Runtime
 # (no additional dependencies)
 # Test Suite

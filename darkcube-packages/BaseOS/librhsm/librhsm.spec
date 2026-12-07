@@ -23,6 +23,7 @@ BuildRequires:  pkgconfig(gobject-2.0) >= 2.44
 BuildRequires:  pkgconfig(gio-2.0) >= 2.44
 BuildRequires:  pkgconfig(json-glib-1.0) >= 1.2
 BuildRequires:  pkgconfig(openssl)
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

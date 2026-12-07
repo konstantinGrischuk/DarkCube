@@ -23,6 +23,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-pytest
 BuildRequires:  python3-pyusb
+BuildRequires: darkcube-rpm-config
 
 %{?python_provide:%python_provide python3-%{srcname}}
 

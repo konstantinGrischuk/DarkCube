@@ -226,6 +226,7 @@ BuildRequires:  corosynclib-devel libvirt-devel
 BuildRequires:  libxml2-devel %{nss_devel} %{nspr_devel}
 BuildRequires:  flex bison libuuid-devel
 BuildRequires: %{systemd_units}
+BuildRequires: darkcube-rpm-config
 
 
 # turn off the brp-python-bytecompile script

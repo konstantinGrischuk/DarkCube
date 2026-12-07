@@ -42,6 +42,7 @@ BuildRequires:  perl(XSLoader)
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.45
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Unicode_LineBreak_enables_optional_test}
 # Optional tests
 BuildRequires:  perl(Test::Pod) >= 1.00

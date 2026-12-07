@@ -13,6 +13,7 @@ BuildRequires:  gnupg2, xz
 BuildRequires:  gcc
 BuildRequires:  libmnl-devel
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 Conflicts:      filesystem < 3
 
 %description

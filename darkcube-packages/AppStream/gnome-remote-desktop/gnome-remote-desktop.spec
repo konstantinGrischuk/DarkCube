@@ -106,6 +106,7 @@ BuildRequires:  pkgconfig(libva)
 BuildRequires:  pkgconfig(vulkan) >= 1.2.0
 BuildRequires:  glslc
 BuildRequires:  spirv-tools
+BuildRequires: darkcube-rpm-config
 
 Requires:       libei%{?_isa} >= %{libei_version}
 Requires:       pipewire%{?_isa} >= %{pipewire_version}

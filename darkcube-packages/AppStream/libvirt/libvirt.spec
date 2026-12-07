@@ -389,6 +389,7 @@ BuildRequires: gettext
 BuildRequires: systemd-rpm-macros
 # Fedora build root suckage
 BuildRequires: gawk
+BuildRequires: darkcube-rpm-config
 %if %{with_native}
 BuildRequires: gcc
     %if %{with_libxl}

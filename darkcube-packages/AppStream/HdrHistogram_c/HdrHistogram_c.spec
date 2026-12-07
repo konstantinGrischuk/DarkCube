@@ -7,6 +7,7 @@ URL: https://github.com/HdrHistogram/%{name}
 Source0: https://github.com/HdrHistogram/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires: gcc g++ cmake zlib-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 C port of High Dynamic Range (HDR) Histogram.

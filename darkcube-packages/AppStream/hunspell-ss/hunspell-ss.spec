@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-ss)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Swati hunspell dictionaries.
 

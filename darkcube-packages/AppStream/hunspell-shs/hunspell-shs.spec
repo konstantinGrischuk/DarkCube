@@ -13,6 +13,7 @@ URL: http://secpewt.sd73.bc.ca/wordlist
 License: GPL-2.0-or-later
 BuildArch: noarch
 BuildRequires: hunspell-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: hunspell
 Supplements: (hunspell and langpacks-shs)

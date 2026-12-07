@@ -28,6 +28,7 @@ Source1:        pycparser-0.91.1-remove-relative-sys-path.py
 BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 
 # for unit tests
 %if %{with tests}

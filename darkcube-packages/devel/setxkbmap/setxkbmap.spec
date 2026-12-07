@@ -11,6 +11,7 @@ BuildRequires:  make gcc
 BuildRequires:  pkgconfig(x11) pkgconfig(xrandr)
 BuildRequires:  pkgconfig(xkbfile)
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
+BuildRequires: darkcube-rpm-config
 
 Obsoletes:  xorg-x11-xkb-utils < 7.8
 

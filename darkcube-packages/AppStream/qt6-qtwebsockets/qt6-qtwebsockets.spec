@@ -40,6 +40,7 @@ BuildRequires: qt6-qtdeclarative-devel
 
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 The QtWebSockets module implements the WebSocket protocol as specified in RFC

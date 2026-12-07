@@ -172,6 +172,7 @@ This package provides the LDAP support for the apr-util.
 %package openssl
 Summary: APR utility library OpenSSL crypto support
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 Requires: apr-util%{?_isa} = %{version}-%{release}
 
 %description openssl

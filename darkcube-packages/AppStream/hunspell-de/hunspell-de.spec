@@ -12,6 +12,9 @@ BuildArch:     noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-de)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 German (Germany, Switzerland, etc.) hunspell dictionaries.
 

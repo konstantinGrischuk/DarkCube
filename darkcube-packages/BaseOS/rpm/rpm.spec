@@ -293,6 +293,7 @@ This package contains support for digitally signing RPM packages.
 %package -n python3-%{name}
 Summary: Python 3 bindings for apps which will manipulate RPM packages
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 %{?python_provide:%python_provide python3-%{name}}
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Provides: %{name}-python3 = %{version}-%{release}

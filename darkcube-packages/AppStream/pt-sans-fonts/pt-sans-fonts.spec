@@ -54,6 +54,9 @@ Source27: http://rus.paratype.ru/system/attachments/655/original/ptsans77narrowb
 %package doc
 Summary:   Optional documentation files of %{source_name}
 BuildArch: noarch
+
+
+BuildRequires: darkcube-rpm-config
 %description doc
 This package provides optional documentation files shipped with
 %{source_name}.

@@ -161,6 +161,7 @@ License: LGPL-2.0-or-later
 Requires: lvm2
 Requires: libblockdev-lvm >= %{libblockdev_version}
 BuildRequires: libblockdev-lvm-devel >= %{libblockdev_version}
+BuildRequires: darkcube-rpm-config
 Provides:  storaged-lvm2 = %{version}-%{release}
 Obsoletes: storaged-lvm2 < %{version}-%{release}
 

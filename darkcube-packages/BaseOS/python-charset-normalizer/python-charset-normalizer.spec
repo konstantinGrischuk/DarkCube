@@ -21,6 +21,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3dist(pytest)
+BuildRequires: darkcube-rpm-config
 
 
 %description

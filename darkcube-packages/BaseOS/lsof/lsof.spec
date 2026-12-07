@@ -27,6 +27,7 @@ BuildRequires: make
 BuildRequires: automake
 BuildRequires: autoconf
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 
 %description
 Lsof stands for LiSt Open Files, and it does just that: it lists information

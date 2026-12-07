@@ -21,6 +21,7 @@ BuildRequires: efi-srpm-macros
 # Needed for %%autosetup -S git
 BuildRequires: git-core
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 ######################
 # upstream backports #

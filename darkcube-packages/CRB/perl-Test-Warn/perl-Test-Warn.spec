@@ -27,6 +27,7 @@ BuildRequires:  perl(constant)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::Builder::Tester) >= 1.02
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 Requires:       perl(Test::Builder) >= 0.13
 

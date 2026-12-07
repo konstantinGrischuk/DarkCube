@@ -31,6 +31,7 @@ BuildRequires: gettext
 BuildRequires: itstool
 BuildRequires: make
 BuildRequires: yelp-tools
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains documents which are targeted for GNOME developers.

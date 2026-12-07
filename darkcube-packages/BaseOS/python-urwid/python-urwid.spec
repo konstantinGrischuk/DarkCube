@@ -42,6 +42,7 @@ BuildRequires: python3-setuptools
 BuildRequires: python3-setuptools_scm
 # needed by selftest suite for test.support
 BuildRequires: python3-test
+BuildRequires: darkcube-rpm-config
 
 %description -n python3-%{srcname} %_description
 

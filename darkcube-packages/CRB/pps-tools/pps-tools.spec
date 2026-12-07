@@ -9,6 +9,7 @@ Source0:	https://github.com/redlab-i/pps-tools/archive/v%{version}/%{name}-%{ver
 
 BuildRequires: make
 BuildRequires:	gcc
+BuildRequires: darkcube-rpm-config
 
 %description
 This package includes the LinuxPPS user-space tools.

@@ -38,6 +38,7 @@ BuildRequires: python3-devel
 BuildRequires: openldap-servers >= %{openldap_version}
 %endif
 BuildRequires: openldap-clients >= %{openldap_version}
+BuildRequires: darkcube-rpm-config
 
 %global _description\
 python-ldap provides an object-oriented API for working with LDAP within\

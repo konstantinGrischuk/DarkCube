@@ -77,6 +77,7 @@ BuildRequires:  pkgconfig(openssl)
 BuildRequires:  cargo-rpm-macros
 %endif
 BuildRequires:  git-core
+BuildRequires: darkcube-rpm-config
 
 %description
 Tools and components for attesting confidential guests and providing secrets to 

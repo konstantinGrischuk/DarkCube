@@ -27,6 +27,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
+BuildRequires: darkcube-rpm-config
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 %description

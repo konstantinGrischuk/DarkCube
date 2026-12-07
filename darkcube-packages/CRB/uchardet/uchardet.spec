@@ -12,6 +12,7 @@ Source0:       https://www.freedesktop.org/software/%{name}/releases/%{name}-%{v
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
+BuildRequires: darkcube-rpm-config
 
 %description
 Uchardet is a C language binding of the original C++ implementation of the

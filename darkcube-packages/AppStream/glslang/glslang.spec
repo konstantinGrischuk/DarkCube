@@ -26,6 +26,7 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  ninja-build
 BuildRequires:  spirv-tools-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 %{name} is the official reference compiler front end for the OpenGL

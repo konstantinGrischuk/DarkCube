@@ -23,6 +23,7 @@ Patch1:         ocaml-fileutils-0.6.4-cmp.patch
 
 BuildRequires:  ocaml >= 4.03.0
 BuildRequires:  ocaml-dune >= 1.11.0
+BuildRequires: darkcube-rpm-config
 %if 0%{?fedora} || 0%{?rhel} <= 6
 BuildRequires:  ocaml-ounit-devel >= 2.0.0
 %endif

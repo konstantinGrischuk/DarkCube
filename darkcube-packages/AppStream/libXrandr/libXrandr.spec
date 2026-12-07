@@ -27,6 +27,7 @@ BuildRequires: pkgconfig(randrproto) >= 1.5.0
 BuildRequires: pkgconfig(xrender)
 BuildRequires: pkgconfig(xext)
 BuildRequires: pkgconfig(x11) >= 1.6.0
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 libXrandr runtime library

@@ -41,6 +41,7 @@ BuildRequires:  pkgconfig(zlib)
 BuildRequires:  doxygen
 BuildRequires:  graphviz
 BuildRequires:  libxslt
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-libs%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 

@@ -32,6 +32,7 @@ Patch1:        nodejs-nodemon-3.1.14-CVE-2026-102278.patch
 BuildRequires: nodejs-devel
 BuildRequires: nodejs-packaging
 BuildRequires: npm
+BuildRequires: darkcube-rpm-config
 
 # Let the nodemon work with any nodejs version available
 %global __requires_exclude ^\/usr\/bin\/node

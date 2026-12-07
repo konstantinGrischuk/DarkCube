@@ -20,6 +20,7 @@ ExclusiveArch:	ppc64le
 BuildRequires:	gcc
 BuildRequires:	make
 BuildRequires:	systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 # udev rules for nx-gzip dev
 Requires: powerpc-utils-core > 1.3.10-2

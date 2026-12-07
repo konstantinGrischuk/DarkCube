@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-ro)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Romanian hyphenation rules.
 

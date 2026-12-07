@@ -20,6 +20,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-zu)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Zulu hunspell dictionaries.
 

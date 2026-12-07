@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-be)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Belarusian hunspell dictionaries.
 

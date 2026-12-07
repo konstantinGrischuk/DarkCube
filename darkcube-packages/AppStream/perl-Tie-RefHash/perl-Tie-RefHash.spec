@@ -28,6 +28,7 @@ BuildRequires:  perl(Tie::Hash)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Storable)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Tie_RefHash_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Data::Dumper)

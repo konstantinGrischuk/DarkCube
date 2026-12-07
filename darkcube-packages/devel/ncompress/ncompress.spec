@@ -42,6 +42,7 @@ Patch5: ncompress-5.0-memmove.patch
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: glibc-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 The ncompress package contains the compress and uncompress file

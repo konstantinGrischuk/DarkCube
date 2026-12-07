@@ -68,6 +68,7 @@ BuildRequires:    maven-local
 BuildRequires:    mvn(org.slf4j:slf4j-api)
 BuildRequires:    mvn(org.slf4j:slf4j-jdk14)
 BuildRequires:    mvn(org.dogtagpki.jss:jss-base) >= 5.6.0
+BuildRequires: darkcube-rpm-config
 
 %description
 The Mozilla LDAP SDKs enable you to write applications which access,

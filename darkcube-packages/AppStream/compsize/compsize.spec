@@ -15,6 +15,7 @@ Patch: %{name}-1.5_fix_includes.patch
 BuildRequires: gcc
 BuildRequires: btrfs-progs-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 compsize takes a list of files (given as arguments) on a btrfs filesystem and

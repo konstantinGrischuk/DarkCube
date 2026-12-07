@@ -45,6 +45,7 @@ Patch36: netkit-ftp-0.17-out-of-memory.patch
 BuildRequires: glibc-devel, readline-devel, ncurses-devel
 BuildRequires: perl-interpreter, gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The ftp package provides the standard UNIX command-line FTP (File

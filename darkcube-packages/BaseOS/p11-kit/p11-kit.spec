@@ -40,6 +40,7 @@ BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  gnupg2
 BuildRequires:  /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 %description
 p11-kit provides a way to load and enumerate PKCS#11 modules, as well

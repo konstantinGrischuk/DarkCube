@@ -59,6 +59,7 @@ BuildRequires: systemd-rpm-macros
 BuildRequires: rpm-sign
 BuildRequires: createrepo_c
 BuildRequires: tpm2-tools
+BuildRequires: darkcube-rpm-config
 
 Requires: python3-%{srcname} = %{version}-%{release}
 Requires: %{srcname}-base = %{version}-%{release}

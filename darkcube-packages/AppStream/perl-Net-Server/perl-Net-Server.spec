@@ -60,6 +60,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(threads)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
  
 # IO::Multiplex support is optional, but not including it causes build problems in some packages...
 Requires:       perl(IO::Multiplex) >= 1.05

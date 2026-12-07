@@ -23,6 +23,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 %if %{undefined rhel}
 BuildRequires:  python3-hypothesis
 %endif

@@ -18,6 +18,7 @@ Patch:          %{url}/pull/141.patch#/remove-commentjson-dep.patch
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 ResolveLib at the highest level provides a Resolver class that

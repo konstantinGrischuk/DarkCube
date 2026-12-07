@@ -36,6 +36,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  libzstd-devel
 # For tests
 BuildRequires:  gnupg2
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 coreos-installer installs Fedora CoreOS or RHEL CoreOS to bare-metal

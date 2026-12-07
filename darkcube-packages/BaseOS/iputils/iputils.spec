@@ -32,6 +32,7 @@ BuildRequires: libcap-devel
 BuildRequires: libxslt docbook5-style-xsl
 BuildRequires: systemd
 BuildRequires: iproute
+BuildRequires: darkcube-rpm-config
 %{?systemd_ordering}
 Provides: /bin/ping
 Provides: /bin/ping6

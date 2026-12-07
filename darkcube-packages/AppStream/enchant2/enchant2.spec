@@ -16,6 +16,7 @@ BuildRequires: make
 BuildRequires: glib2-devel
 BuildRequires: hunspell-devel
 BuildRequires: libvoikko-devel
+BuildRequires: darkcube-rpm-config
 %if !0%{?rhel}
 BuildRequires: nuspell-devel
 %endif

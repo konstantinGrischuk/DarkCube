@@ -50,6 +50,9 @@ BuildArch:      noarch
 Summary:        Common Information Model (CIM) Schema documentation
 
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Common Information Model (CIM) is a model for describing overall
 management information in a network or enterprise environment. CIM

@@ -27,6 +27,7 @@ BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Test::Pod)
 BuildRequires:  perl(vars)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Devel::Symdump) >= 2.01
 Requires:       perl(Pod::Find) >= 0.21
 Requires:       perl(Pod::Parser) >= 1.13

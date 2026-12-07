@@ -23,6 +23,7 @@ BuildRequires: zlib-devel
 BuildRequires: SDL-devel
 BuildRequires: pkgconfig
 BuildRequires: cmake
+BuildRequires: darkcube-rpm-config
 
 %description
 The zziplib library is intentionally lightweight, it offers the ability to

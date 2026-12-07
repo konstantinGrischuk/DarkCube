@@ -38,6 +38,7 @@ BuildRequires:	perl(Test::More) >= 0.88
 BuildRequires:	perl(vars)
 # Optional test requirements
 BuildRequires:	perl(CPAN::Meta) >= 2.120900
+BuildRequires: darkcube-rpm-config
 # Dependencies
 Requires:	perl(Encode)
 Requires:	perl(Fcntl)

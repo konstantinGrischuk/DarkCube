@@ -25,6 +25,7 @@ BuildRequires: pkgconfig(json-glib-1.0)
 BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(gtksourceview-5)
 BuildRequires: pkgconfig(gi-docgen)
+BuildRequires: darkcube-rpm-config
 
 %description
 This library was designed to make it easier to access web services that

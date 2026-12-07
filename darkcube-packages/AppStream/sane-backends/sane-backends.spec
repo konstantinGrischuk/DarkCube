@@ -153,6 +153,7 @@ Easy (SANE) modules.
 Summary: SANE backend drivers for scanners
 # pixma backend now requires libxml2
 BuildRequires: libxml2-devel
+BuildRequires: darkcube-rpm-config
 # due move of camera backends
 Conflicts: %{name}-drivers-cameras < 1.1.1-4
 Requires: sane-backends = %{?epoch:%{epoch}:}%{version}-%{release}

@@ -9,6 +9,7 @@ Source0:    https://salsa.debian.org/iso-codes-team/%{name}/-/archive/v%{version
 BuildRequires: gettext
 BuildRequires: python3
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 BuildArch: noarch
 
 # for /usr/share/xml

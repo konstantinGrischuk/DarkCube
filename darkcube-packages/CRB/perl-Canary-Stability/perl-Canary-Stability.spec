@@ -14,6 +14,7 @@ BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(Config)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
+BuildRequires: darkcube-rpm-config
 Requires:       perl(ExtUtils::MakeMaker)
 
 %description

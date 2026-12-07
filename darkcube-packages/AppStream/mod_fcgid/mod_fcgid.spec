@@ -21,6 +21,7 @@ BuildRequires:	httpd-devel >= 2.4
 BuildRequires:	make
 BuildRequires:	pkgconfig
 BuildRequires:	sed
+BuildRequires: darkcube-rpm-config
 # systemd-rpm-macros needed for definition of %%{_tmpfilesdir}
 %if (0%{?fedora} && 0%{?fedora} <= 30)
 BuildRequires:	systemd

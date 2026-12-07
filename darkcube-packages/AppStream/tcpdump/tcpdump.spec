@@ -11,6 +11,7 @@ Requires(pre): shadow-utils
 BuildRequires: make
 BuildRequires: automake openssl-devel libpcap-devel git-core gcc
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Source0: http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
 Source1: ftp://ftp.ee.lbl.gov/%{tcpslice_dir}.tar.gz

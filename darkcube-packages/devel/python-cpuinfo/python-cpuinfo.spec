@@ -21,6 +21,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 %description
 Py-cpuinfo gets CPU info with pure Python. Py-cpuinfo should work without

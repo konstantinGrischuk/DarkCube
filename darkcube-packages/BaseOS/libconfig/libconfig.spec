@@ -16,6 +16,7 @@ BuildRequires:          gcc, gcc-c++
 BuildRequires:          texinfo
 BuildRequires:          bison, flex
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Libconfig is a simple library for manipulating structured configuration

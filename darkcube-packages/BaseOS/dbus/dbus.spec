@@ -79,6 +79,7 @@ BuildRequires: python3-gobject
 BuildRequires: /usr/bin/Xvfb
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # Since F30 the default implementation is dbus-broker over dbus-daemon
 Requires: dbus-broker >= 16-4

@@ -36,6 +36,8 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 BuildRequires:  mvn(org.slf4j:slf4j-simple)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Plexus project seeks to create end-to-end developer tools for
 writing applications. At the core is the container, which can be

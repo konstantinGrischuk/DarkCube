@@ -14,6 +14,7 @@ BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby
 BuildRequires: rubygem(minitest)
+BuildRequires: darkcube-rpm-config
 BuildArch: noarch
 
 %description

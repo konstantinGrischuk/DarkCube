@@ -27,6 +27,7 @@ Patch4: procmail-3.24-coverity-scan-fixes.patch
 Patch5: procmail-3.24-gcc-14-fix.patch
 BuildRequires: make
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 %description
 Procmail can be used to create mail-servers, mailing lists, sort your

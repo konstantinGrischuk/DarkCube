@@ -66,6 +66,7 @@ BuildRequires: cyrus-sasl-devel, openssl-devel module-init-tools util-linux
 BuildRequires: e2fsprogs libtirpc-devel libsss_autofs
 BuildRequires: pkgconfig krb5-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Conflicts: cyrus-sasl-lib < 2.1.23-9
 Requires: bash coreutils sed gawk grep module-init-tools /bin/ps
 %if %{with_systemd}

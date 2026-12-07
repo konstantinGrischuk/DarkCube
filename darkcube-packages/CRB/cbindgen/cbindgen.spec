@@ -55,6 +55,7 @@ Source:         %{crates_source}
 Source1:        cbindgen-%{version}-vendor.tar.xz
 
 BuildRequires:  rust-toolset
+BuildRequires: darkcube-rpm-config
 %if %{with check}
 BuildRequires:  /usr/bin/cython
 BuildRequires:  /usr/bin/gcc

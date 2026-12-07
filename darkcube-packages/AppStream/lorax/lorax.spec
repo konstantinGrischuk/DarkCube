@@ -23,6 +23,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  make
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Requires:       lorax-templates
 %if 0%{?rhel} >= 9

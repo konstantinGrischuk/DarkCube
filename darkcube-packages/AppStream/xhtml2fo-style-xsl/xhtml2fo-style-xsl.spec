@@ -15,6 +15,9 @@ BuildArch: noarch
 Source0: http://www.antennahouse.com/XSLsample/sample-xsl-xhtml2fo.zip
 Source1: AntennaHouse-COPYRIGHT
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 These XSL stylesheets allow you to transform any XHTML document to FO.
 With a XSL:FO processor you could create PDF versions of XHTML documents.

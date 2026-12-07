@@ -24,6 +24,7 @@ BuildRequires:  autoconf
 BuildRequires:  libtool
 BuildRequires:  gcc
 BuildRequires:  openssl-devel
+BuildRequires: darkcube-rpm-config
 Requires:       openssl
 
 %description

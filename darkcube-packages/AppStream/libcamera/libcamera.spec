@@ -46,6 +46,7 @@ BuildRequires: python3-pyyaml
 BuildRequires: python3-sphinx
 BuildRequires: SDL2-devel
 BuildRequires: systemd-devel
+BuildRequires: darkcube-rpm-config
 %if %{with docs}
 BuildRequires: doxygen
 BuildRequires: python3-sphinx

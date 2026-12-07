@@ -25,6 +25,8 @@ BuildRequires:  rust-packaging >= 21
 %global _description %{expand:
 sshd AuthorizedKeysCommand to read key files from ~/.ssh/authorized_keys.d.}
 
+
+BuildRequires: darkcube-rpm-config
 %description %{_description}
 
 %package     -n %{crate}

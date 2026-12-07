@@ -309,6 +309,7 @@ BuildRequires: /usr/bin/dtrace
 
 # workaround http://bugs.python.org/issue19804 (test_uuid requires ifconfig)
 BuildRequires: /usr/sbin/ifconfig
+BuildRequires: darkcube-rpm-config
 
 %if %{with rpmwheels}
 # Python 3.12 removed the deprecated imp module,

@@ -29,6 +29,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::Exception)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(utf8)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 
 %{?perl_default_filter}

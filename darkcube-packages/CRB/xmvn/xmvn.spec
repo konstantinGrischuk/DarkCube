@@ -51,6 +51,8 @@ BuildRequires:  maven
 Requires:       %{name}-minimal = %{version}-%{release}
 Requires:       maven
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides extensions for Apache Maven that can be used to
 manage system artifact repository and use it to resolve Maven

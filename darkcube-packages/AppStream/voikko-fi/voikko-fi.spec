@@ -21,6 +21,7 @@ BuildRequires:  python3-devel
 BuildRequires:  foma
 # Voikko 4.3 and beyond on Fedora supports this format of the data files
 BuildRequires:  voikko-tools >= 4.3
+BuildRequires: darkcube-rpm-config
 
 # Installing this package without libvoikko would be useless.
 Requires:       libvoikko >= 4.3

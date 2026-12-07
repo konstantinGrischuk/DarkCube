@@ -39,6 +39,7 @@ BuildRequires:  boost-devel
 BuildRequires:  imath-devel
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  zlib-devel
+BuildRequires: darkcube-rpm-config
 
 Obsoletes:      OpenEXR < 2.5.3
 Provides:       OpenEXR = %{version}-%{release}

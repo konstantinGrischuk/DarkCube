@@ -55,6 +55,7 @@ BuildRequires:	libxslt-devel
 BuildRequires:	ruby-devel
 # ruby27 needs this explicitly
 BuildRequires:	rubygem(racc)
+BuildRequires: darkcube-rpm-config
 Requires:	rubygem(racc)
 
 %description

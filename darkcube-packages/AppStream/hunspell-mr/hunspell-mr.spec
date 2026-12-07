@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mr)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Marathi hunspell dictionaries.
 

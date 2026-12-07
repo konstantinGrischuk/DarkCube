@@ -12,6 +12,7 @@ BuildRequires:	maven-local
 BuildRequires:  mvn(com.ongres.stringprep:saslprep)
 BuildRequires:  mvn(junit:junit)
 BuildRequires:	jurand
+BuildRequires: darkcube-rpm-config
 BuildArch:	noarch
 ExclusiveArch:  %{java_arches} noarch
 

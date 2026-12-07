@@ -14,6 +14,7 @@ Patch0101:      fix-murmur-hash-strict-aliasing-violation.patch
 BuildRequires:  gcc
 BuildRequires:  gperf
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %ifnarch riscv64 s390
 # Versions prior to 3.13.0-4 do not work on ARM with newer glibc 2.25.0-6

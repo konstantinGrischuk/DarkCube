@@ -41,6 +41,7 @@ Source8:	google-noto-sans-sinhala-ex.conf
 
 BuildArch:      noarch
 BuildRequires:  fonts-rpm-macros
+BuildRequires: darkcube-rpm-config
 Requires:       fontpackages-filesystem
 
 %description

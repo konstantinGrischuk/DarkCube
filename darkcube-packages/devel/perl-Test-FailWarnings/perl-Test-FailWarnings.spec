@@ -29,6 +29,7 @@ BuildRequires:  perl(IO::Handle)
 BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(List::Util)
+BuildRequires: darkcube-rpm-config
 
 %{?perl_default_filter}
 

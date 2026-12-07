@@ -21,6 +21,7 @@ Source0:        https://github.com/python-attrs/%{modname}/archive/%{version}/%{
 Patch0:         0001-Remove-hatch-vcs-and-hatch-fancy-pypi-readme-deps.patch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 attrs is an MIT-licensed Python package with class decorators that

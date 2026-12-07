@@ -31,6 +31,7 @@ Summary:        %{summary}
 BuildRequires:  python3-devel
 # For tests
 BuildRequires:  python3-psutil
+BuildRequires: darkcube-rpm-config
 
 %description -n python3-%{modname} %{_description}
 

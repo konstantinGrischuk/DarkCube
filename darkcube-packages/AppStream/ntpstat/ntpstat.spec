@@ -9,6 +9,7 @@ Source0:	https://github.com/mlichvar/ntpstat/archive/%{version}/%{name}-%{versio
 BuildArch:	noarch
 
 BuildRequires:	make
+BuildRequires: darkcube-rpm-config
 Requires:	(ntpsec or chrony)
 # ntpstat was split off from the ntp package
 Conflicts:	ntp < 4.2.8p10-4

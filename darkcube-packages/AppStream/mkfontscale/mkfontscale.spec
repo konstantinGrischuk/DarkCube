@@ -15,6 +15,7 @@ BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
 BuildRequires:  zlib-devel
+BuildRequires: darkcube-rpm-config
 
 Conflicts:  xorg-x11-font-utils < 7.5-51
 

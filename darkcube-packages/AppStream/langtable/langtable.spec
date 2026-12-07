@@ -23,6 +23,7 @@ BuildArch:      noarch
 BuildRequires:  perl-interpreter
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 %description
 langtable is used to guess reasonable defaults for locale, keyboard layout,

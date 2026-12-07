@@ -19,6 +19,7 @@ BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(dracut)
 BuildRequires:  pkgconfig(udev)
+BuildRequires: darkcube-rpm-config
 Requires:       systemd-udev
 Requires:       dracut
 

@@ -15,6 +15,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-ro)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Romanian hunspell dictionaries.
 

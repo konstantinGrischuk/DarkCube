@@ -21,6 +21,7 @@ BuildRequires:  meson
 BuildRequires:  vala
 BuildRequires:  python3-dbusmock
 BuildRequires:  libxcrypt-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:       polkit
 Requires:       shadow-utils

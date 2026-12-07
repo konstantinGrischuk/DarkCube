@@ -15,6 +15,7 @@ BuildRequires: gettext
 BuildRequires: libjpeg-devel
 BuildRequires: lcms2-devel
 BuildRequires: jasper-devel
+BuildRequires: darkcube-rpm-config
 Provides: bundled(dcraw)
 
 %description

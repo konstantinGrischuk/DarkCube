@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-tn)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Tswana hunspell dictionaries.
 

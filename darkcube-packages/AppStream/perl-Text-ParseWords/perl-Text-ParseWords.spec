@@ -20,6 +20,7 @@ BuildRequires:  perl(warnings)
 # Tests:
 BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp)
 
 %description

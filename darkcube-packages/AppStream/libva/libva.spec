@@ -27,6 +27,7 @@ BuildRequires:	mesa-libGLES-devel
 BuildRequires:  wayland-devel
 BuildRequires:  pkgconfig(wayland-client) >= 1
 BuildRequires:  pkgconfig(wayland-scanner) >= 1
+BuildRequires: darkcube-rpm-config
 }
 # owns the %%{_libdir}/dri directory
 Requires:	mesa-filesystem%{_isa}

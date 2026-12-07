@@ -58,6 +58,7 @@ Summary:        Python3 interface to the pkg-config command line tool
 %{?python_provide:%python_provide python3-%{srcname}}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 Requires:       %{_bindir}/pkg-config
 
 %description -n python3-%{srcname}

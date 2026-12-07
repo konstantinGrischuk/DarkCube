@@ -73,6 +73,7 @@ Recommends: tar
 BuildRequires: libbsd-devel
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # user-space and kernel changes are only available for x86_64, arm,
 # ppc64le, aarch64 and s390x

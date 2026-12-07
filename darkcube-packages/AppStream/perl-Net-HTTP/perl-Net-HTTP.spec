@@ -47,6 +47,7 @@ BuildRequires:  perl(IO::Select)
 BuildRequires:  perl(IO::Socket::INET)
 BuildRequires:  perl(Socket)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Compress::Raw::Zlib)
 Requires:       perl(IO::Uncompress::Gunzip)
 # Prefer IO::Socket::IP over IO::Socket::INET

@@ -67,6 +67,7 @@ BuildRequires: desktop-file-utils
 BuildRequires: gettext
 BuildRequires: gtk-doc
 BuildRequires: meson
+BuildRequires: darkcube-rpm-config
 
 # standard icons
 Requires: adwaita-icon-theme

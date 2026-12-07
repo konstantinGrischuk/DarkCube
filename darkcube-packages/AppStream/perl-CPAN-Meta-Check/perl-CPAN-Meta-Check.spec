@@ -39,6 +39,7 @@ BuildRequires:	perl(IPC::Open3)
 BuildRequires:	perl(lib)
 BuildRequires:	perl(Scalar::Util)
 BuildRequires:	perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 %if %{with perl_CPAN_Meta_Check_enables_extra_test} && !%{defined perl_bootstrap}
 # Break a build cycle: perl-Pod-Coverage-TrustPod → perl-Pod-Eventual
 # → perl-Mixin-Linewise → perl-Sub-Exporter → perl-Params-Util

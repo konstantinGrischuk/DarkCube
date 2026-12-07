@@ -34,6 +34,7 @@ BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(Pod::Coverage) >= 0.18
 BuildRequires:  perl(Test::Pod) >= 1.22
 BuildRequires:  perl(Test::Pod::Coverage) >= 1.08
+BuildRequires: darkcube-rpm-config
 # Explicit Dependencies
 Requires:       perl(B::Deparse)
 Requires:       perl(Text::Diff) >= 1.43

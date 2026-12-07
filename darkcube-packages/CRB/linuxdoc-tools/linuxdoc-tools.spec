@@ -19,6 +19,7 @@ BuildRequires: flex flex-static sgml-common jade gawk groff autoconf automake te
 BuildRequires: perl-interpreter >= 4:5.10.1
 BuildRequires: perl-generators
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: jade gawk groff
 Requires(post): %{_bindir}/texconfig-sys
 Requires(postun): %{_bindir}/texconfig-sys

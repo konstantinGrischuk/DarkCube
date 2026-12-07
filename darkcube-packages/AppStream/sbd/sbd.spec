@@ -68,6 +68,7 @@ BuildRequires:  libxml2-devel
 BuildRequires:  pkgconfig
 BuildRequires:  make
 BuildRequires:  systemd
+BuildRequires: darkcube-rpm-config
 Conflicts:      fence-agents-sbd < 4.5.0
 Conflicts:      pacemaker-libs < 2.1.0-6
 

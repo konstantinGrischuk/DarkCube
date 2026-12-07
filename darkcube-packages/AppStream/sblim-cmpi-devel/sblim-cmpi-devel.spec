@@ -27,6 +27,7 @@ License:        EPL-1.0
 Summary:        CMPI C++ wrapper library
 Conflicts:      tog-pegasus-libs
 BuildRequires:  gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %description -n libcmpiCppImpl0
 This packages provides the C++ wrapper library for CMPI development

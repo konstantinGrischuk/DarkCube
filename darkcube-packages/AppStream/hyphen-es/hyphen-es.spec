@@ -9,6 +9,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-es)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Spanish hyphenation rules.
 

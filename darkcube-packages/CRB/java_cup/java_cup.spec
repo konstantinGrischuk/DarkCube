@@ -36,6 +36,8 @@ BuildRequires:  java_cup
 Requires:       javapackages-tools
 
 
+
+BuildRequires: darkcube-rpm-config
 %description
 java_cup is a LALR Parser Generator for Java
 

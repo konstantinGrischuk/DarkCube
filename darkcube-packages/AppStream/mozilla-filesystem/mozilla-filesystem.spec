@@ -4,6 +4,9 @@ Release:        35%{?dist}
 Summary:        Mozilla filesytem layout
 License:        MPL-1.1
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides some directories required by packages which use
 Mozilla technologies such as native messaging extensions.

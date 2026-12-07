@@ -35,6 +35,7 @@ BuildRequires: make
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(libseccomp)
+BuildRequires: darkcube-rpm-config
 Requires: glib2
 Requires: systemd-libs
 Requires: libseccomp

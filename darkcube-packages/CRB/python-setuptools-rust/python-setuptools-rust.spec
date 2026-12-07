@@ -29,6 +29,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist pytest}
+BuildRequires: darkcube-rpm-config
 %if 0%{?fedora}
 BuildRequires:  rust-packaging
 %else

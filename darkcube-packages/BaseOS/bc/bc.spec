@@ -11,6 +11,7 @@ Patch3: bc-1.07.1-readline-echo-empty.diff
 BuildRequires:  gcc
 BuildRequires: readline-devel, flex, bison, texinfo, ed
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The bc package includes bc and dc. Bc is an arbitrary precision

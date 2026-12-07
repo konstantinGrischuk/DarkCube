@@ -10,6 +10,7 @@ BuildRequires: make
 BuildRequires:  perl-interpreter
 # the test script is written in python
 BuildRequires:  python3
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch
 
 %description

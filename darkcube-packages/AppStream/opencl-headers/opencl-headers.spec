@@ -16,6 +16,9 @@ Source1:        https://github.com/KhronosGroup/OpenCL-CLHPP/archive/v%{cl_hpp_v
 
 BuildArch:      noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{summary}.
 

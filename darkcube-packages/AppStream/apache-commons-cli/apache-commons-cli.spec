@@ -24,6 +24,8 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-params)
 BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The CLI library provides a simple and easy to use API for working with the
 command line arguments and options.

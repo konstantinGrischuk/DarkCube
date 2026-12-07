@@ -41,6 +41,8 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 A Maven plugin to create archives of your project's sources, classes,
 dependencies etc. from flexible assembly descriptors.

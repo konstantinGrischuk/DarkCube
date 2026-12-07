@@ -30,6 +30,7 @@ BuildRequires: libsoup3-devel
 BuildRequires: meson
 BuildRequires: systemd-rpm-macros
 BuildRequires: systemd >= %{systemd_version}
+BuildRequires: darkcube-rpm-config
 
 Recommends: avahi
 

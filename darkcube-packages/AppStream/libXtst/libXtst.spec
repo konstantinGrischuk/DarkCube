@@ -29,6 +29,7 @@ BuildRequires: libX11-devel >= 1.5.99.902
 BuildRequires: libXext-devel
 BuildRequires: libXi-devel
 BuildRequires: xmlto
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 libXtst runtime library

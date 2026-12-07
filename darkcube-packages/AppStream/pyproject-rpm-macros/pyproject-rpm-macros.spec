@@ -92,6 +92,7 @@ Requires:       /usr/bin/sed
 # Also, we need to avoid 4.19.90..4.19.91-7 due to rhbz#2284187
 Requires:       ((rpm-build >= 4.14.90 with (rpm-build < 4.19.90 or rpm-build >= 4.19.91-8)) if rpm-build)
 BuildRequires:  rpm-build >= 4.14.90
+BuildRequires: darkcube-rpm-config
 
 %description
 These macros allow projects that follow the Python packaging specifications

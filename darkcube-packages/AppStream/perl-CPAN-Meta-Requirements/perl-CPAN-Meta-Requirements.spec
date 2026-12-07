@@ -27,6 +27,7 @@ BuildRequires:  perl(warnings)
 # Test
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 # Extra Tests (not run when bootstrapping due to circular build dependencies)
 %if !%{defined perl_bootstrap} && ! ( 0%{?rhel} ) && %{with perl_CPAN_Meta_Requirements_enables_optional_test}
 %if 0%{?fedora} > 23 || 0%{?rhel} > 7

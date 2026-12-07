@@ -8,6 +8,7 @@ Source0:    http://downloads.sourceforge.net/sshpass/sshpass-%{version}.tar.gz
 
 BuildRequires: make
 BuildRequires:  gcc
+BuildRequires: darkcube-rpm-config
 %description
 Tool for non-interactively performing password authentication with so called
 "interactive keyboard password authentication" of SSH. Most users should use

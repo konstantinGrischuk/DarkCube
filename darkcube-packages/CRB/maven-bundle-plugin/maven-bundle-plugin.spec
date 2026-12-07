@@ -31,6 +31,8 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Provides a maven plugin that supports creating an OSGi bundle
 from the contents of the compilation classpath along with its

@@ -66,6 +66,7 @@ BuildRequires:  rust-toolset
 BuildRequires:  cargo-rpm-macros >= 24
 %endif
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %py_provides python3-maturin
 

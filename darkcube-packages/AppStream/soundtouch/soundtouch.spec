@@ -7,6 +7,7 @@ URL:            http://www.surina.net/soundtouch/
 Source0:        https://gitlab.com/soundtouch/soundtouch/-/archive/%{version}/%{name}-%{version}.tar.gz
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
+BuildRequires: darkcube-rpm-config
 
 %description
 SoundTouch is a LGPL-licensed open-source audio processing library for

@@ -32,6 +32,7 @@ BuildRequires:  perl(Carp)
 BuildRequires:  perl(DynaLoader)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(strict)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_BSD_Resource_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Test::More)

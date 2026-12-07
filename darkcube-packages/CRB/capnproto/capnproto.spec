@@ -25,6 +25,7 @@ Source0:        https://capnproto.org/%{modulename}-%{version}.tar.gz
 # We need C++
 BuildRequires:  gcc-c++
 BuildRequires:  cmake >= 3.1
+BuildRequires: darkcube-rpm-config
 
 # Ensure that we use matching version of libraries
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}

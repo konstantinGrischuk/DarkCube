@@ -17,6 +17,7 @@ License: GPL-2.0-or-later
 URL: https://fedoraproject.org/wiki/PackagingDrafts/MultilibTricks
 
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 Source0: multilib-fix
 Source1: macros.ml

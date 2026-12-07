@@ -31,6 +31,7 @@ BuildRequires: gtk-doc
 BuildRequires: libXres-devel
 BuildRequires: pango-devel
 BuildRequires: startup-notification-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:      startup-notification
 

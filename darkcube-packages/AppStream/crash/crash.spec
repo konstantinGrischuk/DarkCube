@@ -14,6 +14,7 @@ ExclusiveArch: %{ix86} ia64 x86_64 ppc ppc64 s390 s390x %{arm} aarch64 ppc64le
 BuildRequires: ncurses-devel zlib-devel lzo-devel snappy-devel bison wget patch texinfo libzstd-devel
 BuildRequires: make gcc gcc-c++
 BuildRequires: gmp-devel mpfr-devel
+BuildRequires: darkcube-rpm-config
 Requires: binutils
 Provides: bundled(libiberty)
 Provides: bundled(gdb) = 16.2

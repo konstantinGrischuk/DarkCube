@@ -40,6 +40,7 @@ BuildRequires:  liba52-devel
 BuildRequires:  libcdio-devel
 BuildRequires:  libdvdread-devel
 BuildRequires:  libmpeg2-devel
+BuildRequires: darkcube-rpm-config
 
 # when asfdemux, dvdlpcmdec, dvdsub, and realmedia were moved here
 Conflicts: gstreamer1-plugins-ugly < 1.22.7-2

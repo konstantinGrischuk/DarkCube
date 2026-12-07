@@ -38,6 +38,7 @@ BuildRequires: qt6-qtsvg-devel >= %{version}
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: openssl-devel
 BuildRequires: hunspell-devel
+BuildRequires: darkcube-rpm-config
 
 # version unknown
 Provides: bundled(libpinyin)

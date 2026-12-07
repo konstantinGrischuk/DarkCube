@@ -18,6 +18,7 @@ BuildRequires:  perl(warnings)
 # Tests:
 BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 %description
 Many online services that are centered around CPAN attempt to

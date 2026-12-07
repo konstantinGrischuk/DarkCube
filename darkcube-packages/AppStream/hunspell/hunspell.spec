@@ -17,6 +17,7 @@ BuildRequires: valgrind
 BuildRequires: words
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires:  hunspell-en-US
 Requires:  hunspell-filesystem = %{version}-%{release}
 

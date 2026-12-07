@@ -26,6 +26,7 @@ BuildRequires: pkgconfig(gdk-pixbuf-2.0)
 BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(libxml-2.0)
+BuildRequires: darkcube-rpm-config
 
 Obsoletes: libgsf-gnome < 1.14.22
 Obsoletes: libgsf-python < 1.14.26

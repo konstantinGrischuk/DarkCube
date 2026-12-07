@@ -77,6 +77,7 @@ libraries.
 Summary:          %{name} service for %{name}s
 Requires:         %{name} = %{version}-%{release}
 BuildRequires:    systemd
+BuildRequires: darkcube-rpm-config
 Requires:         iptables-nft-services
 Requires(post):   systemd
 Requires(preun):  systemd

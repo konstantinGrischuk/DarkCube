@@ -34,6 +34,7 @@ Patch2:   alsa-lib-1.2.10-glibc-open.patch
 BuildRequires:  doxygen
 BuildRequires:  autoconf automake libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The Advanced Linux Sound Architecture (ALSA) provides audio and MIDI

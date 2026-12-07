@@ -72,6 +72,7 @@ BuildRequires:  capnproto
 BuildRequires:  capnproto-devel
 
 BuildRequires:  clang
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 Command-line frontends for Sequoia.}

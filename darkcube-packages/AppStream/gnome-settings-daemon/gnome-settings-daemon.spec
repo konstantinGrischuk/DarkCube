@@ -87,6 +87,7 @@ BuildRequires:  pkgconfig(upower-glib)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(wayland-client)
+BuildRequires: darkcube-rpm-config
 %ifnarch s390 s390x
 BuildRequires:  pkgconfig(libwacom) >= 0.7
 %endif

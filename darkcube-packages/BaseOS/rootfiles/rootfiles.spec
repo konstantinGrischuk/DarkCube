@@ -28,6 +28,7 @@ Source5: rootfiles.conf
 
 BuildArch: noarch
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %description
 The rootfiles package contains basic required files that are placed

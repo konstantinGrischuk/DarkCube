@@ -12,6 +12,7 @@ BuildRequires: libX11-devel
 BuildRequires: libXt-devel
 BuildRequires: make
 BuildRequires: pkgconfig(xcb-event)
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains libstartup-notification which implements a

@@ -170,6 +170,7 @@ Requires:       %{name} = %{version}-%{release}
 Requires:       python3-gobject
 Requires:       gtk4
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch
 
 %description a11y

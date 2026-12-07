@@ -15,6 +15,7 @@ BuildRequires:	gcc make
 BuildRequires:  cmake
 BuildRequires:  rpm-devel
 BuildRequires:  libcmocka libcmocka-devel environment-modules
+BuildRequires: darkcube-rpm-config
 Requires:   %{_bindir}/modulecmd
 
 Patch1:     0003-Scl-utils-layout-patch-from-fedora-famillecollet.com.patch

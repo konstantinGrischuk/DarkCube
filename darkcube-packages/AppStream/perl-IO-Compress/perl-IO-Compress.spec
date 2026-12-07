@@ -56,6 +56,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(File::Path)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(threads::shared)
+BuildRequires: darkcube-rpm-config
 %if !%{defined perl_bootstrap}
 BuildRequires:  perl(Test::More)
 %endif

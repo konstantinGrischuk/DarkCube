@@ -13,6 +13,7 @@ BuildRequires:  pkgconfig(wayland-client) >= 1.20
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.44
 BuildRequires:  pkgconfig(wayland-scanner)
 BuildRequires:  pkgconfig(libdrm) >= 2.4.109
+BuildRequires: darkcube-rpm-config
 
 %description
 wayland-utils contains wayland-info, a standalone version of weston-info,

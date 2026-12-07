@@ -50,6 +50,7 @@ BuildRequires:  desktop-file-utils
 # t/11mimeinfo.t executes ./mimetype that returns an unexpected MIME type
 # without shared-mime-info database
 BuildRequires:  shared-mime-info 
+BuildRequires: darkcube-rpm-config
 %if %{with perl_File_MimeInfo_enables_optional_test}
 # Optional tests:
 %if !%{defined perl_bootstrap}

@@ -18,6 +18,7 @@ Source0:       http://download.osgeo.org/%{name}/%{name}-%{version}.tar.bz2
 BuildRequires: cmake
 BuildRequires: doxygen
 BuildRequires: gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %if %{with mingw}
 BuildRequires: mingw32-filesystem >= 95

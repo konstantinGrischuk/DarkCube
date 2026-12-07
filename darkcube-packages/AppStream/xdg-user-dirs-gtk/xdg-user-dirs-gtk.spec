@@ -16,6 +16,7 @@ BuildRequires:	intltool
 BuildRequires:  make
 BuildRequires:	xdg-user-dirs
 BuildRequires:	pkgconfig(gtk+-3.0)
+BuildRequires: darkcube-rpm-config
 
 Requires:	xdg-user-dirs
 

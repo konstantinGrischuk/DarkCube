@@ -34,6 +34,7 @@ BuildRequires:  vim-common
 BuildRequires:  softhsm
 %endif
 BuildRequires:  openssl
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}-libs = %{version}-%{release}
 Requires:       pcsc-lite
 Obsoletes:      mozilla-opensc-signer < 0.12.0

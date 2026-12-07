@@ -30,6 +30,8 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 BuildRequires:  mvn(org.easymock:easymock)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 API for I/O support like logging, download or file scanning.
 

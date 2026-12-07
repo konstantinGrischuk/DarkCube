@@ -20,6 +20,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(IPC::Run3)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(Test::Output)
+BuildRequires: darkcube-rpm-config
 
 %description
 The libmaxminddb library provides a C library for reading MaxMind DB

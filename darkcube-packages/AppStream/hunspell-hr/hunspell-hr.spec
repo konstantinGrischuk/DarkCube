@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-hr)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Croatian hunspell dictionaries.
 

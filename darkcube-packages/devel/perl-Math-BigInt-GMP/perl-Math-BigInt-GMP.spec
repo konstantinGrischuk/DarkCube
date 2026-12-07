@@ -28,6 +28,7 @@ BuildRequires:  perl(Math::BigInt) >= 1.999840
 BuildRequires:  perl(Storable)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(threads)
+BuildRequires: darkcube-rpm-config
 
 %{?perl_default_filter}
 

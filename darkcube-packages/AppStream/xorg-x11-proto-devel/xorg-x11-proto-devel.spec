@@ -18,6 +18,7 @@ Source40: make-git-snapshot.sh
 BuildRequires: gcc
 BuildRequires: pkgconfig
 BuildRequires: meson
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 Protocol headers

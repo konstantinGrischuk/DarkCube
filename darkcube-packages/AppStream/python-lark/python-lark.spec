@@ -44,6 +44,7 @@ Features:
 %package -n python3-lark
 Summary:        %{summary}
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 %py_provides    python3-lark-parser
 Obsoletes:      python3-lark-parser < 1
 

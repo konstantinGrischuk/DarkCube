@@ -24,6 +24,7 @@ BuildRequires:  automake
 BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  pkgconfig(protobuf)
+BuildRequires: darkcube-rpm-config
 
 %description
 Protocol Buffers are a way of encoding structured data in an efficient yet

@@ -14,6 +14,7 @@ Source0:        https://github.com/java-schema-utilities/%{name}/archive/refs/ta
 Source1:        copying.txt
 
 BuildRequires:  maven-local
+BuildRequires: darkcube-rpm-config
 
 %description
 Interface between RELAX NG validators and datatype libraries.

@@ -42,6 +42,7 @@ BuildRequires:  cargo-rpm-macros >= 24
 %endif
 # vendored openssl-sys
 BuildRequires:  openssl-devel clang-devel
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 An implementation of the RPM PGP interface using Sequoia.}

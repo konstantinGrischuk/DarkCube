@@ -26,6 +26,7 @@ Source0:        %{url}/archive/v%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %py_provides    python3-%{name}
 

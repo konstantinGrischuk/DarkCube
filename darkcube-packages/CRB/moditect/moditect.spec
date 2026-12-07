@@ -27,6 +27,8 @@ BuildRequires:  mvn(org.eclipse.aether:aether-util)
 BuildRequires:  mvn(org.ow2.asm:asm)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The ModiTect project aims at providing productivity tools for working with the
 Java module system ("Jigsaw"). Currently the following tasks are supported:

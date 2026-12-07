@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-nso)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Northern Sotho hunspell dictionaries.
 

@@ -27,6 +27,7 @@ BuildRequires: libtirpc-devel
 BuildRequires: tbb tbb-devel
 BuildRequires: tex-latex
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # https://fedoraproject.org/wiki/Changes/Linker_Error_On_Security_Issues
 # may impact the RT library

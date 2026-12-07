@@ -30,6 +30,7 @@ BuildRequires:	  apr-util-devel
 BuildRequires:	  autoconf
 BuildRequires:    gcc
 BuildRequires:    selinux-policy-devel
+BuildRequires: darkcube-rpm-config
 Requires(post):   policycoreutils-python-utils, python3-policycoreutils
 Requires(postun): policycoreutils-python-utils, python3-policycoreutils
 

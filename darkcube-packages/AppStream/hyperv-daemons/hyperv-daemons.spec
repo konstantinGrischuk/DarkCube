@@ -131,6 +131,7 @@ IP injection functionality on the Guest.
 Summary: Hyper-V VSS daemon
 Requires: %{name}-license = %{version}-%{release}
 BuildRequires: systemd, kernel-headers
+BuildRequires: darkcube-rpm-config
 Requires(post):   systemd
 Requires(preun):  systemd
 Requires(postun): systemd

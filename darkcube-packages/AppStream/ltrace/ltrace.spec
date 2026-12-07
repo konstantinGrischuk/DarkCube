@@ -12,6 +12,7 @@ BuildRequires: libselinux-devel
 BuildRequires: autoconf automake libtool
 BuildRequires: gcc-c++
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # Note: this URL needs to be updated for each release, as the file
 # number changes for each file.  Full list of released files is at:

@@ -123,6 +123,7 @@ pre-processing of a mono stream like denoise using libspeex DSP API.
 
 %package maemo
 BuildRequires:  dbus-devel
+BuildRequires: darkcube-rpm-config
 Summary:        Maemo plugin for ALSA
 License:        LGPL-2.1-or-later
 

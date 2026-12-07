@@ -53,6 +53,7 @@ Patch44:	0045-dmioem-Decode-HPE-OEM-Type-244.patch
 URL:            https://www.nongnu.org/dmidecode/
 BuildRequires:  gcc make
 BuildRequires:  pkgconfig(bash-completion)
+BuildRequires: darkcube-rpm-config
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64 riscv64
 
 %description

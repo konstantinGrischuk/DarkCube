@@ -14,6 +14,7 @@ BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.5.0
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 libopenraw is an ongoing project to provide a free software

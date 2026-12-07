@@ -27,6 +27,8 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.ow2.asm:asm)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Plexus Languages is a set of Plexus components that maintain shared
 language features.

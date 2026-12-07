@@ -112,6 +112,7 @@ BuildRequires: perl(warnings)
 BuildRequires: boost-devel
 # Need when Source/CParse/parser.y is patched
 BuildRequires: bison
+BuildRequires: darkcube-rpm-config
 %if %{tcl}
 BuildRequires: tcl-devel
 %endif

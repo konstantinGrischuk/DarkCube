@@ -26,6 +26,7 @@ Source:         %{pypi_source Babel}
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{without bootstrap}
 BuildRequires:  coreutils

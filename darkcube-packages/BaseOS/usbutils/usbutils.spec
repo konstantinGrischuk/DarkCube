@@ -21,6 +21,7 @@ BuildRequires: meson
 BuildRequires: gcc
 BuildRequires: libusb1-devel
 BuildRequires: systemd-devel
+BuildRequires: darkcube-rpm-config
 Requires: hwdata
 
 %description

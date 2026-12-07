@@ -58,6 +58,7 @@ Requires:       /usr/bin/patchelf
 %endif
 
 BuildRequires:  /usr/bin/meson
+BuildRequires: darkcube-rpm-config
 Requires:       /usr/bin/meson
 
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/#_provides_for_importable_modules

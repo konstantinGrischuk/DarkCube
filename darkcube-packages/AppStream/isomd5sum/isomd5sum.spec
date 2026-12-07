@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: popt-devel
 BuildRequires: python3-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The isomd5sum package contains utilities for implanting and verifying

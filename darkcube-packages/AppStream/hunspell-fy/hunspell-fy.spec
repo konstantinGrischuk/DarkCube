@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-fy)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Frisian hunspell dictionaries.
 

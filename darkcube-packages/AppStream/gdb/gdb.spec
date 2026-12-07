@@ -257,6 +257,7 @@ BuildRequires: elfutils-debuginfod
 %endif
 # endif _with_testsuite
 BuildRequires: make gmp-devel
+BuildRequires: darkcube-rpm-config
 
 %{?scl:Requires:%scl_runtime}
 

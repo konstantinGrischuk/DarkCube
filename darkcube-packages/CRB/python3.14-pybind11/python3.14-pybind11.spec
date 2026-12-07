@@ -55,6 +55,7 @@ BuildRequires: python%{python3_pkgversion}-scipy
 BuildRequires: eigen3-devel
 BuildRequires: gcc-c++
 BuildRequires: cmake
+BuildRequires: darkcube-rpm-config
 
 Requires: %{name}-devel%{?_isa} = %{version}-%{release}
 

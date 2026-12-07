@@ -18,6 +18,7 @@ BuildRequires:  python3-devel
 
 # For tests
 BuildRequires:  gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 SIP is a collection of tools that makes it very easy to create Python bindings

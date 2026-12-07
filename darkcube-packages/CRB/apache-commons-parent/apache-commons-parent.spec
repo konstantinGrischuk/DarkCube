@@ -28,6 +28,8 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-assembly-plugin)
 Requires:       mvn(org.codehaus.mojo:build-helper-maven-plugin)
 Requires:       mvn(org.moditect:moditect-maven-plugin)
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Project Object Model files for the apache-commons packages.
 

@@ -32,6 +32,7 @@ Patch6: star-configure-c99.patch
 BuildRequires: make
 BuildRequires: libattr-devel libacl-devel libtool libselinux-devel
 BuildRequires: e2fsprogs-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 Star saves many files together into a single tape or disk archive,

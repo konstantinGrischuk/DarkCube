@@ -20,6 +20,7 @@ BuildRequires:	perl(strict)
 # Test Suite
 BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More) >= 0.40
+BuildRequires: darkcube-rpm-config
 # Dependencies
 
 # Remove private test modules

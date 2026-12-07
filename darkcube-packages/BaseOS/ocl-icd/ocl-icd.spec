@@ -26,6 +26,7 @@ BuildRequires:  opencl-headers
 BuildRequires:  ruby rubygems
 BuildRequires:  asciidoc
 BuildRequires:  xmlto
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

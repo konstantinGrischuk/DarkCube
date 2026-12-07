@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-om)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Oromo hunspell dictionaries.
 

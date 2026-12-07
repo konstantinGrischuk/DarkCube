@@ -22,6 +22,7 @@ BuildRequires:  perl(Test::Fatal)
 BuildRequires:  perl(Test::More) >= 0.88
 # Optional Tests:
 BuildRequires:  perl(Test::Pod) >= 1.00
+BuildRequires: darkcube-rpm-config
 # Dependencies:
 Requires:       perl(Module::Build)
 

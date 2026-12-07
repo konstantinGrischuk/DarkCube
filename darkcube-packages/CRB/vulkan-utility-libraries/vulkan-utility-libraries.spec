@@ -24,6 +24,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  cmake
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  vulkan-headers
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}

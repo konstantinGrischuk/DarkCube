@@ -19,6 +19,7 @@ BuildRequires:  freetype-devel
 
 # needed for running the test suite
 BuildRequires:  python3-fonttools
+BuildRequires: darkcube-rpm-config
 
 %description
 Graphite2 is a project within SIL’s Non-Roman Script Initiative and Language

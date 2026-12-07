@@ -31,6 +31,7 @@ BuildRequires: gcc-c++
 BuildRequires: ninja-build
 BuildRequires: qt6-qtbase-devel >= %{version}
 BuildRequires: qt6-qtbase-private-devel
+BuildRequires: darkcube-rpm-config
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 
 %description

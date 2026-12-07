@@ -30,6 +30,7 @@ BuildRequires: libxml2-devel openssl-devel
 BuildRequires: jitterentropy-devel
 BuildRequires: jansson-devel
 BuildRequires: libcap-devel
+BuildRequires: darkcube-rpm-config
 %if %{with rtlsdr}
 BuildRequires: rtl-sdr-devel
 %endif

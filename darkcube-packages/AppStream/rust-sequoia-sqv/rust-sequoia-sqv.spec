@@ -55,6 +55,7 @@ BuildRequires:  cargo-rpm-macros >= 24
 
 # vendored openssl-sys
 BuildRequires:  openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 A simple OpenPGP signature verification program.}

@@ -29,6 +29,7 @@ BuildArch:      noarch
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 # https://github.com/jonathanslenders/python-prompt-toolkit/issues/94
 Recommends:     python3-pygments
 

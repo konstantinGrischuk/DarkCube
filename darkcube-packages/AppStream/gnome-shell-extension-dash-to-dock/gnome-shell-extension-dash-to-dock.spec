@@ -36,6 +36,7 @@ BuildArch:      noarch
 BuildRequires:  gettext
 BuildRequires:  make
 BuildRequires:  %{_bindir}/glib-compile-schemas
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora}
 BuildRequires:  sassc

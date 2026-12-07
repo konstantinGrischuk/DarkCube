@@ -46,6 +46,7 @@ BuildRequires:  python3-setuptools
 BuildRequires:  python3-pytest
 BuildRequires:  python3-ptyprocess
 BuildRequires:  zsh
+BuildRequires: darkcube-rpm-config
 Requires:       python3-ptyprocess
 
 %description -n python3-%{modname}

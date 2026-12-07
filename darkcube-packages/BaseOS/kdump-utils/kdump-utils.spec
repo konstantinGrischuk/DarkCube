@@ -36,6 +36,7 @@ Recommends: grubby
 Recommends: hostname
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %ifnarch s390x
 Requires: systemd-udev%{?_isa}

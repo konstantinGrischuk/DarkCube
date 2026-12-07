@@ -25,6 +25,7 @@ Patch:          https://github.com/yaml/pyyaml/pull/731.patch
 BuildRequires:  gcc
 BuildRequires:  libyaml-devel
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 
 %global _description\

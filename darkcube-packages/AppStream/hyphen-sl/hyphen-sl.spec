@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-sl)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Slovenian hyphenation rules.
 

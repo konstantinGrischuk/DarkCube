@@ -29,6 +29,7 @@ BuildRequires:  perl(Tie::Hash)
 BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Tie_IxHash_enables_optional_test} && !%{defined perl_bootstrap}
 # Optional tests:
 BuildRequires:  perl(Test::Pod) >= 1.14

@@ -14,6 +14,7 @@ Source1:        http://repository.jboss.org/licenses/cc0-1.0.txt
 
 BuildRequires:  maven-local
 BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
+BuildRequires: darkcube-rpm-config
 
 %description
 The Project Object Model files for JBoss packages.

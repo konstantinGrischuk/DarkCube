@@ -72,6 +72,7 @@ BuildRequires:  python%{python3_pkgversion}-typing-extensions
 %endif
 BuildRequires: %{blaslib}-devel
 BuildRequires: chrpath
+BuildRequires: darkcube-rpm-config
 # Upstream does not support splitting out f2py
 #  https://github.com/numpy/numpy/issues/28016
 #  https://bugzilla.redhat.com/show_bug.cgi?id=2332307

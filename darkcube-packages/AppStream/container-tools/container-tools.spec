@@ -24,6 +24,9 @@ Requires: toolbox
 Requires: udica
 Suggests: oci-seccomp-bpf-hook
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Latest versions of podman, buildah, skopeo, crun, conmon, CRIU, Udica, etc as
 well as dependencies such as container-selinux built and tested together, and

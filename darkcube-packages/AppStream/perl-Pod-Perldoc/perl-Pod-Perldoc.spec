@@ -61,6 +61,7 @@ BuildRequires:  perl(blib)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Optional tests:
 %if !%{defined perl_bootstrap}
 %if !( 0%{?rhel} >= 7 )

@@ -12,6 +12,7 @@ BuildRequires: autoconf automake libtool make
 BuildRequires: gettext
 BuildRequires: pkgconfig(xext) pkgconfig(xt) pkgconfig(xau)
 BuildRequires: ncompress gzip
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 libXpm runtime library

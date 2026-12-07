@@ -83,6 +83,7 @@ BuildRequires:  pkgconfig(x11-xcb)
 BuildRequires:  pkgconfig(fftw3f)
 BuildRequires:  pkgconfig(libasyncns) >= 0.1
 BuildRequires:  pkgconfig(gtk+-3.0)
+BuildRequires: darkcube-rpm-config
 %if 0%{?tests}
 BuildRequires:  pkgconfig(check)
 %endif

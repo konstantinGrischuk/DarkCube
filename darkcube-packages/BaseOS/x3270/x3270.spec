@@ -24,6 +24,7 @@ BuildRequires: fonts-rpm-macros
 Summary: IBM 3278/3279 terminal emulator for the X Window System
 BuildRequires: mkfontdir bdftopcf
 BuildRequires: libXaw-devel
+BuildRequires: darkcube-rpm-config
 Requires: %{name} = %{version}
 Requires: xrdb
 

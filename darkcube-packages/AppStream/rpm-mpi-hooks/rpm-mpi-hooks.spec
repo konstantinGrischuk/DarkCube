@@ -16,6 +16,9 @@ Requires:       filesystem
 # Instead of adding a BuildRequires to every MPI implementation spec
 Requires:       environment(modules)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 RPM dependency generator hooks for MPI packages. This package should be added
 as a BuildRequires to all mpi implementations (i.e. openmpi, mpich) as well as

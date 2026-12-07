@@ -12,6 +12,7 @@ BuildRequires:	gcc
 BuildRequires:	make
 BuildRequires:	systemd-rpm-macros
 BuildRequires:  llvm-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:	systemd
 

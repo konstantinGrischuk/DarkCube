@@ -54,6 +54,7 @@ Source103:      iso_3166.sed
 BuildRequires:  make
 BuildRequires:  iso-codes
 BuildRequires:  pkgconf
+BuildRequires: darkcube-rpm-config
 
 
 %description

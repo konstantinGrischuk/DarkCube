@@ -9,6 +9,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-sv)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Swedish hyphenation rules.
 

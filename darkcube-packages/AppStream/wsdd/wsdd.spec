@@ -10,6 +10,7 @@ Patch:          Modify-systemd-service-for-Fedora.patch
 
 BuildArch:      noarch
 BuildRequires:  systemd
+BuildRequires: darkcube-rpm-config
 Requires(pre):  shadow-utils
 
 

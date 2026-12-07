@@ -14,6 +14,7 @@ URL: http://extensions.services.openoffice.org/en/project/chicspell
 License: GPL-3.0-or-later
 BuildArch: noarch
 BuildRequires: hunspell-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: hunspell
 Supplements: (hunspell and langpacks-ny)

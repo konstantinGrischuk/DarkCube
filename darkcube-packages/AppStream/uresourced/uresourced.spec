@@ -24,6 +24,7 @@ BuildRequires:  pkgconfig(libpipewire-0.3)
 BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %description
 This daemon dynamically assigns a resource allocation to the active

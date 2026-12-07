@@ -41,6 +41,7 @@ BuildRequires:  perl(Cwd)
 BuildRequires:  perl(ExtUtils::CBuilder)
 # Unused BuildRequires:  perl(IO::String)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Config_AutoConf_enables_File_Slurper}
 Suggests:       perl(File::Slurper)
 %endif

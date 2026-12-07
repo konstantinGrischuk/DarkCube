@@ -351,6 +351,7 @@ BuildRequires: gnupg2
 # for regress tests
 BuildRequires: softhsm
 BuildRequires: openssl
+BuildRequires: darkcube-rpm-config
 
 %package clients
 Summary: An open source SSH client applications

@@ -25,6 +25,7 @@ BuildRequires: gcc, autoconf, automake, make
 BuildRequires: pkgconfig(libpci), pkgconfig(libusb-1.0), pkgconfig(fuse)
 BuildRequires: systemd
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Requires: kmod(cuse.ko)
 Suggests: kernel-modules-extra

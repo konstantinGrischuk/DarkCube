@@ -41,6 +41,7 @@ BuildRequires: expect
 BuildRequires: make
 # sysusers_create_compat macro
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 %{?sysusers_requires_compat}
 %ifarch s390 s390x
 BuildRequires: libica-devel >= 3.3

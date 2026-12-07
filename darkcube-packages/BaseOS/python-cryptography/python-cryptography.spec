@@ -47,6 +47,7 @@ BuildRequires:  python%{python3_pkgversion}-cffi >= 1.16
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-maturin >= 1.4
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 %if 0%{?fedora}

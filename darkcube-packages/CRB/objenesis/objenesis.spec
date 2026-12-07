@@ -54,6 +54,8 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
 BuildRequires:  mvn(org.apache:apache-jar-resource-bundle)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Objenesis is a small Java library that serves one purpose: to instantiate 
 a new object of a particular class.

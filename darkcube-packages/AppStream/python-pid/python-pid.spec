@@ -38,6 +38,8 @@ Patch0:         use-standard-library-mock-when-available.patch
 
 BuildArch:      noarch
 
+
+BuildRequires: darkcube-rpm-config
 %description %{common_description}
 
 %if %{with python2}

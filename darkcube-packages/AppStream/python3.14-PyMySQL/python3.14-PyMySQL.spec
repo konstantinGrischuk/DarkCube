@@ -12,6 +12,7 @@ Source:         %{pypi_source pymysql}
 BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 
 
 %description

@@ -13,6 +13,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(setuptools)
+BuildRequires: darkcube-rpm-config
 
 %description
 pycotap is a simple Python test runner for unit tests that outputs Test Anything

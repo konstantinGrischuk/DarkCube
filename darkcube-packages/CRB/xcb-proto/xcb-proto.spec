@@ -13,6 +13,7 @@ BuildRequires:  autoconf automake
 BuildRequires:  libxml2
 BuildRequires:  make
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 XCB is a project to enable efficient language bindings to the X11 protocol.

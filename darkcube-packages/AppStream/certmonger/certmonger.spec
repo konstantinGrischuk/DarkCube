@@ -83,6 +83,7 @@ BuildRequires:	/usr/bin/which
 #  for dbus tests
 BuildRequires:	python3-dbus
 BuildRequires:	popt-devel
+BuildRequires: darkcube-rpm-config
 
 # we need a running system bus
 Requires:	dbus

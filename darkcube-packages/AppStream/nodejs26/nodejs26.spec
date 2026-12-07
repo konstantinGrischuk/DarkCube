@@ -116,6 +116,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  %{py3_dist setuptools jinja2}
 # Additional libraries, either system or vendored ones
 BuildRequires:  pkgconfig(openssl) >= 3.0.2
+BuildRequires: darkcube-rpm-config
 %nodejs_declare_bundled -a  ada
 %nodejs_declare_bundled -a  brotli      -plibbrotlidec,libbrotlienc
 %nodejs_declare_bundled -a  c-ares	-sc-ares-devel

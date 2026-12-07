@@ -123,6 +123,7 @@ BuildRequires:  libpsm2-devel
 BuildRequires:  ucx-devel
 %endif
 BuildRequires:  zlib-devel
+BuildRequires: darkcube-rpm-config
 %if !0%{?el7}
 BuildRequires:  rpm-mpi-hooks
 %endif

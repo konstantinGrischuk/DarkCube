@@ -30,6 +30,7 @@ BuildRequires: gnupg2
 
 # Required at build time in order to do 'make check' (for getopt).
 BuildRequires:  util-linux
+BuildRequires: darkcube-rpm-config
 
 # virt-what script uses dmidecode and getopt (from util-linux).
 # RPM cannot detect this so make the dependencies explicit here.

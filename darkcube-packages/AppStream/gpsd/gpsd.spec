@@ -52,6 +52,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  qt-devel
 %endif
 BuildRequires:  libusb1-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:       udev
 %{?systemd_requires}

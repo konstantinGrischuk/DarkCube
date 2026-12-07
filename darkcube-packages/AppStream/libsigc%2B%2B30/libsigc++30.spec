@@ -18,6 +18,7 @@ BuildRequires:  m4
 BuildRequires:  meson
 BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl-interpreter
+BuildRequires: darkcube-rpm-config
 
 %description
 libsigc++ implements a typesafe callback system for standard C++. It

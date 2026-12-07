@@ -24,6 +24,7 @@ Patch4: bzip2-6.0-sast.patch
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 Requires: bzip2-libs%{?_isa} = %{version}-%{release}
 
 %description

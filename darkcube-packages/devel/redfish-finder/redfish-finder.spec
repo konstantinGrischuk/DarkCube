@@ -31,6 +31,7 @@ Patch2: fix-dhcp-mode.patch
 Patch3: support-autoconf-mode.patch
 
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Requires: python3
 Requires: NetworkManager

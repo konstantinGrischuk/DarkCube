@@ -19,6 +19,9 @@ Source1:        http://www.unicode.org/Public/zipped/%{version}/Unihan.zip
 Source2:        https://www.unicode.org/license.txt
 BuildArch:      noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 The Unicode Character Database (UCD) consists of a number of data files listing
 Unicode character properties and related data. It also includes data files

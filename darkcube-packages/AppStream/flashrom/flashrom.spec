@@ -30,6 +30,7 @@ BuildRequires:	meson
 BuildRequires:	pciutils-devel
 BuildRequires:	systemd
 BuildRequires:	zlib-devel
+BuildRequires: darkcube-rpm-config
 %ifarch %{ix86} x86_64 aarch64
 BuildRequires:	dmidecode
 Requires:	dmidecode

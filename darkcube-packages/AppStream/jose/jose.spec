@@ -26,6 +26,7 @@ BuildRequires:  git-core
 BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  asciidoc
+BuildRequires: darkcube-rpm-config
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 %description

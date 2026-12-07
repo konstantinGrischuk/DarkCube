@@ -47,6 +47,7 @@ developing programs which use liblognorm library.
 Summary: HTML documentation for liblognorm
 BuildRequires: python3-sphinx
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description doc
 This sub-package contains documentation for liblognorm in a HTML form.

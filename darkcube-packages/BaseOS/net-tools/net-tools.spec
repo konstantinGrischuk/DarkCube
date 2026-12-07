@@ -47,6 +47,7 @@ BuildRequires: gettext, libselinux
 BuildRequires: libselinux-devel
 BuildRequires: systemd
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 %{?systemd_requires}
 
 %description

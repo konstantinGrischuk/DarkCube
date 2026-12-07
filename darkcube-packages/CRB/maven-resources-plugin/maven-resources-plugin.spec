@@ -34,6 +34,8 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 BuildRequires:  mvn(org.eclipse.sisu:org.eclipse.sisu.plexus)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Resources Plugin handles the copying of project resources
 to the output directory.

@@ -19,6 +19,7 @@ Patch3:	pciutils-3.13.0-fixleak.patch
 Requires:	hwdata
 Requires:	%{name}-libs = %{version}-%{release}
 BuildRequires:	gcc make sed kmod-devel
+BuildRequires: darkcube-rpm-config
 Provides:	/sbin/lspci /sbin/setpci
 Provides:	/bin/lspci
 

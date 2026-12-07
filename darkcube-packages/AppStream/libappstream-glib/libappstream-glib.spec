@@ -43,6 +43,7 @@ BuildRequires: rpm-devel
 # for the manpages
 BuildRequires: libxslt
 BuildRequires: docbook-style-xsl
+BuildRequires: darkcube-rpm-config
 
 # Make sure we pull in the minimum required versions
 Requires: gdk-pixbuf2%{?_isa} >= %{gdk_pixbuf_version}

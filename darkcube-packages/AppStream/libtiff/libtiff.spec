@@ -38,6 +38,7 @@ BuildRequires: zlib-devel libjpeg-devel jbigkit-devel libzstd-devel libwebp-deve
 BuildRequires: libtool automake autoconf pkgconfig
 BuildRequires: python3-sphinx
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The libtiff package contains a library of functions for manipulating

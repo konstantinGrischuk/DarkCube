@@ -330,6 +330,7 @@ Requires: system-logos
 BuildRequires: gsettings-desktop-schemas
 # Needed for gdbus-codegen
 BuildRequires: glib2-devel
+BuildRequires: darkcube-rpm-config
 
 %description gui
 This package contains graphical user interface for the Anaconda installer.

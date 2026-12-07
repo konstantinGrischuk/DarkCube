@@ -57,6 +57,8 @@ BuildRequires:  ant
 BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch
 
+
+BuildRequires: darkcube-rpm-config
 %description
 JDOM is, quite simply, a Java representation of an XML document. JDOM
 provides a way to represent that document for easy and efficient

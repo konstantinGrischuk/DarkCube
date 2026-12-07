@@ -9,6 +9,9 @@ BuildArch:      noarch
 Requires:  filesystem
 Requires:  rpm       
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides some directories that are required/used to store color. 
 

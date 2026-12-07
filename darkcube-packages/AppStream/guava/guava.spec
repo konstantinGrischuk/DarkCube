@@ -25,6 +25,7 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-enforcer-plugin)
 %endif
 BuildRequires:  jurand
+BuildRequires: darkcube-rpm-config
 
 %description
 Guava is a suite of core and expanded libraries that include

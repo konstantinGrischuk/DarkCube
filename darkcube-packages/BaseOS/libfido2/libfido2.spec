@@ -20,6 +20,7 @@ BuildRequires:  pkgconfig(libcbor)
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(zlib)
+BuildRequires: darkcube-rpm-config
 
 %description
 %{name} is an open source library to support the FIDO2 protocol.  FIDO2 is

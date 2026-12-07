@@ -25,6 +25,7 @@ BuildRequires:  zopfli
 BuildRequires:  cairo-devel
 %endif
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 Version: 20231130
 Release: 3%{?dist}

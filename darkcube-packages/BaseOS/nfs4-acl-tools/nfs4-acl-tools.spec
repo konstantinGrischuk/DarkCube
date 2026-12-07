@@ -9,6 +9,7 @@ Source0:        http://linux-nfs.org/~bfields/nfs4-acl-tools/%{name}-%{version}.
 BuildRequires: make
 BuildRequires: libtool
 BuildRequires: libattr-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains commandline ACL utilities for the Linux

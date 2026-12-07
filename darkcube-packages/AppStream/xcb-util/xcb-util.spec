@@ -8,6 +8,7 @@ Source0:	http://xcb.freedesktop.org/dist/%{name}-%{version}.tar.xz
 BuildRequires:	make
 BuildRequires:	gcc
 BuildRequires:	pkgconfig(xcb) >= 1.4
+BuildRequires: darkcube-rpm-config
 
 
 %description

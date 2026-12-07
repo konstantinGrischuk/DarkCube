@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-fr)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 French hyphenation rules.
 

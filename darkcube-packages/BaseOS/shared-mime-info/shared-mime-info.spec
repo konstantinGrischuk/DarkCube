@@ -40,6 +40,7 @@ BuildRequires:  itstool
 BuildRequires:  make
 BuildRequires:  meson
 BuildRequires:  git-core
+BuildRequires: darkcube-rpm-config
 
 # Disable pkgconfig autodep
 %global __requires_exclude ^/usr/bin/pkg-config$

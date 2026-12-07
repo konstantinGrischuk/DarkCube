@@ -39,6 +39,8 @@ BuildRequires:  rust-packaging >= 21
 %global _description %{expand:
 Administrative utility for AMD SEV.}
 
+
+BuildRequires: darkcube-rpm-config
 %description %{_description}
 
 %package     -n %{crate}

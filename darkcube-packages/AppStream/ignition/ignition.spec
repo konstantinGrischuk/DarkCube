@@ -49,6 +49,7 @@ Source2:        http://downloads.sourceforge.net/gptfdisk/gptfdisk-%{gdiskversio
 
 BuildRequires: libblkid-devel
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 # Requires for 'disks' stage
 %if 0%{?fedora}

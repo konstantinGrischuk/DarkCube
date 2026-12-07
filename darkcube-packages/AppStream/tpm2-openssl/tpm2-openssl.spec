@@ -31,6 +31,7 @@ BuildRequires: procps-ng
 BuildRequires: swtpm
 BuildRequires: tpm2-abrmd tpm2-abrmd-selinux
 BuildRequires: tpm2-tools
+BuildRequires: darkcube-rpm-config
 
 Requires: tpm2-abrmd
 

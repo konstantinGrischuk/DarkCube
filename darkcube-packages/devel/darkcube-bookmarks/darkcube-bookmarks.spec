@@ -11,6 +11,9 @@ BuildArch:      noarch
 Provides:       system-bookmarks
 
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package contains the default bookmarks for DarkCube
 

@@ -40,6 +40,7 @@ BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: pkgconfig(bluez)
 BuildRequires: pkgconfig(xkbcommon) >= 0.4.1
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

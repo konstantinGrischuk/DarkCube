@@ -16,6 +16,7 @@ Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar
 BuildRequires:	git-core
 BuildRequires:	make
 BuildRequires:	python3
+BuildRequires: darkcube-rpm-config
 # Not required but de-dupes FW so reduces size
 # Disabled for now: we use 'make COPYOPTS="--ignore-duplicates" install'
 #BuildRequires:	rdfind

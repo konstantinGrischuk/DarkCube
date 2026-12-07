@@ -8,6 +8,7 @@ URL: http://www.ctan.org/tex-archive/help/Catalogue/entries/mnhyphn.html
 License: LPPL-1.3a
 BuildArch: noarch
 BuildRequires: hyphen-devel
+BuildRequires: darkcube-rpm-config
 Requires: hyphen
 Supplements: (hyphen and langpacks-mn)
 Patch0: hyphen-mn-cleantex.patch

@@ -27,6 +27,7 @@ BuildRequires:      python3-setuptools
 
 BuildRequires:      python3-oauthlib >= 0.6.2
 BuildRequires:      python3-requests >= 2.0.0
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 BuildRequires:      python3-pytest

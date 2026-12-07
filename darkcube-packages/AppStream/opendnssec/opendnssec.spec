@@ -35,6 +35,7 @@ BuildRequires: perl-interpreter
 BuildRequires: libmicrohttpd-devel jansson-devel libyaml-devel
 
 BuildRequires: systemd-units
+BuildRequires: darkcube-rpm-config
 Requires(pre): shadow-utils
 Requires(post): systemd-units
 Requires(preun): systemd-units

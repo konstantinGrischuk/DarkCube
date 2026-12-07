@@ -12,6 +12,7 @@ Source2:       https://netfilter.org/files/coreteam-gpg-key-0xD55D978A8A1420E4.t
 BuildRequires: gcc
 BuildRequires: gnupg2
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 libmnl is a minimalistic user-space library oriented to Netlink developers.

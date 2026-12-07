@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-tet)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Tetum hunspell dictionaries.
 

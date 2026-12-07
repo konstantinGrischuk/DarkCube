@@ -32,6 +32,7 @@ BuildRequires:  %{py3_dist Cython}
 # packaged here imports from ruamel.yaml, which in turn uses the extension for
 # performance.
 BuildRequires:  python3-ruamel-yaml
+BuildRequires: darkcube-rpm-config
 Requires:       python3-ruamel-yaml
 
 # Bundled sources from libyaml are:

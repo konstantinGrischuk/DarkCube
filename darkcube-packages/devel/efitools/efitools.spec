@@ -36,6 +36,7 @@ BuildRequires:  help2man
 BuildRequires:  openssl
 BuildRequires:  perl-File-Slurp
 BuildRequires:  sbsigntools
+BuildRequires: darkcube-rpm-config
 
 Requires:       coreutils
 Requires:       mtools

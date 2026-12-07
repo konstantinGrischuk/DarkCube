@@ -20,6 +20,7 @@ Library to resolve JSON Pointers according to RFC 6901.}
 %package -n python3-%{pypi_name}
 Summary:        %{summary}
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description -n python3-%{pypi_name} %{_description}
 

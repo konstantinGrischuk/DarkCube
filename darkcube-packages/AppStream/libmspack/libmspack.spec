@@ -11,6 +11,7 @@ Source0:        http://www.cabextract.org.uk/libmspack/%{name}-%{version}alpha.t
 BuildRequires:  doxygen
 BuildRequires:  gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # Temporarily while building from github tarball:
 #BuildRequires:  autoconf, automake, libtool

@@ -122,6 +122,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Pod::Usage)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(version)
+BuildRequires: darkcube-rpm-config
 
 %if %{with perl_CPAN_enables_optional_test}
 # Optional tests:

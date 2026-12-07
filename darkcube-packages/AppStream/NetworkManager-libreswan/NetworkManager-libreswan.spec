@@ -29,6 +29,7 @@ BuildRequires: NetworkManager-libnm-devel >= %{nm_version}
 BuildRequires: libnma-devel >= %{nma_version}
 BuildRequires: libsecret-devel
 BuildRequires: intltool gettext
+BuildRequires: darkcube-rpm-config
 
 %if %with libnm_glib
 BuildRequires: NetworkManager-devel >= %{nm_version}

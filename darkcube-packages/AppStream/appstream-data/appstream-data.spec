@@ -37,6 +37,7 @@ Source10:  http://people.redhat.com/rhughes/metadata/epel-%{version}-%{gitdate}-
 # then the sources need to be uploaded to people.redhat.com/rhughes/metadata/
 
 BuildRequires: libappstream-glib
+BuildRequires: darkcube-rpm-config
 
 %description
 This package provides the distribution specific AppStream metadata required

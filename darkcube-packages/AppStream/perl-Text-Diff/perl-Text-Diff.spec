@@ -30,6 +30,7 @@ BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Algorithm::Diff) >= 1.19
 
 # Remove under-specified dependencies

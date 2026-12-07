@@ -25,6 +25,7 @@ BuildRequires:	python3-pip
 BuildRequires:	python3-gobject
 BuildRequires:	vala
 BuildRequires:	make
+BuildRequires: darkcube-rpm-config
 Requires:	tzdata
 
 %description

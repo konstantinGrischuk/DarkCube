@@ -24,6 +24,7 @@ BuildRequires: pkgconfig(tss2-mu) >= 3.1.0
 BuildRequires: pkgconfig(tss2-sys) >= 3.1.0
 BuildRequires: pkgconfig(tss2-esys) >= 3.1.0
 BuildRequires: pkgconfig(uuid)
+BuildRequires: darkcube-rpm-config
 Patch0001: 0001-Fix-handling-of-testResult-in-tpm2_gettestresult.patch
 Patch0002: 0002-tpm2_evictcontrol.c-Fix-segfault-for-output-of-handl.patch
 Patch0003: 0003-Fix-calloc-argument-order.patch

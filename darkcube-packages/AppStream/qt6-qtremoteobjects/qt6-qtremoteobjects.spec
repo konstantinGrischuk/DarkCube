@@ -35,6 +35,7 @@ BuildRequires: qt6-qtbase-private-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
+BuildRequires: darkcube-rpm-config
 
 %description
 Qt Remote Objects (QtRO) is an inter-process communication (IPC) module developed for Qt.

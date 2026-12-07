@@ -28,6 +28,7 @@ BuildRequires:  libdrm-devel
 BuildRequires:  libglvnd-devel >= 1.3.4
 BuildRequires:  wayland-devel
 BuildRequires:  wayland-protocols-devel
+BuildRequires: darkcube-rpm-config
 
 # Required for directory ownership
 Requires:       libglvnd-egl%{?_isa}

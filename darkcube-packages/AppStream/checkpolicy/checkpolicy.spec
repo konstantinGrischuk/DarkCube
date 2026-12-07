@@ -25,6 +25,7 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: byacc bison flex flex-static libsepol-static >= %{libsepolver}
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 Security-enhanced Linux is a feature of the Linux® kernel and a number

@@ -36,6 +36,7 @@ Source0111: nodejs-packaging-bundler
 Source0101: test.tar.gz
 
 BuildRequires:  python3
+BuildRequires: darkcube-rpm-config
 
 Requires:       redhat-rpm-config
 

@@ -13,6 +13,9 @@ Obsoletes: mod_security_crs-extras < 3.0.0
 
 # Patch0: mod_security_crs-XXX.patch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides the base rules for mod_security.
 

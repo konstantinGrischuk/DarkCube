@@ -29,6 +29,7 @@ BuildRequires: libselinux-devel
 BuildRequires: make
 BuildRequires: popt-devel
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 Requires: coreutils
 Requires(post): systemd
 Requires(preun): systemd

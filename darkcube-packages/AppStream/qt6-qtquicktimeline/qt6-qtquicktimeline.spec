@@ -33,6 +33,7 @@ BuildRequires: qt6-qtbase-static >= %{version}
 BuildRequires: qt6-qtbase-private-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel
+BuildRequires: darkcube-rpm-config
 
 
 %description

@@ -17,6 +17,7 @@ BuildRequires:  pkgconfig(libpeas-1.0) >= 1.20.0
 BuildRequires:  (pkgconfig(libdnf) >= %{libdnf_version} with pkgconfig(libdnf) < 5)
 BuildRequires:  pkgconfig(smartcols)
 BuildRequires:  help2man
+BuildRequires: darkcube-rpm-config
 
 Requires:       libdnf%{?_isa} >= %{libdnf_version}
 %if 0%{?rhel} > 8 || 0%{?fedora}

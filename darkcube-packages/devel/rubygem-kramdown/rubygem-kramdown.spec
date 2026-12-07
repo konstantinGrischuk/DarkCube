@@ -16,6 +16,7 @@ BuildRequires:	rubygem(minitest) >= 5
 BuildRequires:	rubygem(rexml)
 BuildRequires:	rubygem(rouge) >= 3.26.0
 BuildRequires:	rubygem(test-unit)
+BuildRequires: darkcube-rpm-config
 %if ! 0%{?rhel}
 BuildRequires:	rubygem(stringex)
 # Recommends:	rubygem(stringex)

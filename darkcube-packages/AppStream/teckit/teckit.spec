@@ -62,6 +62,7 @@ BuildRequires:  zlib-devel
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 Provides:       bundels(graphite2)
 
 %description

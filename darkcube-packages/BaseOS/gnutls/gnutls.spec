@@ -175,6 +175,7 @@ Recommends: trousers >= 0.3.11.2
 BuildRequires: unbound-devel unbound-libs
 %endif
 BuildRequires: make gtk-doc
+BuildRequires: darkcube-rpm-config
 
 %if %{with mingw}
 BuildRequires:  mingw32-filesystem >= 95

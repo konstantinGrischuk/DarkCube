@@ -15,6 +15,7 @@ BuildArch: noarch
 BuildRequires: python3
 BuildRequires: hunspell
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ko)
 

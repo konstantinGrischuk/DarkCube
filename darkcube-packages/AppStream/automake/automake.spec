@@ -97,6 +97,7 @@ BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(Thread::Queue)
 BuildRequires:  perl(threads)
+BuildRequires: darkcube-rpm-config
 
 BuildArch:  noarch
 

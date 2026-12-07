@@ -36,6 +36,7 @@ BuildRequires:  %{_bindir}/a2x
 # Required to calculate install directories
 BuildRequires:  systemd
 BuildRequires:  dracut
+BuildRequires: darkcube-rpm-config
 
 Requires:       xfsprogs
 Requires:       device-mapper-persistent-data

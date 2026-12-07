@@ -14,6 +14,7 @@ BuildRequires: gcc
 BuildRequires: meson
 %{?systemd_requires}
 BuildRequires: systemd
+BuildRequires: darkcube-rpm-config
 
 
 %description

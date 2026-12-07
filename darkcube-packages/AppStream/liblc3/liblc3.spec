@@ -11,6 +11,7 @@ Patch0:        0001-Revert-build-fix-rpath-issue.patch
 BuildRequires: gcc
 BuildRequires: meson
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 The Low Complexity Communication Codec (LC3) is used by

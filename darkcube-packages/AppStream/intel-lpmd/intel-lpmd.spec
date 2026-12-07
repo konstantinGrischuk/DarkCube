@@ -90,6 +90,7 @@ BuildRequires:	libtool
 BuildRequires:	systemd-devel
 BuildRequires:	systemd-units
 BuildRequires:  upower-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 Intel Low Power Model Daemon is a Linux daemon used to optimize active idle

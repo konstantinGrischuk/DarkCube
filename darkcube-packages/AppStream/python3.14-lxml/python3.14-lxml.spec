@@ -44,6 +44,7 @@ BuildRequires:  gcc
 BuildRequires:  libxml2-devel
 BuildRequires:  libxslt-devel
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 
 # Some of the extras create a build dependency loop.
 # - [cssselect] Requires cssselect BuildRequires lxml

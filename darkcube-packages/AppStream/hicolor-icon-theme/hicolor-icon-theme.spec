@@ -15,6 +15,7 @@ BuildArch: noarch
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Contains the basic directories and files needed for icon theme support.

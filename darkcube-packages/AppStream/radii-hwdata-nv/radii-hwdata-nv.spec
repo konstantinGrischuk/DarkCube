@@ -19,6 +19,7 @@ BuildArch:      noarch
 Source:         https://github.com/mizdebsk/radii-hwdata-nv/releases/download/%{version}/radii-hwdata-nv-%{version}.tar.gz
 
 BuildRequires:  jq
+BuildRequires: darkcube-rpm-config
 
 %description
 Hardware database for NVIDIA GPU chips.

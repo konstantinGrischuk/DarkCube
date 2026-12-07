@@ -10,6 +10,7 @@ Source0:        https://people.freedesktop.org/~wtay/fdk-aac-free-%{version}.tar
 BuildRequires:  gcc gcc-c++
 BuildRequires:  automake libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The Third-Party Modified Version of the Fraunhofer FDK AAC Codec Library

@@ -56,6 +56,7 @@ BuildRequires: pkgconfig(sane-backends)
 
 Requires: color-filesystem
 BuildRequires: systemd, systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 %{?systemd_requires}
 %{?sysusers_requires_compat}
 Requires: colord-libs%{?_isa} = %{version}-%{release}

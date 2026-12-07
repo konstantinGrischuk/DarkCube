@@ -11,6 +11,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-id)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Indonesian hyphenation rules.
 

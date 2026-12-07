@@ -49,6 +49,7 @@ BuildRequires: p11-kit-server
 BuildRequires: gnutls-utils
 BuildRequires: xz
 BuildRequires: expect
+BuildRequires: darkcube-rpm-config
 
 
 %description

@@ -23,6 +23,7 @@ BuildRequires: autoconf-archive
 BuildRequires: perl(FindBin)
 BuildRequires: perl(lib)
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 ExclusiveArch: s390 s390x
 
 %description

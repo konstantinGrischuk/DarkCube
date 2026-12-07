@@ -35,6 +35,7 @@ BuildRequires:  python3-devel
 # working around all of these, it is simpler not to use tox for dependency
 # generation or testing.
 BuildRequires:  python3dist(pytest)
+BuildRequires: darkcube-rpm-config
 
 %if %{with doc}
 BuildRequires:  make

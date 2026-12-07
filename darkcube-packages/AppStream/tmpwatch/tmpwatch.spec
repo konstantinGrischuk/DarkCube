@@ -11,6 +11,7 @@ Provides: bundled(gnulib)
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: psmisc
+BuildRequires: darkcube-rpm-config
 
 %description
 The tmpwatch utility recursively searches through specified

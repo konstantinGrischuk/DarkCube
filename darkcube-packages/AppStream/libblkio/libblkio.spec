@@ -27,6 +27,7 @@ BuildRequires: cargo
 %endif
 BuildRequires: python3-docutils
 BuildRequires: pkgconf
+BuildRequires: darkcube-rpm-config
 
 # XXX Eventually use %%generate_buildrequires but it does not support
 # workspaces yet.  See

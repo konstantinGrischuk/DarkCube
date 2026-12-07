@@ -6,6 +6,9 @@ License:    GPL-3.0-or-later
 Source0:    macros.perl-srpm
 BuildArch:  noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 These RPM macros are used for building Perl source packages from source
 repositories. They influence build-requires set into the source package.

@@ -11,6 +11,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-el)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Greek hyphenation rules.
 

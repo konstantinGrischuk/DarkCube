@@ -23,6 +23,7 @@ BuildRequires:  ocaml-findlib-devel >= 1.3.3-3
 BuildRequires:  ocaml-ocamldoc
 BuildRequires:  gawk
 BuildRequires:  autoconf
+BuildRequires: darkcube-rpm-config
 
 # Ignore all generated modules *except* CalendarLib, since everything
 # now appears in that namespace.

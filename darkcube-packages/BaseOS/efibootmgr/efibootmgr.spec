@@ -14,6 +14,7 @@ BuildRequires: efivar-libs >= %{efivar_version}
 BuildRequires: efivar-devel >= %{efivar_version}
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: efi-filesystem
 ExclusiveArch: %{efi}
 

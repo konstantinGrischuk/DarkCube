@@ -17,6 +17,7 @@ BuildRequires:  gnupg2
 BuildRequires:  cmake
 BuildRequires:  libcmocka-devel
 BuildRequires:  socket_wrapper
+BuildRequires: darkcube-rpm-config
 
 Recommends:     cmake
 Recommends:     pkgconfig

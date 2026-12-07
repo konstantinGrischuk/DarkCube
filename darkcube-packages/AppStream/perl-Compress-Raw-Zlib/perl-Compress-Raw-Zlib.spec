@@ -46,6 +46,7 @@ BuildRequires:  perl(XSLoader)
 BuildRequires:  perl(File::Path)
 BuildRequires:  perl(List::Util)
 BuildRequires:  perl(threads::shared)
+BuildRequires: darkcube-rpm-config
 # Dual-lived module needs rebuilding early in the boot process
 %if !%{defined perl_bootstrap}
 BuildRequires:  perl(Test::More)

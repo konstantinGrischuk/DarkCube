@@ -8,6 +8,7 @@ URL: http://www.ctan.org/tex-archive/help/Catalogue/entries/iahyphen.html
 License: LPPL-1.3a
 BuildArch: noarch
 BuildRequires: hyphen-devel
+BuildRequires: darkcube-rpm-config
 Requires: hyphen
 Supplements: (hyphen and langpacks-ia)
 Patch0: hyphen-ia-cleantex.patch

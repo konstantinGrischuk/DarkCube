@@ -26,6 +26,7 @@ BuildRequires:  perl(parent)
 # CPAN::Meta::Prereqs not helpful
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.96
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Config)
 
 %description

@@ -32,6 +32,7 @@ BuildRequires:    mvn(org.moditect:moditect-maven-plugin)
 # https://bugzilla.redhat.com/show_bug.cgi?id=2323513
 # https://issues.redhat.com/browse/RHEL-74266
 BuildRequires:    which
+BuildRequires: darkcube-rpm-config
 
 %description
 Jansi is a small java library that allows you to use ANSI escape sequences

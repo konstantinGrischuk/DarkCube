@@ -9,6 +9,9 @@ URL:		http://www.khronos.org/registry/cl/
 BuildArch:	noarch
 
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides some directories required by packages which use OpenCL.
 

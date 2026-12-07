@@ -11,6 +11,7 @@ Source0:        https://git.zx2c4.com/wireguard-tools/snapshot/wireguard-tools-%
 BuildRequires: make
 BuildRequires: systemd
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 Requires: systemd-resolved
 

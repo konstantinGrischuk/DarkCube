@@ -78,6 +78,7 @@ BuildRequires:  vulkan-devel
 # KMS
 BuildRequires:  mesa-libgbm-devel
 BuildRequires:  libdrm-devel
+BuildRequires: darkcube-rpm-config
 
 # Ensure libdecor is pulled in when libwayland-client is (rhbz#1992804)
 Requires:       (libdecor-%{libdecor_majver}.so.%{libdecor_majver}%{libsymbolsuffix} if libwayland-client)

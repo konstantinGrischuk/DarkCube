@@ -95,6 +95,7 @@ BuildArch: noarch
 %{?systemd_requires}
 BuildRequires: systemd
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Summary: Let OS and BMC exchange info
 

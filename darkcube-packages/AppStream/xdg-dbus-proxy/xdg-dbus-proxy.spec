@@ -22,6 +22,7 @@ BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(gio-unix-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 Requires:       dbus
 

@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ti)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Tigrigna hunspell dictionaries.
 

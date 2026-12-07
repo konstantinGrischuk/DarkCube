@@ -18,6 +18,7 @@ Source1: https://pagure.io/filesystem/raw/master/f/lang-exceptions
 Source2: iso_639.sed
 Source3: iso_3166.sed
 BuildRequires: iso-codes
+BuildRequires: darkcube-rpm-config
 Requires(pre): setup
 
 Provides:   filesystem-afs = %{version}-%{release}

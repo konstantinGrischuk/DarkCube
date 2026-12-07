@@ -47,6 +47,7 @@ BuildRequires: libzstd-devel
 BuildRequires: pkgconfig
 BuildRequires: intltool
 BuildRequires: gettext
+BuildRequires: darkcube-rpm-config
 
 %description
 makedumpfile is a tool to compress and filter out unneeded data from kernel

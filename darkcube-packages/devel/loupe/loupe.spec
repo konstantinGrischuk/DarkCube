@@ -60,6 +60,7 @@ BuildRequires:  pkgconfig(libseccomp)
 %endif
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires:  /usr/bin/desktop-file-validate
+BuildRequires: darkcube-rpm-config
 
 # For /usr/share/dbus-1/services directory
 Requires:       dbus

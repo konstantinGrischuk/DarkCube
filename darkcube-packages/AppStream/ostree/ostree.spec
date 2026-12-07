@@ -63,6 +63,7 @@ BuildRequires: pkgconfig(libsystemd)
 BuildRequires: /usr/bin/g-ir-scanner
 BuildRequires: dracut
 BuildRequires:  bison
+BuildRequires: darkcube-rpm-config
 
 # Runtime requirements
 Requires: dracut

@@ -110,6 +110,7 @@ microseconds when parsing, do not link to them for generic purpose packages.
 %package -n python3-%{name}
 Summary:        Python 3 bindings for the libxml2 library
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Obsoletes:      %{name}-python3 < %{version}-%{release}
 Provides:       %{name}-python3 = %{version}-%{release}

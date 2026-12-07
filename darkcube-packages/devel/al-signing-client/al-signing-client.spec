@@ -12,6 +12,9 @@ BuildArch:      noarch
 Requires:       curl
 Requires:       coreutils
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 A wrapper around the DarkCube remote signing service, providing
 an rpm-sign compatible interface for signing kernel modules and

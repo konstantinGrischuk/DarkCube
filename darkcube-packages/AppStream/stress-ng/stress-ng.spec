@@ -25,6 +25,7 @@ BuildRequires:	libmd-devel
 BuildRequires:	mpfr-devel
 BuildRequires:	lksctp-tools-devel
 BuildRequires:	zlib-devel
+BuildRequires: darkcube-rpm-config
 
 # Patches
 Patch1: stress-ng-Add-fPIC-to-Makefile.patch

@@ -9,6 +9,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-gl)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Galician hyphenation rules.
 

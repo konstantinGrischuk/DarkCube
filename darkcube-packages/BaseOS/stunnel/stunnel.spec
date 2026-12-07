@@ -78,6 +78,7 @@ BuildRequires: /usr/bin/pod2html
 BuildRequires: /usr/bin/nc, /usr/bin/lsof, /usr/bin/ps
 BuildRequires: python3 python3-cryptography openssl
 BuildRequires: systemd systemd-devel
+BuildRequires: darkcube-rpm-config
 %{?systemd_requires}
 
 %description

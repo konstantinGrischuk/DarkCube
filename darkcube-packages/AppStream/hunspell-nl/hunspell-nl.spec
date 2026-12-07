@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-nl)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Dutch hunspell dictionaries.
 

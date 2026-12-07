@@ -44,6 +44,7 @@ BuildRequires: gcc
 BuildRequires: (glibc-devel(x86-32) or glibc32)
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # added 2020-01-24, so time is up...
 Obsoletes: %{name}-compat < 1:3.0.11-12

@@ -40,6 +40,8 @@ BuildRequires:  mvn(org.eclipse.aether:aether-util)
 BuildRequires:  mvn(org.slf4j:slf4j-simple)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Process resources packaged in JARs that have been deployed to
 a remote repository. The primary use case being satisfied is

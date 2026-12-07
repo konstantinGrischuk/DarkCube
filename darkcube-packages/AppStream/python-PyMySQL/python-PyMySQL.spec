@@ -18,6 +18,7 @@ and Jython.
 %package -n     python3-PyMySQL
 Summary:        %{summary}
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 
 %description -n python3-PyMySQL

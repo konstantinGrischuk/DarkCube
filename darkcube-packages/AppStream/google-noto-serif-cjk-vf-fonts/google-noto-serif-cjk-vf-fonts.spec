@@ -6,6 +6,7 @@ Release: 6%{?dist}
 URL:     https://github.com/googlefonts/noto-cjk
 
 BuildRequires:            python3
+BuildRequires: darkcube-rpm-config
 
 %global foundry           Google
 %global fontlicense       OFL-1.1

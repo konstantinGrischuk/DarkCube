@@ -29,6 +29,7 @@ BuildRequires: make
 BuildRequires: mingw32-filesystem >= 133
 BuildRequires: mingw64-filesystem >= 133
 BuildRequires: ucrt64-filesystem >= 133
+BuildRequires: darkcube-rpm-config
 
 
 %description

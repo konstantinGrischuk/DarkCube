@@ -36,6 +36,7 @@ BuildRequires:	systemd-rpm-macros
 BuildRequires:  upower-devel
 BuildRequires:  libevdev-devel
 BuildRequires:  gtk-doc
+BuildRequires: darkcube-rpm-config
 
 Requires:	dbus%{?_isa}
 

@@ -45,6 +45,7 @@ BuildRequires:  automake
 BuildRequires:  pkgconfig(libkeyutils)
 BuildRequires:  pkgconfig(glib-2.0) >= 2.6
 BuildRequires:  pkgconfig(libnl-3.0) >= 3.1
+BuildRequires: darkcube-rpm-config
 
 %description
 In-kernel TLS consumers need a mechanism to perform TLS handshakes

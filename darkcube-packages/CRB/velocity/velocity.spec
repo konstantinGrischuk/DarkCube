@@ -28,6 +28,8 @@ BuildRequires:  mvn(org.slf4j:slf4j-api)
 BuildRequires:  mvn(junit:junit)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Velocity is a Java-based template engine. It permits anyone to use the
 simple yet powerful template language to reference objects defined in

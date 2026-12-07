@@ -58,6 +58,7 @@ BuildRequires: pkgconfig
 BuildRequires: systemd
 BuildRequires: systemd-rpm-macros
 BuildRequires: libuuid-devel
+BuildRequires: darkcube-rpm-config
 Requires(pre): shadow-utils
 
 %description

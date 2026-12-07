@@ -51,6 +51,8 @@ is used to store compressed pages, essentially trading CPU cycles for memory.)
 
 To activate, install %{crate}-defaults subpackage.}
 
+
+BuildRequires: darkcube-rpm-config
 %description %{_description}
 
 %package     -n %{crate}

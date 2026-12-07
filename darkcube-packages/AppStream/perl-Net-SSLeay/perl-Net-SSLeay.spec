@@ -62,6 +62,7 @@ BuildRequires:	perl(Test::Builder)
 BuildRequires:	perl(Test::More) >= 0.61
 BuildRequires:	perl(threads)
 BuildRequires:	perl(warnings)
+BuildRequires: darkcube-rpm-config
 # =========== Optional Tests =========================
 %if %{with perl_Net_SSLeay_enables_optional_test}
 BuildRequires:	perl(Crypt::OpenSSL::Bignum)

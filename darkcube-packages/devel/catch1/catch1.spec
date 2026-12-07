@@ -12,6 +12,7 @@ Source0:        https://github.com/catchorg/Catch2/archive/v%{version}/%{name}-%
 Patch0:         catch1-sigstksz.patch
 
 BuildRequires:  cmake make gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %description
 Catch stands for C++ Automated Test Cases in Headers and is a

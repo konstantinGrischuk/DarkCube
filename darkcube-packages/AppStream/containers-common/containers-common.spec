@@ -21,6 +21,7 @@ ExclusiveArch: %{golang_arches} noarch
 Summary: Common configuration and documentation for containers
 BuildRequires: git-core
 BuildRequires: go-md2man
+BuildRequires: darkcube-rpm-config
 Provides: skopeo-containers = %{epoch}:%{version}-%{release}
 Requires: (container-selinux >= 2:2.162.1 if selinux-policy)
 Requires: netavark

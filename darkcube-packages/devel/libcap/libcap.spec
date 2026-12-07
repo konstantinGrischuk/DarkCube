@@ -15,6 +15,7 @@ BuildRequires: pam-devel gcc
 BuildRequires: make
 BuildRequires: glibc-static
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 %ifarch %{golang_arches}
 BuildRequires: golang >= 1.22

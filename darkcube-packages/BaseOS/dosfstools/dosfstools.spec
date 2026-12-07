@@ -8,6 +8,7 @@ URL: https://github.com/dosfstools/dosfstools
 
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 # rhbz#2021638
 Recommends: glibc-gconv-extra
 

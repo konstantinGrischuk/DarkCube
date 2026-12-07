@@ -22,6 +22,7 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
 %endif
 BuildRequires:  jurand
+BuildRequires: darkcube-rpm-config
 
 %description
 jsoup is a Java library for working with real-world HTML. It provides a very

@@ -15,6 +15,7 @@ BuildRequires: gcc
 BuildRequires: glib2-devel
 BuildRequires: emacs
 BuildRequires: meson
+BuildRequires: darkcube-rpm-config
 Requires: emacs-filesystem
 
 %description

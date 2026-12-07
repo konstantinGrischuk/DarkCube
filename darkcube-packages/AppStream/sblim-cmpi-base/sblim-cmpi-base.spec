@@ -33,6 +33,7 @@ BuildRequires: make
 BuildRequires:  perl-generators
 BuildRequires:  sblim-cmpi-devel sblim-indication_helper-devel
 BuildRequires:  autoconf automake libtool pkgconfig
+BuildRequires: darkcube-rpm-config
 
 
 %description

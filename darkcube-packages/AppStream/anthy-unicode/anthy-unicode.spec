@@ -27,6 +27,7 @@ URL:  https://github.com/fujiwarat/anthy-unicode/wiki
 BuildRequires: emacs
 BuildRequires: gcc
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 %if %{with xemacs}
 BuildRequires: xemacs
 # overlay.el is required by anthy-unicode.el and anthy-unicode-isearch.el

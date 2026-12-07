@@ -90,6 +90,8 @@ Suggests: %{name}-openjdk21 = %{epoch}:%{version}-%{release}
 Requires(post): alternatives
 Requires(postun): alternatives
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Maven is a software project management and comprehension tool. Based on the
 concept of a project object model (POM), Maven can manage a project's build,

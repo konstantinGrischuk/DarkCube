@@ -55,6 +55,7 @@ BuildRequires:  djvulibre-devel
 %endif
 # for the xps backend
 BuildRequires:  pkgconfig(libgxps)
+BuildRequires: darkcube-rpm-config
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: %{name}-previewer%{?_isa} = %{version}-%{release}

@@ -38,6 +38,8 @@ BuildRequires:  mvn(org.objenesis:objenesis)
 BuildRequires:  mvn(org.opentest4j:opentest4j)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Mockito is a mocking framework that tastes really good. It lets you write
 beautiful tests with clean & simple API. Mockito doesn't give you hangover

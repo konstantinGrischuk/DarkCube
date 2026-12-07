@@ -46,6 +46,7 @@ BuildRequires:  perl(Digest::base)
 %endif
 # Tests
 BuildRequires:  perl(FileHandle)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Digest_SHA_enables_optional_test}
 # Optional tests
 %if !%{defined perl_bootstrap}

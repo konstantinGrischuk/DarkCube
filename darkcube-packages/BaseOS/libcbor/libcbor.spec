@@ -16,6 +16,7 @@ BuildRequires:	python3-sphinx
 BuildRequires:	python3-sphinx_rtd_theme
 BuildRequires:	make
 BuildRequires:	pkgconfig(cmocka)
+BuildRequires: darkcube-rpm-config
 
 %description
 libcbor is a C library for parsing and generating CBOR.

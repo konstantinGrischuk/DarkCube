@@ -34,6 +34,7 @@ BuildRequires:	libselinux-devel libcap-ng-devel
 BuildRequires:	systemd systemd-devel
 # For the _tmpfilesdir macro.
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?with_selinux}
 # This ensures that the *-selinux package and all it’s dependencies are not pulled

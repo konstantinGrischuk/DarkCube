@@ -80,6 +80,7 @@ BuildRequires: pkgconfig(rpm-ostree-1)
 %endif
 BuildRequires: pkgconfig(sysprof-capture-4)
 BuildRequires: pkgconfig(xmlb) >= %{libxmlb_version}
+BuildRequires: darkcube-rpm-config
 
 Requires: appstream-data
 Requires: appstream%{?_isa} >= %{appstream_version}

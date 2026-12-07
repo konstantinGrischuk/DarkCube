@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ve)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Venda hunspell dictionaries.
 

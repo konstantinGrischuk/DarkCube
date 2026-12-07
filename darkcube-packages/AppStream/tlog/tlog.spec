@@ -43,6 +43,7 @@ BuildRequires:  libtool
 BuildRequires:  m4
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %if "%{_vendor}" == "debbuild"
 BuildRequires:  libjson-c-dev

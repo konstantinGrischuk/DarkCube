@@ -20,6 +20,7 @@ BuildRequires: libtool
 BuildRequires:	librtas-devel
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 Requires: systemd
 
 Requires(post): %{_sbindir}/vpdupdate

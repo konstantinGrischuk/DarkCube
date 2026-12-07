@@ -40,6 +40,7 @@ BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: systemd-rpm-macros
 BuildRequires: texinfo
+BuildRequires: darkcube-rpm-config
 
 Requires:      %{name}-espeak-ng%{?_isa} = %{version}-%{release}
 Requires(post): systemd

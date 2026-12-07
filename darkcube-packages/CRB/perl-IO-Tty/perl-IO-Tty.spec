@@ -28,6 +28,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(warnings)
 # Test Suite
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 # (none)
 

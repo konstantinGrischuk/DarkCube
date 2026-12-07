@@ -33,6 +33,7 @@ BuildRequires:  rust-toolset
 BuildRequires:  rust-packaging >= 21
 %endif
 BuildRequires:  CUnit-devel cbindgen make gcc cargo nano openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 Igvm is an implementation of a parser for the Independent Guest Virtual Machine

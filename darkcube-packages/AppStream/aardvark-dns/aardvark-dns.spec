@@ -43,6 +43,7 @@ Source1: %{url}/releases/download/v%{version}/%{name}-v%{version}-vendor.tar.gz
 BuildRequires: cargo
 BuildRequires: git-core
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 %if %{defined rhel}
 # rust-toolset requires the `local` repo enabled on non-koji ELN build environments
 BuildRequires: rust-toolset

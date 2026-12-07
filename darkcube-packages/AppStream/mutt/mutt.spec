@@ -49,6 +49,7 @@ BuildRequires: ncurses-devel, gettext, automake
 BuildRequires: /usr/bin/xsltproc, docbook-style-xsl, perl-interpreter
 BuildRequires: perl-generators
 BuildRequires: lynx
+BuildRequires: darkcube-rpm-config
 
 %if %{with hcache}
 %{?with_tokyocabinet:BuildRequires: tokyocabinet-devel}

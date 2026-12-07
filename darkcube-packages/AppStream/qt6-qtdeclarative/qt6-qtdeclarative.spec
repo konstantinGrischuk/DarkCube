@@ -58,6 +58,7 @@ BuildRequires: qt6-qtsvg-devel >= %{version}
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: python%{python3_pkgversion}
 BuildRequires: pkgconfig(xkbcommon) >= 0.4.1
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?tests}
 BuildRequires: dbus-x11

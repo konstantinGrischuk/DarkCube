@@ -64,6 +64,7 @@ BuildRequires: qt6-qtdeclarative >= %{version}
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: clang-devel llvm-devel
 BuildRequires: libzstd-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: %{name}-common = %{version}-%{release}
 

@@ -9,6 +9,7 @@ URL: https://git.kernel.dk/cgit/liburing/
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Provides native async IO for the Linux kernel, in a fast and efficient

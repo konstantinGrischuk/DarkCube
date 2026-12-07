@@ -33,6 +33,7 @@ Patch: 0008-fix-memory-leaks.patch
 BuildRequires: gcc
 BuildRequires: cmake
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 
 %package devel
 Summary: Libraries, includes, etc to develop with YAJL

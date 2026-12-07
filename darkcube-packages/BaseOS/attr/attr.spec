@@ -25,6 +25,7 @@ Requires: libattr%{?_isa} = %{version}-%{release}
 
 # needed for %%check
 BuildRequires: perl(FileHandle)
+BuildRequires: darkcube-rpm-config
 
 %description
 A set of tools for manipulating extended attributes on filesystem

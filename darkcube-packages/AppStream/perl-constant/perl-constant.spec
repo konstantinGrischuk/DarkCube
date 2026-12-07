@@ -32,6 +32,7 @@ BuildRequires:  perl(warnings::register)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_constant_enables_optional_test} && !%{defined perl_bootstrap}
 # Optional tests:
 BuildRequires:  perl(Test::Pod) >= 1.14

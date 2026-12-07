@@ -65,6 +65,7 @@ Source0:	https://github.com/psycopg/psycopg2/archive/%{version}/psycopg2-%{versi
 BuildRequires:	gcc
 BuildRequires:	libpq-devel
 BuildRequires:	python-sphinx
+BuildRequires: darkcube-rpm-config
 
 # For testsuite
 %if %{with tests}

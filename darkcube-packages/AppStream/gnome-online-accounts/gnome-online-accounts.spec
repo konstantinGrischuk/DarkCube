@@ -32,6 +32,7 @@ BuildRequires:	vala
 BuildRequires:	/usr/bin/desktop-file-validate
 BuildRequires:	/usr/bin/gi-docgen
 BuildRequires:	/usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 %if !0%{?flatpak}
 BuildRequires:	pkgconfig(gtk4) >= %{gtk4_version}
 BuildRequires:	pkgconfig(json-glib-1.0)

@@ -17,6 +17,9 @@ Source109:      https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x
 # nvidia rhel10 key. URL reflects x86_64 but it is used by all arches
 Source110:      https://developer.download.nvidia.com/compute/cuda/repos/rhel10/x86_64/CDF6BA43.pub
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 DNF configuration for DarkCube NVIDIA driver repository
 

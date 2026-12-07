@@ -145,6 +145,7 @@ Provides: libnfsidmap%{?_isa} = %{epoch}:%{version}-%{release}
 License: BSD
 BuildRequires: pkgconfig, openldap-devel
 BuildRequires: automake, libtool
+BuildRequires: darkcube-rpm-config
 Requires: openldap
 
 %description -n libnfsidmap

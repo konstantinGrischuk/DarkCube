@@ -44,6 +44,7 @@ Summary:        Documentation for %{name}
 BuildArch:      noarch
 BuildRequires:  /usr/bin/sphinx-build
 BuildRequires:  python3-sphinx_rtd_theme
+BuildRequires: darkcube-rpm-config
 
 %description    doc
 Documentation for %{name}.

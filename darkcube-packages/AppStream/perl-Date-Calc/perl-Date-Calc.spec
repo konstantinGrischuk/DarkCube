@@ -24,6 +24,7 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(POSIX)
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 # Tests only
 Requires:       perl(Bit::Vector) >= 7.1
 Requires:       perl(Carp::Clan) >= 6.04

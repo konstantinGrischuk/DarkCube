@@ -10,6 +10,9 @@ Requires:       epel-release
 Requires(post): epel-release
 Provides: darkcube-release-synergy = 10
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 DNF configuration for DarkCube Synergy repo
 

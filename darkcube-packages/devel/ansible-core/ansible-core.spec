@@ -69,6 +69,7 @@ BuildRequires: tomcli >= 0.3.0
 %endif
 # Needed to build manpages from source.
 BuildRequires: python%{python3_pkgversion}-docutils
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 BuildRequires: git-core

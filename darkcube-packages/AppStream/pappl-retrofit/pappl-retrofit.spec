@@ -78,6 +78,7 @@ BuildRequires: pkgconfig(pappl) >= 1.1b2
 BuildRequires: sed
 # uses systemd macros in %%files
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 
 %description

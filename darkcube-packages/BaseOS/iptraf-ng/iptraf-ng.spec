@@ -20,6 +20,7 @@ License:        GPL-2.0-or-later
 BuildRequires:  gcc
 BuildRequires:  ncurses-devel
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 Requires:       logrotate
 Obsoletes:      iptraf < 3.1
 Provides:       iptraf = 3.1

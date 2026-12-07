@@ -10,6 +10,7 @@ BuildArch:  noarch
 Requires:         ibus-table
 BuildRequires:    ibus-table-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The package contains various IBus-Tables which include languages of \

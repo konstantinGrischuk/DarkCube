@@ -23,6 +23,7 @@ BuildRequires:  pkgconfig(libsystemd)
 #BuildRequires:  pkgconfig(libgsystem)
 BuildRequires:  git automake autoconf libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # https://gitlab.gnome.org/GNOME/gnome-desktop-testing/merge_requests/1
 Patch0: 0001-Don-t-crash-on-unknown-command-line-options.patch

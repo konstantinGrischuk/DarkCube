@@ -13,6 +13,7 @@ BuildArch:      noarch
 
 BuildRequires:  meson
 BuildRequires:  /usr/bin/gtk4-update-icon-cache
+BuildRequires: darkcube-rpm-config
 
 Requires:       adwaita-cursor-theme = %{version}-%{release}
 

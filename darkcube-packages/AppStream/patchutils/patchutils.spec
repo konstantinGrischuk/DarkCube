@@ -14,6 +14,7 @@ BuildRequires: perl-generators
 BuildRequires: xmlto
 BuildRequires: automake
 BuildRequires: autoconf
+BuildRequires: darkcube-rpm-config
 
 %description
 This is a collection of programs that can manipulate patch files in

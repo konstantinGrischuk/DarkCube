@@ -76,6 +76,7 @@ BuildRequires: pkgconfig(xtables) >= 1.6.1
 BuildRequires: jansson-devel
 BuildRequires: python3-devel
 BuildRequires: readline-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: libnftnl >= 1.3.0-3
 

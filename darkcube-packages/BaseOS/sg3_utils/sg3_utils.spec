@@ -38,6 +38,7 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: systemd
+BuildRequires: darkcube-rpm-config
 
 
 %description

@@ -15,6 +15,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-smj)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Lule Saami hunspell dictionaries.
 

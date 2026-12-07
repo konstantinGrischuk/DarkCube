@@ -37,6 +37,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  gcc-gfortran
 BuildRequires:  perl-devel
 BuildRequires:  multilib-rpm-config
+BuildRequires: darkcube-rpm-config
 
 # Rblas library is no longer necessary
 %if 0%{?fedora} >= 31 || 0%{?rhel} >= 8

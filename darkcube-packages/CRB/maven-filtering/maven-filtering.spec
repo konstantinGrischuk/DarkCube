@@ -37,6 +37,8 @@ BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api::tests:)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 These Plexus components have been built from the filtering process/code in 
 Maven Resources Plugin. The goal is to provide a shared component for all 

@@ -32,6 +32,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(File::Which)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 # Filter modules bundled for tests
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}perl\\(Helper\\)

@@ -58,6 +58,7 @@ BuildRequires: pkgconfig(libinput)
 BuildRequires: pkgconfig(libdrm)
 
 BuildRequires: libXext-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

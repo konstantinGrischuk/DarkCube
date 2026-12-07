@@ -70,6 +70,7 @@ BuildRequires: readline-devel
 %endif
 BuildRequires: make
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 
 %prep
 %autosetup -S git_am

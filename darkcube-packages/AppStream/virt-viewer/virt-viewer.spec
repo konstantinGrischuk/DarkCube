@@ -42,6 +42,7 @@ BuildRequires: pkgconfig(govirt-1.0)
 BuildRequires: pkgconfig(rest-0.7)
 %endif
 BuildRequires: pkgconfig(bash-completion)
+BuildRequires: darkcube-rpm-config
 
 
 %description

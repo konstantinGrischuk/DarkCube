@@ -23,6 +23,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 # for check
 BuildRequires:  python3dist(pytest)
+BuildRequires: darkcube-rpm-config
 
 
 %description

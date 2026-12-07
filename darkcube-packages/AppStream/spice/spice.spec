@@ -28,6 +28,7 @@ BuildRequires:  gstreamer1-devel gstreamer1-plugins-base-devel
 BuildRequires:  orc-devel
 BuildRequires:  gnupg2
 BuildRequires:  git-core
+BuildRequires: darkcube-rpm-config
 
 %description
 The Simple Protocol for Independent Computing Environments (SPICE) is

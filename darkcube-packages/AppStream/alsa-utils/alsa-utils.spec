@@ -61,6 +61,7 @@ Architecture (ALSA) framework.
 Summary: Advanced Linux Sound Architecture (ALSA) - Basic Audio Tester
 BuildRequires: fftw-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description alsabat
 This package contains tool for basic audio testing using Advanced Linux Sound

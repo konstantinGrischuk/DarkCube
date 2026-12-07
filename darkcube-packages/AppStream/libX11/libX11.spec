@@ -31,6 +31,7 @@ BuildRequires: xorg-x11-xtrans-devel >= 1.0.3-4
 BuildRequires: libxcb-devel >= 1.2
 BuildRequires: pkgconfig(xau) pkgconfig(xdmcp)
 BuildRequires: perl(Pod::Usage)
+BuildRequires: darkcube-rpm-config
 
 Requires: %{name}-common >= %{version}-%{release}
 

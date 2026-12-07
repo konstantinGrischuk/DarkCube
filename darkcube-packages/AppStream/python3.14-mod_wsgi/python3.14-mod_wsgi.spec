@@ -20,6 +20,7 @@ BuildRequires:  make
 Requires:       httpd-mmn = %{_httpd_mmn}
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
+BuildRequires: darkcube-rpm-config
 
 # Suppress auto-provides for module DSO
 %global __provides_exclude_from %{_httpd_moddir}/.*\\.so$

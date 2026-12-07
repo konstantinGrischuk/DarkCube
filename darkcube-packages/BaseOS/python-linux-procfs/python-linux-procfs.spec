@@ -14,6 +14,7 @@ BuildArch: noarch
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: pyproject-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %global _description\
 Abstractions to extract information from the Linux kernel /proc files.

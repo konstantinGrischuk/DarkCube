@@ -86,6 +86,7 @@ Requires:       s390utils-se-data = %{epoch}:%{version}-%{release}
 BuildRequires:  make
 BuildRequires:  gcc-c++
 BuildRequires:  glib2-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{?rhel}
 BuildRequires:  libcurl-devel
 BuildRequires:  openssl-devel

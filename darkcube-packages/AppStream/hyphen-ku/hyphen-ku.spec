@@ -9,6 +9,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-ku)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Kurdish hyphenation rules.
 

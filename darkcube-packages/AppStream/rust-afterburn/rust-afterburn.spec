@@ -95,6 +95,7 @@ License:        Apache-2.0 AND 0BSD AND BSD-3-Clause AND MIT AND (Apache-2.0 OR 
 %package     -n %{crate}-dracut
 Summary:        Dracut modules for afterburn
 BuildRequires:  pkgconfig(dracut)
+BuildRequires: darkcube-rpm-config
 Requires:       %{crate}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       dracut
 Requires:       dracut-network

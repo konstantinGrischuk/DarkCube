@@ -29,6 +29,7 @@ BuildRequires:  binutils-devel
 BuildRequires:  cereal-devel
 BuildRequires:  rubygem-asciidoctor
 BuildRequires:  xxd
+BuildRequires: darkcube-rpm-config
 
 
 %description

@@ -71,6 +71,7 @@ BuildRequires:    gcc
 BuildRequires:    systemd
 BuildRequires:    make
 BuildRequires:    automake
+BuildRequires: darkcube-rpm-config
 Obsoletes:        %{name}-sysvinit
 
 Requires(post):   coreutils sed

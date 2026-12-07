@@ -50,6 +50,8 @@ BuildRequires:  mvn(org.testng:testng::jdk15:)
 # PpidChecker relies on /usr/bin/ps to check process uptime
 Requires:       procps-ng
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Surefire is a test framework project.
 

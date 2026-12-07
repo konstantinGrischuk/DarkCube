@@ -24,6 +24,7 @@ BuildRequires:  perl(Config)
 # File::Find::Rule not used
 BuildRequires:  perl(Storable) >= 1.01
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Test::Pod 1.00 not used
 # Test::Pod::Coverage 1.00 not used
 Requires:       perl(lib)

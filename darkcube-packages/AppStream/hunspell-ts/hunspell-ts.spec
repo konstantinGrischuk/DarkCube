@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ts)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Tsonga hunspell dictionaries.
 

@@ -10,6 +10,7 @@ Source2: nis-domainname
 Source3: nis-domainname.service
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # NOTE: We are *not* requiring systemd on purpose, because we want to allow
 #       hostname package to be installed in containers without the systemd.

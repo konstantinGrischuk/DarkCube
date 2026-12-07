@@ -21,6 +21,7 @@ BuildRequires:  %{_bindir}/llvm-dwarfdump
 BuildRequires:  %{_bindir}/readelf
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch
 %{?python_provide:%python_provide python3-%{name}}
 %description -n python3-%{name} %_description

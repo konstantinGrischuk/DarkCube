@@ -22,6 +22,7 @@ Source0:        %url/archive/vulkan-sdk-%{version}.tar.gz#/Vulkan-Volk-sdk-%{ver
 BuildRequires:  gcc
 BuildRequires:  cmake
 BuildRequires:  vulkan-headers
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}

@@ -9,6 +9,7 @@ Source0:        http://netfilter.org/projects/%{name}/files/%{name}-%{version}.t
 BuildRequires:  gcc
 BuildRequires:  libmnl-devel >= 1.0.0, pkgconfig, kernel-headers
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 This infrastructure allows you to define fine-grain timeout

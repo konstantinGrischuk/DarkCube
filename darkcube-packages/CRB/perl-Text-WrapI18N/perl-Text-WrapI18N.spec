@@ -19,6 +19,7 @@ BuildRequires:  perl(Text::CharWidth) >= 0.02
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 
 %{?perl_default_filter}
 

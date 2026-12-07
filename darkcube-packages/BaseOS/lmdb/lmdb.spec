@@ -32,6 +32,7 @@ Patch:          lmdb-s390-check.patch
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  doxygen
+BuildRequires: darkcube-rpm-config
 
 %description
 LMDB is an ultra-fast, ultra-compact key-value embedded data

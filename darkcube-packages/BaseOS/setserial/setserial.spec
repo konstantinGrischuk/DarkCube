@@ -18,6 +18,7 @@ ExcludeArch: s390 s390x
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: groff
+BuildRequires: darkcube-rpm-config
 
 %description
 Setserial is a basic system utility for displaying or setting serial

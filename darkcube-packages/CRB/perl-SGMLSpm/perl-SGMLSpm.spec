@@ -11,6 +11,7 @@ BuildArch:      noarch
 BuildRequires: make
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-generators
+BuildRequires: darkcube-rpm-config
 Requires:       openjade
 
 %description

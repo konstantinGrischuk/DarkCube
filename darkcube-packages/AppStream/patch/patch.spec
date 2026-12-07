@@ -43,6 +43,7 @@ BuildRequires: libselinux-devel
 BuildRequires: libattr-devel
 BuildRequires: ed
 BuildRequires: autoconf automake
+BuildRequires: darkcube-rpm-config
 
 Requires: ed
 

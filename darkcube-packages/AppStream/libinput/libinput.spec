@@ -35,6 +35,7 @@ BuildRequires:  pkgconfig(libwacom) >= 0.20
 BuildRequires:  pkgconfig(udev)
 BuildRequires:  python3-rpm-macros
 BuildRequires:  check-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 libinput is a library that handles input devices for display servers and other

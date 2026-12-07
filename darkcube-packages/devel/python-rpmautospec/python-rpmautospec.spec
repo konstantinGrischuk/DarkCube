@@ -107,6 +107,7 @@ BuildRequires: sed
 BuildRequires: (libgit2 >= %libgit2_lower_bound with libgit2 < %libgit2_upper_bound)
 BuildRequires: rpm-libs
 BuildRequires: rpm-build-libs
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 A package and CLI tool to generate RPM release fields and changelogs.}

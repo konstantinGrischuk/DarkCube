@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 # for vapigen
 BuildRequires:  vala
 BuildRequires:  gi-docgen
+BuildRequires: darkcube-rpm-config
 
 
 %description

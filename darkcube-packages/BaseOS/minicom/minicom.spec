@@ -25,6 +25,7 @@ BuildRequires: lockdev-devel ncurses-devel autoconf automake gettext-devel
 BuildRequires: gcc
 # For %%autosetup -S git:
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 Requires: lockdev lrzsz
 
 

@@ -24,6 +24,7 @@ BuildRequires:  libjpeg-devel
 BuildRequires:  libtiff-devel
 BuildRequires:  zlib-devel
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 %description
 LittleCMS intends to be a small-footprint, speed optimized color management

@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-fo)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Faroese hyphenation rules.
 

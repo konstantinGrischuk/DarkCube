@@ -17,6 +17,7 @@ Conflicts: man-pages < 2.43-12
 BuildRequires: make
 BuildRequires: automake, autoconf, libtool, systemd, systemd-devel
 BuildRequires: libtirpc-devel, quota-devel
+BuildRequires: darkcube-rpm-config
 Requires(pre): coreutils shadow-utils
 Requires(post): systemd
 Requires(preun): systemd

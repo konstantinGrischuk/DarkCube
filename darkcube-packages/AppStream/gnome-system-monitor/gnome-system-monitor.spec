@@ -27,6 +27,7 @@ BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  desktop-file-utils
 BuildRequires:  gettext
 BuildRequires:  itstool
+BuildRequires: darkcube-rpm-config
 
 Requires:       hicolor-icon-theme
 Requires:       gtk4%{?_isa} >= %{gtk4_version}

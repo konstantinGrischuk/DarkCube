@@ -34,6 +34,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(liburing)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  libatomic
+BuildRequires: darkcube-rpm-config
 Requires(post): systemd-tmpfiles
 
 # The plan is to provide both mlocate and plocate for one or two

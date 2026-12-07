@@ -23,6 +23,7 @@ BuildRequires:  perl(MIME::Base64)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.47
+BuildRequires: darkcube-rpm-config
 Requires:       perl(MIME::Base64)
 
 # Filter modules bundled for tests

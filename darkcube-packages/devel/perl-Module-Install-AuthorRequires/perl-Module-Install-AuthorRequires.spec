@@ -19,6 +19,7 @@ BuildRequires:  perl(base)
 BuildRequires:  perl(Module::Install::Base)
 # Tests:
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 %description
 Modules often have optional requirements, for example dependencies that

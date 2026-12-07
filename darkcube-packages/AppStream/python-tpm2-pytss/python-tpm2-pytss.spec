@@ -22,6 +22,7 @@ BuildRequires:  gcc
 # for tests
 BuildRequires:  swtpm
 BuildRequires:  tpm2-tools
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 TPM2 TSS Python bindings for Enhanced System API (ESYS), Feature API (FAPI),

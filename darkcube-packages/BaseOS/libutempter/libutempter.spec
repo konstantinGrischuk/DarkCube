@@ -11,6 +11,7 @@ Source0: ftp://ftp.altlinux.org/pub/people/ldv/utempter/%{name}-%{version}.tar.g
 
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Requires(pre): shadow-utils
 

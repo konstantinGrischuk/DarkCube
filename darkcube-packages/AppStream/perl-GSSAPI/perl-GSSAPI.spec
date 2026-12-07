@@ -26,6 +26,7 @@ BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl(strict)
 BuildRequires:  which
+BuildRequires: darkcube-rpm-config
 # Run-time
 %{?_with_testsuite:BuildRequires: perl(Carp)}
 %{?_with_testsuite:BuildRequires: perl(constant)}

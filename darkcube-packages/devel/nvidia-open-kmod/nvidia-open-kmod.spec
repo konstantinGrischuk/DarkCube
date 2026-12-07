@@ -50,6 +50,7 @@ BuildRequires:  %{_bindir}/envsubst
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 # Depend on nvidia/negativo17 kmod support packaging
 Requires:      nvidia-kmod-common = 3:%{version}

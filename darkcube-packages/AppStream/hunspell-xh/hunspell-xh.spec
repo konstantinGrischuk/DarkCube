@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-xh)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Xhosa hunspell dictionaries.
 

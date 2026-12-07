@@ -80,6 +80,7 @@ BuildRequires: systemd-devel
 BuildRequires: systemd-rpm-macros
 BuildRequires: unbound-devel >= %{unbound_version}
 BuildRequires: xmlto
+BuildRequires: darkcube-rpm-config
 %if 0%{with_efence}
 BuildRequires: ElectricFence
 %endif

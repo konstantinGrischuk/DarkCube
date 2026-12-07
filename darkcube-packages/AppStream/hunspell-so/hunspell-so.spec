@@ -14,6 +14,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-so)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Somali hunspell dictionaries.
 

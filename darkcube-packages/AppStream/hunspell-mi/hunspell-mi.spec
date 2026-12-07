@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mi)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Maori hunspell dictionaries.
 

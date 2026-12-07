@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-oc)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Occitan hunspell dictionaries.
 

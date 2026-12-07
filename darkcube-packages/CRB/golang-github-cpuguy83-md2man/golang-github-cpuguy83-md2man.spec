@@ -26,6 +26,9 @@ Source0:        %{gosource}
 Provides:       go-md2man = %{version}-%{release}
 Provides:       golang(github.com/russross/blackfriday/v2) = 2
 
+
+
+BuildRequires: darkcube-rpm-config
 %description %{common_description}
 
 %gopkg

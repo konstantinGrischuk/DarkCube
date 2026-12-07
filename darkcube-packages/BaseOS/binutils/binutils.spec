@@ -451,6 +451,7 @@ BuildRequires: autoconf, automake, perl, sed, coreutils, make
 # bison is used to generate either gold/yyscript.c or ld/ldgram.c depending
 # on the build architecture.
 BuildRequires: bison
+BuildRequires: darkcube-rpm-config
 
 %if %{with clang}
 BuildRequires: clang compiler-rt

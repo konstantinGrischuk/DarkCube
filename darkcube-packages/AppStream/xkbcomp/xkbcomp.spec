@@ -12,6 +12,7 @@ BuildRequires: make gcc
 BuildRequires: libxkbfile-devel
 BuildRequires: pkgconfig(x11)
 BuildRequires: pkgconfig(xorg-macros) >= 1.8
+BuildRequires: darkcube-rpm-config
 
 Obsoletes:  xorg-x11-xkb-utils < 7.8
 

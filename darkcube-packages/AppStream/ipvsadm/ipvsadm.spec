@@ -16,6 +16,7 @@ Buildrequires: libnl3-devel
 Buildrequires: popt-devel
 BuildRequires: systemd
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Requires(post): systemd
 Requires(preun): systemd

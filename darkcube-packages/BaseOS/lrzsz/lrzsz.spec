@@ -18,6 +18,7 @@ Patch11:lrzsz-0.12.20-s-argument.patch
 Url: http://www.ohse.de/uwe/software/lrzsz.html
 BuildRequires: gcc gettext
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Lrzsz (consisting of lrz and lsz) is a cosmetically modified

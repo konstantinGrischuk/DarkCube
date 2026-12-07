@@ -80,6 +80,7 @@ BuildRequires:  sed
 BuildRequires:  systemd
 ## for autosetup
 BuildRequires:  git
+BuildRequires: darkcube-rpm-config
 %if 0%{?with_run_build_tests}
 # check scriptlet (for perl and ss)
 BuildRequires:  perl-interpreter iproute

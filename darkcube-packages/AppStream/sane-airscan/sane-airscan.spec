@@ -42,6 +42,7 @@ BuildRequires:  pkgconf-pkg-config
 # package is meant to be as one of SANE backends - it uses SANE API for handling
 # devices, strings, words (bytes) and backend itself
 BuildRequires:  sane-backends-devel
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora} >= 38 || 0%{?rhel} >= 9
 Recommends: ipp-usb

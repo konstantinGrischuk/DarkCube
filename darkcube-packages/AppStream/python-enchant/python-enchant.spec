@@ -22,6 +22,7 @@ Summary:        Python 3 bindings for Enchant spellchecking library
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 Requires:       enchant2
 

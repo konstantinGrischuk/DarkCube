@@ -66,6 +66,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  doxygen
 BuildRequires:  graphviz
 BuildRequires:  tex(latex)
+BuildRequires: darkcube-rpm-config
 
 %if %{with mingw}
 BuildRequires:  mingw32-filesystem >= 95

@@ -24,6 +24,7 @@ BuildRequires:  gcc
 BuildRequires:  libyaml-devel
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pytest
+BuildRequires: darkcube-rpm-config
 
 %py_provides    python%{python3_pkgversion}-yaml
 %py_provides    python%{python3_pkgversion}-PyYAML

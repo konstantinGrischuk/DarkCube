@@ -120,6 +120,7 @@ BuildRequires: perl-interpreter
 BuildRequires: perl(FileHandle)
 BuildRequires: python3
 BuildRequires: tzdata
+BuildRequires: darkcube-rpm-config
 %ifarch %valgrind_arches
 BuildRequires: valgrind
 %endif

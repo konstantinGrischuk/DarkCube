@@ -10,6 +10,7 @@ Source0: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/li
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pkgconfig(libtraceevent) >= 1.8.0
+BuildRequires: darkcube-rpm-config
 # The libtracefs is meant to be used by perf, trace-cmd etc. in the future, before it's ready in perf, let's add a conflict
 Conflicts: trace-cmd < 2.9.1-6
 

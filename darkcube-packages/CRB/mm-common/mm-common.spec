@@ -10,6 +10,7 @@ URL:            https://gtkmm.org
 Source0:        https://download.gnome.org/sources/%{name}/1.0/%{name}-%{version}.tar.xz
 
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 Requires:       doxygen
 Requires:       graphviz

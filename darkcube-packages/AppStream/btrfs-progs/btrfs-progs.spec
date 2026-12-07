@@ -32,6 +32,7 @@ BuildRequires:  python3dist(sphinx-rtd-theme)
 BuildRequires:  systemd
 BuildRequires:  python3-devel >= 3.4
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 %description
 The btrfs-progs package provides all the userspace programs needed to create,

@@ -50,6 +50,7 @@ BuildRequires:  libgcab1-devel >= 0.2
 BuildRequires:  libgsf-devel
 BuildRequires:  vala
 BuildRequires:  bison
+BuildRequires: darkcube-rpm-config
 
 %if %{with_validate}
 BuildRequires:  perl-base

@@ -14,6 +14,7 @@ Patch02:       pyinotify-python-3.12-fix.patch
 BuildRequires: gmp-devel
 BuildRequires: python%{python3_pkgversion}-devel
 BuildRequires: python%{python3_pkgversion}-setuptools
+BuildRequires: darkcube-rpm-config
 BuildArch:     noarch
 %global _description \
 This is a Python module for watching filesystems changes. pyinotify \

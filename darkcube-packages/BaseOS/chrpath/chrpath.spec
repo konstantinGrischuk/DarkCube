@@ -9,6 +9,7 @@ Source0:        https://alioth.debian.org/frs/download.php/file/3979/%{name}-%{v
 
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 
 %description

@@ -19,6 +19,7 @@ Source4:       http://repo1.maven.org/maven2/xml-apis/xml-apis-ext/1.3.04/xml-ap
 BuildRequires: javapackages-local
 BuildRequires: ant
 BuildRequires: apache-parent
+BuildRequires: darkcube-rpm-config
 
 Provides:      xml-commons = %{version}-%{release}
 

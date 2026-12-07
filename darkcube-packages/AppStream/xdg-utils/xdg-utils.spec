@@ -20,6 +20,7 @@ BuildArch: noarch
 BuildRequires: make
 BuildRequires: gawk
 BuildRequires: xmlto lynx
+BuildRequires: darkcube-rpm-config
 
 Requires: coreutils
 Requires: desktop-file-utils

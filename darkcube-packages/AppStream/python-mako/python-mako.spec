@@ -14,6 +14,7 @@ BuildRequires: python3-devel
 BuildRequires: python3-pytest
 BuildRequires: python3-setuptools
 BuildRequires: python3-markupsafe
+BuildRequires: darkcube-rpm-config
 
 %global _description\
 Mako is a template library written in Python. It provides a familiar, non-XML\

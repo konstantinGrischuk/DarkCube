@@ -20,6 +20,7 @@ Summary:       %summary
 BuildRequires: python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-setuptools_scm
+BuildRequires: darkcube-rpm-config
 Requires:       libusb1
 
 %description -n python3-pyusb

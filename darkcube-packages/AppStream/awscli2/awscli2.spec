@@ -44,6 +44,7 @@ BuildArch:          noarch
 BuildRequires:      python%{python3_pkgversion}-devel
 BuildRequires:      python-unversioned-command
 BuildRequires:      procps-ng
+BuildRequires: darkcube-rpm-config
  
 Recommends:         groff
  

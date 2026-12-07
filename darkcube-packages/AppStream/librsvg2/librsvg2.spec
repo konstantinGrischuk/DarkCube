@@ -82,6 +82,7 @@ BuildRequires:  pkgconfig(pangocairo)
 BuildRequires:  pkgconfig(pangoft2)
 BuildRequires:  vala
 BuildRequires:  /usr/bin/rst2man
+BuildRequires: darkcube-rpm-config
 %if 0%{?bundled_rust_deps}
 BuildRequires:  rust-toolset
 %else

@@ -32,6 +32,8 @@ BuildRequires:  mvn(org.slf4j:slf4j-simple)
 Provides:       maven-plugin-build-helper = %{version}-%{release}
 Obsoletes:      maven-plugin-build-helper < 3.3.0-4
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This plugin contains various small independent goals to assist with
 Maven build lifecycle.

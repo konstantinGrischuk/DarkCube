@@ -66,6 +66,7 @@ BuildRequires: rust-srpm-macros
 BuildRequires: git-core
 BuildRequires: systemd
 BuildRequires: systemd-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}

@@ -22,6 +22,9 @@ License:        BSD-2-Clause
 URL:            %{gourl}
 Source0:        %{gosource}
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{common_description}
 

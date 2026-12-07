@@ -171,6 +171,7 @@ BuildRequires:  java-21-openjdk-devel
 BuildRequires:  jurand
 BuildRequires:  rpm-devel
 BuildRequires:  rpm-local-generator-support
+BuildRequires: darkcube-rpm-config
 
 Requires:       bash
 Requires:       coreutils

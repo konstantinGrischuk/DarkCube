@@ -73,6 +73,7 @@ BuildRequires: pkgconfig(libppd) >= 2.0b3
 BuildRequires: pkgconfig(glib-2.0)
 # needed for systemd rpm macros in scriptlets
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %if %{with mdns}
 # Avahi has to run for mDNS support

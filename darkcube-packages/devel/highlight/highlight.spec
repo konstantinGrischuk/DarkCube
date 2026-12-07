@@ -25,6 +25,7 @@ BuildRequires:  qt5-qtbase-devel
 BuildRequires:  lua-devel, boost-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %{?filter_setup:
 %filter_from_provides /^perl(/d;

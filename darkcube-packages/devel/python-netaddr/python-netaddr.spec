@@ -50,6 +50,7 @@ BuildRequires:  python3-devel
 
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 
 %description -n python3-netaddr
 %{desc}

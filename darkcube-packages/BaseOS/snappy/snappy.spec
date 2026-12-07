@@ -20,6 +20,7 @@ Patch1:         %{name}-do-not-disable-rtti.patch
 BuildRequires:  make
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires: darkcube-rpm-config
 %{?with_gtest:BuildRequires:  gtest-devel}
 
 %description

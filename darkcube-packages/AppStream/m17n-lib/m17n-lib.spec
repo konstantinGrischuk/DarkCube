@@ -33,6 +33,7 @@ BuildRequires:  fribidi-devel gd-devel
 BuildRequires:  libXaw-devel libotf-devel
 BuildRequires:  autoconf gettext-devel
 BuildRequires:  automake libtool
+BuildRequires: darkcube-rpm-config
 
 # The upstream source contains part of gnulib
 # library which includes directories intl and m4

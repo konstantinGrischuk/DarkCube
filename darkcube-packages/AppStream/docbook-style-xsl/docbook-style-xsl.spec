@@ -17,6 +17,7 @@ Requires(postun): libxml2 >= 2.4.8
 # PassiveTeX before 1.21 can't handle the newer stylesheets.
 Conflicts: passivetex < 1.21
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 
 BuildArch: noarch

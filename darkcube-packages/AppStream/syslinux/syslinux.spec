@@ -40,6 +40,7 @@ Patch0015: 0015-zlib-update-to-version-1.2.11.patch
 
 BuildRequires: make
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 %ifarch %{buildarches}
 BuildRequires:  gcc
 BuildRequires: nasm >= 0.98.38-1, perl-interpreter, perl-generators, netpbm-progs

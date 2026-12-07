@@ -9,6 +9,7 @@ Source0:	http://downloads.sourceforge.net/sblim/%{name}-%{version}.tar.bz2
 BuildRequires: make
 BuildRequires:	sblim-cmpi-devel 
 BuildRequires:	gcc gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains a developer library for helping out when writing

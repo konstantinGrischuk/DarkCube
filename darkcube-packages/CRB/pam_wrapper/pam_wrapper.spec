@@ -21,6 +21,7 @@ BuildRequires:  python3-setuptools
 BuildRequires:  pam-devel
 BuildRequires:  doxygen
 BuildRequires:  git
+BuildRequires: darkcube-rpm-config
 
 Recommends:     cmake
 Recommends:     pkgconfig

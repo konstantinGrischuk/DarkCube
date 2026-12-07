@@ -57,6 +57,7 @@ BuildRequires: python3-scipy
 BuildRequires: eigen3-devel
 BuildRequires: gcc-c++
 BuildRequires: cmake
+BuildRequires: darkcube-rpm-config
 
 %global base_description \
 pybind11 is a lightweight header-only library that exposes C++ types \

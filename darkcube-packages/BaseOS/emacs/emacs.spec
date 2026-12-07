@@ -118,6 +118,7 @@ BuildRequires: pkgconfig(systemd)
 BuildRequires: util-linux
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # Emacs doesn't run without a font, rhbz#732422
 Requires:      google-noto-sans-mono-vf-fonts

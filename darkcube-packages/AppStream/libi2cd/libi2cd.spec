@@ -13,6 +13,7 @@ BuildRequires: automake autoconf libtool
 BuildRequires: gcc
 BuildRequires: libcmocka-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 libi2cd provides a simple and straightforward API for accessing I2C devices from

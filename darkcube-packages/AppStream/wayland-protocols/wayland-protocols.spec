@@ -14,6 +14,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-g++
 BuildRequires:  meson
 BuildRequires:  wayland-devel >= 1.25
+BuildRequires: darkcube-rpm-config
 
 %description
 wayland-protocols contains Wayland protocols that adds functionality not

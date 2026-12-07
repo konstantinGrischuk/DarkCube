@@ -11,6 +11,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-sk)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Slovak hyphenation rules.
 

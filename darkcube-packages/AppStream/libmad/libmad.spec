@@ -9,6 +9,7 @@ Source0:    %url/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:	cmake
 BuildRequires:	gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %description
 MAD is a high-quality MPEG audio decoder. It currently supports MPEG-1

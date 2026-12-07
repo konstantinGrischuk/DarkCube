@@ -30,6 +30,7 @@ BuildRequires:  regexp
 BuildRequires:  sed
 BuildRequires:  xerces-j2 >= 0:2.7.1
 BuildRequires:  xml-commons-apis >= 0:1.3
+BuildRequires: darkcube-rpm-config
 
 Requires:       xerces-j2
 

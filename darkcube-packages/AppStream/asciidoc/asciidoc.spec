@@ -26,6 +26,7 @@ BuildRequires:  symlinks
 BuildRequires:  automake
 BuildRequires:  autoconf
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 Requires:       python3
 Requires:       docbook-style-xsl

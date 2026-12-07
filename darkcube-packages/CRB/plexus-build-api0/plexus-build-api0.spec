@@ -25,6 +25,8 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-container-default)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Plexus Build API
 

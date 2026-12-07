@@ -39,6 +39,7 @@ BuildRequires: systemd-rpm-macros
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 radvd is the router advertisement daemon for IPv6.  It listens to router

@@ -27,6 +27,7 @@ BuildRequires:  perl(overload)
 # Math::BigInt::Lite not packaged
 # Tests:
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 # Optional tests:
 %if !%{defined perl_bootstrap}
 # Module::Signature not used and not helpful

@@ -407,6 +407,7 @@ system-config-selinux is a utility for managing the SELinux environment
 %package restorecond
 Summary: SELinux restorecond utilities
 BuildRequires: systemd-units
+BuildRequires: darkcube-rpm-config
 
 %description restorecond
 The policycoreutils-restorecond package contains the restorecond service.

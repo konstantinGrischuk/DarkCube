@@ -18,6 +18,7 @@ BuildRequires:  pkgconfig(polkit-gobject-1)
 BuildRequires:  systemd
 BuildRequires:  umockdev
 BuildRequires:  python3-dbusmock
+BuildRequires: darkcube-rpm-config
 %{?systemd_requires}
 
 %description

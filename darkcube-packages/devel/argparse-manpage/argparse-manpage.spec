@@ -73,6 +73,8 @@ Requires: python3-%name = %version-%release
 Requires: python2-%name = %version-%release
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 %desc
 

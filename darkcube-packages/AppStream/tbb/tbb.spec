@@ -34,6 +34,7 @@ BuildRequires: %{py3_dist setuptools}
 BuildRequires: %{py3_dist sphinx}
 BuildRequires: %{py3_dist sphinx-rtd-theme}
 BuildRequires: swig
+BuildRequires: darkcube-rpm-config
 
 %description
 Threading Building Blocks (TBB) is a C++ runtime library that

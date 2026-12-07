@@ -17,6 +17,7 @@ BuildRequires: gcc
 BuildRequires: git-core
 BuildRequires: /usr/bin/go-md2man
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: kmod
 Requires: fuse3
 

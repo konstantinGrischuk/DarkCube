@@ -276,6 +276,7 @@ BuildRequires: firewalld-filesystem
 BuildRequires: iproute
 BuildRequires: iproute-tc
 BuildRequires: libnvme-devel >= 1.5
+BuildRequires: darkcube-rpm-config
 %if %{with clat}
 BuildRequires: libbpf-devel
 BuildRequires: bpftool

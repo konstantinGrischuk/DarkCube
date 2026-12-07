@@ -19,6 +19,7 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-antrun-plugin)
 
 # Tests execute /usr/bin/ping
 BuildRequires:  iputils
+BuildRequires: darkcube-rpm-config
 
 %description
 Commons Exec is a library for dealing with external process execution and

@@ -24,6 +24,7 @@ BuildRequires: make
 BuildRequires: openssl-devel >= 1.0.1k-6, sqlite-devel >= 3.4.2, cppunit-devel
 BuildRequires: gcc-c++, pkgconfig, p11-kit-devel
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Requires(pre): shadow-utils
 Requires: p11-kit

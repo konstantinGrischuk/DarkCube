@@ -208,6 +208,7 @@ BuildRequires:  python3-ply
 BuildRequires:  python3-pycparser
 BuildRequires:  vulkan-headers
 BuildRequires:  glslang
+BuildRequires: darkcube-rpm-config
 %if 0%{?with_vulkan_hw}
 BuildRequires:  pkgconfig(vulkan)
 %endif

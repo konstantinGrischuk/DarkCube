@@ -23,6 +23,7 @@ BuildRequires: gcc
 BuildRequires: git-core
 BuildRequires: glibc-static
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Catatonit is a %{_sbindir}/init program for use within containers. It

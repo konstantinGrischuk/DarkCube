@@ -12,6 +12,7 @@ BuildRequires:  gettext-devel
 BuildRequires:  libtool
 
 BuildRequires:  pkgconfig(x11)
+BuildRequires: darkcube-rpm-config
 
 Obsoletes: xorg-x11-utils < 7.5-39
 

@@ -47,6 +47,7 @@ Source5:        go-fdo-server-owner-user.conf
 BuildRequires:  go-rpm-macros
 # Systemd units
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 # Sysusers
 %{?sysusers_requires_compat}
 

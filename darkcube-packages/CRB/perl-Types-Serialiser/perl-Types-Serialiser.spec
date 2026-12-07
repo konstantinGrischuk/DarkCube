@@ -19,6 +19,7 @@ BuildRequires:	perl(ExtUtils::MakeMaker)
 BuildRequires:	perl(Carp)
 BuildRequires:	perl(common::sense)
 BuildRequires:	perl(overload)
+BuildRequires: darkcube-rpm-config
 # Test Suite
 # (no dependencies)
 # Dependencies

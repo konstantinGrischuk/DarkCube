@@ -26,6 +26,7 @@ BuildRequires: bison
 BuildRequires: flex
 BuildRequires: libtool
 BuildRequires: swig
+BuildRequires: darkcube-rpm-config
 
 
 %description

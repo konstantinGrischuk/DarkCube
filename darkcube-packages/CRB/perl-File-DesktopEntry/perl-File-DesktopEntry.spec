@@ -33,6 +33,7 @@ BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(Test::More) 
 BuildRequires:  perl(utf8)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_File_DesktopEntry_enables_optional_test}
 # Optional tests
 BuildRequires:  perl(Test::CPAN::Changes)

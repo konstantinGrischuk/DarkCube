@@ -12,6 +12,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  pkgconfig, httpd-devel >= 2.4.20, libnghttp2-devel >= 1.7.0, openssl-devel >= 1.0.2
 BuildRequires:  autoconf, libtool, /usr/bin/hostname
+BuildRequires: darkcube-rpm-config
 Requires:       httpd-mmn = %{_httpd_mmn}
 Conflicts:      httpd < 2.4.48
 # https://bugzilla.redhat.com/show_bug.cgi?id=2131458

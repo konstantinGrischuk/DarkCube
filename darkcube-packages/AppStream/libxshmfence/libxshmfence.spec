@@ -11,6 +11,7 @@ Source0:        https://xorg.freedesktop.org/archive/individual/lib/%{name}-%{ve
 BuildRequires:  autoconf automake libtool xorg-x11-util-macros
 BuildRequires:  pkgconfig(xproto)
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 #Requires:       
 
 %description

@@ -15,6 +15,7 @@ Requires:       alsa-tools-firmware >= 1.1.7
 Requires:       systemd
 BuildRequires:  libtool autoconf automake
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # noarch, since the package is firmware
 BuildArch:      noarch

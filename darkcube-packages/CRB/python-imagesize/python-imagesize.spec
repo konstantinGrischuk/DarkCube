@@ -15,6 +15,7 @@ BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 %if %{with tests}
 BuildRequires:  python%{python3_pkgversion}-pytest
 %endif

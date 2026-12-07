@@ -40,6 +40,7 @@ BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
+BuildRequires: darkcube-rpm-config
 
 # For the patch
 # BuildRequires: git-core 

@@ -18,6 +18,7 @@ BuildRequires:  gi-docgen
 BuildRequires:  meson
 BuildRequires:  xmlto
 BuildRequires:  /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 Requires:       glib2%{?_isa} >= %{glib2_version}
 

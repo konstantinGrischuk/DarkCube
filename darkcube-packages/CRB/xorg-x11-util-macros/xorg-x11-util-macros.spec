@@ -11,6 +11,7 @@ BuildArch: noarch
 Source0:  https://www.x.org/pub/individual/util/util-macros-%{version}.tar.xz
 
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Requires: autoconf automake pkgconfig
 

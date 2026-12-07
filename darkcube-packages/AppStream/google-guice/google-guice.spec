@@ -32,6 +32,7 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 BuildRequires:  mvn(org.apache:apache-jar-resource-bundle)
 %endif
 BuildRequires:  jurand
+BuildRequires: darkcube-rpm-config
 
 Obsoletes:      guice-multibindings < 5
 

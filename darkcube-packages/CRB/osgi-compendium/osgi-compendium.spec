@@ -20,6 +20,8 @@ BuildRequires:  mvn(org.osgi:osgi.annotation)
 BuildRequires:  mvn(org.osgi:osgi.core)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 OSGi Compendium, Interfaces and Classes for use in compiling bundles.
 

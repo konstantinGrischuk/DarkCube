@@ -57,6 +57,7 @@ Source3:        ant.asciidoc
 Patch:          %{name}-build.xml.patch
 
 BuildRequires:  rubygem-asciidoctor
+BuildRequires: darkcube-rpm-config
 
 %if %{with bootstrap}
 BuildRequires:  javapackages-bootstrap

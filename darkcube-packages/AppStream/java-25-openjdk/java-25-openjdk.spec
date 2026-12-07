@@ -1481,6 +1481,7 @@ BuildRequires: make
 # libnssadapter.so build requirements
 BuildRequires: nss-devel
 BuildRequires: nss-softokn-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{system_libs}
 BuildRequires: freetype-devel

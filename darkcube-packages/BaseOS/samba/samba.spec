@@ -408,6 +408,7 @@ BuildRequires: cepces-certmonger >= 0.3.8
 BuildRequires: perl(ExtUtils::MakeMaker)
 BuildRequires: perl(FindBin)
 BuildRequires: perl(Parse::Yapp)
+BuildRequires: darkcube-rpm-config
 
 %if %{without includelibs}
 BuildRequires: libtalloc-devel >= %{talloc_version}

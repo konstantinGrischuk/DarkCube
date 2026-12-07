@@ -17,6 +17,7 @@ BuildRequires:  python3-devel
 
 # For tests
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 This is a low-level library for installing a Python package from

@@ -21,6 +21,7 @@ BuildRequires: libxml2-devel
 BuildRequires: vala
 BuildRequires: gettext
 BuildRequires: gtk-doc
+BuildRequires: darkcube-rpm-config
 
 %if %{with_mingw}
 BuildRequires:  mingw32-filesystem

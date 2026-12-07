@@ -7,6 +7,7 @@ URL:            https://github.com/FirefighterBlu3/python-pam
 Source0:        https://pypi.python.org/packages/source/p/%{name}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 Patch:          0001-internals-Root-conversation-and-closure-data.patch
 

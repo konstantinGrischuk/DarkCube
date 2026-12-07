@@ -36,6 +36,8 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Compiler Plugin is used to compile the sources of your project.
 

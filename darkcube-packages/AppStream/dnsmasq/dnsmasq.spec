@@ -76,6 +76,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  git-core
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 %if %{with i18n}
 BuildRequires: gettext
 %endif

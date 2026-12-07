@@ -35,6 +35,7 @@ Patch2: sgml-common-quotes.patch
 BuildRequires: make
 BuildRequires: libxml2
 BuildRequires: automake
+BuildRequires: darkcube-rpm-config
 Requires: %{_bindir}/basename
 
 %description

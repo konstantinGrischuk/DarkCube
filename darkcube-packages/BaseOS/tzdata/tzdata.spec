@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: gawk, glibc, perl-interpreter
 BuildRequires: java-devel
 BuildRequires: glibc-common >= 2.5.90-7
+BuildRequires: darkcube-rpm-config
 Conflicts: glibc-common <= 2.3.2-63
 BuildArchitectures: noarch
 ExcludeArch: i686

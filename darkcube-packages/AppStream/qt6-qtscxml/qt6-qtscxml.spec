@@ -34,6 +34,7 @@ BuildRequires: qt6-qtbase-private-devel
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 The Qt SCXML module provides functionality to create state machines from SCXML files.

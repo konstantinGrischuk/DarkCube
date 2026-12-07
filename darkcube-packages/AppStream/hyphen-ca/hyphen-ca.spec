@@ -11,6 +11,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-ca)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Catalan hyphenation rules.
 

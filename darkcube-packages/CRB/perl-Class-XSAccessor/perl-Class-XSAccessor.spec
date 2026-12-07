@@ -26,6 +26,7 @@ BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(threads)
 BuildRequires:  perl(Time::HiRes)
+BuildRequires: darkcube-rpm-config
 # Dependencies:
 
 # Do not require private module

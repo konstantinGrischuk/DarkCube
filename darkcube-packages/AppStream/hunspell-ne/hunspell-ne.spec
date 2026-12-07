@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ne)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Nepali hunspell dictionaries.
 

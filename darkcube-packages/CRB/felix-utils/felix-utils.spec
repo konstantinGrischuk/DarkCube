@@ -27,6 +27,8 @@ BuildRequires:  mvn(org.osgi:osgi.cmpn)
 BuildRequires:  mvn(org.osgi:osgi.core)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Utility classes for OSGi
 

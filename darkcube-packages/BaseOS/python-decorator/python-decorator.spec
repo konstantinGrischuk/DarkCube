@@ -13,6 +13,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 The aim of the decorator module is to simplify the usage of decorators for

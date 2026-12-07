@@ -37,6 +37,7 @@ BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(FileHandle)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More) >= 0.6
+BuildRequires: darkcube-rpm-config
 # VMS::Filespec not used
 %if %{with perl_Pod_Parser_enables_optional_test}
 # Optional tests:

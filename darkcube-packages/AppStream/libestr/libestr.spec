@@ -10,6 +10,7 @@ Source0:        http://libestr.adiscon.com/files/download/libestr-%{version}.tar
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: autoconf automake libtool
+BuildRequires: darkcube-rpm-config
 %description
 This package compiles the string handling essentials library
 used by the Rsyslog daemon.

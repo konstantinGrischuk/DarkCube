@@ -28,6 +28,8 @@ BuildRequires:  psl-make-dafsa
 %endif
 
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Public Suffix List is a cross-vendor initiative to provide
 an accurate list of domain name suffixes, maintained by the hard work 

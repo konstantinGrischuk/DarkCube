@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-eu)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Basque hunspell dictionaries.
 

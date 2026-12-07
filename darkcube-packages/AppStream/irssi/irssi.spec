@@ -32,6 +32,7 @@ BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool
 BuildRequires:	utf8proc-devel
+BuildRequires: darkcube-rpm-config
 %if %{with otr}
 BuildRequires:	libotr-devel
 %endif

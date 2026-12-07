@@ -70,6 +70,7 @@ BuildRequires: tpm2-tss-devel
 # for tests
 BuildRequires: openssh-clients
 BuildRequires: swtpm
+BuildRequires: darkcube-rpm-config
 
 Requires: libgcrypt >= 1.9.1
 Requires: libgpg-error >= 1.46

@@ -14,6 +14,7 @@ Patch0:        iniparser-4.1-CVE-2023-33461.patch
 
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 iniParser is an ANSI C library to parse "INI-style" files, often used to

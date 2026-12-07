@@ -45,6 +45,7 @@ Source0: https://kronosnet.org/releases/%{name}-%{version}.tar.xz
 # Build dependencies
 BuildRequires: make
 BuildRequires: gcc libqb-devel
+BuildRequires: darkcube-rpm-config
 # required to build man pages
 %if %{with buildman}
 BuildRequires: libxml2-devel doxygen doxygen2man

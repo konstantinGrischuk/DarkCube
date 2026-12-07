@@ -220,6 +220,7 @@ BuildRequires: librdkafka-devel
 Summary: Provides the mmkubernetes module
 Requires: %name = %version-%release
 BuildRequires: libcurl-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with hiredis}
 %package hiredis

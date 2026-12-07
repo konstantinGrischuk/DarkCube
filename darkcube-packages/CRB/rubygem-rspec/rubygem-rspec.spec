@@ -10,6 +10,7 @@ URL:		http://rspec.info
 Source0:	http://rubygems.org/gems/%{gem_name}-%{version}.gem
 
 BuildRequires:	rubygems-devel
+BuildRequires: darkcube-rpm-config
 #BuildRequires:	ruby(release)
 
 BuildArch:	noarch

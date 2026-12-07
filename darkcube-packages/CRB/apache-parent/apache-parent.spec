@@ -24,6 +24,8 @@ BuildRequires:  mvn(org.apache.apache.resources:apache-jar-resource-bundle)
 %endif
 Requires:       mvn(org.apache.apache.resources:apache-jar-resource-bundle)
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This package contains the parent pom file for apache projects.
 

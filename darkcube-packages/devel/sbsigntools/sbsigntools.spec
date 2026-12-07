@@ -54,6 +54,7 @@ BuildRequires: libuuid-devel
 BuildRequires: openssl
 %endif
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{?fedora} >= 41
 # https://fedoraproject.org/wiki/Changes/OpensslDeprecateEngine
 BuildRequires: openssl-devel-engine

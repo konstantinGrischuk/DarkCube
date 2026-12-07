@@ -13,6 +13,7 @@ BuildRequires:  glib2-devel
 BuildRequires:  libusb1-devel >= 1.0.9
 BuildRequires:  git-core
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 %description
 The usbredir libraries allow USB devices to be used on remote and/or virtual

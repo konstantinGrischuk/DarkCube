@@ -22,6 +22,7 @@ BuildRequires:  perl(Test::More) >= 0.98
 BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(File::Temp)
+BuildRequires: darkcube-rpm-config
 
 # Remove under-specified dependenices
 %global __requires_exclude %{?__requires_exclude:%{__requires_exclude}|}^perl\\(Test::More\\)$

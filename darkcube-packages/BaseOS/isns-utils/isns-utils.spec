@@ -15,6 +15,7 @@ Patch2:         isns-utils-0.103-CVE-2026-55995.patch
 BuildRequires:  gcc
 BuildRequires:  pkgconfig systemd-devel systemd
 BuildRequires:  meson ninja-build
+BuildRequires: darkcube-rpm-config
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units

@@ -8,6 +8,7 @@ License: LicenseRef-DMIT
 URL: http://docbook.sourceforge.net/
 BuildRequires: perl-generators
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Requires: docbook-dtds
 Requires: openjade

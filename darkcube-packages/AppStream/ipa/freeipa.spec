@@ -369,6 +369,7 @@ BuildRequires:  python3-pyasn1
 BuildRequires:  python3-pyasn1-modules
 BuildRequires:  python3-six
 BuildRequires:  python3-psutil
+BuildRequires: darkcube-rpm-config
 
 #
 # Build dependencies for wheel packaging and PyPI upload

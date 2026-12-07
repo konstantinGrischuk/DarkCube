@@ -54,6 +54,7 @@ BuildRequires:  glibc-langpack-en
 BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::Harness)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp)
 Requires:       perl(Encode::Alias)
 Requires:       perl(POSIX)

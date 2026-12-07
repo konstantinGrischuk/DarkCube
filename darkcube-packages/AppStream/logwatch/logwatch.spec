@@ -12,6 +12,7 @@ Patch1: zstd-log-support.patch
 Patch2: logwatch-add-support-for-chronyd.patch
 BuildRequires: perl-generators
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 Requires: grep
 Requires: perl(Date::Manip)
 Requires: perl(diagnostics)

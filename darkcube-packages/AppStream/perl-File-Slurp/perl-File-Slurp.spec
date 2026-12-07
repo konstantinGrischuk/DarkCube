@@ -36,6 +36,7 @@ BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Socket)
 BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 # Remove private test modules
 %global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}

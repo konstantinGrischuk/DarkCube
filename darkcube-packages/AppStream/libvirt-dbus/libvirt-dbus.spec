@@ -22,6 +22,7 @@ BuildRequires: libvirt-glib-devel >= %{libvirt_glib_version}
 BuildRequires: python3-docutils
 BuildRequires: systemd-rpm-macros
 BuildRequires: systemd
+BuildRequires: darkcube-rpm-config
 
 Requires: dbus
 Requires: glib2 >= %{glib2_version}

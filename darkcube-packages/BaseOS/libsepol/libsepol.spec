@@ -23,6 +23,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: flex
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 Obsoletes: %{name}-compat = 3.1-4
 
 %description

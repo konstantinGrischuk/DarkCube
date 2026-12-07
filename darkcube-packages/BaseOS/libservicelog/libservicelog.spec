@@ -19,6 +19,7 @@ BuildRequires: systemd-rpm-macros
 %{?sysusers_requires_compat}
 BuildRequires: sqlite-devel autoconf libtool bison librtas-devel flex
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # because of librtas-devel
 ExclusiveArch: ppc %{power64}

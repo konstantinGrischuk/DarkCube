@@ -28,6 +28,7 @@ Source0:        https://github.com/openSUSE/%{name}/archive/v%{version}/%{name}-
 BuildArch:      noarch
 
 BuildRequires:  python3dist(pytest)
+BuildRequires: darkcube-rpm-config
 
 Requires:       python%{python3_pkgversion}-%{name} = %{version}-%{release}
 %if %{with selinux}

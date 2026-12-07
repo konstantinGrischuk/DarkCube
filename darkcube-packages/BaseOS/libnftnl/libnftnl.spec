@@ -24,6 +24,7 @@ Patch14:            0014-src-Do-not-include-userdata-content-in-debug-output.pat
 BuildRequires:  libmnl-devel
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 #BuildRequires:  autoconf
 #BuildRequires:  automake
 

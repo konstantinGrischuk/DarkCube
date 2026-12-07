@@ -15,6 +15,7 @@ Patch0:         %{name}-makefile.patch
 Patch1:         %{name}-warnings.patch
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %global srcver %{ver_major}.%{ver_minor}-pl%{ver_patch}
 

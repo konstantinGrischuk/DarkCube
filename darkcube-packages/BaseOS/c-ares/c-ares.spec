@@ -22,6 +22,7 @@ BuildRequires: automake
 BuildRequires: libtool
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 c-ares is a C library that performs DNS requests and name resolves

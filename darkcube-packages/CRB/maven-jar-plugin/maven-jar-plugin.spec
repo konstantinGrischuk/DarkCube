@@ -30,6 +30,8 @@ BuildRequires:  mvn(org.apache.maven:maven-plugin-api)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Builds a Java Archive (JAR) file from the compiled
 project classes and resources.

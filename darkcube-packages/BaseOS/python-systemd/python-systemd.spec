@@ -25,6 +25,7 @@ BuildRequires:  python3-setuptools
 BuildRequires:  python3-sphinx
 BuildRequires:  web-assets-devel
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 Python module for native access to the libsystemd facilities. Functionality

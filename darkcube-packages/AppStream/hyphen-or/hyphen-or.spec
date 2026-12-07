@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-or)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Odia hyphenation rules.
 

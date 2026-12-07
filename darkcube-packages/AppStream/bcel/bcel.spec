@@ -13,6 +13,7 @@ BuildRequires:  maven-local
 BuildRequires:  mvn(org.apache.commons:commons-lang3)
 BuildRequires:  mvn(org.apache.commons:commons-parent:pom:)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
+BuildRequires: darkcube-rpm-config
 
 %description
 The Byte Code Engineering Library (formerly known as JavaClass) is

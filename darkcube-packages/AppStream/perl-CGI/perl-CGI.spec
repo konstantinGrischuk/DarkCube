@@ -54,6 +54,7 @@ BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Test::More) >= 0.98
 BuildRequires:  perl(Test::Warn) >= 0.3
 BuildRequires:  perl(utf8)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(File::Spec) >= 0.82
 Requires:       perl(File::Temp) >= 0.17
 Requires:       perl(HTML::Entities) >= 3.69

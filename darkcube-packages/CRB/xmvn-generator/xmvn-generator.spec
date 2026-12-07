@@ -17,6 +17,7 @@ Patch:          0003-Add-commons-io-to-classpath.patch
 
 BuildRequires:  gcc
 BuildRequires:  rpm-devel
+BuildRequires: darkcube-rpm-config
 %if %{with bootstrap}
 BuildRequires:  javapackages-bootstrap
 %else

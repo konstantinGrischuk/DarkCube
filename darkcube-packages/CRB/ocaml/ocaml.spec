@@ -129,6 +129,7 @@ Requires:       ocaml-runtime%{?_isa} = %{version}-%{release}
 # and installs, since OCaml 5.2 has a different set of native code
 # generators than previous versions.
 BuildRequires:  ocaml-srpm-macros >= 10
+BuildRequires: darkcube-rpm-config
 Requires:       ocaml-srpm-macros >= 10
 
 # Bundles an MD5 implementation in runtime/caml/md5.h and runtime/md5.c

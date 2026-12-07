@@ -35,6 +35,7 @@ BuildRequires: %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
 BuildRequires: binutils
 BuildRequires: git
 BuildRequires: policycoreutils, checkpolicy, selinux-policy-devel
+BuildRequires: darkcube-rpm-config
 
 Requires(pre): shadow-utils
 Requires(pre): util-linux

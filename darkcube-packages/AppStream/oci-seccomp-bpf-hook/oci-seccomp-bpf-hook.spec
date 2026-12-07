@@ -29,6 +29,7 @@ BuildRequires: git
 BuildRequires: gpgme-devel
 BuildRequires: libseccomp-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: bcc
 Enhances: podman
 Enhances: cri-o

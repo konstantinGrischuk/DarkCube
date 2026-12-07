@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-bn)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Bengali hyphenation rules.
 

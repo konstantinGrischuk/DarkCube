@@ -11,6 +11,7 @@ Source:         %{url}/archive/v%{version}/%{oname}-%{version}.tar.gz
 ## From: https://github.com/open-iscsi/targetcli-fb/pull/176
 BuildArch:      noarch
 BuildRequires:  python3-devel, python3-setuptools, systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 Requires:       python3-rtslib, target-restore, python3-configshell, python3-six, python3-dbus
 Requires:       python3-gobject-base
 Patch0:         regex.patch

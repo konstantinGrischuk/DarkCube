@@ -10,6 +10,7 @@ BuildArch: noarch
 BuildRequires: make
 BuildRequires: /usr/bin/xmllint
 BuildRequires: /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 %description
 The mobile-broadband-provider-info package contains listings of mobile

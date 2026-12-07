@@ -39,6 +39,7 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 BuildRequires:  mvn(org.ow2.asm:asm-commons)
 %endif
 BuildRequires:  jurand
+BuildRequires: darkcube-rpm-config
 
 BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch

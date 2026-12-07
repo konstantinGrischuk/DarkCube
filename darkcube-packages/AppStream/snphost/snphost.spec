@@ -29,6 +29,7 @@ License: Apache-2.0 AND BSD-3-Clause AND MIT AND MPL-2.0 AND Unicode-DFS-2016 AN
 BuildRequires:  rust-toolset
 BuildRequires:  /usr/bin/pkg-config
 BuildRequires:  openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 Administrative utility for AMD SEV-SNP.}

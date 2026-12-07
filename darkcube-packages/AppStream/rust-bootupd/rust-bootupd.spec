@@ -28,6 +28,7 @@ BuildRequires: rust-toolset
 BuildRequires:  cargo-rpm-macros >= 25
 %endif
 BuildRequires:  systemd
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 Bootloader updater}

@@ -21,6 +21,8 @@ Requires: python2 libsemanage-python libselinux-python
 # container-selinux provides policy templates
 Requires: container-selinux >= 2.168.0-2
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Tool for generating SELinux security profiles for containers based on
 inspection of container JSON file.

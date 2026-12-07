@@ -23,6 +23,9 @@ BuildArch: noarch
 Requires: sed
 Requires: cronie
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package is used by Fedora mainly for executing files by cron.
 

@@ -9,6 +9,7 @@ Patch0:		tokyocabinet-fedora.patch
 Patch1:		tokyocabinet-manhelp.patch
 BuildRequires: make
 BuildRequires:	pkgconfig zlib-devel bzip2-devel autoconf gcc
+BuildRequires: darkcube-rpm-config
 
 %description
 Tokyo Cabinet is a library of routines for managing a database. It is the 

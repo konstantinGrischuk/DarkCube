@@ -15,6 +15,7 @@ BuildRequires: gcc
 BuildRequires: texinfo
 BuildRequires: autoconf
 BuildRequires: automake
+BuildRequires: darkcube-rpm-config
 
 # Remove dependency on glibc-gconv-extra to avoid rebuilding entire glibc
 # when building flatpaks with mtools as dependency. Glibc is already

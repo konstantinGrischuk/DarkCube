@@ -17,6 +17,7 @@ BuildRequires:  python3-libxml2
 BuildRequires:  /usr/bin/ducktype
 BuildRequires:  /usr/bin/xmllint
 BuildRequires:  /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains XSL stylesheets that are used by the yelp help browser.

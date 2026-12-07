@@ -23,6 +23,7 @@ Patch1:         mod_wsgi-4.5.20-exports.patch
 BuildRequires:  httpd-devel
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 # Suppress auto-provides for module DSO
 %global __provides_exclude_from %{_httpd_moddir}/.*\\.so$

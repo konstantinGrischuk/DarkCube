@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-ta)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Tamil hyphenation rules.
 

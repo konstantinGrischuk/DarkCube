@@ -162,6 +162,7 @@ BuildRequires: pkgconfig
 BuildRequires: systemd
 BuildRequires: bash-completion
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with doc}
 BuildRequires: docbook-style-xsl docbook-dtds libxslt

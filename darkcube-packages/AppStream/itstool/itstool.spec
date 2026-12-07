@@ -16,6 +16,7 @@ BuildArch:      noarch
 BuildRequires:  python3-libxml2
 BuildRequires:  python3-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires:       python3-libxml2
 
 %description

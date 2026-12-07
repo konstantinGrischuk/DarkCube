@@ -30,6 +30,7 @@ BuildRequires:  perl(B::COW) >= 0.004
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Clone_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Data::Dumper)

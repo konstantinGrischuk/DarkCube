@@ -21,6 +21,7 @@ BuildArch: noarch
 # https://fedoraproject.org/wiki/Changes/Remove_make_from_BuildRoot
 BuildRequires: make
 BuildRequires: bash tcsh perl-interpreter systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 #require system release for saner dependency order
 Requires: system-release
 

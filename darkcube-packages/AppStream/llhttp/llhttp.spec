@@ -82,6 +82,7 @@ BuildRequires:  gcc-c++
 
 # For check-null-licenses
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 %if !0%{?rhel}
 # For additional license auditing:
 BuildRequires:  askalono-cli

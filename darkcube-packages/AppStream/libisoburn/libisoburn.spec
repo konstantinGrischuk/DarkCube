@@ -14,6 +14,7 @@ Patch0:          libisoburn-1.0.8-multilib.patch
 Patch1:          libisoburn-1.5.4-rpath.patch
 BuildRequires:   gnupg2
 BuildRequires:   gcc, gcc-c++, make, readline-devel, libacl-devel, zlib-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{?rhel} == 7
 BuildRequires:   autoconf, automake, libtool
 BuildRequires:   libburn1-devel >= %{version}, libisofs1-devel >= %{version}

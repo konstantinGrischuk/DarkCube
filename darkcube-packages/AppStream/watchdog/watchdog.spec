@@ -25,6 +25,7 @@ BuildRequires:    libtirpc-devel
 BuildRequires:    systemd-units
 # Required because patches touch configure.ac and Makefile.am:
 BuildRequires:    autoconf, automake
+BuildRequires: darkcube-rpm-config
 
 Requires(post): systemd
 Requires(preun): systemd

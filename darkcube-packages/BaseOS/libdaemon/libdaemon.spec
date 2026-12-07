@@ -10,6 +10,7 @@ Source0: http://0pointer.de/lennart/projects/libdaemon/%{name}-%{version}.tar.gz
 BuildRequires:  gcc
 BuildRequires:  lynx
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 libdaemon is a lightweight C library which eases the writing of UNIX daemons.

@@ -18,6 +18,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist docutils}
+BuildRequires: darkcube-rpm-config
 
 %global _desc %{expand:
 Dataclass for PEP 621 metadata with support for core metadata generation.

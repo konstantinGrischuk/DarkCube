@@ -12,6 +12,7 @@ BuildRequires: gcc pkgconfig ncurses-devel libutempter-devel
 BuildRequires: libXft-devel libXaw-devel libXext-devel desktop-file-utils
 BuildRequires: libxkbfile-devel pcre2-devel pkgconfig(libpcre2-posix)
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 Recommends: xorg-x11-fonts-misc
 
 Source0: https://invisible-island.net/archives/xterm/%{name}-%{version}.tgz

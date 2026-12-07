@@ -23,6 +23,7 @@ BuildRequires:	glib2-devel >= %{glib2_version}
 BuildRequires:	gobject-introspection-devel
 BuildRequires:	meson
 BuildRequires:	/usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 Requires:	glib2%{?_isa} >= %{glib2_version}
 

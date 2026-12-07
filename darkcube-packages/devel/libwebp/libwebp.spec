@@ -39,6 +39,7 @@ BuildRequires: giflib-devel
 BuildRequires: libjpeg-devel
 BuildRequires: libpng-devel
 BuildRequires: libtiff-devel
+BuildRequires: darkcube-rpm-config
 %if %{with java}
 BuildRequires: java-devel
 BuildRequires: jpackage-utils

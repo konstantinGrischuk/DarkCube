@@ -1,4 +1,5 @@
 BuildRequires: fontforge
+BuildRequires: darkcube-rpm-config
 
 Version: 2.000
 Release: 40%{?dist}

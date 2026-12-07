@@ -12,6 +12,7 @@ BuildRequires:  gcc make
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xmu)
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
+BuildRequires: darkcube-rpm-config
 
 Recommends: cpp
 

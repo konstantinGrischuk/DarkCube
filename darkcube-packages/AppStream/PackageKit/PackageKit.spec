@@ -64,6 +64,7 @@ BuildRequires: python3-devel
 
 # Validate metainfo
 BuildRequires: libappstream-glib
+BuildRequires: darkcube-rpm-config
 
 Requires: %{name}-glib%{?_isa} = %{version}-%{release}
 Requires: glib2%{?_isa} >= %{glib2_version}

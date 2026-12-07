@@ -40,6 +40,7 @@ BuildRequires:  procps-ng
 BuildRequires:  perl(Thread::Queue)
 BuildRequires:  perl(Thread::Semaphore)
 BuildRequires:  perl(threads::shared)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp)
 
 %{?perl_default_filter}

@@ -30,6 +30,7 @@ BuildRequires:  perl(File::Temp) >= 0.19
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Opcode)
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Parse_PMFile_enables_optional_test}
 # Optional tests
 # PAUSE::Permissions 0.08 not yet packaged

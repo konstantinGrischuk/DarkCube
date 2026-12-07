@@ -30,6 +30,7 @@ BuildRequires:  perl(XSLoader)
 # Tests only:
 BuildRequires:  perl(Errno)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(:VERSION) >= 5.6.1
 
 %{?perl_default_filter}

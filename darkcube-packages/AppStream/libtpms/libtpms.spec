@@ -24,6 +24,7 @@ BuildRequires:  make
 BuildRequires:  openssl-devel
 BuildRequires:  pkgconfig
 BuildRequires:  sed
+BuildRequires: darkcube-rpm-config
 
 %description
 A library providing TPM functionality for VMs. Targeted for integration

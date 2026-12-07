@@ -24,6 +24,7 @@ Patch: 0001-Increase-timeout-in-test_request_timeout.patch
 BuildRequires:  gcc
 BuildRequires:  git-core
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description %{common_description}
 

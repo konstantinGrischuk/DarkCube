@@ -15,6 +15,7 @@ Source2:        gpgkey-1A4F63A13A4649B632F65EE141BC28FE99089D72.gpg
 BuildArch:      noarch
 BuildRequires:  gnupg2
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 Requires:       autoconf
 
 %description

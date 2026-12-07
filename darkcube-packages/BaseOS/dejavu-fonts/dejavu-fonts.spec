@@ -6,6 +6,7 @@ BuildRequires: perl-interpreter
 BuildRequires: perl(Font::TTF)
 BuildRequires: unicode-ucd
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %global forgeurl    https://github.com/dejavu-fonts/dejavu-fonts
 Version: 2.37

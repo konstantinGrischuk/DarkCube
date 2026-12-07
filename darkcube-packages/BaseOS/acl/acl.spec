@@ -10,6 +10,7 @@ BuildRequires: libtool
 BuildRequires: make
 BuildRequires: perl(FileHandle)
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 Requires: libacl%{?_isa} = %{version}-%{release}
 Source0: https://download-mirror.savannah.gnu.org/releases/acl/acl-%{version}.tar.gz
 Source1: https://download-mirror.savannah.gnu.org/releases/acl/acl-%{version}.tar.gz.sig

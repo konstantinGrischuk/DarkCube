@@ -23,6 +23,7 @@ BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 
 %description
 The Devel::StackTrace module contains two classes, Devel::StackTrace

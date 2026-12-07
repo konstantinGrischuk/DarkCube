@@ -8,6 +8,7 @@ URL: http://tug.org/tex-hyphen
 License: MIT
 BuildArch: noarch
 BuildRequires: hyphen-devel
+BuildRequires: darkcube-rpm-config
 Requires: hyphen
 Supplements: (hyphen and langpacks-tk)
 Patch0: hyphen-tk-cleantex.patch

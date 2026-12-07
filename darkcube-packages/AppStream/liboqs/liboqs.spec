@@ -30,6 +30,7 @@ BuildRequires: xsltproc
 BuildRequires: graphviz
 BuildRequires: python3-yaml
 BuildRequires: valgrind
+BuildRequires: darkcube-rpm-config
 
 %description
 liboqs provides:

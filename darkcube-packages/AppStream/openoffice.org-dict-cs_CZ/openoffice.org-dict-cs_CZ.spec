@@ -11,6 +11,7 @@ Source0: http://downloads.sourceforge.net/aoo-extensions/dict-cs-2.0.oxt
 BuildArch: noarch
 
 BuildRequires: dos2unix
+BuildRequires: darkcube-rpm-config
 
 # rhbz#1173776
 Patch0: cs_CZ.aff.patch

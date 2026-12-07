@@ -21,6 +21,8 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 uniVocity-parsers is a suite of extremely fast and reliable parsers
 for Java.  It provides a consistent interface for handling different

@@ -11,6 +11,7 @@ Source0:        https://github.com/%{github_owner}/%{github_project}/archive/v%{
 
 BuildArch:      noarch
 BuildRequires:  systemd make
+BuildRequires: darkcube-rpm-config
 %{?systemd_requires}
 Requires:       bash systemd
 

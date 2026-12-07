@@ -36,6 +36,7 @@ BuildRequires: autoconf automake libtool
 BuildRequires: make
 BuildRequires: git
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %prep
 %autosetup -S git_am

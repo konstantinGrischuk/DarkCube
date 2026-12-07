@@ -35,6 +35,7 @@ BuildRequires: popt-devel >= 1.14
 # For man page
 BuildRequires: xmlto
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 
 %description

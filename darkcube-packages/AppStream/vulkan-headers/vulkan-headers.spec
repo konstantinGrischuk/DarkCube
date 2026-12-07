@@ -22,6 +22,7 @@ BuildRequires:  cmake
 BuildRequires:  ninja-build
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch       
 
 %description

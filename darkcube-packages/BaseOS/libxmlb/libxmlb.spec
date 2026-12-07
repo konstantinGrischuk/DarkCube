@@ -48,6 +48,7 @@ BuildRequires: mingw64-zstd
 
 # needed for the self tests
 BuildRequires: shared-mime-info
+BuildRequires: darkcube-rpm-config
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: shared-mime-info

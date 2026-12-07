@@ -161,6 +161,7 @@ BuildRequires:  openssl
 BuildRequires:  perl-interpreter
 BuildRequires:  systemd
 BuildRequires:  xmlto
+BuildRequires: darkcube-rpm-config
 %if %{with doc}
 BuildRequires:  docbook-utils-pdf
 %endif

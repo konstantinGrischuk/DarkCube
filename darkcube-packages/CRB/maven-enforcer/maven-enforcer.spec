@@ -37,6 +37,8 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.slf4j:slf4j-api)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Enforcer is a build rule execution framework.
 

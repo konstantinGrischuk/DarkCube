@@ -31,6 +31,7 @@ BuildRequires:    libappstream-glib
 BuildRequires:    python3
 BuildRequires:    python3-fonttools
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Requires:         %{fontname}-mono-fonts = %{epoch}:%{version}-%{release}
 Requires:         %{fontname}-sans-fonts = %{epoch}:%{version}-%{release}

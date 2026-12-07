@@ -26,6 +26,8 @@ BuildRequires:  mvn(org.hamcrest:hamcrest)
 BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The standard Java libraries fail to provide enough methods for
 manipulation of its core classes. The Commons Lang Component provides

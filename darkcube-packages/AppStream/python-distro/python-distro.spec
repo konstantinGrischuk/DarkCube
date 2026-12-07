@@ -11,6 +11,7 @@ Source0:        %{url}/archive/v%{version}/%{pypi_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
  
 %global _description \
 The distro (for: Linux Distribution) package provides information about the\

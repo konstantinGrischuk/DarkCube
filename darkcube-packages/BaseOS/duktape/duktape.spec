@@ -21,6 +21,7 @@ Patch0:         duktape-2.7.0-link-against-libm.patch
 BuildRequires:  gcc
 BuildRequires:  pkgconfig
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %description
 Duktape is an embeddable Javascript engine, with a focus on portability and

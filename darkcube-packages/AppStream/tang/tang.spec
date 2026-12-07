@@ -44,6 +44,7 @@ BuildRequires:  grep
 BuildRequires:  socat
 BuildRequires:  sed
 BuildRequires:  iproute
+BuildRequires: darkcube-rpm-config
 
 %{?systemd_ordering}
 Requires:       coreutils

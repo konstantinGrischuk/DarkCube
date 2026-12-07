@@ -93,6 +93,7 @@ BuildRequires: gettext
 BuildRequires: libacl-devel
 BuildRequires: make
 BuildRequires: texinfo
+BuildRequires: darkcube-rpm-config
 
 %if %{with check}
 # cover needs of tar's testsuite

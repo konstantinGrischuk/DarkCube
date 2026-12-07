@@ -22,6 +22,7 @@ BuildRequires: libxslt
 BuildRequires: xmlto
 BuildRequires: make
 BuildRequires: libnetapi-devel
+BuildRequires: darkcube-rpm-config
 
 # Build dependencies for SELinux policy
 %if %{with selinux}

@@ -131,6 +131,7 @@ BuildRequires:  pkgconfig(xau)
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  which
 BuildRequires:  yelp-tools
+BuildRequires: darkcube-rpm-config
 
 Provides: service(graphical-login) = %{name}
 

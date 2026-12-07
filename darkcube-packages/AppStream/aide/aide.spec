@@ -35,6 +35,7 @@ BuildRequires:  autoconf autoconf-archive
 BuildRequires:  automake libtool systemd-rpm-macros
 # For verifying signatures
 BuildRequires:  gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 AIDE (Advanced Intrusion Detection Environment) is a file integrity

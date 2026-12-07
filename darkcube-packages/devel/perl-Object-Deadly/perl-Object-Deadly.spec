@@ -24,6 +24,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test::Exception)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Devel::StackTrace)
 
 %description

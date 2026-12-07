@@ -23,6 +23,7 @@ BuildRequires:	git-core
 BuildRequires:	docbook-style-xsl
 BuildRequires:	libxslt
 BuildRequires:	systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 Requires:	%{_sysconfdir}/xdg/autostart
 
 %description

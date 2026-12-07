@@ -29,6 +29,7 @@ BuildRequires:  perl(File::Spec) >= 0.8
 BuildRequires:  perl(Cwd)
 BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # CPAN::Meta not needed
 Requires:       perl(File::Path)
 

@@ -11,6 +11,7 @@ Source0:	https://libhangul.googlecode.com/files/libhangul-%{version}.tar.gz
 Summary:	Hangul input library
 BuildRequires:	  gettext-devel, automake, libtool
 BuildRequires:	  make
+BuildRequires: darkcube-rpm-config
 
 
 %description

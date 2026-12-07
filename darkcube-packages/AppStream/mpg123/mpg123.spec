@@ -87,6 +87,7 @@ Obsoletes: lib%{name} < 1.23.4-1
 %package devel
 Summary: %{_summary}
 BuildRequires: /usr/bin/doxygen
+BuildRequires: darkcube-rpm-config
 Requires: %{name}-libs%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 Provides: lib%{name}-devel = %{?epoch:%{epoch}:}%{version}-%{release}
 Provides: lib%{name}-devel%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}

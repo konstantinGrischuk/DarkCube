@@ -20,6 +20,7 @@ Source:         %{pypi_source xkbregistry}
 BuildRequires:  python3-devel
 BuildRequires:  gcc
 BuildRequires:  libxkbcommon-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:  libxkbcommon
 

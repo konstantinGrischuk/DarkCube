@@ -14,6 +14,7 @@ BuildRequires:	pyproject-rpm-macros
 BuildRequires:	python3-pip
 BuildRequires:	python3-setuptools
 BuildRequires:	python3-wheel
+BuildRequires: darkcube-rpm-config
 Requires:	python3-lxml
 Requires:	python3-libxml2
 Requires:	realtime-tests

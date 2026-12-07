@@ -20,6 +20,7 @@ BuildRequires: pkgconfig(systemd)
 # Needed for the udev dependency.
 BuildRequires: systemd-devel
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Obsoletes: ledctl = 0.1-1
 Provides: ledctl = %{version}-%{release}

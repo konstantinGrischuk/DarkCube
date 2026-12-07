@@ -48,6 +48,7 @@ BuildRequires:  perl(base)
 BuildRequires:  perl(Fatal)
 BuildRequires:  perl(File::Path)
 BuildRequires:  perl(Test)
+BuildRequires: darkcube-rpm-config
 
 Requires:       perl(LWP::UserAgent)
 

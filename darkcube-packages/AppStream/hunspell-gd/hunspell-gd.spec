@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-gd)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Scots Gaelic hunspell dictionaries.
 

@@ -21,6 +21,7 @@ BuildRequires:  pmix-devel >= 4.2.2
 BuildRequires:  pmix-tools
 BuildRequires:  perl-interpreter
 BuildRequires:  torque-devel
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 # openmpi, pmix no longer support 32-bit platforms

@@ -35,6 +35,7 @@ BuildRequires:  perl(Tie::Array)
 BuildRequires:  perl(Tie::Hash)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 # (none)
 

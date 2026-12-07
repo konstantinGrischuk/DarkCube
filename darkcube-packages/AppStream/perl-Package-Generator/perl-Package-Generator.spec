@@ -29,6 +29,7 @@ BuildRequires:	perl(warnings)
 # Test Suite
 BuildRequires:	perl(Params::Util) >= 0.11
 BuildRequires:	perl(Test::More) >= 0.96
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Package_Generator_enables_extra_test}
 # Extra Tests
 BuildRequires:	perl(Test::Pod) >= 1.41

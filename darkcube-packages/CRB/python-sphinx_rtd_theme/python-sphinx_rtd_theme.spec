@@ -26,6 +26,7 @@ BuildRequires:  font(lato)
 BuildRequires:  font(robotoslab)
 BuildRequires:  make
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 %if %{without bootstrap}
 BuildRequires:  %{py3_dist pytest}
 BuildRequires:  %{py3_dist sphinx}

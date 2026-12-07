@@ -39,6 +39,7 @@ BuildRequires: gdb
 BuildRequires: gperf
 BuildRequires: json-c-devel
 BuildRequires: glib2-devel
+BuildRequires: darkcube-rpm-config
 %if %{with python3}
 BuildRequires: python3-sphinx
 %endif

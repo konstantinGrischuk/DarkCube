@@ -49,6 +49,7 @@ BuildRequires:  perl(Test::Simple)
 BuildRequires:  perl(Time::HiRes)
 BuildRequires:  perl(utf8)
 BuildRequires:  postgresql-server
+BuildRequires: darkcube-rpm-config
 %if %{with perl_DBD_Pg_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Time::Piece)

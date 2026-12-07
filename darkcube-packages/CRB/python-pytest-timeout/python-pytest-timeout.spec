@@ -14,6 +14,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist pexpect}
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 This is a plugin which will terminate tests after a certain timeout. When doing

@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-si)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Sinhala hunspell dictionaries.
 

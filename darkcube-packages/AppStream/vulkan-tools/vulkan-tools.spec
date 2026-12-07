@@ -34,6 +34,7 @@ BuildRequires:  pkgconfig(wayland-egl)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  pkgconfig(xcb)
+BuildRequires: darkcube-rpm-config
 
 Provides:       vulkan-demos%{?_isa} = %{version}-%{release}
 Obsoletes:      vulkan-demos < %{version}-%{release}

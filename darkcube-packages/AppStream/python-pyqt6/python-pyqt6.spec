@@ -56,6 +56,7 @@ BuildRequires: python%{python3_pkgversion}-devel python%{python3_pkgversion}
 BuildRequires: python%{python3_pkgversion}-dbus
 BuildRequires: %{py3_dist PyQt-builder} >= 1.1.0
 BuildRequires: %{py3_dist sip}
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

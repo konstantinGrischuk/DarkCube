@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-fa)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Farsi hunspell dictionaries.
 

@@ -10,6 +10,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 %description
 Framework for writing C++ tests on a variety of platforms (GNU/Linux,
 Mac OS X, Windows, Windows CE, and Symbian). Based on the xUnit

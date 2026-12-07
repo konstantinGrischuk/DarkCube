@@ -28,6 +28,9 @@ BuildArch:    noarch
 Requires:     hunspell-filesystem
 Supplements:  (hunspell and langpacks-it)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Italian hunspell dictionaries.
 

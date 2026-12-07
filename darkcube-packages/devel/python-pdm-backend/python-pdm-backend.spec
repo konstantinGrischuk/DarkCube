@@ -32,6 +32,7 @@ BuildRequires:  git-core
 BuildRequires:  python3-editables
 BuildRequires:  python3-pytest
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 
 %global _description %{expand:

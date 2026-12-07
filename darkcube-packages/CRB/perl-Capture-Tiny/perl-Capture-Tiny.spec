@@ -30,6 +30,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(PerlIO::scalar)
 # Test::Differences is optional
 BuildRequires:  perl(Test::More) >= 0.62
+BuildRequires: darkcube-rpm-config
 
 # Filter modules bundled for tests
 %global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}

@@ -16,6 +16,7 @@ BuildRequires:  itstool
 BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  yelp-tools
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains end-user documentation for the GNOME desktop

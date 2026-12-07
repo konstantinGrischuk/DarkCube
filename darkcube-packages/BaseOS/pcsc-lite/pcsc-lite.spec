@@ -31,6 +31,7 @@ BuildRequires:  meson
 BuildRequires:  gcc
 BuildRequires:  python3-devel
 BuildRequires:  flex
+BuildRequires: darkcube-rpm-config
 
 Requires(post): systemd
 Requires(preun): systemd

@@ -15,6 +15,7 @@ ExclusiveArch:  %{java_arches} noarch
 BuildRequires:	maven-local
 BuildRequires:	mvn(junit:junit)
 BuildRequires:	mvn(org.apache.bcel:bcel)
+BuildRequires: darkcube-rpm-config
 
 %description
 Stand-alone test framework for detecting and/or verifying the existence or

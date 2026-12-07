@@ -143,6 +143,7 @@ BuildRequires:  python3
 BuildRequires:  tar
 BuildRequires:  util-linux
 BuildRequires:  zlib-devel
+BuildRequires: darkcube-rpm-config
 
 
 # The tracing support in CoreCLR is optional. It has a run-time

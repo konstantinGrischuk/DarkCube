@@ -17,6 +17,7 @@ BuildRequires: libcap-devel
 BuildRequires: libseccomp-devel
 BuildRequires: libslirp-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 slirp for network namespaces, without copying buffers across the namespaces.

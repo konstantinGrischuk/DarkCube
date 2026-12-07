@@ -11,6 +11,7 @@ Source: http://download.savannah.gnu.org/releases/libpipeline/libpipeline-%{vers
 BuildRequires: gcc
 BuildRequires: libtool, check-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # FPC exception for gnulib - copylib - https://fedorahosted.org/fpc/ticket/174
 Provides: bundled(gnulib) = %{gnulib_ver}

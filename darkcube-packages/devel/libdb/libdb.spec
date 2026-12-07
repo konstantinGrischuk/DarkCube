@@ -82,6 +82,7 @@ BuildRequires: tcl-devel >= %{__tclversion}
 BuildRequires: chrpath
 BuildRequires: zlib-devel
 BuildRequires: make gdbm-devel lmdb-devel
+BuildRequires: darkcube-rpm-config
 Conflicts: filesystem < 3
 
 # libdb was marked as deprecated in F33:

@@ -22,6 +22,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(version)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 
 
 %{?perl_default_filter}

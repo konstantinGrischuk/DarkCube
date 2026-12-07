@@ -10,6 +10,7 @@ Source1:	libcdb.pc
 
 BuildRequires:	make
 BuildRequires:	gcc
+BuildRequires: darkcube-rpm-config
 %description
 tinycdb is a small, fast and reliable utility and subroutine library for
 creating and reading constant databases. The database structure is tuned

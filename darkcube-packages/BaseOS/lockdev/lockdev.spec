@@ -34,6 +34,7 @@ BuildRequires: perl-interpreter
 BuildRequires: perl(ExtUtils::MakeMaker)
 BuildRequires: systemd
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Lockdev provides a reliable way to put an exclusive lock to devices

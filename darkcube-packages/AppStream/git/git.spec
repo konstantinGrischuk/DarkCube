@@ -204,6 +204,7 @@ BuildRequires:  tcl
 BuildRequires:  tk
 BuildRequires:  xz
 BuildRequires:  zlib-devel >= 1.2
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 # Test suite requirements

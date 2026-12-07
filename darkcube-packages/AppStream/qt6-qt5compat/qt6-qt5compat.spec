@@ -45,6 +45,7 @@ BuildRequires: qt6-qtshadertools-devel
 BuildRequires: pkgconfig(xkbcommon)
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: libicu-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

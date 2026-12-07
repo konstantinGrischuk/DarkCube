@@ -315,6 +315,7 @@ BuildRequires: perl(ExtUtils::ParseXS)
 %endif
 # for python plugin
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 
 # for ruby plugin
 %if "%{withruby}" == "1"

@@ -22,6 +22,7 @@ BuildRequires:  python3-devel
 BuildRequires:  doxygen
 BuildRequires:  python3-sphinx
 BuildRequires:  python3-breathe
+BuildRequires: darkcube-rpm-config
 
 %description
 Imath is a basic, light-weight, and efficient C++ representation of 2D and 3D

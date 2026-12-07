@@ -8,6 +8,7 @@ Source:         ftp://ftp.infradead.org/pub/nvmetcli/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires: make
 BuildRequires:  python3-devel python3-setuptools systemd-units asciidoc xmlto
+BuildRequires: darkcube-rpm-config
 Requires:       python3-configshell python3-kmod
 Requires(post): systemd
 Requires(preun): systemd

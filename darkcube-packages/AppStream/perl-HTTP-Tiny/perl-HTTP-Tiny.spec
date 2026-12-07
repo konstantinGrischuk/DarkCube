@@ -49,6 +49,7 @@ BuildRequires:  perl(lib)
 # Net::SSLeay 1.49 not needed
 BuildRequires:  perl(open)
 BuildRequires:  perl(Test::More) >= 0.96
+BuildRequires: darkcube-rpm-config
 Requires:       perl(bytes)
 Requires:       perl(Carp)
 Requires:       perl(Fcntl)

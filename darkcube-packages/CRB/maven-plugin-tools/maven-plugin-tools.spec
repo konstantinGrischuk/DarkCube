@@ -43,6 +43,8 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.jsoup:jsoup)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Maven Plugin Tools contains the necessary tools to be able to produce Maven
 Plugins in a variety of languages.

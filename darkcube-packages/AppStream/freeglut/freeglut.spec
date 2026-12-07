@@ -18,6 +18,7 @@ BuildRequires:  cmake
 BuildRequires:  pkgconfig libGLU-devel libXext-devel
 BuildRequires:  libXi-devel libICE-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 # The virtual Provides below is present so that this freeglut package is a
 # drop in binary replacement for "glut" which will satisfy rpm dependancies
 # properly.  The Obsoletes tag is required in order for any pre-existing

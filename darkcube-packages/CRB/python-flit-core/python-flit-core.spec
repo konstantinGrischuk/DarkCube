@@ -20,6 +20,7 @@ Source:         %{pypi_source flit_core}
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 BuildRequires:  python3-pytest

@@ -12,6 +12,7 @@ Patch1:         lzo-2.08-rhbz1309225.patch
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  zlib-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 LZO is a portable lossless data compression library written in ANSI C.

@@ -21,6 +21,7 @@ BuildRequires:  libnl3-devel
 BuildRequires:  openssl-devel
 BuildRequires:  perl-generators
 BuildRequires:  gcc
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora} || 0%{?rhel} >= 7
 BuildRequires:      systemd

@@ -172,6 +172,7 @@ BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-wheel
 BuildRequires:  bash-completion
 BuildRequires:  ca-certificates
+BuildRequires: darkcube-rpm-config
 Requires:       ca-certificates
 
 # Virtual provides for the packages bundled by pip:

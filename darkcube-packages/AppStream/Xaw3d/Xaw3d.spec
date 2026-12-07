@@ -27,6 +27,7 @@ BuildRequires: bison
 BuildRequires: flex
 BuildRequires: ed
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 Xaw3d is an enhanced version of the MIT Athena Widget set for

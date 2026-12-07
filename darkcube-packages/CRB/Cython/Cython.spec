@@ -24,6 +24,7 @@ URL:            http://www.cython.org
 Source:         https://github.com/cython/cython/archive/%{version}/Cython-%{version}.tar.gz
 
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 BuildRequires:  gcc-c++

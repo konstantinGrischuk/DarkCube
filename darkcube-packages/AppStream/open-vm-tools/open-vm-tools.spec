@@ -111,6 +111,7 @@ BuildRequires:    pkgconfig(libdrm)
 BuildRequires:    pkgconfig(libudev)
 BuildRequires:    procps-devel
 BuildRequires:    xmlsec1-openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora} || 0%{?rhel} >= 8
 BuildRequires:    gtk3-devel >= 3.10.0

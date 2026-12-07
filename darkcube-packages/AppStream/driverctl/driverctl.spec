@@ -12,6 +12,7 @@ Source0:	https://gitlab.com/driverctl/driverctl/-/archive/%{version}/driverctl-%
 # for udev macros
 BuildRequires: systemd
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires(post,postun): %{_sbindir}/udevadm
 Requires: coreutils udev
 

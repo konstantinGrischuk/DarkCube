@@ -25,6 +25,9 @@ License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND (LicenseRef-Fedora-Pu
 
 BuildArch:      noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{summary}.
 

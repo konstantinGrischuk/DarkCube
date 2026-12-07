@@ -24,6 +24,7 @@ Patch0003:      0003-setup_py-fixes.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 Requires:       rpm createrepo
 Requires:       /usr/bin/mkisofs

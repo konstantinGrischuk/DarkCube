@@ -17,6 +17,7 @@ BuildRequires:  alsa-lib-devel dbus-devel libdrm-devel
 # For autoreconf, needed after clipboard patch series
 BuildRequires:  automake autoconf
 BuildRequires:  gnupg2
+BuildRequires: darkcube-rpm-config
 %{?systemd_requires}
 
 %description

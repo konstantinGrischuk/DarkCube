@@ -12,6 +12,7 @@ Obsoletes: tcptraceroute < 1.5-1
 
 BuildRequires: make
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 
 %description

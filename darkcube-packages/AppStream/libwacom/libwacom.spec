@@ -21,6 +21,7 @@ BuildRequires:  glib2-devel libgudev1-devel libevdev-devel
 BuildRequires:  systemd systemd-devel
 BuildRequires:  git-core
 BuildRequires:  libxml2-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-data = %{version}-%{release}
 

@@ -99,6 +99,7 @@ BuildRequires:  libxslt docbook_4 docbook-xsl-stylesheets
 %endif
 
 BuildRequires:  python3-psutil
+BuildRequires: darkcube-rpm-config
 
 Requires: resource-agents >= 4.8.0
 Requires(post): systemd

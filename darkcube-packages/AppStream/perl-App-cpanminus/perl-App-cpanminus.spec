@@ -65,6 +65,7 @@ BuildRequires:  perl(version)
 # YAML not needed for compilation
 # Tests:
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # There is no way to install core non-duallived modules from CPAN,
 # (e.g. Path-Tiny CPAN distribution requiers "open" module), require full Perl
 # for that.

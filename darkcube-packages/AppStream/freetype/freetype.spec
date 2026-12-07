@@ -34,6 +34,7 @@ BuildRequires: zlib-devel
 BuildRequires: bzip2-devel
 BuildRequires: brotli-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 %if %{without bootstrap}
 BuildRequires: harfbuzz-devel
 %endif

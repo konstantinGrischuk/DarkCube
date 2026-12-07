@@ -24,6 +24,8 @@ BuildRequires:  mvn(org.apache.commons:commons-parent:pom:)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-antrun-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The introduction of the Collections API by Sun in JDK 1.2 has been a
 boon to quick and effective Java programming. Ready access to powerful

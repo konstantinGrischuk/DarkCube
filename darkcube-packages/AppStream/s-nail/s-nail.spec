@@ -22,6 +22,7 @@ BuildRequires:  openssl-devel
 BuildRequires:  krb5-devel
 BuildRequires:  libidn2-devel
 BuildRequires:  ncurses-devel
+BuildRequires: darkcube-rpm-config
 
 Requires(pre):  %{_sbindir}/update-alternatives
 

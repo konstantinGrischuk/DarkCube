@@ -55,6 +55,7 @@ BuildRequires:  libX11-devel
 BuildRequires:  libXt-devel
 BuildRequires:  objectweb-asm
 BuildRequires:  hamcrest
+BuildRequires: darkcube-rpm-config
 %if %{with reflections}
 BuildRequires:  reflections
 %endif

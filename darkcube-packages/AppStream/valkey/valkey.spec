@@ -45,6 +45,7 @@ BuildRequires:     systemd-devel
 BuildRequires:     systemd-rpm-macros
 BuildRequires:     rdma-core-devel
 BuildRequires:     openssl-devel
+BuildRequires: darkcube-rpm-config
 Requires:          logrotate
 # from deps/hiredis/hiredis.h
 Provides:          bundled(hiredis) = 1.0.3

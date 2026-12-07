@@ -18,6 +18,7 @@ URL: https://www.gnu.org/software/libunistring/
 Source0: https://ftp.gnu.org/gnu/libunistring/%{name}-%{version}.tar.xz
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Provides: bundled(gnulib)
 
 %description

@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-az)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Azerbaijani hunspell dictionaries.
 

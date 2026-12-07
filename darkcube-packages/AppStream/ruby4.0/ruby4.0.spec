@@ -479,6 +479,7 @@ License: (BSD-2-Clause OR Ruby) AND PostgreSQL
 URL: https://github.com/ged/ruby-pg
 
 BuildRequires: libpq-devel
+BuildRequires: darkcube-rpm-config
 
 %description rubygem-pg
 Pg is the Ruby interface to the PostgreSQL RDBMS. It works with PostgreSQL 10

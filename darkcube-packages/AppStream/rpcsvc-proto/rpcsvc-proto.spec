@@ -30,6 +30,7 @@ Conflicts: glibc-common < 2.26.9000-36
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: automake, autoconf
+BuildRequires: darkcube-rpm-config
 
 %description
 The rpcsvc-proto package includes several rpcsvc header files

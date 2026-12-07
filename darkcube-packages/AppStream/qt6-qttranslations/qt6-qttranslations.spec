@@ -30,6 +30,7 @@ BuildRequires: qt6-qtbase-devel
 # for lrelease
 BuildRequires: qt6-linguist
 BuildRequires: qt6-qttools-devel
+BuildRequires: darkcube-rpm-config
 
 # help system-config-language and dnf/yum langpacks pull these in
 %if 0%{?_qt6:1}

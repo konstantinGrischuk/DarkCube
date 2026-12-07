@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-br)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Breton hunspell dictionaries.
 

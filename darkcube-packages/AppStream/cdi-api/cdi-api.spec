@@ -19,6 +19,8 @@ BuildRequires:  mvn(jakarta.inject:jakarta.inject-api)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 APIs for JSR-299: Contexts and Dependency Injection for Java EE
 

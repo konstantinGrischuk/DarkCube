@@ -24,6 +24,7 @@ BuildRequires: make
 BuildRequires:	gcc
 BuildRequires:	postgresql-server-devel >= 16, postgresql-server-devel < 17
 BuildRequires:	openssl-devel
+BuildRequires: darkcube-rpm-config
 
 Requires(pre): postgresql-server >= 16, postgresql-server < 17
 

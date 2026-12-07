@@ -33,6 +33,8 @@ BuildRequires:  mvn(biz.aQute.bnd:bnd-maven-plugin)
 BuildArch:     noarch
 ExclusiveArch:  %{java_arches} noarch
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This package contains a Java 1 to 13 Parser with AST generation and
 visitor support. The AST records the source code structure, javadoc

@@ -60,6 +60,7 @@ Source83: LICENSE
 Source84: README.md
 
 BuildRequires: /usr/bin/mkisofs
+BuildRequires: darkcube-rpm-config
 
 
 %description

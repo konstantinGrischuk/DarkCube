@@ -35,6 +35,8 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires:  mvn(org.jvnet.staxex:stax-ex)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 GlassFish JAXB Reference Implementation.
 

@@ -8,6 +8,7 @@ Source0:        https://archive.apache.org/dist/serf/serf-%{version}.tar.bz2
 BuildRequires:  gcc, pkgconfig
 BuildRequires:  apr-devel, apr-util-devel, krb5-devel, openssl-devel
 BuildRequires:  zlib-devel, cmake
+BuildRequires: darkcube-rpm-config
 %ifnarch %ix86
 BuildRequires: openssl, libfaketime
 %endif

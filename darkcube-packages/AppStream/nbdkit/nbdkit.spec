@@ -195,6 +195,7 @@ BuildRequires:  /usr/bin/stat
 # nbdkit plugins and filters.  This means nbdkit build depends on
 # itself, but it's a simple noarch package so easy to install.
 BuildRequires:  nbdkit-srpm-macros >= 1.30.0
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?have_mingw}
 BuildRequires:  mingw32-filesystem

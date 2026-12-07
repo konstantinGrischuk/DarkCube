@@ -8,6 +8,7 @@ Source:  https://github.com/JuliaLang/utf8proc/archive/v%{version}.tar.gz#/%{nam
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: perl-interpreter
+BuildRequires: darkcube-rpm-config
 
 %description
 utf8proc is a library for processing UTF-8 encoded Unicode strings.

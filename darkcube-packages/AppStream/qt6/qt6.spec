@@ -43,6 +43,9 @@ Requires: qt6-qtwebchannel
 Requires: qt6-qtwebsockets
 
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{summary}.
 

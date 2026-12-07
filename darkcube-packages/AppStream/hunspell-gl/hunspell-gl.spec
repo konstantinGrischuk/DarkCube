@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-gl)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Galician hunspell dictionaries.
 

@@ -31,6 +31,7 @@ BuildRequires: libmbim-devel >= 1.18.0
 BuildRequires: libqrtr-glib-devel
 BuildRequires: python3
 BuildRequires: help2man
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains the libraries that make it easier to use QMI functionality

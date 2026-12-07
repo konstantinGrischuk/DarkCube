@@ -61,6 +61,7 @@ BuildRequires: pkgconfig(libudev)
 BuildRequires: pkgconfig(xkeyboard-config)
 BuildRequires: python3
 BuildRequires: python3dist(langtable)
+BuildRequires: darkcube-rpm-config
 
 Conflicts: shared-mime-info < 2.0-4
 Requires: shared-mime-info

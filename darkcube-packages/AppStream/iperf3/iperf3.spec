@@ -13,6 +13,7 @@ BuildRequires:  lksctp-tools-devel
 BuildRequires:  openssl-devel
 BuildRequires:  make
 BuildRequires:  git-core
+BuildRequires: darkcube-rpm-config
 
 Patch0001:    0004-cve-2026-71217.patch
 # https://github.com/esnet/iperf/commit/a25378f8cbbaa7b3db5674ca3dcc19658ae65da3

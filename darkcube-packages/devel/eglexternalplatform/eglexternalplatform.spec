@@ -12,6 +12,9 @@ Source0:        %url/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %summary
 

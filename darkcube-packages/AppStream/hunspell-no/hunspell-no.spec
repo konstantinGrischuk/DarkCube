@@ -23,6 +23,9 @@ BuildArch: noarch
 
 Patch1:  rhbz959989.badsfxrules.patch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Norwegian hunspell dictionaries.
 

@@ -40,6 +40,7 @@ BuildRequires:	gcc
 BuildRequires:	itstool
 BuildRequires:	meson
 BuildRequires:	/usr/bin/appstream-util
+BuildRequires: darkcube-rpm-config
 
 Requires:	glib2%{?_isa} >= %{glib2_version}
 Requires:	enchant2%{?_isa} >= %{enchant_version}

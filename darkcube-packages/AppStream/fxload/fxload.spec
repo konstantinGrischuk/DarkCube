@@ -18,6 +18,7 @@ Patch0: fxload-noa3load.patch
 Patch1: fxload-ldflags.patch
 
 BuildRequires: gcc kernel-headers make
+BuildRequires: darkcube-rpm-config
 Requires: udev
 Conflicts: hotplug-gtk hotplug
 

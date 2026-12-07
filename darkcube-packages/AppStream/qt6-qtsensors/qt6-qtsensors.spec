@@ -41,6 +41,7 @@ BuildRequires: qt6-qtsvg-devel >= %{version}
 
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 
 # provides a plugin that can use iio-sensor-proxy
 Recommends: iio-sensor-proxy

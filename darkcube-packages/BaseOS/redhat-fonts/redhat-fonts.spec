@@ -43,6 +43,7 @@ Source6:        %{fontconf}-mono-vf-fontconfig.conf
 BuildArch:      noarch
 BuildRequires:  %{_bindir}/appstream-util
 BuildRequires:  fontpackages-devel
+BuildRequires: darkcube-rpm-config
 
 %description %{desc}
 

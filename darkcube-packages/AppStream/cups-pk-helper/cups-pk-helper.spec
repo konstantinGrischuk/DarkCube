@@ -15,6 +15,7 @@ BuildRequires:  cups-devel >= 1.6
 BuildRequires:  glib2-devel >= 2.36.0
 BuildRequires:  polkit-devel >= 0.97
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 Requires:       cups-libs%{?_isa} >= 1.6
 Requires:       glib2%{?_isa} >= 2.36.0

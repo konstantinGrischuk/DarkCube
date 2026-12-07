@@ -35,6 +35,7 @@ BuildRequires:  python3dist(rpm)
 # emacs-common >= 1:22.3-3 for macros.emacs
 BuildRequires:  emacs-common >= 1:22.3-3
 BuildRequires:  bash-completion
+BuildRequires: darkcube-rpm-config
 Requires:       curl
 Requires:       diffutils
 %if ! 0%{?rhel}

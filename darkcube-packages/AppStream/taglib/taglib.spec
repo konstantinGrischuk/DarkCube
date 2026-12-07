@@ -23,6 +23,7 @@ BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: pkgconfig
 BuildRequires: zlib-devel
+BuildRequires: darkcube-rpm-config
 %if %{with tests}
 BuildRequires: cppunit-devel
 %endif

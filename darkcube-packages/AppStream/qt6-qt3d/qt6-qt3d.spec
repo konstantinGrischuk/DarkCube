@@ -42,6 +42,7 @@ BuildRequires: qt6-qtbase-private-devel
 BuildRequires: qt6-qtdeclarative-devel
 BuildRequires: qt6-qtshadertools-devel
 BuildRequires: qt6-qtimageformats
+BuildRequires: darkcube-rpm-config
 %if 0%{?fedora} && 0%{?fedora} >= 40
 %global bundled_assimp 0
 BuildRequires: pkgconfig(assimp) >= 3.3.1

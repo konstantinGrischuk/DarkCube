@@ -10,6 +10,7 @@ Source0:  %{url}/archive/r%{version}/%{name}-r%{version}.tar.gz
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: meson
+BuildRequires: darkcube-rpm-config
 
 
 %description

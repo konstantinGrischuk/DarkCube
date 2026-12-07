@@ -13,6 +13,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-mi)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Maori hyphenation rules.
 

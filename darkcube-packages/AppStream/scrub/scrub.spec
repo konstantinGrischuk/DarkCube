@@ -24,6 +24,7 @@ BuildRequires:	openssl-devel
 # for the autoreconf step to succeed.
 BuildRequires:	libgcrypt-devel
 BuildRequires:	autoconf, automake, libtool
+BuildRequires: darkcube-rpm-config
 
 Requires:	openssl-libs
 

@@ -33,6 +33,7 @@ Summary:        Python Lex-Yacc
 %{?python_provide:%python_provide python3-%{modname}}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 %description -n python3-%{modname}
 PLY is a straightforward lex/yacc implementation. Here is a list of its 

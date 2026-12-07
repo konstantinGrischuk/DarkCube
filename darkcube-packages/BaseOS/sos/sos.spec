@@ -15,6 +15,7 @@ Url: https://github.com/sosreport/sos
 BuildRequires: python3-devel
 BuildRequires: gettext
 BuildRequires: python3-setuptools
+BuildRequires: darkcube-rpm-config
 Requires: python3-requests
 Requires: python3-setuptools
 Recommends: python3-magic

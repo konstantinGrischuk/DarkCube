@@ -25,6 +25,7 @@ BuildRequires:  perl(warnings)
 BuildRequires:  perl(base)
 BuildRequires:  perl(Unicode::Normalize)
 BuildRequires:  perl(XSLoader)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Unicode::Normalize)
 Conflicts:      perl < 4:5.22.0-347
 

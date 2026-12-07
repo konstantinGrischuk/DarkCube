@@ -11,6 +11,7 @@ License:   MIT AND HPND-sell-variant
 BuildRequires: gcc
 BuildRequires: git-core
 BuildRequires: meson
+BuildRequires: darkcube-rpm-config
 
 %description
 libxcvt is a library providing a standalone version of the X server

@@ -364,6 +364,7 @@ Provides: bundled(libiberty)
 
 # Perl, sed and touch are all used in the %%prep section of this spec file.
 BuildRequires: autoconf, automake, perl, sed, coreutils, make
+BuildRequires: darkcube-rpm-config
 
 %if %{with clang}
 BuildRequires: clang compiler-rt

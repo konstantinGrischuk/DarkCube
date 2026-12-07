@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-gu)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Gujarati hunspell dictionaries.
 

@@ -25,6 +25,7 @@ BuildRequires:  libsepol-devel >= %{sepol_ver}
 BuildRequires:  python3-Cython
 BuildRequires:  python3-devel
 BuildRequires:  libselinux-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-console = %{version}-%{release}
 Requires:       %{name}-console-analyses = %{version}-%{release}

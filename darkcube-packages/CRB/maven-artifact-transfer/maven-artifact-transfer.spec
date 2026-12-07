@@ -36,6 +36,8 @@ BuildRequires:  mvn(org.mockito:mockito-core)
 BuildRequires:  mvn(org.slf4j:slf4j-api)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 An API to either install or deploy artifacts with Maven 3.
 

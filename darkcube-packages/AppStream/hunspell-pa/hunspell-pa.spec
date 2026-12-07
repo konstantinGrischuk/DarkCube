@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-pa)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Punjabi hunspell dictionaries.
 

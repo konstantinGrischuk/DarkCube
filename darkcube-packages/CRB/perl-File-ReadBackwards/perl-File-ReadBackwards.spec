@@ -22,6 +22,7 @@ BuildRequires:  perl(Symbol)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 # Runtime
 
 %description

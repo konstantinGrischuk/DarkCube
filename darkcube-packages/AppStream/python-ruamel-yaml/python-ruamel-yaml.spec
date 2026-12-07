@@ -27,6 +27,7 @@ Summary:        YAML 1.2 loader/dumper package for Python
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 
 %py_provides python3-ruamel.yaml
 

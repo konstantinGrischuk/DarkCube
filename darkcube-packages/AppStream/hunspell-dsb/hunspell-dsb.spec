@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-dsb)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Lower Sorbian hunspell dictionaries.
 

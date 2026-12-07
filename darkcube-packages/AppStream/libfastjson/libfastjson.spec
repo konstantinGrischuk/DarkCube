@@ -8,6 +8,7 @@ Source0:	http://download.rsyslog.com/libfastjson/libfastjson-%{version}.tar.gz
 
 BuildRequires: autoconf automake libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 LIBFASTJSON implements a reference counting object

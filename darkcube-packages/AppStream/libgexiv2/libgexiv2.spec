@@ -13,6 +13,7 @@ BuildRequires:  gtk-doc
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  meson
 BuildRequires:  vala
+BuildRequires: darkcube-rpm-config
 
 %description
 libgexiv2 is a GObject-based wrapper around the Exiv2 library. 

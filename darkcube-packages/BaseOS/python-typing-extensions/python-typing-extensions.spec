@@ -13,6 +13,7 @@ BuildArch: noarch
 
 BuildRequires: python3-devel
 BuildRequires: python3-test
+BuildRequires: darkcube-rpm-config
 
 
 %global _description %{expand:

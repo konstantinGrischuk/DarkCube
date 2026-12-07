@@ -10,6 +10,7 @@ Source:           https://github.com/adobe-type-tools/mapping-resources-pdf/arch
 BuildArch:        noarch
 BuildRequires:    git
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Mapping resources for PDF have a variety of functions, such as mapping CIDs

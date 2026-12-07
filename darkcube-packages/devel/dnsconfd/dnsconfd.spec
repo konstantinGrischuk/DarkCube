@@ -41,6 +41,7 @@ Requires:            %{name} = %{version}-%{release}
 Requires:            selinux-policy-%{selinuxtype}
 Requires(post):      selinux-policy-%{selinuxtype}
 BuildRequires:       selinux-policy-devel
+BuildRequires: darkcube-rpm-config
 %{?selinux_requires}
 
 %description selinux

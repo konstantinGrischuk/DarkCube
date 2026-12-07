@@ -28,6 +28,7 @@ Source500:      hatchling-version.1
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %global common_description %{expand:
 This is the extensible, standards compliant build backend used by Hatch.}

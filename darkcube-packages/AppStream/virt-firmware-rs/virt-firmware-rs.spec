@@ -25,6 +25,7 @@ Patch1001: 0001-Add-riscv64-architecture-support.patch
 ExclusiveArch:  x86_64 aarch64 riscv64
 BuildRequires:  cargo rustc
 BuildRequires:  pkgconfig(libudev)
+BuildRequires: darkcube-rpm-config
 
 %description
 A collection of tools to deal with efi and virtual machine

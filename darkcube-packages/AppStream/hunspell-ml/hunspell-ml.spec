@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ml)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Malayalam hunspell dictionaries
 

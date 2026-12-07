@@ -15,6 +15,7 @@ Requires(postun): systemd
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: systemd
+BuildRequires: darkcube-rpm-config
 
 %description
 mcelog is a utility that collects and decodes Machine Check Exception data

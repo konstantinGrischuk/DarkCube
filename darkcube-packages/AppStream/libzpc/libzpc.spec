@@ -13,6 +13,7 @@ BuildRequires:	gcc
 BuildRequires:	g++
 BuildRequires:	make
 BuildRequires:	json-c-devel
+BuildRequires: darkcube-rpm-config
 
 #Additional prerequisites for building the test program: libjson-c devel 
 #Additional prereqs for building the html and latex doc: doxygen >= 1.8.17, latex, bibtex

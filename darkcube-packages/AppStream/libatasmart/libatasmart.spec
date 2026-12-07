@@ -9,6 +9,7 @@ Url: http://git.0pointer.de/?p=libatasmart.git;a=summary
 BuildRequires:  gcc
 BuildRequires: systemd-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 A small and lightweight parser library for ATA S.M.A.R.T. hard disk

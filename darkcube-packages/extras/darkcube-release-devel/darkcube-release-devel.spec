@@ -8,6 +8,9 @@ Source0: darkcube-devel.repo
 
 Provides: darkcube-release-devel = 10
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 DNF configuration for DarkCube devel repo
 Not for production. For buildroot use only

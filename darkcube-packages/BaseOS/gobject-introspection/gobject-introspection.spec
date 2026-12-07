@@ -32,6 +32,7 @@ BuildRequires:  python3-markdown
 BuildRequires:  pkgconfig(cairo-gobject)
 BuildRequires:  pkgconfig(gio-2.0) >= %{glib2_version}
 BuildRequires:  pkgconfig(libffi)
+BuildRequires: darkcube-rpm-config
 
 Requires:       glib2%{?_isa} >= %{glib2_version}
 

@@ -15,6 +15,7 @@ Source2:        macros.ninja
 Patch0:         python3.13-pipes.patch
 BuildRequires:  gcc-c++
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 %if %{without bootstrap}
 BuildRequires:  asciidoc
 BuildRequires:  gtest-devel

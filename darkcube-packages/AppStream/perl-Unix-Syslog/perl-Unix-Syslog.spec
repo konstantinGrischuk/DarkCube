@@ -23,6 +23,7 @@ BuildRequires:  perl(DynaLoader)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 # Test Suite
 %if %{with test}
 BuildRequires:  syslog

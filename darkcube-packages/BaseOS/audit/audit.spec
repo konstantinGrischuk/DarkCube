@@ -80,6 +80,7 @@ like relay events to remote machines.
 Summary: z/OS plugin for the audit event dispatcher
 License: GPL-2.0-or-later
 BuildRequires: openldap-devel libcap-ng-devel
+BuildRequires: darkcube-rpm-config
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 

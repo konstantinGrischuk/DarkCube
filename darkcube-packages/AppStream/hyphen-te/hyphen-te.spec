@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-te)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Telugu hyphenation rules.
 

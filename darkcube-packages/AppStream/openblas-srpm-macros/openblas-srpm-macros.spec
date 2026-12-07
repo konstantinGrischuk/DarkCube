@@ -6,6 +6,9 @@ License:        MIT
 Source0:        macros.openblas-srpm
 BuildArch:      noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{summary}.
 

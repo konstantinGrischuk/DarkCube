@@ -23,6 +23,7 @@ BuildRequires: pkgconfig(systemd)
 BuildRequires: selinux-policy
 BuildRequires: selinux-policy-devel
 BuildRequires: selinux-policy-%{selinuxtype}
+BuildRequires: darkcube-rpm-config
 Requires(post): selinux-policy-base >= %{selinux_policyver}
 Requires(post): libselinux-utils
 Requires(post): policycoreutils

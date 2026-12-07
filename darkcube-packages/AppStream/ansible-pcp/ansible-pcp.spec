@@ -33,6 +33,8 @@ BuildRequires:  ansible-packaging-tests
 # BuildRequires: python3-ansible-lint
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 A collection containing roles for Performance Co-Pilot (PCP) and related
 software such as Grafana and Valkey.

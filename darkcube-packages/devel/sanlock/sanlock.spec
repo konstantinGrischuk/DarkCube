@@ -14,6 +14,7 @@ BuildRequires:  python3
 BuildRequires:  python3-devel
 BuildRequires:  systemd-units
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}-lib = %{version}-%{release}
 Requires(pre):  /usr/sbin/groupadd
 Requires(pre):  /usr/sbin/useradd

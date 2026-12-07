@@ -23,6 +23,7 @@ BuildRequires:  pkgconfig
 BuildRequires:  cryptsetup-devel
 BuildRequires:  cryptsetup
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 %description

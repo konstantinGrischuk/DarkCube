@@ -18,6 +18,7 @@ BuildRequires: perl(Getopt::Long)
 BuildRequires: perl(XML::Parser)
 BuildRequires: gettext
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 # http://bugzilla.gnome.org/show_bug.cgi?id=568845
 # Dropping this patch per the last comment on that thread:
 # Martin Pitt: As the reporter of the bug I close this, as the new API du jour is gsettings,

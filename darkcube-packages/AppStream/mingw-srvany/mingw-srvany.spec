@@ -23,6 +23,7 @@ BuildRequires:  automake autoconf libtool
 BuildRequires:  mingw32-filesystem
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw32-gcc-c++
+BuildRequires: darkcube-rpm-config
 
 
 %description

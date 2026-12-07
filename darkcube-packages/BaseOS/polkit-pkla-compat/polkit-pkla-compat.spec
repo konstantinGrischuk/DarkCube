@@ -11,6 +11,7 @@ Source0:	http://releases.pagure.org/polkit-pkla-compat/polkit-pkla-compat-%{vers
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires:	docbook-style-xsl, libxslt, glib2-devel, polkit-devel
+BuildRequires: darkcube-rpm-config
 # To ensure the polkitd group already exists when this is installed
 Requires(pre): polkit
 

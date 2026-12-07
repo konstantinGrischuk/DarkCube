@@ -15,6 +15,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-sq)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Albanian hunspell dictionaries.
 

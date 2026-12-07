@@ -40,6 +40,7 @@ BuildRequires: bison
 BuildRequires: flex 
 BuildRequires: openssl-devel
 BuildRequires: systemd-units systemd-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 Service Location Protocol is an IETF standards track protocol that

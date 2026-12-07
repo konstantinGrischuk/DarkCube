@@ -19,6 +19,7 @@ BuildRequires:  perl(Carp)
 BuildRequires:  perl(Fcntl)
 BuildRequires:  perl(URI) >= 1.10
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 # Tests:
 # LWP::RobotUA not used
 # URI::URL not used

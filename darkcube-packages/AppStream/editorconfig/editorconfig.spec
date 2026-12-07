@@ -38,6 +38,7 @@ BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  gcc
 BuildRequires:  pcre2-devel
+BuildRequires: darkcube-rpm-config
 %if %{with system_uthash}
 # Header-only library; BR on -static required by guidelines
 BuildRequires:  uthash-static

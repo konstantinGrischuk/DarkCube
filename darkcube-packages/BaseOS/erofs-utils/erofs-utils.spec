@@ -22,6 +22,7 @@ Source:         https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-util
 BuildRequires:  %[ "%{toolchain}" == "clang" ? "clang compiler-rt" : "gcc" ]
 BuildRequires:  libtool
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 %{?with_deflate:BuildRequires:  pkgconfig(libdeflate)}
 %{?with_fuse:BuildRequires:  pkgconfig(fuse3) >= 3.2}
 %{?with_lz4:BuildRequires:  pkgconfig(liblz4) >= 1.9.3}

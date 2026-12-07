@@ -27,6 +27,7 @@ BuildRequires:  python%{python3_pkgversion}-setuptools
 # Test dependencies manually cherry-picked from the [dev] extra
 # Upstream uses nose2, but pytest works as well
 BuildRequires:  python%{python3_pkgversion}-pytest
+BuildRequires: darkcube-rpm-config
 %if %{undefined rhel} || %{defined epel}
 # Optional test dependency
 BuildRequires:  python3-django

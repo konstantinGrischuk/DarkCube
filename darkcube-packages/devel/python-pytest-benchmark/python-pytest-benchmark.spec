@@ -10,6 +10,7 @@ Source: https://github.com/ionelmc/%{srcname}/archive/v%{version}/%{srcname}-%{v
 BuildArch: noarch
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
+BuildRequires: darkcube-rpm-config
 # Tests
 #BuildRequires: python3-cpuinfo
 #BuildRequires: python3-pytest

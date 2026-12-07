@@ -40,6 +40,7 @@ BuildRequires:  perl(Test::CPAN::Meta::JSON)
 %endif
 BuildRequires:  perl(Test::Pod) >= 1.00
 BuildRequires:  perl(Test::Pod::Coverage) >= 0.08
+BuildRequires: darkcube-rpm-config
 # Runtime
 
 %description

@@ -148,6 +148,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  libebur128-devel
 %endif
 BuildRequires:  fftw-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       systemd

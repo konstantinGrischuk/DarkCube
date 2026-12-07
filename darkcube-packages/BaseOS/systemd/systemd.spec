@@ -1350,6 +1350,7 @@ Recommends:     python3dist(pillow)
 
 # for tests
 BuildRequires:  binutils
+BuildRequires: darkcube-rpm-config
 
 BuildArch:      noarch
 

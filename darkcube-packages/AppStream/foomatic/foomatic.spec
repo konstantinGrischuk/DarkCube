@@ -32,6 +32,7 @@ BuildRequires:  dbus-devel
 # Make sure we get postscriptdriver tags.  Safe to comment out when
 # bootstrapping a new architecture.
 BuildRequires:  python3-cups, cups
+BuildRequires: darkcube-rpm-config
 %if 0%{!?perl_bootstrap:1}
 BuildRequires:  foomatic, foomatic-db
 %endif

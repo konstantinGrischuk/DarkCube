@@ -23,6 +23,7 @@ Patch11: librtas-format-mismatch-size_t.patch
 BuildRequires: autoconf
 BuildRequires: libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 ExclusiveArch: %{power64}
 

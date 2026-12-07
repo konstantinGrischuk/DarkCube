@@ -25,6 +25,8 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.testng:testng)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 JCommander is a very small Java framework that makes it trivial to
 parse command line parameters (with annotations).

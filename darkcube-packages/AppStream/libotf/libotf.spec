@@ -9,6 +9,7 @@ Source0:        http://download.savannah.gnu.org/releases/m17n/%{name}-%{version
 
 BuildRequires:	gcc chrpath freetype-devel libXaw-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires:	freetype
 
 %description 

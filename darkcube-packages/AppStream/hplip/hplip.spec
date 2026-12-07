@@ -315,6 +315,7 @@ BuildRequires: python3-setuptools
 BuildRequires: sane-backends-devel
 # macros: %%{_tmpfilesdir}, %%{_udevrulesdir}
 BuildRequires: systemd
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora} || 0%{?rhel} <= 8
 Suggests: hplip-gui

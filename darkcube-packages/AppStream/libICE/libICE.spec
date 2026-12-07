@@ -15,6 +15,7 @@ BuildRequires: autoconf automake libtool make
 BuildRequires: pkgconfig
 BuildRequires: xorg-x11-proto-devel
 BuildRequires: xorg-x11-xtrans-devel >= 1.0.3-5
+BuildRequires: darkcube-rpm-config
 
 %description
 The X.Org X11 ICE (Inter-Client Exchange) runtime library.

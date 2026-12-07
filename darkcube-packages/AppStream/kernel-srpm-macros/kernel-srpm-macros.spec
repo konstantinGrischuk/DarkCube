@@ -48,6 +48,9 @@ Source501: brp-kmod-restore-perms
 %global rrcdir /usr/lib/rpm/redhat
 
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This packages contains the rpm macro that list what arches
 the full kernel is built on.

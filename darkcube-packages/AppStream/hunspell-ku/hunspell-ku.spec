@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ku)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Kurdish hunspell dictionaries.
 

@@ -15,6 +15,9 @@ URL: https://src.fedoraproject.org/rpms/rpm-local-generator-support
 Source1: README.md
 BuildArch: noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 local_generator.attr file enabling RPM dependency generator to be used on .spec
 files, which ships them.

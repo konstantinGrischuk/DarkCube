@@ -216,6 +216,7 @@ BuildRequires:  perl(Symbol)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(warnings)
 BuildRequires:  perl-interpreter
+BuildRequires: darkcube-rpm-config
 
 # We do not need to keep this forever.
 %if 0%{?trans_pkg}

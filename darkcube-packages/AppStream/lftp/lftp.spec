@@ -14,6 +14,7 @@ BuildRequires:	gettext
 BuildRequires:	zlib-devel, gcc-c++
 BuildRequires:	desktop-file-utils
 BuildRequires:	make
+BuildRequires: darkcube-rpm-config
 
 Patch1:	lftp-4.0.9-date_fmt.patch
 Patch2:	lftp-4.9.2-cdefs.patch

@@ -10,6 +10,9 @@ Source1:        README.md
 Source2:        COPYING
 BuildArch:      noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Default colored bash prompt.
 

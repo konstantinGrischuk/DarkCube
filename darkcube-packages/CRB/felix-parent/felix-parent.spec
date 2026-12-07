@@ -17,6 +17,8 @@ BuildRequires:  maven-local
 BuildRequires:  mvn(org.apache:apache:pom:)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Parent POM file for Apache Felix Specs.
 

@@ -98,6 +98,9 @@ Summary:        %{distro} RPM keys
 # Required by CentOS SIGs release packages
 Provides:       centos-gpg-keys = %{version}-%{release}
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{distro} release files.
 

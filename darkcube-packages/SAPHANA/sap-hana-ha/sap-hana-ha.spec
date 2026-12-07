@@ -110,6 +110,7 @@ BuildRequires: automake autoconf pkgconfig gcc
 BuildRequires: libxslt glib2-devel libqb-devel
 BuildRequires: systemd
 BuildRequires: which
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora} || 0%{?centos} > 7 || 0%{?rhel} > 7 || 0%{?suse_version}
 BuildRequires: python3-devel

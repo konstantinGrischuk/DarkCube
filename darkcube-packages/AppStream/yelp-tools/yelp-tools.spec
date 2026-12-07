@@ -22,6 +22,7 @@ BuildRequires: pkgconfig(yelp-xsl)
 BuildRequires: python3-lxml
 BuildRequires: itstool
 BuildRequires: libxslt
+BuildRequires: darkcube-rpm-config
 
 Requires: /usr/bin/itstool
 Requires: /usr/bin/xmllint

@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  /usr/bin/dbus-run-session
+BuildRequires: darkcube-rpm-config
 
 # renamed in F34
 Obsoletes:      tracker3 < 3.1.0~rc-2

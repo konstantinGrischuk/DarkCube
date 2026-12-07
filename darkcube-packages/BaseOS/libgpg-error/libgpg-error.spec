@@ -16,6 +16,7 @@ BuildRequires: gawk, gettext, autoconf, automake, gettext-devel, libtool
 BuildRequires: texinfo
 BuildRequires: gettext-autopoint
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 This is a library that defines common error values for all GnuPG

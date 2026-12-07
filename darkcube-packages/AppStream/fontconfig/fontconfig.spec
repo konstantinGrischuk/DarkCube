@@ -956,6 +956,8 @@ fi
 - Renable s390 documentation now that #97079 has been fixed and add
   BuildRequires: for docbook-utils and docbook-utils-pdf.
 
+BuildRequires: darkcube-rpm-config
+
 - Drop code to iconv and custom install man pages, upstream does the
   right thing now.
 

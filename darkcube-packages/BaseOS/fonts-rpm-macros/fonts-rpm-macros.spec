@@ -46,6 +46,9 @@ Requires:  python3-ruamel-yaml
 %endif
 Requires:  python3-lxml
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides build-stage rpm automation to simplify the creation of
 fonts packages.

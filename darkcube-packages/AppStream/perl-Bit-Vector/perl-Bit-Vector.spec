@@ -24,6 +24,7 @@ BuildRequires:  perl(overload)
 BuildRequires:  perl(Storable) >= 2.21
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp::Clan) >= 5.3
 Requires:       perl(Storable) >= 2.21
 

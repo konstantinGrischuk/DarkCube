@@ -18,6 +18,7 @@ Source2:        generate-tarball.sh
 Patch0:         qdox-port-tests-to-java-21.patch
 
 BuildRequires:  byaccj
+BuildRequires: darkcube-rpm-config
 %if %{with bootstrap}
 BuildRequires:  javapackages-bootstrap
 %else

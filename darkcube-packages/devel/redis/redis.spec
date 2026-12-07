@@ -61,6 +61,7 @@ BuildRequires:     pkgconfig(libsystemd)
 BuildRequires:     systemd-devel
 BuildRequires:     systemd-rpm-macros
 BuildRequires:     openssl-devel
+BuildRequires: darkcube-rpm-config
 # redis-trib functionality migrated to redis-cli
 Obsoletes:         redis-trib < 5
 Requires:          logrotate

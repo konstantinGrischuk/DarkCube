@@ -15,6 +15,7 @@ BuildRequires: gcc popt-devel python3-devel slang-devel
 BuildRequires: docbook-utils
 # Prefer lynx over other packages providing text-www-browser
 BuildRequires: lynx
+BuildRequires: darkcube-rpm-config
 
 %package devel
 Summary: Newt windowing toolkit development files

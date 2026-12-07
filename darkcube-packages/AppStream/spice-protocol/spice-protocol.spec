@@ -12,6 +12,7 @@ Source2:        victortoso-E37A484F.keyring
 BuildArch:      noarch
 BuildRequires:  gnupg2
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 %description
 Header files describing the spice protocol

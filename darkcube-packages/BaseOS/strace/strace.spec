@@ -119,6 +119,7 @@ BuildRequires: xz
 Source: strace-%{version}.tar.gz
 %endif
 BuildRequires: gcc gzip make
+BuildRequires: darkcube-rpm-config
 
 # Install Bluetooth headers for AF_BLUETOOTH sockets decoding.
 %if 0%{?fedora} >= 18 || 0%{?centos} >= 6 || 0%{?rhel} >= 8 || 0%{?suse_version} >= 1200

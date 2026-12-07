@@ -12,6 +12,7 @@ VCS:            git+git@github.com:ryncsn/memstrack.git
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  ncurses-devel
+BuildRequires: darkcube-rpm-config
 
 Source:         https://github.com/ryncsn/memstrack/archive/%{gitcommit}/memstrack-%{gitshortcommit}.tar.gz
 

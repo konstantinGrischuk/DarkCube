@@ -481,6 +481,7 @@ BuildRequires: CppMicroServices-devel
 BuildRequires: protobuf-compiler
 BuildRequires: protobuf-devel
 BuildRequires: boost-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{?rhel}
 BuildRequires: rust-toolset
 %else

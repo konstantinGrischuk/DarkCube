@@ -18,6 +18,7 @@ BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig(xrender)
 BuildRequires: freetype-devel >= 2.1.9-2
 BuildRequires: fontconfig-devel >= 2.2-1
+BuildRequires: darkcube-rpm-config
 
 Requires: fontconfig >= 2.2-1
 

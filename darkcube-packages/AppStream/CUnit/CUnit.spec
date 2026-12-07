@@ -13,6 +13,7 @@ Source0:        http://downloads.sourceforge.net/cunit/%{name}-%{tarver}.tar.bz2
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description 
 CUnit is a lightweight system for writing, administering,

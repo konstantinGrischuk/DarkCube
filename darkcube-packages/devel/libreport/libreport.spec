@@ -223,6 +223,7 @@ Workflows to report issues into the CentOS Bug Tracker.
 %package plugin-ureport
 Summary: %{name}'s micro report plugin
 BuildRequires: %{libjson_devel}
+BuildRequires: darkcube-rpm-config
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-web = %{version}-%{release}
 

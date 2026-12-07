@@ -134,6 +134,7 @@ BuildRequires: python3-dbusmock
 
 # for meson
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: control-center-filesystem
 Requires: gsettings-desktop-schemas%{?_isa} >= %{gsettings_desktop_schemas_version}

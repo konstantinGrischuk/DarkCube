@@ -96,6 +96,7 @@ BuildRequires:    zlib-devel
 BuildRequires:    gtk3-devel
 BuildRequires:    libXt-devel
 BuildRequires:    make
+BuildRequires: darkcube-rpm-config
 
 # =============================================================================
 

@@ -24,6 +24,9 @@ Requires:	%{name}-resize-part-image
 Requires:	%{name}-mount-image-callback
 Requires:	%{name}-vcs-run
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides a useful set of utilities for managing cloud images.
 

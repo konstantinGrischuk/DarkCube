@@ -22,6 +22,7 @@ BuildRequires:  flex
 BuildRequires:  glib2-devel
 BuildRequires:  redhat-rpm-config
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The aim of kabi-dw is to detect any changes in the ABI between the successive

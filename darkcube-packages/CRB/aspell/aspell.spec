@@ -31,6 +31,7 @@ Provides:  deprecated()
 BuildRequires: gcc-c++
 BuildRequires: chrpath, gettext, ncurses-devel, pkgconfig, perl-interpreter
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 GNU Aspell is a spell checker designed to eventually replace Ispell. It can

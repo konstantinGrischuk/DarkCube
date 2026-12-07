@@ -12,6 +12,7 @@ BuildRequires:  git-core
 BuildRequires:  meson
 BuildRequires:  gcc
 BuildRequires:  glib2-devel
+BuildRequires: darkcube-rpm-config
 
 Patch0000: 0001-ip-Enforce-strict-aliasing.patch
 

@@ -19,6 +19,7 @@ BuildRequires:  mvn(org.ow2.asm:asm-analysis)
 BuildRequires:  mvn(org.ow2.asm:asm-commons)
 BuildRequires:  mvn(org.ow2.asm:asm-tree)
 BuildRequires:  mvn(org.ow2.asm:asm-util)
+BuildRequires: darkcube-rpm-config
 
 %description
 %{name} is a small library that helps you analyze class level

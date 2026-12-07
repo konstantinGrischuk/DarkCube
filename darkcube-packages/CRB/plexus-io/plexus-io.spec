@@ -30,6 +30,8 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
 BuildRequires:  mvn(org.slf4j:slf4j-simple)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Plexus IO is a set of plexus components, which are designed for use
 in I/O operations.

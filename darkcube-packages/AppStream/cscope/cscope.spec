@@ -13,6 +13,7 @@ URL: http://cscope.sourceforge.net
 License: BSD-3-Clause AND GPL-2.0-or-later
 BuildRequires: pkgconf-pkg-config ncurses-devel gcc flex bison m4
 BuildRequires: autoconf automake make
+BuildRequires: darkcube-rpm-config
 Requires: emacs-filesystem coreutils ed
 %if %{with xemacs}
 Requires: xemacs-filesystem

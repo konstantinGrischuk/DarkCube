@@ -14,6 +14,7 @@ URL: https://extensions.openoffice.org/en/project/maltese-spell-check-dictionary
 License: LGPL-2.1-or-later
 BuildArch: noarch
 BuildRequires: hunspell-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mt)

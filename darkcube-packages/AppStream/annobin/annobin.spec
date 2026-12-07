@@ -134,6 +134,7 @@ Summary: Documentation and shell scripts for use with annobin
 BuildArch: noarch
 # The documentation uses pod2man...
 BuildRequires: perl-interpreter perl-podlators gawk make sharutils
+BuildRequires: darkcube-rpm-config
 
 %description docs
 Provides the documentation files and example shell scripts for use with annobin.

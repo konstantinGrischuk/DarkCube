@@ -32,6 +32,7 @@ BuildRequires:  cargo-rpm-macros
 BuildRequires:  dos2unix
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 Python bindings to the Rust rpds crate.}

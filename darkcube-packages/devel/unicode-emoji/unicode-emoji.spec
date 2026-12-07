@@ -17,6 +17,9 @@ Source5:        https://www.unicode.org/Public/15.1.0/ucd/emoji/emoji-variation-
 Source6:        https://www.unicode.org/Public/emoji/15.1/emoji-zwj-sequences.txt
 BuildArch:      noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Unicode Emoji Data Files are the machine-readable
 emoji data files associated with

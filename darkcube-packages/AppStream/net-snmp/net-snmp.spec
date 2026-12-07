@@ -180,6 +180,7 @@ Summary:  An interactive graphical MIB browser for SNMP
 Requires: perl-Tk, %{name}-perl-module%{?_isa} = %{epoch}:%{version}-%{release}
 BuildRequires: perl-interpreter
 BuildRequires: perl-generators
+BuildRequires: darkcube-rpm-config
 
 %description gui
 The net-snmp-gui package contains tkmib utility, which is a graphical user 

@@ -18,6 +18,7 @@ BuildRequires: ncurses-devel
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: autoconf
+BuildRequires: darkcube-rpm-config
 
 %description
 Hexedit shows a file both in ASCII and in hexadecimal. The file can be a device

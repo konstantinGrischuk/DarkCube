@@ -66,6 +66,7 @@ Obsoletes:      bindgen < 0.61
 Requires:       clang-libs
 # We also need it to run `bindgen` library tests.
 BuildRequires:  clang-libs
+BuildRequires: darkcube-rpm-config
 
 %description -n %{crate} %{_description}
 

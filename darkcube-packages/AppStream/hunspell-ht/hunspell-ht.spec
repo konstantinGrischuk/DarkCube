@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ht)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Haitian Creole hunspell dictionaries.
 

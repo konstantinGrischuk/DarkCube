@@ -16,6 +16,7 @@ BuildRequires: libica-devel >= 4.0.0
 BuildRequires: automake libtool
 BuildRequires: openssl >= 3.0.5
 BuildRequires: perl(FindBin)
+BuildRequires: darkcube-rpm-config
 ExclusiveArch: s390 s390x
 
 

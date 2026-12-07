@@ -21,6 +21,7 @@ BuildRequires:  make
 BuildRequires:  munge-devel
 BuildRequires:  perl-interpreter
 BuildRequires:  zlib-devel
+BuildRequires: darkcube-rpm-config
 
 ExcludeArch:    %{ix86}
 

@@ -88,6 +88,7 @@ Summary:        OpenSCAP Scanner Tool (oscap)
 Requires:       %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:       libcurl >= 7.12.0
 BuildRequires:  libcurl-devel >= 7.12.0
+BuildRequires: darkcube-rpm-config
 
 %description    scanner
 The %{name}-scanner package contains oscap command-line tool. The oscap

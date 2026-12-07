@@ -26,6 +26,9 @@ Conflicts: passivetex < 1.21
 BuildArch: noarch
 Source0: https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F{%version}/docbook-xsl-%{version}.tar.bz2
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 These XSL namespace aware stylesheets allow you to transform any
 DocBook 5 document to other formats, such as HTML, manpages, FO,

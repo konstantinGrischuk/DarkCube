@@ -9,6 +9,9 @@ Source0: darkcube-testing.repo
 Requires: darkcube-gpg-keys
 Provides: darkcube-release-testing = 10
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 DNF configuration for DarkCube Testing repo
 

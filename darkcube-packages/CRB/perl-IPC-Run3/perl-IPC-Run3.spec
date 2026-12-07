@@ -25,6 +25,7 @@ BuildRequires:  perl(strict)
 # For improved tests
 BuildRequires:  perl(Test::Pod::Coverage)
 BuildRequires:  perl(Test::Pod)
+BuildRequires: darkcube-rpm-config
 
 # RHBZ #1062267 / https://rt.cpan.org/Public/Bug/Display.html?id=52317
 # Patch against IPC-Run3-0.048 from

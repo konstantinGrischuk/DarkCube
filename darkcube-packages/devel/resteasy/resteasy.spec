@@ -39,6 +39,7 @@ BuildRequires:  mvn(org.jboss.logging:jboss-logging-processor)
 BuildRequires:  mvn(javax.annotation:javax.annotation-api)
 BuildRequires:  mvn(org.jboss.spec.javax.ws.rs:jboss-jaxrs-api_2.0_spec)
 BuildRequires:  mvn(org.slf4j:slf4j-api)
+BuildRequires: darkcube-rpm-config
 
 %description
 %global desc \

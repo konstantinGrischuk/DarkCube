@@ -19,6 +19,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-tk)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Turkmen hunspell dictionaries.
 

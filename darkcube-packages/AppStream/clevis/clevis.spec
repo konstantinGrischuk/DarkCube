@@ -52,6 +52,7 @@ BuildRequires:  cryptsetup
 BuildRequires:  jq
 BuildRequires:  pcsc-lite
 BuildRequires:  opensc
+BuildRequires: darkcube-rpm-config
 
 Requires:       tpm2-tools >= 4.0.0
 Requires:       coreutils

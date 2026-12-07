@@ -38,6 +38,7 @@ BuildRequires: mingw32-gcc
 
 BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc
+BuildRequires: darkcube-rpm-config
 
 
 %description

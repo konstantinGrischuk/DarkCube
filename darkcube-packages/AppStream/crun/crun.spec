@@ -68,6 +68,7 @@ Recommends: criu-libs
 BuildRequires: wasmedge-devel
 %endif
 BuildRequires: python
+BuildRequires: darkcube-rpm-config
 Provides: oci-runtime
 
 %description

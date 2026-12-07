@@ -68,6 +68,7 @@ Summary:        Demo applications for %{name}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Recommends:     %{name} = %{version}-%{release}
 BuildRequires:  libnotify-devel
+BuildRequires: darkcube-rpm-config
 
 %description    demos
 The %{name}-demos package contains demo applications that use %{name}.

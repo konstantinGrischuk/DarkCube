@@ -48,6 +48,7 @@ BuildRequires:	perl(IO::Uncompress::Unzip)
 BuildRequires:	perl(List::Util)
 BuildRequires:	perl(Test::More)
 BuildRequires:	xz, xz-lzma-compat
+BuildRequires: darkcube-rpm-config
 %if %{with perl_IO_Compress_Lzma_enables_optional_test}
 # Optional Tests
 BuildRequires:	lzip

@@ -36,6 +36,7 @@ Source:         https://github.com/cython/cython/archive/%{version}/Cython-%{ver
 Patch:          Fix-pointer-use-after-buffer-deallocation-in-double-conversion.patch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 BuildRequires:  gcc-c++

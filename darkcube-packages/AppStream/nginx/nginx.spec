@@ -293,6 +293,7 @@ Requires:          perl(constant)
 %package mod-http-xslt-filter
 Summary:           Nginx XSLT module
 BuildRequires:     libxslt-devel
+BuildRequires: darkcube-rpm-config
 Requires:          nginx(abi) = %{nginx_abiversion}
 
 %description mod-http-xslt-filter

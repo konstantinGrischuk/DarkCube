@@ -14,6 +14,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  git
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %description
 This library provides an API suitable for the decode of ARM(r)

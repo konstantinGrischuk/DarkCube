@@ -15,6 +15,7 @@ BuildRequires: gcc
 BuildRequires: tcl-devel = %{epoch}:%{vers}, autoconf
 BuildRequires: libX11-devel
 BuildRequires: libXft-devel
+BuildRequires: darkcube-rpm-config
 # panedwindow.n from itcl conflicts
 Conflicts: itcl <= 3.2
 Obsoletes: tile <= 0.8.2

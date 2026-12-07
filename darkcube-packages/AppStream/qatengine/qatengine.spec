@@ -37,6 +37,7 @@ BuildRequires:  intel-ipp-crypto-mb-devel >= 1.0.6
 BuildRequires:  intel-ipsec-mb-devel >= 2.0
 %endif
 BuildRequires:  openssl
+BuildRequires: darkcube-rpm-config
 
 %description
 This package provides the Intel QuickAssist Technology OpenSSL Engine

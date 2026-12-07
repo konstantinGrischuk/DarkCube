@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-pt)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Portuguese hyphenation rules.
 

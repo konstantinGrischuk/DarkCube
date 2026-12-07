@@ -87,6 +87,7 @@ Source900: buildflags.md
 
 BuildArch: noarch
 BuildRequires: perl-generators
+BuildRequires: darkcube-rpm-config
 Requires: coreutils
 
 Requires: efi-srpm-macros

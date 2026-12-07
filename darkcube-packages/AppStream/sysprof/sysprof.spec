@@ -85,6 +85,7 @@ BuildRequires:  pkgconfig(libdw)
 BuildRequires:  pkgconfig(libdebuginfod)
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires:  /usr/bin/desktop-file-validate
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?bundled_libunwind}
 BuildRequires:  automake libtool autoconf make

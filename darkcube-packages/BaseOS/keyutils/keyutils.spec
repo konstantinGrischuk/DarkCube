@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: glibc-kernheaders >= 2.4-9.1.92
 BuildRequires: make
 BuildRequires: g++
+BuildRequires: darkcube-rpm-config
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description

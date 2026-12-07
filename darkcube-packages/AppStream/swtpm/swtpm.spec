@@ -45,6 +45,7 @@ BuildRequires:  libseccomp-devel
 BuildRequires:  tpm2-pkcs11 tpm2-pkcs11-tools tpm2-tools tpm2-abrmd
 BuildRequires:  python3-devel
 BuildRequires:  gmp-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-libs = %{version}-%{release}
 Requires:       libtpms >= 0.6.0

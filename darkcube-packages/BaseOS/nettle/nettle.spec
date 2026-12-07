@@ -67,6 +67,7 @@ BuildRequires:	libtool, automake, autoconf, gettext-devel
 BuildRequires:  fipscheck
 %endif
 BuildRequires:  gnupg2
+BuildRequires: darkcube-rpm-config
 
 %package devel
 Summary:        Development headers for a low-level cryptographic library

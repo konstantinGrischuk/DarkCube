@@ -26,6 +26,7 @@ BuildRequires: docbook-style-xsl
 BuildRequires: python3-devel
 BuildRequires: doxygen
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 Provides: bundled(libreplace)
 Obsoletes: python2-talloc < 2.2.0-1

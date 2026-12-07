@@ -19,6 +19,7 @@ Patch2: c89.patch
 BuildRequires: make
 BuildRequires: curl-devel chrpath
 BuildRequires: gcc gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %Description
 Small Footprint CIM Client Library Runtime Libraries

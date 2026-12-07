@@ -11,6 +11,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-da)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Danish hyphenation rules.
 

@@ -19,6 +19,7 @@ BuildRequires:  gtk-doc
 BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 # https://github.com/harfbuzz/harfbuzz/issues/3163
 %global _distro_extra_cflags -fno-exceptions

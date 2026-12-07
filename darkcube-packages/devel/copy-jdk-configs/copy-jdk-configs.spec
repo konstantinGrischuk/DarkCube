@@ -28,6 +28,9 @@ Requires: lua-posix
 Requires: findutils
 OrderWithRequires: findutils
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Utility script to transfer JDKs configuration files between updates or for
 archiving. With script to fix incorrectly created rpmnew files

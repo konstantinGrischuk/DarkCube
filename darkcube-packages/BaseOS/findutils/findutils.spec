@@ -45,6 +45,7 @@ BuildRequires: texinfo
 
 # For gpg verification of source tarball
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 The findutils package contains programs which will help you locate

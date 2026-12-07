@@ -27,6 +27,7 @@ BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::Builder::Tester)
 BuildRequires:  perl(Test::Harness)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 Requires:       perl(Carp)
 

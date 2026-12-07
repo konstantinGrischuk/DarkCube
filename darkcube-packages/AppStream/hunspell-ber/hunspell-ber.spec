@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ber)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Amazigh hunspell dictionaries.
 

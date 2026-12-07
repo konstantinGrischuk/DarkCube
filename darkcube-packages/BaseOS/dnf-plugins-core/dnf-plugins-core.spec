@@ -64,6 +64,7 @@ Patch13:        0013-reposync-add-min-buildtime-YYYY-MM-DD-filter.patch
 BuildArch:      noarch
 BuildRequires:  cmake
 BuildRequires:  gettext
+BuildRequires: darkcube-rpm-config
 # Documentation
 %if %{with python3}
 BuildRequires:  %{_bindir}/sphinx-build-3

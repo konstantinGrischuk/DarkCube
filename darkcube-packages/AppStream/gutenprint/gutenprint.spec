@@ -77,6 +77,7 @@ BuildRequires: python3-devel
 # we use sed in spec file to get majorver.minver string, which is used in directory
 # structure
 BuildRequires: sed
+BuildRequires: darkcube-rpm-config
 
 # the plugin is built only in Fedora, so
 # no need gimp devel files for its ui

@@ -16,6 +16,7 @@ Source2:        https://download.videolan.org/pub/keys/7180713BE58D1ADC.asc
 BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Provides:       bundled(md5-gcc)
 
 %description

@@ -23,6 +23,7 @@ URL: https://www.greenwoodsoftware.com/less/
 BuildRequires: ncurses-devel
 BuildRequires: autoconf automake libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The less utility is a text file browser that resembles more, but has

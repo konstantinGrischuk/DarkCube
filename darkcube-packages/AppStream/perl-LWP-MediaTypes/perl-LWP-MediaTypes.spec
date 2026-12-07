@@ -29,6 +29,7 @@ BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::Fatal)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Optional tests:
 # CPAN::Meta not helpful
 # CPAN::Meta::Prereqs not helpful

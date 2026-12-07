@@ -27,6 +27,7 @@ BuildRequires:  perl(Module::Install::ManifestSkip) >= 0.19
 BuildRequires:  perl(Moo) >= 0.009008
 # Tests:
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Data::Dumper)
 Requires:       perl(File::Path)
 

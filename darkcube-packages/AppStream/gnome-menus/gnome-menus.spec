@@ -19,6 +19,7 @@ BuildRequires: glib2-devel
 BuildRequires: pkgconfig
 BuildRequires: gobject-introspection-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %if %{defined rhel}
 Obsoletes: redhat-menus < 12.0.2-24

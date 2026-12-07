@@ -14,6 +14,7 @@ Source0:        https://github.com/mike-fabian/ibus-table-chinese/archive/%{vers
 BuildRequires:  cmake >= 3.0.0
 BuildRequires:  ibus-table-devel >= 1.10.0
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires:       ibus-table >= 1.10.0
 Obsoletes:      ibus-table-yinma < 1.3
 Obsoletes:      ibus-table-xingma < 1.3

@@ -10,6 +10,7 @@ Source0: https://www.x.org/pub/individual/lib/%{name}-%{version}.tar.xz
 BuildRequires: make
 BuildRequires: pkgconfig(xproto) pkgconfig(x11)
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 libxkbfile runtime library

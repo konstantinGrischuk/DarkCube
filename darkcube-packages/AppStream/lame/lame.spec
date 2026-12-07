@@ -11,6 +11,7 @@ Patch2:         libmp3lame-symbols.patch
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  ncurses-devel
+BuildRequires: darkcube-rpm-config
 %ifarch %{ix86}
 BuildRequires:  nasm
 %endif

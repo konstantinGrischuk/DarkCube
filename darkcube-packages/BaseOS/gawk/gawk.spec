@@ -103,6 +103,7 @@ BuildRequires:    bison
 # future, once upstream fixes their requirement on 'aclocal-1.15'.
 BuildRequires:    automake
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # =============================================================================
 

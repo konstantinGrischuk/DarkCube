@@ -12,6 +12,7 @@ BuildRequires: automake autoconf libtool
 BuildRequires: meson
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Patch0: fribidi-drop-bundled-gnulib.patch
 
 %description

@@ -8,6 +8,7 @@ URL: http://www.ctan.org/tex-archive/language/hyphenation/fahyph
 License: LPPL-1.3a
 BuildArch: noarch
 BuildRequires: hyphen-devel
+BuildRequires: darkcube-rpm-config
 Requires: hyphen
 Supplements: (hyphen and langpacks-fa)
 Patch0: hyphen-fa-cleantex.patch

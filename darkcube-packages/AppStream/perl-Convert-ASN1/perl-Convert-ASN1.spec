@@ -37,6 +37,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(IO::Socket)
 BuildRequires:  perl(Math::BigInt) >= 1.997
 BuildRequires:  perl(Test::More) >= 0.90
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Convert_ASN1_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Data::Dumper)

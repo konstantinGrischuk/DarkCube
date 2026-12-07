@@ -74,6 +74,7 @@ BuildRequires:  gcc
 BuildRequires:  gettext-devel
 BuildRequires:  make
 BuildRequires:  openldap-devel
+BuildRequires: darkcube-rpm-config
 %if %{with quota_enables_extdirect}
 BuildRequires:  pkgconfig(com_err)
 BuildRequires:  pkgconfig(ext2fs)

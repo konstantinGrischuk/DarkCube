@@ -19,6 +19,9 @@ BuildArch: noarch
 Requires: system-release >= 10
 Requires: system-release < 11
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package contains yum configuration for the ELRepo.org Community Enterprise Linux Repository, as well as the public GPG keys used to sign packages.
 

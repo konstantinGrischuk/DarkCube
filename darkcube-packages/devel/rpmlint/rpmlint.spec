@@ -23,6 +23,7 @@ BuildArch:      noarch
 # use git to apply patches; it handles binary diffs
 BuildRequires:  git-core
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 # tests
 %if %{with tests}
 %if ! 0%{?rhel}

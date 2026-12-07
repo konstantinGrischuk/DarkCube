@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-kn)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Kannada hyphenation rules.
 

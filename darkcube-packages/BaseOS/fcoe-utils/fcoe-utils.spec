@@ -20,6 +20,7 @@ BuildRequires:      libpciaccess-devel
 BuildRequires:      lldpad-devel >= 0.9.43
 BuildRequires:      systemd
 BuildRequires:      make
+BuildRequires: darkcube-rpm-config
 Requires:           lldpad >= 0.9.43
 Requires:           iproute
 Requires:           device-mapper-multipath

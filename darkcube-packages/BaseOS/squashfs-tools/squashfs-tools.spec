@@ -23,6 +23,7 @@ BuildRequires: libattr-devel
 BuildRequires: lz4-devel
 BuildRequires: libzstd-devel
 BuildRequires: help2man
+BuildRequires: darkcube-rpm-config
 
 %description
 Squashfs is a highly compressed read-only filesystem for Linux.  This package

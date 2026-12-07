@@ -31,6 +31,7 @@ BuildRequires: libtraceevent-devel >= 1.8.0
 BuildRequires: libtracefs-devel >= 1.8.0
 BuildRequires: chrpath
 BuildRequires: libzstd-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 A library containing functions for getting information and reading

@@ -41,6 +41,7 @@ BuildRequires:  perl(Socket)
 # Sys::Hostname not used at tests
 # Tests:
 BuildRequires:  perl(Test)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp)
 Requires:       perl(Crypt::DES) >= 2.03
 Requires:       perl(Digest::HMAC_MD5) => 1.01

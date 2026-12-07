@@ -10,6 +10,7 @@ Source1: https://invisible-mirror.net/archives/dialog/dialog-%{version}-%{dialog
 Source2: https://invisible-island.net/public/dickey@invisible-island.net-rsa3072.asc
 BuildRequires: ncurses-devel gcc gettext findutils libtool gnupg2
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Patch2: dialog-multilib.patch
 Patch3: dialog-libs.patch
 

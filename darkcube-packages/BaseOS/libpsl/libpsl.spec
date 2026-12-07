@@ -26,6 +26,7 @@ BuildRequires:  libxslt
 BuildRequires:  make
 BuildRequires:  publicsuffix-list
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 Requires:       publicsuffix-list-dafsa
 
 %description

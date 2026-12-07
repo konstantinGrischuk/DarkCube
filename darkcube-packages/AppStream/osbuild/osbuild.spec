@@ -154,6 +154,7 @@ Requires(post): selinux-policy-%{selinuxtype} >= %{_selinux_policy_version}
 Requires(post): container-selinux
 BuildRequires:  selinux-policy-devel
 BuildRequires:  selinux-policy-devel
+BuildRequires: darkcube-rpm-config
 %{?selinux_requires}
 
 %description    container-selinux

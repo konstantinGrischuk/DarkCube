@@ -99,6 +99,7 @@ BuildRequires: gnupg2
 BuildRequires: systemd-rpm-macros
 # systemd notify
 BuildRequires: systemd-devel
+BuildRequires: darkcube-rpm-config
 
 %{?systemd_requires}
 %{?sysusers_requires_compat}

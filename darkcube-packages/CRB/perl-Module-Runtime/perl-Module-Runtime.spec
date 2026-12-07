@@ -26,6 +26,7 @@ BuildRequires:  perl(Math::BigInt)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(Test::More) >= 0.41
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Module_Runtime_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Test::Pod) >= 1.00

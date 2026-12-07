@@ -13,6 +13,7 @@ BuildRequires:  libthai-devel
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
+BuildRequires: darkcube-rpm-config
 
 
 %description

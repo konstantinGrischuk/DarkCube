@@ -7,6 +7,7 @@ License: BSD-3-Clause
 URL: http://pypi.python.org/pypi/pyserial
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
+BuildRequires: darkcube-rpm-config
 BuildArch: noarch
 
 %global _description\

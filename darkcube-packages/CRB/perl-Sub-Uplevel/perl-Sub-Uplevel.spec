@@ -27,6 +27,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.88
 # Optional:
 BuildRequires:  perl(CPAN::Meta) >= 2.120900
+BuildRequires: darkcube-rpm-config
 # Explicit Run-time:
 Requires:       perl(Carp)
 

@@ -32,6 +32,7 @@ BuildRequires:  rust-toolset
 BuildRequires:  rust-packaging >= 23
 %endif
 BuildRequires:  pkgconfig(libudev)
+BuildRequires: darkcube-rpm-config
 %if %{with check}
 BuildRequires:  umockdev-devel
 %endif

@@ -10,6 +10,7 @@ URL: http://tp.lc.ehu.es/jma/basque.html
 License: MIT
 BuildArch: noarch
 BuildRequires: hyphen-devel
+BuildRequires: darkcube-rpm-config
 Requires: hyphen
 Supplements: (hyphen and langpacks-eu)
 Patch0: hyphen-eu-cleantex.patch

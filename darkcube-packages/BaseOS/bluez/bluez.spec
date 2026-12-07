@@ -50,6 +50,7 @@ BuildRequires: libtool automake autoconf git
 # For man pages
 BuildRequires: python3-docutils
 BuildRequires: python3-pygments
+BuildRequires: darkcube-rpm-config
 
 Requires: dbus >= 1.6
 Requires(post): systemd

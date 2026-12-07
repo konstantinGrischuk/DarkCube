@@ -59,6 +59,7 @@ BuildRequires:  clang
 BuildRequires:  git
 BuildRequires:  pkgconfig(libbpf) bpftool
 BuildRequires:  pkgconfig(libudev)
+BuildRequires: darkcube-rpm-config
 
 Requires:       systemd-udev
 Requires:       %{name}-stable%{?_isa} = %{version}-%{release}

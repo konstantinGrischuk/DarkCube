@@ -52,6 +52,7 @@ BuildRequires: openssl-devel
 BuildRequires: gnupg2
 BuildRequires: libcap-ng-devel
 BuildRequires: wayland-protocols-devel
+BuildRequires: darkcube-rpm-config
 
 Obsoletes: spice-gtk-python < 0.32
 

@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-nr)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Southern Ndebele hunspell dictionaries.
 

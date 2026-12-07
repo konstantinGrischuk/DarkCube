@@ -190,6 +190,7 @@ which directly accesses a refreshable braille display.
 Version: %{api_version}
 Requires: brlapi%{?_isa} = %{api_version}-%{release}
 BuildRequires: tcl-devel
+BuildRequires: darkcube-rpm-config
 Summary: Tcl binding for BrlAPI
 %description -n tcl-brlapi
 This package provides the Tcl binding for BrlAPI.

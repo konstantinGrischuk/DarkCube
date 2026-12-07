@@ -22,6 +22,7 @@ BuildRequires:  libfabric-devel >= %{version}
 BuildRequires:  valgrind-devel
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 Requires:       python3-pytest
 
 %description

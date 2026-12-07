@@ -27,6 +27,7 @@ BuildRequires:  python3-attrs
 BuildRequires:  python3-jinja2
 BuildRequires:  python3-rpm-macros
 BuildRequires:  systemd-devel
+BuildRequires: darkcube-rpm-config
 
 # libei packages
 %description

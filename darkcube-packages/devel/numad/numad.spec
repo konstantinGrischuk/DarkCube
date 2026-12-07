@@ -15,6 +15,7 @@ Patch0: 0000-remove-conf.patch
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %description
 Numad, a daemon for NUMA (Non-Uniform Memory Architecture) systems,

@@ -16,6 +16,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.6.27
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 # Fedora specific patches
 Patch0:         multilib.patch

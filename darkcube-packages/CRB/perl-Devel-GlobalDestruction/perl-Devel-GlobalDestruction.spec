@@ -34,6 +34,7 @@ BuildRequires:	perl(IPC::Open2)
 BuildRequires:	perl(POSIX)
 BuildRequires:	perl(threads)
 BuildRequires:	perl(threads::shared)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 # (none)
 

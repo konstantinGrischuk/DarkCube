@@ -80,6 +80,7 @@ BuildRequires:  git-core
 BuildRequires:  openssl-devel
 BuildRequires:  systemd
 BuildRequires:  tpm2-tss-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{?bundled_rust_deps}
 BuildRequires:  rust-toolset
 %else

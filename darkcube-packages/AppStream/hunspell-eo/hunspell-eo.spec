@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-eo)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Esperanto hunspell dictionaries.
 

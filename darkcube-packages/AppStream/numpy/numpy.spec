@@ -82,6 +82,7 @@ BuildRequires:  python3-typing-extensions
 %endif
 BuildRequires: %{blaslib}-devel
 BuildRequires: chrpath
+BuildRequires: darkcube-rpm-config
 
 %if !0%{?fedora}
 Provides:       bundled(libdivide) = 3.0

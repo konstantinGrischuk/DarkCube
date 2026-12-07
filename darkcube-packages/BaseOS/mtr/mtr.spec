@@ -35,6 +35,7 @@ in the mtr-gtk package).
 Summary: GTK interface for MTR
 Requires: %{name} = %{epoch}:%{version}-%{release}
 BuildRequires: gtk3-devel desktop-file-utils
+BuildRequires: darkcube-rpm-config
 
 %description gtk
 MTR combines the functionality of the 'traceroute' and 'ping' programs

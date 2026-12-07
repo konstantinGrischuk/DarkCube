@@ -25,6 +25,7 @@ BuildRequires: mingw64-binutils
 
 BuildRequires: cmake >= 2.8.0
 BuildRequires: dos2unix
+BuildRequires: darkcube-rpm-config
 
 
 %description

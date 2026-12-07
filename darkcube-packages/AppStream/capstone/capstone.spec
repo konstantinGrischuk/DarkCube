@@ -64,6 +64,7 @@ Patch2:         4d90b137b4e75ce4f29d26b9a4cd9fcf2ffa06cd.patch
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  git
+BuildRequires: darkcube-rpm-config
 
 %if %{with java}
 %ifarch %{java_arches}

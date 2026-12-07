@@ -11,6 +11,7 @@ BuildRequires:	gcc
 BuildRequires:	glibc-static
 BuildRequires:	doxygen
 BuildRequires:	which
+BuildRequires: darkcube-rpm-config
 # for EBCDIC to ASCII conversion
 Requires:	glibc-gconv-extra
 

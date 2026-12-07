@@ -89,6 +89,7 @@ BuildRequires:  pkgconfig(sysprof-capture-4)
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires:  /usr/bin/desktop-file-validate
 BuildRequires:  pkgconfig(libspelling-1)
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?rhel}
 BuildRequires:  rust-toolset

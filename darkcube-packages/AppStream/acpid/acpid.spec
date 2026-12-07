@@ -23,6 +23,7 @@ ExclusiveArch: ia64 x86_64 %{ix86} %{arm} aarch64 riscv64
 URL: http://sourceforge.net/projects/acpid2/
 BuildRequires: systemd, gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd

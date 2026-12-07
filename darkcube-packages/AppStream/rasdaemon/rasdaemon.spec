@@ -91,6 +91,7 @@ BuildRequires:		perl-generators
 BuildRequires:		sqlite-devel
 BuildRequires:		systemd
 BuildRequires:		libtraceevent-devel
+BuildRequires: darkcube-rpm-config
 Provides:		bundled(kernel-event-lib)
 Requires:		hwdata
 Requires:		perl-DBD-SQLite

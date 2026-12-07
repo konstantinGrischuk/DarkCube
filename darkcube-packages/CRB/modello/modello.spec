@@ -43,6 +43,8 @@ BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 # /usr/share/java-utils/java-functions
 Requires:         javapackages-tools
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Modello is a Data Model toolkit in use by the Apache Maven Project.
 

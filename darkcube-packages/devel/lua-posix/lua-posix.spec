@@ -20,6 +20,7 @@ URL:            http://luaforge.net/projects/luaposix/
 Source0:        https://github.com/luaposix/luaposix/archive/v%{version}/lua-posix-%{version}.tar.gz
 BuildRequires:  gcc
 BuildRequires:  lua-devel
+BuildRequires: darkcube-rpm-config
 %{?lua_requires}
 
 %description

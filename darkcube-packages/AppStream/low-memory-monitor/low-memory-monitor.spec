@@ -13,6 +13,7 @@ BuildRequires:  pkgconfig(gudev-1.0)
 BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  gtk-doc
 BuildRequires:  systemd
+BuildRequires: darkcube-rpm-config
 
 %description
 The Low Memory Monitor is an early boot daemon that will monitor memory

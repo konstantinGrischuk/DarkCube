@@ -8,6 +8,9 @@ URL:            https://wiki.darkcube.org/sigs/Cloud
 Source0:        darkcube-opennebula-addons.repo
 Requires:       darkcube-release
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 OpenNebula addons packages as delivered via the DarkCube Cloud SIG.
 

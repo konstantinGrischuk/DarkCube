@@ -20,6 +20,7 @@ BuildRequires:  perl(re)
 BuildRequires:  perl(warnings::register)
 # Tests:
 BuildRequires:  perl(bytes)
+BuildRequires: darkcube-rpm-config
 # Optional tests:
 # Benchmark not used
 # Sub-packaged from perl.spec, it would conflicted on manual pages

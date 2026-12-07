@@ -54,6 +54,8 @@ Provides:       maven-resolver-transport-http = %{epoch}:%{version}-%{release}
 Provides:       maven-resolver-transport-file = %{epoch}:%{version}-%{release}
 Provides:       maven-resolver-transport-classpath = %{epoch}:%{version}-%{release}
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Apache Maven Artifact Resolver is a library for working with artifact
 repositories and dependency resolution. Maven Artifact Resolver deals with the

@@ -30,6 +30,7 @@ BuildRequires: desktop-file-utils, gtk2-devel, startup-notification-devel, libSM
 BuildRequires: libblkid-devel, libselinux-devel, libuser-devel
 BuildRequires: pam-devel, perl-XML-Parser
 BuildRequires: util-linux
+BuildRequires: darkcube-rpm-config
 
 %if %{with gtk}
 %package gtk

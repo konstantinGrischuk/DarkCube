@@ -94,6 +94,7 @@ BuildRequires: swig
 BuildRequires: unixODBC-devel
 BuildRequires: xz-devel
 BuildRequires: zlib-devel
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora}
 # Fedora dependencies

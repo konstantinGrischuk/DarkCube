@@ -33,6 +33,7 @@ BuildRequires: clang-libs
 BuildRequires: glibc-static
 BuildRequires: device-mapper-devel
 BuildRequires: clang
+BuildRequires: darkcube-rpm-config
 #BuildRequires: gcc
 
 %description

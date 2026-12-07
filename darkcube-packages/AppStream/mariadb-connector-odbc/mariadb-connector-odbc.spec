@@ -14,6 +14,7 @@ Url:            https://mariadb.org/en/
 
 BuildRequires:  cmake unixODBC-devel gcc-c++
 BuildRequires:  mariadb-connector-c-devel >= 3.4.3
+BuildRequires: darkcube-rpm-config
 
 %description
 MariaDB Connector/ODBC is a standardized, LGPL licensed database driver using

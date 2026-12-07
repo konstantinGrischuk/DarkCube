@@ -23,6 +23,7 @@ BuildRequires:  pkgconfig
 # Test Suite
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 Requires:       pkgconfig
 

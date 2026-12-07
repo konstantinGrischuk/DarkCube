@@ -34,6 +34,7 @@ BuildRequires:  perl(warnings)
 # Test Suite
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Data_OptList_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(CPAN::Meta) >= 2.120900

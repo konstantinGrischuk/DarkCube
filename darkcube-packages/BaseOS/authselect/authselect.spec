@@ -56,6 +56,7 @@ BuildRequires:  po4a
 BuildRequires:  %{_bindir}/a2x
 BuildRequires:  libcmocka-devel >= 1.0.0
 BuildRequires:  libselinux-devel
+BuildRequires: darkcube-rpm-config
 Requires: authselect-libs%{?_isa} = %{version}-%{release}
 
 # RHEL does not have meta flag yet

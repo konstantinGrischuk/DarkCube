@@ -74,6 +74,7 @@ BuildRequires: pkgconfig(libppd) >= 2.0b3
 BuildRequires: python3-cups
 # for systemd unit for upgrade
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %if %{with braille}
 Recommends: braille-printer-app

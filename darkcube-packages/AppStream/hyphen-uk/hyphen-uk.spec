@@ -11,6 +11,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-uk)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Ukrainian hyphenation rules.
 

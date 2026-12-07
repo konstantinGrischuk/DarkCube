@@ -179,6 +179,7 @@ BuildRequires: pkgconfig(xcb-image)
 BuildRequires: pkgconfig(xcb-icccm)
 BuildRequires: pkgconfig(xcb-keysyms)
 BuildRequires: pkgconfig(xcb-renderutil)
+BuildRequires: darkcube-rpm-config
 
 %description
 Xwayland is an X server for running X clients under Wayland.

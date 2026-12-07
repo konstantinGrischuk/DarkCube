@@ -25,6 +25,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  ibus-devel >= 1.5.11
 BuildRequires:  libpinyin-devel >= 2.1.0
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 # Requires(post): sqlite
 

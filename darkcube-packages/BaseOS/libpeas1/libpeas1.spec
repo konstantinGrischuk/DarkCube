@@ -37,6 +37,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(gtk+-3.0)
 BuildRequires:  pkgconfig(pygobject-3.0)
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 # Conflict with the old libpeas version to avoid potential file conflicts on
 # upgrade, but don't obsolete it so that the correct version (libpeas 2 or

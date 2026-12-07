@@ -33,6 +33,7 @@ BuildRequires:  perl(ExtUtils::ParseXS) >= 3.16
 BuildRequires:  perl(overload)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(Test2::V0)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_XS_Parse_Keyword_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Test::Pod) >= 1.00

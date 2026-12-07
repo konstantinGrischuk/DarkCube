@@ -29,6 +29,7 @@ BuildRequires:	perl(warnings)
 # Test Suite
 BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(Test::More) >= 0.96
+BuildRequires: darkcube-rpm-config
 # Optional Tests
 %if %{with perl_Try_Tiny_enables_optional_test}
 BuildRequires:	perl(Capture::Tiny) >= 0.12

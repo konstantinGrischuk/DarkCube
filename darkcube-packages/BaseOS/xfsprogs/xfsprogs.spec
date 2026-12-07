@@ -16,6 +16,7 @@ BuildRequires:	libtool, gettext, libattr-devel, libuuid-devel
 BuildRequires:	libedit-devel, libblkid-devel >= 2.17-0.1.git5e51568
 Buildrequires:	libicu-devel >= 4.6, systemd
 BuildRequires:	gnupg2, xz, inih-devel, userspace-rcu-devel
+BuildRequires: darkcube-rpm-config
 Provides:	xfs-cmds
 Obsoletes:	xfs-cmds <= %{version}
 Provides:	xfsprogs-qa-devel

@@ -23,6 +23,7 @@ Source:         %{pypi_source setuptools-scm}
 BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 %if %{with tests}
 BuildRequires:  git-core
 # Don't pull mercurial into RHEL just to test this work with it

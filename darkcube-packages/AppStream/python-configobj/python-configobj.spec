@@ -16,6 +16,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-six
 BuildRequires:  python%{python3_pkgversion}-pytest
+BuildRequires: darkcube-rpm-config
 %global _description \
 ConfigObj is a simple but powerful configuration file reader and writer: an ini\
 file round tripper. Its main feature is that it is very easy to use, with a\

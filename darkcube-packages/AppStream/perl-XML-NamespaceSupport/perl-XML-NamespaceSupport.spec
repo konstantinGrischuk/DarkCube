@@ -20,6 +20,7 @@ BuildRequires:  perl(constant)
 BuildRequires:  perl(vars)
 # Tests
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 %description
 This module offers a simple to process name-spaced XML names (unames) from

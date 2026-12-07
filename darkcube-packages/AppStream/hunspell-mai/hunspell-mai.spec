@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mai)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Maithili hunspell dictionaries.
 

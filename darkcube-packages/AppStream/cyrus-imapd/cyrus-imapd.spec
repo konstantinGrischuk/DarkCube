@@ -104,6 +104,7 @@ BuildRequires: sqlite-devel xapian-core-devel
 BuildRequires: cyrus-sasl-plain cyrus-sasl-md5
 
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %if %{with cassandane}
 # Additional packages required for cassandane to function

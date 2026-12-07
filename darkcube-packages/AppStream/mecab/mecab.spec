@@ -22,6 +22,7 @@ Source0:	http://mecab.googlecode.com/files/%{name}-%{version}.tar.gz
 
 BuildRequires:	make
 BuildRequires:	gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %description
 MeCab is a open source morphological analyzer which uses 

@@ -54,6 +54,7 @@ BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More) >= 0.96
 BuildRequires:	perl(utf8)
 BuildRequires:	perl(vars)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_CPAN_Meta_YAML_enables_extra_test}
 # Extra Tests:
 BuildRequires:	perl(blib)

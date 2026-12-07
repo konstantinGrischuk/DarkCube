@@ -21,6 +21,8 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.osgi:osgi.annotation)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 OSGi Core, Interfaces and Classes for use in compiling bundles.
 

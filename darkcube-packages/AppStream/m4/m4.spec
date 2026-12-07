@@ -9,6 +9,7 @@ URL: https://www.gnu.org/software/m4/
 BuildRequires: make
 BuildRequires: gcc autoconf automake
 BuildRequires: gettext
+BuildRequires: darkcube-rpm-config
 %ifarch ppc ppc64
 BuildRequires: texinfo
 %endif

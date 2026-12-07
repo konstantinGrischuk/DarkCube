@@ -29,6 +29,7 @@ BuildRequires:  perl(IO::Socket::INET)
 BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Really optional
 Suggests:       perl(MIME::Base64)
 

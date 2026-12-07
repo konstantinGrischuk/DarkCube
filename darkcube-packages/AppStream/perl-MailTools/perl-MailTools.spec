@@ -34,6 +34,7 @@ BuildRequires:	perl(Test::More)
 BuildRequires:	perl(warnings)
 # Extra Tests
 BuildRequires:	perl(Test::Pod)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 Requires:	perl(Net::Domain) >= 1.05
 Requires:	perl(Net::NNTP)

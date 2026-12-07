@@ -9,6 +9,7 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 BuildRequires: libogg-devel
 BuildRequires: gcc gcc-c++ automake autoconf libtool gettext-devel doxygen
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 FLAC stands for Free Lossless Audio Codec. Grossly oversimplified, FLAC

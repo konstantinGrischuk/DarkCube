@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-ru)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Russian hunspell dictionaries.
 

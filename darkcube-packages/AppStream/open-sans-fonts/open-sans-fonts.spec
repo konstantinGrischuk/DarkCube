@@ -19,6 +19,7 @@ Source2:    getopensans.sh
 BuildArch:  noarch
 BuildRequires:  fontpackages-devel
 BuildRequires:  ttembed
+BuildRequires: darkcube-rpm-config
 Requires:   fontpackages-filesystem
 
 %description

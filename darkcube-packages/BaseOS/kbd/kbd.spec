@@ -44,6 +44,7 @@ Patch9:         kbd-2.6.4-CVE-2026-72693.patch
 BuildRequires:  gcc, bison, flex, gettext, pam-devel, check-devel, automake
 BuildRequires:  console-setup, xkeyboard-config
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}-misc = %{version}-%{release}
 Requires:       %{name}-legacy = %{version}-%{release}
 # Be sure that system is after UsrMove

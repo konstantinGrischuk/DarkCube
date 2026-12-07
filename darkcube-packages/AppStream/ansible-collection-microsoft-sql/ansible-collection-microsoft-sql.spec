@@ -73,6 +73,7 @@ BuildArch: noarch
 # Requirements for galaxy_transform.py
 BuildRequires: python3
 BuildRequires: python%{python3_pkgversion}-ruamel-yaml
+BuildRequires: darkcube-rpm-config
 
 %description
 This RPM installs the %{collection_namespace}.%{collection_name} Ansible

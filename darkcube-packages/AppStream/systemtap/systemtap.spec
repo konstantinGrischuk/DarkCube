@@ -284,6 +284,7 @@ Requires: nss coreutils
 Requires: zip unzip
 Requires(pre): shadow-utils
 BuildRequires: nss-devel avahi-devel
+BuildRequires: darkcube-rpm-config
 %if %{with_openssl}
 Requires: openssl
 %endif

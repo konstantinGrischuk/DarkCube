@@ -26,6 +26,7 @@ BuildRequires:  perl(XML::Parser)
 # Tests
 BuildRequires:  perl(Cwd)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 %description
 This module implements draft 0.4 of John Cowan's XML Catalog (formerly

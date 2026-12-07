@@ -23,6 +23,7 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
 BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 BuildRequires:  jurand
+BuildRequires: darkcube-rpm-config
 
 %description
 Commons-IO contains utility classes, stream implementations,

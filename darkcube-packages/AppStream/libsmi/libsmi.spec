@@ -35,6 +35,7 @@ Patch11:	libsmi-c5830721-test-fix-typo.patch
 BuildRequires:	libtool
 BuildRequires:	flex, bison
 BuildRequires:	make
+BuildRequires: darkcube-rpm-config
 Requires:	gawk, wget
 
 %description

@@ -59,6 +59,7 @@ BuildRequires:  perl(Test::Deep)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Time::HiRes)
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 # Optional tests
 %if %{with perl_DBD_MySQL_enables_leak_test}
 BuildRequires:  perl(Proc::ProcessTable)

@@ -43,6 +43,7 @@ BuildRequires: fontconfig
 BuildRequires: docbook-style-xsl
 BuildRequires: texlive-epstopdf
 BuildRequires: ghostscript
+BuildRequires: darkcube-rpm-config
 Requires: polkit
 Requires: font(notosans)
 

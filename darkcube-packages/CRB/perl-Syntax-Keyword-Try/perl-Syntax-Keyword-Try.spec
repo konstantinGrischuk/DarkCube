@@ -43,6 +43,7 @@ BuildRequires:  perl(Syntax::Keyword::Defer)
 BuildRequires:  perl(Test::Pod) >= 1.00
 %endif
 BuildRequires:  perl(threads)
+BuildRequires: darkcube-rpm-config
 
 Requires:       perl(XS::Parse::Keyword) >= 0.06
 

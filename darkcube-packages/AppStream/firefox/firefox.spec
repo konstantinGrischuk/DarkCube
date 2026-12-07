@@ -385,6 +385,7 @@ BuildRequires:  pkgconfig(xt)
 BuildRequires:  pkgconfig(xtst)
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  zip
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?rhel} == 7
 %if 0%{?use_python3_scl}

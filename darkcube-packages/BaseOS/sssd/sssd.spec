@@ -137,6 +137,7 @@ BuildRequires: systemtap-sdt-devel
 BuildRequires: systemtap-sdt-dtrace
 BuildRequires: uid_wrapper
 BuildRequires: po4a
+BuildRequires: darkcube-rpm-config
 %ifarch %{valgrind_arches}
 BuildRequires: valgrind-devel
 %endif

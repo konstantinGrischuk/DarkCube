@@ -15,6 +15,7 @@ Patch2: RHEL-24994-mtx-tapeinfo-bounds-guard.patch
 URL: http://mtx.sourceforge.net/
 BuildRequires: make
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 
 %description

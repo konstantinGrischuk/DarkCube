@@ -44,6 +44,7 @@ BuildRequires:  perl(Test2::API)
 BuildRequires:  perl(Test2::Tools::Tiny) >= 1.302097
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(utf8)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Term_Table_enables_terminal}
 Suggests:       perl(Term::ReadKey) >= 2.32
 # Prefer Term::Size::Any over Term::ReadKey

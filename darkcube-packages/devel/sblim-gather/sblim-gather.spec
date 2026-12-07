@@ -26,6 +26,7 @@ BuildRequires:  gcc
 BuildRequires:  systemd-units
 # for missing providers
 BuildRequires:  cmake
+BuildRequires: darkcube-rpm-config
 Patch1:         sblim-gather-2.2.7-missing_providers.patch
 Patch2:         sblim-gather-2.2.7-typos.patch
 Patch8:         sblim-gather-2.2.9-remove-cxx-check.patch

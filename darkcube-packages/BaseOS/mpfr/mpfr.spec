@@ -9,6 +9,7 @@ BuildRequires: gcc
 BuildRequires: gmp-devel
 BuildRequires: make
 BuildRequires: texinfo
+BuildRequires: darkcube-rpm-config
 
 Source0: https://www.mpfr.org/%{name}-%{version}/%{name}-%{version}.tar.xz
 

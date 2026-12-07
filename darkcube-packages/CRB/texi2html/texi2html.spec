@@ -25,6 +25,7 @@ BuildRequires: perl(Data::Dumper)
 BuildRequires: perl(Locale::Messages)
 BuildRequires: perl(Text::Unidecode)
 BuildRequires: perl(Unicode::EastAsianWidth)
+BuildRequires: darkcube-rpm-config
 # not detected automatically because it is required at runtime based on
 # user configuration
 Requires: perl(Locale::Messages)

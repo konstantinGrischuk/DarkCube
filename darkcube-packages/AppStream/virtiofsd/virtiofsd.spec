@@ -25,6 +25,7 @@ BuildRequires:  rust-packaging >= 21
 %endif
 BuildRequires:  libcap-ng-devel
 BuildRequires:  libseccomp-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{?rhel}
 Requires:       qemu-kvm-common
 %else

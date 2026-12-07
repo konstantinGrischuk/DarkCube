@@ -10,6 +10,7 @@ Source0:        %{url}/archive/v%{version}/%{name}-library-%{version}.tar.gz
 
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # Disable Upstream Makefiles debuginfo strip on install
 Patch0: jitterentropy-rh-makefile.patch

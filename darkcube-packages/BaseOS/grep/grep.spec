@@ -32,6 +32,7 @@ Buildrequires: glibc-all-langpacks
 BuildRequires: perl(FileHandle)
 BuildRequires: make
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 # https://fedorahosted.org/fpc/ticket/174
 Provides: bundled(gnulib)
 # for backward compatibility (rhbz#1540485)

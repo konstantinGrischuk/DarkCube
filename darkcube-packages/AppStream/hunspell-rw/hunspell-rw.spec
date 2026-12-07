@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-rw)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Kinyarwanda hunspell dictionaries.
 

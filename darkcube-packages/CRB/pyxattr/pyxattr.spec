@@ -14,6 +14,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
 BuildRequires:  %{py3_dist pytest}
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 Python extension module wrapper for libattr. It allows to query, list,

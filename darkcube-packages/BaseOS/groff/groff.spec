@@ -87,6 +87,7 @@ Requires(preun): /usr/sbin/update-alternatives
 BuildRequires: gcc, gcc-c++
 BuildRequires: bison, texinfo
 BuildRequires: git, netpbm-progs, perl-generators, psutils, ghostscript
+BuildRequires: darkcube-rpm-config
 
 Provides: nroff-i18n = %{version}-%{release}
 Provides: bundled(gnulib)

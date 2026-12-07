@@ -11,6 +11,7 @@ BuildRequires: gcc
 BuildRequires: pkgconfig(datrie-0.2)
 BuildRequires: doxygen
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 LibThai is a set of Thai language support routines aimed to ease

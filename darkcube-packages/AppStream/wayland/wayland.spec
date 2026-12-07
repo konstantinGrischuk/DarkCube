@@ -37,6 +37,7 @@ BuildRequires:  cargo
 
 # For origin certification
 BuildRequires:  gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 Wayland is a protocol for a compositor to talk to its clients as well as a C

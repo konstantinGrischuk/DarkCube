@@ -46,6 +46,7 @@ BuildRequires: /usr/bin/pod2man
 BuildRequires: python3
 BuildRequires: python3-pytest
 BuildRequires: python3-requests
+BuildRequires: darkcube-rpm-config
 
 %if %{with_mingw}
 BuildRequires: mingw32-filesystem

@@ -35,6 +35,7 @@ License: LGPL-2.1-or-later AND LGPL-2.1-only AND BSD-3-Clause-Modification
 BuildArch: noarch
 BuildRequires: aspell, zip, dos2unix, perl-Getopt-Long, gcc-c++
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: hunspell-en-US = %{version}-%{release}
 Requires: hunspell-en-GB = %{version}-%{release}
 %if 0%{?rhel}

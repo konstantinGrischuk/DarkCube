@@ -22,6 +22,7 @@ BuildRequires: asciidoc
 BuildRequires: xmlto
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Obsoletes: nasm-rdoff < 2.16.01-1
 
 %if %{with documentation}

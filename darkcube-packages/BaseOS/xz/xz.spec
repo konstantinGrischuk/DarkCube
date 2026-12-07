@@ -47,6 +47,7 @@ BuildRequires:	gcc
 BuildRequires:	gnupg2
 BuildRequires:	perl-interpreter
 BuildRequires:	autoconf automake libtool gettext-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 XZ Utils are an attempt to make LZMA compression easy to use on free (as in

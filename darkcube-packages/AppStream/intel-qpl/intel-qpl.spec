@@ -30,6 +30,7 @@ BuildRequires:	gcc-c++
 BuildRequires:	libuuid-devel
 BuildRequires:	libtsan
 BuildRequires:	nasm
+BuildRequires: darkcube-rpm-config
 
 ExclusiveArch:	x86_64
 

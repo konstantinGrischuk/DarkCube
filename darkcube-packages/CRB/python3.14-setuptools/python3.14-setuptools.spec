@@ -78,6 +78,7 @@ BuildRequires:  gcc
 BuildRequires:  python3-rpm-generators >= 12-8
 # we also use %%{_pyproject_wheeldir}, so an explicit requirement on the pyproject-macros is needed
 BuildRequires:  pyproject-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %if %{without bootstrap}
 # Not to use the pre-generated egg-info, we use setuptools from previous build to generate it

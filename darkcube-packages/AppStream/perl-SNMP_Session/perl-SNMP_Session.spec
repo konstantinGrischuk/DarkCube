@@ -12,6 +12,7 @@ BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl(ExtUtils::MakeMaker)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(IO::Socket::INET6)
 Requires:       perl(Socket6)
 

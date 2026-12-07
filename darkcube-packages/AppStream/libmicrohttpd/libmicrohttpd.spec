@@ -19,6 +19,7 @@ BuildRequires:  texinfo
 BuildRequires:  gnutls-devel
 BuildRequires:  doxygen graphviz
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 Requires(post): info
 Requires(preun): info
 

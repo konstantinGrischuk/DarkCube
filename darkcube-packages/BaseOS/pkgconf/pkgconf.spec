@@ -45,6 +45,7 @@ BuildRequires:  make
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 # For unit tests

@@ -18,6 +18,7 @@ BuildRequires:  /usr/bin/node
 BuildRequires:  npm
 # for _tmpfilesdir macro
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Requires:       cockpit
 Requires:       cockpit-files

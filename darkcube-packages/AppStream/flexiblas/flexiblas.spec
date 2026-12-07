@@ -33,6 +33,7 @@ Source0:        https://github.com/mpimd-csc/%{name}/archive/v%{version}/%{name}
 BuildRequires:  make, cmake, python
 BuildRequires:  gcc, gcc-fortran
 BuildRequires:  multilib-rpm-config
+BuildRequires: darkcube-rpm-config
 %if %{with system_lapack}
 BuildRequires:  blas-static, lapack-static
 %endif

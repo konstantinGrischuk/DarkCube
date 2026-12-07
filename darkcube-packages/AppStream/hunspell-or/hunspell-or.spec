@@ -13,6 +13,7 @@ License:        GPL-2.0-or-later
 URL: https://gitorious.org/hunspell_dictionaries/hunspell_dictionaries.git
 Source0: http://anishpatil.fedorapeople.org/or_in.%{version}.tar.gz
 BuildRequires:  hunspell-devel
+BuildRequires: darkcube-rpm-config
 Requires:       hunspell
 Supplements: (hunspell and langpacks-or)
 BuildArch: noarch

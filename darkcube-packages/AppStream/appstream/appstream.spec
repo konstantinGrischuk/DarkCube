@@ -47,6 +47,7 @@ BuildRequires: qt6-linguist
 BuildRequires: sed
 BuildRequires: vala
 BuildRequires: xmlto
+BuildRequires: darkcube-rpm-config
 
 Requires: appstream-data
 

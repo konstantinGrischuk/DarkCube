@@ -20,6 +20,7 @@ PyXDG is a python library to access freedesktop.org standards.
 Summary:        Python3 library to access freedesktop.org standards
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
+BuildRequires: darkcube-rpm-config
 %if %{with check}
 # These are needed for the nose tests.
 BuildRequires:  python%{python3_pkgversion}-nose

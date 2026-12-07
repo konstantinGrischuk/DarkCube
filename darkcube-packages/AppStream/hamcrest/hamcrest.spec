@@ -23,6 +23,8 @@ BuildRequires:  maven-local
 BuildRequires:  mvn(junit:junit)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Provides a library of matcher objects (also known as constraints or predicates)
 allowing 'match' rules to be defined declaratively, to be used in other

@@ -10,6 +10,7 @@ BuildRequires:	boost-devel expat-devel zlib-devel pkgconfig
 # Work around for aarch64 support (https://bugzilla.redhat.com/show_bug.cgi?id=925327)
 BuildRequires:	autoconf automake libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Provides:	bundled(md5-polstra)
 
 %description

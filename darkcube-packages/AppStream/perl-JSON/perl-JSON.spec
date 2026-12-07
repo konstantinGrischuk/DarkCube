@@ -42,6 +42,7 @@ BuildRequires:  perl(vars)
 # Optional tests
 BuildRequires:  perl(JSON::XS) >= 4.00
 BuildRequires:  perl(Types::Serialiser)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 Requires:       perl(B)
 Requires:       perl(Encode)

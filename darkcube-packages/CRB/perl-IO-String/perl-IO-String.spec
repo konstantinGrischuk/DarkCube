@@ -20,6 +20,7 @@ BuildRequires:  perl(Symbol)
 BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(Test)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Data::Dumper)
 Requires:       perl(IO::Handle)
 

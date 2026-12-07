@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(gtkmm-4.0)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libpulse-mainloop-glib)
 BuildRequires:  pkgconfig(sigc++-3.0)
+BuildRequires: darkcube-rpm-config
 
 %description
 PulseAudio Volume Control (pavucontrol) is a simple GTK based volume control

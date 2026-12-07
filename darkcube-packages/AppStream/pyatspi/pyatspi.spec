@@ -22,6 +22,7 @@ BuildRequires:  pkgconfig(pygobject-3.0) >= 2.90.1
 
 BuildRequires:  python3-dbus
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 BuildArch:      noarch
 

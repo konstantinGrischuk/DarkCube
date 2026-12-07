@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mos)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Mossi hunspell dictionaries.
 

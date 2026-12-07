@@ -21,6 +21,7 @@ BuildRequires:  freetype-devel
 BuildRequires:  libjpeg-devel
 BuildRequires:  libtiff-devel
 BuildRequires:  lcms2-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 libgxps is a GObject based library for handling and rendering XPS

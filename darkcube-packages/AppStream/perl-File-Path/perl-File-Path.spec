@@ -31,6 +31,7 @@ BuildRequires:  perl(SelectSaver)
 # Test::More version from Test::Simple in META
 BuildRequires:  perl(Test::More) >= 0.44
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp)
 
 # Filter modules bundled for tests

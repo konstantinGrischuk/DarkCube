@@ -24,6 +24,7 @@ BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: gettext-devel
 BuildRequires: libtool
+BuildRequires: darkcube-rpm-config
 
 %description
 XML Security Library is a C library based on LibXML2  and OpenSSL.

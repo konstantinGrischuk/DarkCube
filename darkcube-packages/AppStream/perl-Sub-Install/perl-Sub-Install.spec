@@ -29,6 +29,7 @@ BuildRequires:  perl(Carp)
 BuildRequires:  perl(Scalar::Util)
 # ================= Test Suite ==============================
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Sub_Install_enables_optional_test} && !%{defined perl_bootstrap}
 # ================= Optional Tests ==========================
 # Test::Output -> Sub::Exporter -> Sub::Install

@@ -11,6 +11,7 @@ Patch0:         xmltoman-0.3-timestamps.patch
 BuildRequires: make
 BuildRequires:  perl-generators
 BuildRequires:  perl(XML::Parser)
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch
 
 %description

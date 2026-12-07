@@ -14,6 +14,7 @@ Source2:	http://potrace.sourceforge.net/potracelib.pdf
 BuildRequires: make
 BuildRequires:	gcc
 BuildRequires:	zlib-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 Potrace is a utility for tracing a bitmap, which means, transforming a bitmap 

@@ -30,6 +30,7 @@ BuildRequires:	stratisd
 BuildRequires:	systemd-rpm-macros
 BuildRequires:	python3-devel
 BuildRequires:	python3-sphinx
+BuildRequires: darkcube-rpm-config
 %if 0%{?fedora}
 BuildRequires: libfaketime
 %endif

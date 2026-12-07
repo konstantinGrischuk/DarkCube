@@ -23,6 +23,7 @@ BuildRequires:  meson
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  vala
+BuildRequires: darkcube-rpm-config
 
 Requires:       dbus
 Requires:       glib2%{?_isa} >= %{glib2_version}

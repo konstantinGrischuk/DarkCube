@@ -12,6 +12,7 @@ BuildArch:      noarch
 BuildRequires:  gettext
 BuildRequires:  make
 BuildRequires:  %{_bindir}/glib-compile-schemas
+BuildRequires: darkcube-rpm-config
 Requires:       gnome-shell >= 47~alpha
 
 %description

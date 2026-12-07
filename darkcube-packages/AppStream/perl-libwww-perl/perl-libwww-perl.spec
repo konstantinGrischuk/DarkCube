@@ -82,6 +82,7 @@ BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(Test::RequiresInternet)
 %endif
 BuildRequires:  perl(utf8)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_libwww_perl_enables_internet_test}
 BuildRequires:  perl(Test::Needs)
 %if %{with perl_libwww_perl_enables_optional_test}

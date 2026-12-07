@@ -94,6 +94,7 @@ BuildRequires: python3
 BuildRequires: openssl
 BuildRequires: asciidoc
 BuildRequires: xmlto
+BuildRequires: darkcube-rpm-config
 
 %description
 This package contains the set of CA certificates chosen by the

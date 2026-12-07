@@ -61,6 +61,7 @@ BuildRequires:  openldap-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  automake, autoconf, libtool
 BuildRequires:  autoconf-archive
+BuildRequires: darkcube-rpm-config
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2165256
 Conflicts: bind9-next

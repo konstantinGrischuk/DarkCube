@@ -30,6 +30,7 @@ Summary:        Python bindings for libiptcdata
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 BuildRequires:  python3-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description -n python3-%{name}
 The libiptcdata-python package contains a Python module that allows Python

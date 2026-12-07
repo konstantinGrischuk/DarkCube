@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-yi)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Yiddish hunspell dictionaries.
 

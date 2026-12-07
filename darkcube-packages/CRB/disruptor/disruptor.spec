@@ -20,6 +20,8 @@ BuildRequires: mvn(junit:junit)
 BuildRequires: mvn(org.apache.felix:maven-bundle-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 A High Performance Inter-Thread Messaging Library.
 

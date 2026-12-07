@@ -12,6 +12,7 @@ Source0:	https://github.com/Cyan4973/xxHash/archive/v%{version}/%{name}-%{versio
 BuildRequires:	make
 BuildRequires:	gcc
 BuildRequires:	doxygen
+BuildRequires: darkcube-rpm-config
 
 %description
 xxHash is an Extremely fast Hash algorithm, running at RAM speed

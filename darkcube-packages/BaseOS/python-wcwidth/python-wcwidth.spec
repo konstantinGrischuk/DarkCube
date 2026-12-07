@@ -21,6 +21,7 @@ printable width of a string on a Terminal.
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 %if %{with tests}
 BuildRequires:  python3-pytest
 %endif

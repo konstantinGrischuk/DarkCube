@@ -23,6 +23,7 @@ BuildRequires: help2man
 BuildRequires: gettext-devel
 BuildRequires: chrpath
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 This library provides an interface for CD-ROM access. It can be used

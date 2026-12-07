@@ -56,6 +56,7 @@ Summary: API documentation for fstrm library
 BuildArch: noarch
 BuildRequires: doxygen
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: %{name} = %{version}-%{release}
 
 %description doc

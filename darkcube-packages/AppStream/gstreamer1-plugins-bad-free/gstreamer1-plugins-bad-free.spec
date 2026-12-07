@@ -113,6 +113,7 @@ BuildRequires:  pkgconfig(soundtouch)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(vulkan)
+BuildRequires: darkcube-rpm-config
 %if %{with aom}
 BuildRequires:  pkgconfig(aom)
 %endif

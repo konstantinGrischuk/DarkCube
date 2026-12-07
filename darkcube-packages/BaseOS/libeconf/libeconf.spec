@@ -22,6 +22,7 @@ Patch0001: 0001-Fix-static-analyzer-detected-issues.patch
 BuildRequires:  cmake >= 3.12
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %description
 libeconf is a highly flexible and configurable library to parse and manage

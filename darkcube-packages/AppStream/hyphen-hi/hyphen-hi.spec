@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-hi)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Hindi hyphenation rules.
 

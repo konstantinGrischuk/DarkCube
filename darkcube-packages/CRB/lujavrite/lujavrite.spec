@@ -11,6 +11,7 @@ Source0:        https://github.com/mizdebsk/lujavrite/archive/refs/tags/%{versio
 BuildRequires:  gcc
 BuildRequires:  lua-devel
 BuildRequires:  java-devel
+BuildRequires: darkcube-rpm-config
 
 %{?lua_requires}
 

@@ -67,6 +67,7 @@ BuildRequires: perl(FindBin)
 # for fontconfig/basic test
 BuildRequires: liberation-sans-fonts
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 
 %description

@@ -47,6 +47,7 @@ BuildRequires:  perl(Test::Needs)
 # Time::Local only used on MacOS
 BuildRequires:  perl(Try::Tiny)
 BuildRequires:  perl(URI::URL)
+BuildRequires: darkcube-rpm-config
 Recommends:     perl(IO::Compress::Brotli)
 Requires:       perl(Clone) => 0.46
 Requires:       perl(Compress::Raw::Zlib) >= 2.062

@@ -25,6 +25,8 @@ BuildArch:      noarch
 Python library providing parsers for metadata related to composes\
 and installation media.
 
+
+BuildRequires: darkcube-rpm-config
 %description %_description
 
 %if 0%{?with_python2}

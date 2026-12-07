@@ -39,6 +39,8 @@ Patch5:         PR28-05-Improve-logging-in-status-code-extraction.patch
 # Remove use of the cgi module, which is only used to implement STOR
 Patch6:         0001-Remove-use-of-the-cgi-module.patch
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Requests-FTP is an implementation of a very stupid FTP transport adapter for
 use with the awesome Requests Python library.

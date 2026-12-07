@@ -24,6 +24,8 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 
 Provides:       glassfish-servlet-api = %{version}-%{release}
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Jakarta Servlet defines a server-side API for handling HTTP requests
 and responses.

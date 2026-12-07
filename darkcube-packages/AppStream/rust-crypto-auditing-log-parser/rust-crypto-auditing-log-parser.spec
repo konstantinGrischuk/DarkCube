@@ -53,6 +53,8 @@ BuildRequires:  cargo-rpm-macros >= 24
 %global _description %{expand:
 Event log parser for crypto-auditing project.}
 
+
+BuildRequires: darkcube-rpm-config
 %description %{_description}
 
 %package     -n %{crate}

@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-af)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Afrikaans hunspell dictionary
 

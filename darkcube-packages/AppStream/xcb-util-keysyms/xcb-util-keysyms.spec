@@ -9,6 +9,7 @@ BuildRequires:	make
 BuildRequires:	gcc
 BuildRequires:	pkgconfig(xcb-util) >= 0.3.8
 BuildRequires:	m4
+BuildRequires: darkcube-rpm-config
 
 %description
 XCB util-keysyms module provides the following library:

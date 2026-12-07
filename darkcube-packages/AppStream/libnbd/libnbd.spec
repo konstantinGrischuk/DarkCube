@@ -96,6 +96,7 @@ BuildRequires:  jq
 BuildRequires:  nbd
 %endif
 BuildRequires:  util-linux
+BuildRequires: darkcube-rpm-config
 
 # On RHEL, maybe even in Fedora in future, we do not build qemu-img or
 # nbdkit for i686.  These are only needed for the test suite so make

@@ -40,6 +40,7 @@ BuildRequires:  meson
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  pkgconfig(bash-completion)
+BuildRequires: darkcube-rpm-config
 %{?sysusers_requires_compat}
 
 %description %{common_description}

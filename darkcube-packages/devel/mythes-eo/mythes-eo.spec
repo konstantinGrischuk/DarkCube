@@ -8,6 +8,9 @@ URL: http://esperanto.mv.ru/Download/
 License: GPL-3.0-or-later
 BuildArch: noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Esperanto thesaurus.
 

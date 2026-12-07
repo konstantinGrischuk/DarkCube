@@ -28,6 +28,7 @@ BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::More) >= 0.47
+BuildRequires: darkcube-rpm-config
 
 # Do not export private DB module stub
 %global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(DB\\)

@@ -45,6 +45,7 @@ BuildRequires:  perl(XSLoader)
 BuildRequires:  perl(Cwd)
 # Memory::Usage not used
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Test::Kwalitee not used
 # Optional tests:
 %if !%{defined perl_bootstrap} && %{with perl_Compress_Bzip2_enables_optional_test}

@@ -39,6 +39,7 @@ Requires:       iptables
 Requires:       azure-vm-utils >= 0.7.0-1
 
 BuildRequires:   systemd
+BuildRequires: darkcube-rpm-config
 Requires(post):  systemd
 Requires(preun): systemd
 Requires(postun): systemd

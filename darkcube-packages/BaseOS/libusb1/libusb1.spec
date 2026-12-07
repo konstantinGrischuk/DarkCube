@@ -19,6 +19,7 @@ BuildRequires:  systemd-devel doxygen libtool
 BuildRequires:  umockdev-devel
 BuildRequires:  make
 BuildRequires:  gcc
+BuildRequires: darkcube-rpm-config
 # libusbx was removed in F34
 Provides:       libusbx = %{version}-%{release}
 Obsoletes:      libusbx < %{version}-%{release}

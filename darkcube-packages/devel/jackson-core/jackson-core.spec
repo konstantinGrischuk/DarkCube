@@ -13,6 +13,7 @@ BuildRequires:  mvn(com.fasterxml.jackson:jackson-base:pom:) >= %{version}
 BuildRequires:  mvn(com.google.code.maven-replacer-plugin:replacer)
 Buildrequires:  mvn(junit:junit)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
+BuildRequires: darkcube-rpm-config
 
 BuildArch:      noarch
 %if 0%{?fedora} || 0%{?rhel} >= 10

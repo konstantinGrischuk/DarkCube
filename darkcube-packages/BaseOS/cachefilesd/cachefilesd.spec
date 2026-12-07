@@ -11,6 +11,7 @@ Source0:	http://people.redhat.com/dhowells/fscache/cachefilesd-%{version}.tar.bz
 BuildRequires:  gcc
 BuildRequires: systemd-units
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units

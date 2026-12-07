@@ -52,6 +52,7 @@ Summary:        Python 3 bindings for libcomps library
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 %{?python_provide:%python_provide python3-%{name}}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Obsoletes:      platform-python-%{name} < %{version}-%{release}

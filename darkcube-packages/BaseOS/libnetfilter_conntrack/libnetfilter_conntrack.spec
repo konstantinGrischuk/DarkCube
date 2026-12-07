@@ -18,6 +18,7 @@ BuildRequires:  libmnl-devel >= 1.0.3
 BuildRequires:  libnfnetlink-devel >= 1.0.1
 BuildRequires:  make autoconf automake libtool
 BuildRequires:  pkgconfig
+BuildRequires: darkcube-rpm-config
 
 %description
 libnetfilter_conntrack is a userspace library providing a programming 

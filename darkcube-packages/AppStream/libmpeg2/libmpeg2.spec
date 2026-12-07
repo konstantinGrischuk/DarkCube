@@ -17,6 +17,7 @@ BuildRequires:  libXv-devel
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 
 %description

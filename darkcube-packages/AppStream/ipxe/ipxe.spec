@@ -86,6 +86,8 @@ Summary: Network boot loader roms supported by QEMU, .rom format
 BuildArch: noarch
 Obsoletes: gpxe-roms-qemu <= 1.0.1
 
+
+BuildRequires: darkcube-rpm-config
 %description bootimgs-x86
 iPXE is an open source network bootloader.
 

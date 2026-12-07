@@ -57,6 +57,7 @@ tracers and will record into a data file.
 Summary: Python plugin support for trace-cmd
 Requires: trace-cmd%{_isa} = %{version}-%{release}
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description  python3
 Python plugin support for trace-cmd

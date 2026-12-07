@@ -34,6 +34,7 @@ BuildRequires:  perl(Test::Differences)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(version)
+BuildRequires: darkcube-rpm-config
 
 # Remove private test modules
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(MarkdownTests\\)$

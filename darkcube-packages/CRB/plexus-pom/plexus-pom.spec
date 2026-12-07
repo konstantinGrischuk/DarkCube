@@ -17,6 +17,8 @@ BuildRequires: javapackages-bootstrap
 BuildRequires: maven-local
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Plexus project provides a full software stack for creating and
 executing software projects. This package provides parent POM for

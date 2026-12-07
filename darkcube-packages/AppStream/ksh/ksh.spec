@@ -53,6 +53,7 @@ BuildRequires: ncurses
 BuildRequires: procps
 BuildRequires: tzdata
 BuildRequires: util-linux
+BuildRequires: darkcube-rpm-config
 
 Requires(post): grep, coreutils, systemd
 Requires(postun): sed

@@ -25,6 +25,7 @@ BuildRequires: ocaml-rpm-macros
 BuildRequires: ncurses
 BuildRequires: asciidoc
 BuildRequires: python3-pygments
+BuildRequires: darkcube-rpm-config
 
 # Ocamlbuild can invoke tput; see src/display.ml
 Requires:      ncurses

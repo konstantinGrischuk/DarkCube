@@ -33,6 +33,7 @@ BuildRequires: pkgconfig(gtk+-2.0)
 BuildRequires: pkgconfig(Qt6Core) pkgconfig(Qt6Gui) pkgconfig(Qt6Widgets)
 BuildRequires: desktop-file-utils
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 Provides: %{name}-curses = %{version}-%{release}
 

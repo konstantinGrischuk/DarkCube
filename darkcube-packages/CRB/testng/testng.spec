@@ -34,6 +34,8 @@ BuildRequires:  mvn(org.apache.ant:ant)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 TestNG is a testing framework inspired from JUnit and NUnit but introducing
 some new functionality, including flexible test configuration, and

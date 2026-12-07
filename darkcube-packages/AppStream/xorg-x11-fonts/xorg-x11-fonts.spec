@@ -113,6 +113,7 @@ BuildRequires:  bdftopcf mkfontscale
 BuildRequires:  font-util >= 1.1.0
 BuildRequires:  pkgconfig(xorg-macros) >= 1.3
 BuildRequires:  ucs2any
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X Window System fonts.

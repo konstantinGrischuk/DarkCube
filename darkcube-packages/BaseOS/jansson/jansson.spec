@@ -13,6 +13,7 @@ Patch0:		Fix-the-check-exports-tests-for-versioned-symbols.patch
 BuildRequires:	gcc
 BuildRequires:	python3-sphinx
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Small library for parsing and writing JSON documents.

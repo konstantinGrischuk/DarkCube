@@ -27,6 +27,7 @@ BuildRequires:  mvn(org.codehaus.mojo:mojo-parent:pom:)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-component-annotations)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-component-metadata)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
+BuildRequires: darkcube-rpm-config
 
 Obsoletes:      maven-plugin-exec < %{version}-%{release}
 Provides:       maven-plugin-exec = %{version}-%{release}

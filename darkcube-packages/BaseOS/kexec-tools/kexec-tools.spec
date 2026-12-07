@@ -13,6 +13,7 @@ BuildRequires: libtool
 BuildRequires: gcc
 BuildRequires: xz-devel
 BuildRequires: zlib-devel
+BuildRequires: darkcube-rpm-config
 
 #START INSERT
 

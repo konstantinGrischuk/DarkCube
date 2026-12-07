@@ -24,6 +24,7 @@ Source3:        npth-config.1
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 nPth is a non-preemptive threads implementation using an API very similar

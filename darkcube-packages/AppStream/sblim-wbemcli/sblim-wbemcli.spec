@@ -18,6 +18,7 @@ BuildRequires:  curl-devel >= 7.9.3
 BuildRequires:  binutils-devel >= 2.17.50.0.3-4
 BuildRequires:  autoconf automake libtool pkgconfig
 BuildRequires:  gcc-c++
+BuildRequires: darkcube-rpm-config
 Requires:       curl >= 7.9.3
 
 %description

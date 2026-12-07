@@ -18,6 +18,7 @@ BuildRequires:  gettext
 BuildRequires:  libpng-devel
 BuildRequires:  perl-generators
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 Supplements: (kio-extras and wine-core)
 

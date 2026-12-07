@@ -70,6 +70,7 @@ BuildRequires:	gnupg2
 # libomptarget needs the llvm cmake files
 BuildRequires: llvm-devel
 BuildRequires: llvm-cmake-utils
+BuildRequires: darkcube-rpm-config
 
 Requires: elfutils-libelf%{?isa}
 

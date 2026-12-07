@@ -13,6 +13,7 @@ Patch0:          libburn-0.6.16-multilib.patch
 Patch1:          libburn-1.5.4-rpath.patch
 BuildRequires:   gnupg2
 BuildRequires:   gcc, make, intltool, gettext
+BuildRequires: darkcube-rpm-config
 %if 0%{?rhel} && "%{name}" != "%{pkgname}"
 BuildRequires:   autoconf, automake, libtool, pkgconfig
 %global variant 1

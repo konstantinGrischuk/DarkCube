@@ -31,6 +31,7 @@ BuildRequires: python3-devel >= 3.12
 BuildRequires: python3-pytest
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Conflicts: openssl-libs < 1:3.5
 Conflicts: nss < 3.112

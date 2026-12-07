@@ -37,6 +37,7 @@ environments.}
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 %if %{with asyncio_tests}
 BuildRequires:  python3-trio
 %endif

@@ -10,6 +10,7 @@ Source0: https://github.com/ivmai/libatomic_ops/releases/download/v%{version}/li
 
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # runtime compatibility with other distros
 Provides: libatomic1 = %{version}-%{release}

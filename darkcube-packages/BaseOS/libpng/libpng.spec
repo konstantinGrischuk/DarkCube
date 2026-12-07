@@ -59,6 +59,7 @@ BuildRequires: gcc
 BuildRequires: zlib-devel
 BuildRequires: autoconf automake libtool
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 The libpng package contains a library of functions for creating and

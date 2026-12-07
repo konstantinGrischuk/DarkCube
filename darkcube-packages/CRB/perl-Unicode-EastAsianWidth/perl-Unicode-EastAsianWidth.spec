@@ -20,6 +20,7 @@ BuildRequires:	perl(strict)
 BuildRequires:	perl(Test)
 BuildRequires:	perl(vars)
 BuildRequires:	perl(warnings)
+BuildRequires: darkcube-rpm-config
 
 # Don't "provide" private Perl libs
 %{?perl_default_filter}

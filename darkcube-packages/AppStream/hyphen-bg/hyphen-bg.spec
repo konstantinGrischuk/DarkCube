@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-bg)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Bulgarian hyphenation rules.
 

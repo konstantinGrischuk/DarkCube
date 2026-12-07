@@ -65,6 +65,9 @@ Provides: bundled(golang(github.com/stretchr/testify/assert/yaml)) = 1.11.1
 Provides: bundled(golang(github.com/vincent-petithory/dataurl)) = 1.0.0
 Provides: bundled(golang(gopkg.in/yaml.v3)) = 3.0.1
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %{common_description}
 

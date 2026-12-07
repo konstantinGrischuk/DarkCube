@@ -29,6 +29,8 @@ BuildRequires:  mvn(org.xmlunit:xmlunit-core)
 BuildRequires:  mvn(org.xmlunit:xmlunit-matchers)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This plugin provides the ability to run Ant tasks from within Maven.
 It is even possible to embed Ant scripts in the POM.

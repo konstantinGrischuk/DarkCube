@@ -25,6 +25,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: doxygen
 BuildRequires: libtool
+BuildRequires: darkcube-rpm-config
 
 %if %{with mingw}
 BuildRequires: mingw32-filesystem

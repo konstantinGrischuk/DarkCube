@@ -17,6 +17,7 @@ BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires:  libcmocka-devel
 BuildRequires:  perl-generators
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Recommends:     cmake

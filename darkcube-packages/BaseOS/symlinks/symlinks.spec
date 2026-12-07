@@ -10,6 +10,7 @@ Source0: http://ibiblio.org/pub/Linux/utils/file/%{name}-%{version}.tar.gz
 Source1: symlinks-LICENSE.txt
 BuildRequires: make
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 %description
 The symlinks utility performs maintenance on symbolic links.  Symlinks

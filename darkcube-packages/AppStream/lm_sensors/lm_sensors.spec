@@ -48,6 +48,7 @@ BuildRequires: perl-generators
 BuildRequires: rrdtool-devel
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 
 %description

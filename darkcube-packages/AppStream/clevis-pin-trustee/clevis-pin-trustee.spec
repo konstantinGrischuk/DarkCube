@@ -46,6 +46,7 @@ BuildRequires:  rust-toolset
 BuildRequires:  rust-packaging >= 25
 %endif
 BuildRequires:  openssl-devel
+BuildRequires: darkcube-rpm-config
 
 # Runtime dependencies
 Requires:       clevis

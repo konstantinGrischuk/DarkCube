@@ -19,6 +19,7 @@ BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: unixODBC-devel
 BuildRequires: pkgconfig(libpq)
+BuildRequires: darkcube-rpm-config
 
 %if %{with check}
 BuildRequires: postgresql-test-rpm-macros

@@ -12,6 +12,7 @@ BuildRequires: lcms2-devel
 BuildRequires: libtool
 BuildRequires: autoconf
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %package devel
 Summary: Development files for the Multiple-image Network Graphics library

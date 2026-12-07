@@ -17,6 +17,7 @@ BuildRequires:  make
 BuildRequires:  perl(English)
 # for tests
 BuildRequires:  fuse-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 Access library which allows to implement a user-space

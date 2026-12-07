@@ -22,6 +22,7 @@ BuildRequires:  perl-interpreter
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
+BuildRequires: darkcube-rpm-config
 
 
 %description

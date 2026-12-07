@@ -10,6 +10,7 @@ Source0:    https://www.x.org/pub/individual/app/%{name}-%{version}.tar.xz
 BuildRequires:  meson gcc
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xrandr)
+BuildRequires: darkcube-rpm-config
 
 Obsoletes:  xorg-x11-server-utils < 7.7-40
 

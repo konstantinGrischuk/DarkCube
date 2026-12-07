@@ -15,6 +15,7 @@ Patch1:         python-markdown-3.5.1-fix-CVE-2019-25781.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-PyYAML
+BuildRequires: darkcube-rpm-config
 %if ( 0%{?rhel} && 0%{?rhel} <= 9 )
 BuildRequires:  python3-importlib-metadata >= 4.4
 Requires:       python3-importlib-metadata >= 4.4

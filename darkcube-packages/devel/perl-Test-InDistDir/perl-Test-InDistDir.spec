@@ -20,6 +20,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(File::Find)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 %description
 This Perl module helps to run test scripts in integrated development

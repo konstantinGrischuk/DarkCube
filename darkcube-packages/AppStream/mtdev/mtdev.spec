@@ -21,6 +21,7 @@ Source0:        http://bitmath.org/code/%{name}/%{name}-%{version}.tar.bz2
 %endif
 
 BuildRequires:  autoconf automake libtool gcc make make make make
+BuildRequires: darkcube-rpm-config
 
 %description
 %{name} is a stand-alone library which transforms all variants of kernel MT

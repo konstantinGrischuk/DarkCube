@@ -43,6 +43,7 @@ BuildRequires: pcre2-devel
 BuildRequires: sed
 BuildRequires: texi2html
 BuildRequires: texinfo
+BuildRequires: darkcube-rpm-config
 Requires(post): grep
 Requires(postun): coreutils grep
 

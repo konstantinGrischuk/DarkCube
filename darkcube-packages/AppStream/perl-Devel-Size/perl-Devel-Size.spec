@@ -34,6 +34,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Tie::Scalar)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Devel_Size_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Test::Pod)

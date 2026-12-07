@@ -36,6 +36,7 @@ BuildRequires:  pkgconfig(libgcrypt) >= 1.2.2
 BuildRequires:  python3-devel
 BuildRequires:  /usr/bin/marshalparser
 BuildRequires:  /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 %if 0%{?has_valgrind}
 BuildRequires:  valgrind-devel
 %endif

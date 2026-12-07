@@ -12,6 +12,7 @@ Source0:       %{url}/archive/%{srcname}-%{version}.tar.gz
 BuildRequires: maven-local
 BuildRequires: mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires: mvn(org.codehaus.mojo:build-helper-maven-plugin)
+BuildRequires: darkcube-rpm-config
 
 BuildArch:     noarch
 %if 0%{?fedora} || 0%{?rhel} >= 10

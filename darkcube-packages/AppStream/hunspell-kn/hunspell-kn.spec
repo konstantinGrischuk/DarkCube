@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-kn)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Kannada hunspell dictionaries.
 

@@ -76,6 +76,7 @@ BuildRequires:  perl(JSON::MaybeXS)
 BuildRequires:  perl(PerlIO)
 BuildRequires:  perl(Test2::EventFacet::Assert)
 BuildRequires:  perl(Test2::Formatter::TAP)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Data::Dumper)
 # Sub::Util
 Suggests:       perl(Sub::Util)

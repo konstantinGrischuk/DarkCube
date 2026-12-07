@@ -50,6 +50,8 @@ Provides:       bundled(objectweb-asm)
 Obsoletes:      plexus-containers < 2.2.0
 Obsoletes:      plexus-containers-container-default < 2.2.0
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Java dependency injection framework with backward support for plexus and bean
 style dependency injection.

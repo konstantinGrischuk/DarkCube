@@ -12,6 +12,7 @@ Source1:       http://www.apache.org/licenses/LICENSE-2.0.txt
 
 BuildRequires:  maven-local
 BuildRequires:  mvn(com.fasterxml:oss-parent:pom:)
+BuildRequires: darkcube-rpm-config
 
 BuildArch:      noarch
 %if 0%{?fedora} || 0%{?rhel} >= 10

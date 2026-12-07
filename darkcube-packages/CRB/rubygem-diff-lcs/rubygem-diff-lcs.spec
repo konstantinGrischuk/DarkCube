@@ -14,6 +14,7 @@ Source0: https://rubygems.org/gems/%{gem_name}-%{version}.gem
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby
+BuildRequires: darkcube-rpm-config
 %if ! 0%{?bootstrap}
 BuildRequires: rubygem(rspec)
 %endif

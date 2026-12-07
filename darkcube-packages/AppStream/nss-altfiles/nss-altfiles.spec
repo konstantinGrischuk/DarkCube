@@ -14,6 +14,7 @@ BuildRequires: make
 BuildRequires: glibc-devel
 BuildRequires: gcc
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 
 %description
 When installed, this package allows looking up users

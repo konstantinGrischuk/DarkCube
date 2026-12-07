@@ -53,6 +53,7 @@ Patch14:	linuxptp-droproot.patch
 Patch15:	linuxptp-staticreconf.patch
 
 BuildRequires:	gcc gcc-c++ gnutls-devel libcap-devel make systemd
+BuildRequires: darkcube-rpm-config
 
 # require the clock group to be defined
 Requires(pre):	setup >= 2.14.5-7

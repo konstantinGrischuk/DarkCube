@@ -40,6 +40,7 @@ BuildRequires: libxslt
 BuildRequires: make
 BuildRequires: openssl-devel
 BuildRequires: tpm2-tss-devel
+BuildRequires: darkcube-rpm-config
 Requires: keyutils
 Requires: attr
 

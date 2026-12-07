@@ -22,6 +22,7 @@ Patch1:         001-remove-unused-frontend-crypto-and-patch-md4.patch
 
 BuildRequires:  web-assets-devel
 BuildRequires:  nodejs
+BuildRequires: darkcube-rpm-config
 
 %if 0%{?fedora}
 Requires:       web-assets-filesystem

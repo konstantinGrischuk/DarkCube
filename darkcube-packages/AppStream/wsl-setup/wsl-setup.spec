@@ -26,6 +26,7 @@ Source7:        wsl-setup-user-tmpfiles.conf
 Source8:        wsl-setup
 
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 # Needed for the distribution icon
 Requires:       system-logos

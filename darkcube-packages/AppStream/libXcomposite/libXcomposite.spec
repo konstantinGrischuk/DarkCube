@@ -12,6 +12,7 @@ BuildRequires: xorg-x11-util-macros
 BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig(compositeproto) >= 0.4
 BuildRequires: pkgconfig(xfixes) pkgconfig(xext)
+BuildRequires: darkcube-rpm-config
 
 %description
 X Composite Extension library

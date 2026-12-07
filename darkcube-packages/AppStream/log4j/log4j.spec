@@ -74,6 +74,8 @@ Requires:       javapackages-tools
 # - io.fabric8.kubernetes-client
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Log4j is a tool to help the programmer output log statements to a
 variety of output targets.

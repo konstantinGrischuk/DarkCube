@@ -47,6 +47,7 @@ Patch35: telnet-c99.patch
 BuildRequires: make
 BuildRequires: ncurses-devel systemd gcc gcc-c++
 BuildRequires: perl-interpreter
+BuildRequires: darkcube-rpm-config
 
 %description
 Telnet is a popular protocol for logging into remote systems over the

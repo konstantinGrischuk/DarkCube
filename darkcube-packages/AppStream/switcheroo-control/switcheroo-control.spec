@@ -16,6 +16,7 @@ BuildRequires:  meson
 BuildRequires:  systemd
 BuildRequires:  python3-dbusmock
 BuildRequires:  umockdev
+BuildRequires: darkcube-rpm-config
 
 %{?systemd_requires}
 

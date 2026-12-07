@@ -30,6 +30,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  tpm2-tss-devel
 BuildRequires:  sqlite-devel
 BuildRequires:  libpq-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

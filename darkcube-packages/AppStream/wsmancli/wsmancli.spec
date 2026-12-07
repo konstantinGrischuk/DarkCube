@@ -12,6 +12,7 @@ Source3:        AUTHORS
 BuildRequires: make
 BuildRequires:  openwsman-devel >= 2.1.0 pkgconfig curl-devel
 BuildRequires:  autoconf automake libtool
+BuildRequires: darkcube-rpm-config
 Requires:       openwsman curl
 Patch0:         missing-pthread-symbols.patch
 Summary:        WS-Management-Command line Interface

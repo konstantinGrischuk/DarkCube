@@ -8,6 +8,7 @@ Source0:        http://www.netfilter.org/projects/libnetfilter_cthelper/files/li
 BuildRequires:  gcc
 BuildRequires:  libmnl-devel >= 1.0.0, pkgconfig, kernel-headers
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 This library provides the infrastructure for the user-space helper

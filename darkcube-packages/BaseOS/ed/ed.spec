@@ -29,6 +29,7 @@ BuildRequires: lzip
 %endif
 # for gpg verification
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 %description
 ed is a line-oriented text editor, used to create, display, and modify text

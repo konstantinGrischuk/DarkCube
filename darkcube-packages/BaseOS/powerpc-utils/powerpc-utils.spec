@@ -45,6 +45,7 @@ BuildRequires:  libservicelog-devel >= 1.0.1-2
 BuildRequires:  perl-generators
 BuildRequires:  systemd
 BuildRequires:  numactl-devel
+BuildRequires: darkcube-rpm-config
 
 # rtas_dump explicit dependency
 Requires:       perl(Data::Dumper)

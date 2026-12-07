@@ -29,6 +29,7 @@ BuildRequires: gettext-devel
 BuildRequires: systemd-devel
 BuildRequires: git
 BuildRequires: po4a
+BuildRequires: darkcube-rpm-config
 
 %if %{tests_enabled}
 BuildRequires: dejagnu

@@ -25,6 +25,7 @@ BuildRequires:  perl(Config)
 BuildRequires:  perl(CPAN::Meta::YAML)
 BuildRequires:  perl(File::Path)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 # (none)
 

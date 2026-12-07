@@ -25,6 +25,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 Requires:       python%{python3_version}dist(setuptools)
 Requires:       ninja-build
 

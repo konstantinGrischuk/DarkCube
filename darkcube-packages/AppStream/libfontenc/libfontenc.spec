@@ -20,6 +20,7 @@ BuildRequires: xorg-x11-util-macros
 BuildRequires: xorg-x11-proto-devel
 BuildRequires: zlib-devel
 BuildRequires: xorg-x11-font-utils
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 libfontenc runtime library

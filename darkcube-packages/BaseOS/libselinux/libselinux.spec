@@ -35,6 +35,7 @@ BuildRequires: python3 python3-devel python3-setuptools python3-pip
 BuildRequires: (python3-wheel if python3-setuptools < 71)
 BuildRequires: systemd
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 Requires: libsepol%{?_isa} >= %{libsepolver} pcre2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
 

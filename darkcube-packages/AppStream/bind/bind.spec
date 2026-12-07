@@ -235,6 +235,7 @@ BuildRequires:  jemalloc-devel
 BuildRequires:  gnupg2
 %endif
 BuildRequires:  libuv-devel
+BuildRequires: darkcube-rpm-config
 %if %{with UNITTEST}
 # make unit dependencies
 BuildRequires:  libcmocka-devel

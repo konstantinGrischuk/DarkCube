@@ -184,6 +184,7 @@ Summary:        SELinux policy module for %{name}
 BuildRequires:  selinux-policy
 BuildRequires:  selinux-policy-devel
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch
 %{?selinux_requires}
 

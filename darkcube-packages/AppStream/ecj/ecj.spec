@@ -26,6 +26,7 @@ BuildArch: noarch
 BuildRequires: ant
 BuildRequires: javapackages-local
 BuildRequires: java-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: java-headless
 Requires: javapackages-tools

@@ -49,6 +49,7 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(warnings)
 BuildRequires:  unzip
 BuildRequires:  zip
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Exporter)
 Requires:       perl(File::Spec) >= 0.80
 

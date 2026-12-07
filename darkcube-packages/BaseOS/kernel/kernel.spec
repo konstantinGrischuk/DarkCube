@@ -803,6 +803,7 @@ BuildRequires: python3-pyyaml python3-jsonschema python3-pip python3-setuptools 
 %endif
 
 BuildRequires: openssl-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with_selftests}
 BuildRequires: clang llvm-devel fuse-devel zlib-devel binutils-devel python3-docutils python3-jsonschema

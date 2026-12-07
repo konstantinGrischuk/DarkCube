@@ -13,6 +13,7 @@ Patch2: sgpio-1.2-buffer-overflow.patch
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires: dos2unix
+BuildRequires: darkcube-rpm-config
 
 %description
 Intel SGPIO enclosure management utility

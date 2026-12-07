@@ -35,6 +35,7 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: gjs
 BuildRequires: desktop-file-utils
 BuildRequires: libappstream-glib
+BuildRequires: darkcube-rpm-config
 
 Requires:      gjs%{_isa}
 Requires:      libadwaita%{_isa} >= %{adwaita_version}

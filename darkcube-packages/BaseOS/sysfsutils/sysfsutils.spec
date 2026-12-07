@@ -18,6 +18,7 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  gcc
+BuildRequires: darkcube-rpm-config
 Requires:       libsysfs = %{version}-%{release}
 
 %description

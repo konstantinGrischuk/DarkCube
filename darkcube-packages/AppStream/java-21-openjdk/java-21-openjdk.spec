@@ -1429,6 +1429,7 @@ BuildRequires: gcc >= 4.8.3-8
 BuildRequires: systemtap-sdt-devel
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %if %{system_libs}
 BuildRequires: freetype-devel

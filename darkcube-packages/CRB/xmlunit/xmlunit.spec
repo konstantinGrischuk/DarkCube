@@ -35,6 +35,7 @@ BuildRequires:  mvn(org.hamcrest:hamcrest-library)
 BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 BuildRequires:  jurand
+BuildRequires: darkcube-rpm-config
 
 %description
 XMLUnit provides you with the tools to verify the XML you emit is the one you

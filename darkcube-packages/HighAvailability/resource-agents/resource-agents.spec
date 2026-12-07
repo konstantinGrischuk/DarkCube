@@ -195,6 +195,7 @@ BuildRequires:  libxslt docbook_4 docbook-xsl-stylesheets
 
 # dependencies for powervs-subnet
 BuildRequires: python3-requests python3-urllib3
+BuildRequires: darkcube-rpm-config
 
 ## Runtime deps
 # system tools shared by several agents

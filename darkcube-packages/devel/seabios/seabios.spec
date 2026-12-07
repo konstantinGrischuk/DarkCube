@@ -27,6 +27,7 @@ Patch3: 0003-update-release-date.patch
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: python3
+BuildRequires: darkcube-rpm-config
 
 ExclusiveArch: x86_64
 

@@ -321,6 +321,7 @@ BuildRequires:    freeipa-healthcheck-core
 # PKICertImport depends on certutil and openssl
 BuildRequires:    nss-tools
 BuildRequires:    openssl
+BuildRequires: darkcube-rpm-config
 
 # description for top-level package (if there is a separate meta package)
 %if "%{name}" != "%{product_id}"

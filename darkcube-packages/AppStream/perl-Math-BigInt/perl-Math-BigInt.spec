@@ -32,6 +32,7 @@ BuildRequires:  perl(lib)
 # Module::Signature not used
 # Socket not used
 BuildRequires:  perl(Test::More) >= 0.94
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp) >= 1.22
 Requires:       perl(Math::Complex) >= 1.39
 Conflicts:      perl < 4:5.22.0-347

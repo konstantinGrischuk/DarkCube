@@ -49,6 +49,7 @@ BuildRequires:	gobject-introspection-devel
 BuildRequires:	librsvg2-tools
 BuildRequires:	meson, vala
 BuildRequires:	pkgconfig(lcms2)
+BuildRequires: darkcube-rpm-config
 
 %description
 Babl is a dynamic, any to any, pixel format conversion library. It

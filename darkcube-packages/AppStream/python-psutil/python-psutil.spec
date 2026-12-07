@@ -40,6 +40,7 @@ BuildRequires:  sed
 BuildRequires:  python%{python3_pkgversion}-devel
 # Test dependencies
 BuildRequires:  procps-ng
+BuildRequires: darkcube-rpm-config
 
 %description
 psutil is a module providing an interface for retrieving information on all

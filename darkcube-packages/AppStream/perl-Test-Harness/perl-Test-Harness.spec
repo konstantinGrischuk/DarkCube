@@ -54,6 +54,7 @@ BuildRequires:  perl(IO::File)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Optional tests:
 %if %{with perl_Test_Harness_enables_optional_test}
 BuildRequires:  perl(CPAN::Meta::YAML)

@@ -14,6 +14,7 @@ BuildRequires:  automake autoconf libtool
 BuildRequires:  doxygen
 BuildRequires:  sg3_utils-devel
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 Requires(post): grep sed
 
 %description

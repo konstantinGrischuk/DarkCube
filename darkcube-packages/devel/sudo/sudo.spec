@@ -74,6 +74,7 @@ It can be used to implement centralized logging of sudo logs.
 Summary:        Python plugin for %{name}
 Requires:       %{name} = %{version}-%{release}
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 
 %description    python-plugin

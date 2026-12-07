@@ -25,6 +25,7 @@ BuildRequires:  pkgconfig(gtk+-3.0) >= %{gtk3_version}
 BuildRequires:  pkgconfig(libhandy-1)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  vala
+BuildRequires: darkcube-rpm-config
 
 Requires:       dconf%{?_isa} >= %{dconf_version}
 Requires:       glib2%{?_isa} >= %{glib2_version}

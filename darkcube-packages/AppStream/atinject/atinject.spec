@@ -18,6 +18,8 @@ BuildRequires:  maven-local
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This package specifies a means for obtaining objects in such a way as
 to maximize reusability, testability and maintainability compared to

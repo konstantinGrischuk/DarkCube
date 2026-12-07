@@ -22,6 +22,7 @@ BuildRequires: perl(FileHandle)
 #   mb-charclass-non-utf8.sh: skipped test: ja_JP shift-jis locale not found
 BuildRequires: glibc-langpack-el, glibc-langpack-en
 BuildRequires: glibc-langpack-ru
+BuildRequires: darkcube-rpm-config
 
 %ifarch %{valgrind_arches}
 BuildRequires: valgrind

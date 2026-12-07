@@ -43,6 +43,7 @@ BuildRequires: python3dist(pytest)
 BuildRequires: python3dist(pytest-cov)
 %endif
 BuildRequires: sed
+BuildRequires: darkcube-rpm-config
 
 %if %{with genbrs}
 %generate_buildrequires

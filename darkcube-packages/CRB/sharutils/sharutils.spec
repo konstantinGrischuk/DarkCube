@@ -43,6 +43,7 @@ BuildRequires:      make
 BuildRequires:      sed
 # Tests:
 BuildRequires:      diffutils
+BuildRequires: darkcube-rpm-config
 Provides:           bundled(gnulib)
 # See libopts/autoopts/options.h for OPTIONS_DOTTED_VERSION
 Provides:           bundled(libopts) = 41.1

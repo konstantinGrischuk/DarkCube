@@ -72,6 +72,7 @@ BuildRequires:  perl(File::Path)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 %if %{with perl_LDAP_enables_optional_test}
 # Optional tests:
 BuildRequires:  openldap-servers

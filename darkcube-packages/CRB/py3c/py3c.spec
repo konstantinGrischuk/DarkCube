@@ -19,6 +19,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-sphinx
 BuildRequires:  python3-sphinx_rtd_theme >= 0.4.3
+BuildRequires: darkcube-rpm-config
 
 %description
 py3c helps you port C extensions to Python 3.

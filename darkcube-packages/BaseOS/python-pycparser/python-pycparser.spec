@@ -21,6 +21,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-ply
+BuildRequires: darkcube-rpm-config
 
 # for unit tests
 %if %{with tests}

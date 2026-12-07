@@ -49,6 +49,7 @@ BuildRequires:  python3-ipaserver
 %endif
 BuildRequires:  python3-lib389
 BuildRequires:  python3-libsss_nss_idmap
+BuildRequires: darkcube-rpm-config
 
 # Cross-provides for sibling OS
 Provides:       %{alt_name} = %{version}

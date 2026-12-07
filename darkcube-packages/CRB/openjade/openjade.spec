@@ -44,6 +44,7 @@ BuildRequires: opensp-devel
 BuildRequires: perl-interpreter
 BuildRequires: perl-POSIX
 BuildRequires: perl-Getopt-Std
+BuildRequires: darkcube-rpm-config
 
 %description
 OpenJade is an implementation of the ISO/IEC 10179:1996 standard DSSSL

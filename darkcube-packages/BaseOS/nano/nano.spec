@@ -27,6 +27,7 @@ BuildRequires:   make
 BuildRequires:   ncurses-devel
 BuildRequires:   sed
 BuildRequires:   texinfo
+BuildRequires: darkcube-rpm-config
 Conflicts:       filesystem < 3
 
 %description

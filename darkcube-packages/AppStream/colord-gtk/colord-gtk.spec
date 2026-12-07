@@ -27,6 +27,7 @@ BuildRequires: vala
 BuildRequires: gtk3-devel
 BuildRequires: gtk4-devel
 BuildRequires: gtk-doc
+BuildRequires: darkcube-rpm-config
 
 %description
 colord-gtk is a support library for colord and provides additional

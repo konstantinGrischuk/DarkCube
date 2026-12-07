@@ -15,6 +15,7 @@ Source0: https://www.adelton.com/apache/mod_intercept_form_submit/%{name}-%{vers
 BuildRequires: gcc
 BuildRequires: httpd-devel
 BuildRequires: pkgconfig
+BuildRequires: darkcube-rpm-config
 Requires: httpd-mmn = %{_httpd_mmn}
 Requires: mod_authnz_pam >= 0.7
 

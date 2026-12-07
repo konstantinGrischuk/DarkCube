@@ -21,6 +21,7 @@ Patch0:         %{name}-3.3.6-build.patch
 BuildRequires:  libsass-devel >= 3.4.0
 # For the test suite
 BuildRequires:  ruby
+BuildRequires: darkcube-rpm-config
 %if 0%{?epel} && 0%{?epel} <= 7
 BuildRequires:  rubygem-minitest5
 %else

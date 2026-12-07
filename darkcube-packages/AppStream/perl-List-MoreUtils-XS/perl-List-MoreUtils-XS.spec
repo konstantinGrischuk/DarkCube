@@ -49,6 +49,7 @@ BuildRequires:	perl(Test::LeakTrace)
 %endif
 BuildRequires:	perl(Test::More) >= 0.96
 BuildRequires:	perl(Tie::Array)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 # (none)
 

@@ -15,6 +15,7 @@ Patch:          Move-to-PEP-621-declarative-metadata.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 Canonical source for classifiers on PyPI.

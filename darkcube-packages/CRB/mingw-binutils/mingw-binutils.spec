@@ -129,6 +129,7 @@ BuildRequires:  zlib-devel
 BuildRequires:  mingw32-filesystem
 BuildRequires:  mingw64-filesystem
 BuildRequires:  ucrt64-filesystem
+BuildRequires: darkcube-rpm-config
 %if %{run_testsuite}
 BuildRequires:  dejagnu
 BuildRequires:  sharutils

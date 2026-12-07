@@ -15,6 +15,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-haw)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Hawaiian hunspell dictionaries.
 

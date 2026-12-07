@@ -17,6 +17,7 @@ BuildRequires:	libarchive-devel
 BuildRequires:	libgcrypt-devel
 BuildRequires:	uchardet-devel
 BuildRequires:	meson
+BuildRequires: darkcube-rpm-config
 
 %description
 A library to parse and save playlists, as used in music and movie players.

@@ -17,6 +17,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mg)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Malagasy hunspell dictionaries.
 

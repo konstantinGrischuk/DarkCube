@@ -36,6 +36,7 @@ BuildArch: noarch
 %package -n python%{python3_pkgversion}-%{pypi_name}
 BuildRequires: git-core
 BuildRequires: python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 %if %{defined rhel8_py}
 BuildRequires: python%{python3_pkgversion}-rpm-macros
 BuildRequires: python%{python3_pkgversion}-pytoml

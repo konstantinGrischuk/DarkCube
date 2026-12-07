@@ -29,6 +29,7 @@ BuildRequires: python3-koji
 %endif
 BuildRequires: wget
 BuildRequires: xxhash-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 The libabigail package comprises seven command line utilities:

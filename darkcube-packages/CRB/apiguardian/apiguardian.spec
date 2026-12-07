@@ -19,6 +19,8 @@ BuildRequires:  javapackages-bootstrap
 BuildRequires:  maven-local
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 API Guardian indicates the status of an API element and therefore its
 level of stability as well.  It is used to annotate public types,

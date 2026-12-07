@@ -16,6 +16,7 @@ Source2:	README-Trademarks.txt
 BuildArch:	noarch
 BuildRequires:	fontpackages-devel
 BuildRequires:	ttembed
+BuildRequires: darkcube-rpm-config
 Requires:	fontpackages-filesystem
 
 # This can be removed when F42 reaches EOL

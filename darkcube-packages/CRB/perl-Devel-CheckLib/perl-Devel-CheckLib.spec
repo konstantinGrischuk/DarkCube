@@ -36,6 +36,7 @@ BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Capture::Tiny)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 # Optional tests
 %if %{with perl_Devel_CheckLib_enables_optional_test}
 BuildRequires:  perl(Mock::Config)

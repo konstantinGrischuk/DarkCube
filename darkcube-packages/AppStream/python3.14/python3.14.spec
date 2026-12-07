@@ -283,6 +283,7 @@ BuildRequires: tk-devel
 BuildRequires: xz-devel
 BuildRequires: zlib-devel
 BuildRequires: /usr/bin/dtrace
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 BuildRequires: gcc-c++

@@ -29,6 +29,7 @@ Conflicts:	filesystem < 3
 BuildRequires:	libselinux-devel
 BuildRequires:	autoconf, automake, libtool, gettext-devel, make
 BuildRequires:  systemd-udev
+BuildRequires: darkcube-rpm-config
 # fuse-common 3.4.2-3 and earlier included man pages
 Requires:       fuse-common >= 3.4.2-4
 

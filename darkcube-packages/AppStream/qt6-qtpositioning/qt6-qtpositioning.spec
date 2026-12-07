@@ -52,6 +52,7 @@ BuildRequires: pkgconfig(icu-i18n)
 BuildRequires: pkgconfig(libssl)
 BuildRequires: pkgconfig(libcrypto)
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
+BuildRequires: darkcube-rpm-config
 
 
 %description

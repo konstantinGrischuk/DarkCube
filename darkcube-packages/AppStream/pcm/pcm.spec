@@ -10,6 +10,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  cmake
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 ExclusiveArch:  %{ix86} x86_64
 
 %description

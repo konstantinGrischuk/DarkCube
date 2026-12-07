@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-pl)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Polish hyphenation rules.
 

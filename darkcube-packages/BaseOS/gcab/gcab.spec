@@ -23,6 +23,7 @@ BuildRequires:  gobject-introspection-devel
 BuildRequires:  zlib-devel
 BuildRequires:  meson
 BuildRequires:  git
+BuildRequires: darkcube-rpm-config
 
 Requires:       libgcab1%{?_isa} = %{version}-%{release}
 

@@ -15,6 +15,7 @@ Patch0:         libpinyin-2.8.x-head.patch
 BuildRequires:  gcc-c++
 BuildRequires:  kyotocabinet-devel, glib2-devel
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}-data%{?_isa} = %{version}-%{release}
 
 %description

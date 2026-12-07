@@ -29,6 +29,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  php-devel
 BuildRequires:  php-pear
+BuildRequires: darkcube-rpm-config
 
 Requires:       php(zend-abi) = %{php_zend_api}
 Requires:       php(api) = %{php_core_api}

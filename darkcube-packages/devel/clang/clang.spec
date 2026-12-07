@@ -192,6 +192,7 @@ BuildRequires: perl(lib)
 BuildRequires: perl(Term::ANSIColor)
 BuildRequires: perl(Text::ParseWords)
 BuildRequires: perl(Sys::Hostname)
+BuildRequires: darkcube-rpm-config
 
 Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 

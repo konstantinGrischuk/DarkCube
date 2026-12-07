@@ -10,6 +10,7 @@ BuildRequires: perl-interpreter, patch, autoconf, automake, libtool
 BuildRequires: valgrind
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Hyphen is a library for high quality hyphenation and justification.

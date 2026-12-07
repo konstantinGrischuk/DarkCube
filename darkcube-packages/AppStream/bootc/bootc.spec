@@ -78,6 +78,7 @@ BuildRequires: cargo-rpm-macros >= 25
 BuildRequires: systemd
 # For tests
 BuildRequires: skopeo ostree
+BuildRequires: darkcube-rpm-config
 
 # Backing storage tooling https://github.com/containers/composefs/issues/125
 Requires: composefs

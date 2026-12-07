@@ -69,6 +69,7 @@ BuildRequires: intltool
 BuildRequires: systemd
 # for _unitdir macro
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Requires: %{name}-core-libs = %{version}-%{release}
 Requires: %{name}-scripts = %{version}-%{release}

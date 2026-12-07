@@ -195,6 +195,7 @@ using HTTP, via the Apache httpd server.
 Summary: Perl bindings to the Subversion libraries
 BuildRequires: perl-devel >= 2:5.8.0, perl-generators, perl(ExtUtils::MakeMaker)
 BuildRequires: perl(Test::More), perl(ExtUtils::Embed)
+BuildRequires: darkcube-rpm-config
 Requires: subversion-libs%{?_isa} = %{version}-%{release}
 
 %description perl

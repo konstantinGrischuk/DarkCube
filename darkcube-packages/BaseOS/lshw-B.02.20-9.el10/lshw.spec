@@ -34,6 +34,7 @@ BuildRequires: libappstream-glib
 BuildRequires: ninja-build
 BuildRequires: python3-devel
 BuildRequires: sqlite-devel
+BuildRequires: darkcube-rpm-config
 Requires:      hwdata
 %description
 lshw is a small tool to provide detailed informaton on the hardware

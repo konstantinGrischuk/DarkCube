@@ -29,6 +29,7 @@ BuildRequires: gmp-devel
 BuildRequires: mpfr-devel
 BuildRequires: pcre2-devel
 BuildRequires: gettext-devel
+BuildRequires: darkcube-rpm-config
 %if %{with_python3}
 BuildRequires: python3-devel
 %endif

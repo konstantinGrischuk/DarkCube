@@ -30,6 +30,7 @@ BuildRequires:  gcc
 BuildRequires:  cmake(cmocka) >= 1.0.0
 BuildRequires:  make
 BuildRequires:  pkgconfig(libpcre2-8) >= 10.21
+BuildRequires: darkcube-rpm-config
 %ifarch %{valgrind_arches}
 BuildRequires:  valgrind
 %endif

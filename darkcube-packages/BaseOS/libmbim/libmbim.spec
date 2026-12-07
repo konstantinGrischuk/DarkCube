@@ -14,6 +14,7 @@ BuildRequires: gtk-doc
 BuildRequires: pkgconfig
 BuildRequires: python3
 BuildRequires: help2man
+BuildRequires: darkcube-rpm-config
 
 
 %description

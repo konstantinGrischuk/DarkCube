@@ -19,6 +19,7 @@ BuildArch:      noarch
 BuildRequires:  meson >= 0.60.0
 BuildRequires:  git-core
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 Requires:       (weston or cage or kwin-wayland or mutter or gnome-kiosk)
 Requires:       xorg-x11-server-Xwayland
 Requires:       xorg-x11-xauth

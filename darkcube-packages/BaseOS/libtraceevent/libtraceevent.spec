@@ -20,6 +20,7 @@ Source0: https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git/snapshot
 BuildRequires:  gcc
 BuildRequires: xmlto
 BuildRequires: asciidoc
+BuildRequires: darkcube-rpm-config
 
 %global __provides_exclude_from ^%{_libdir}/traceevent/plugins
 

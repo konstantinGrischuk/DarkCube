@@ -30,6 +30,7 @@ BuildRequires: gettext
 BuildRequires: multilib-rpm-config
 BuildRequires: make
 BuildRequires: libicu-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: libpgtypes = %{version}-%{release}
 

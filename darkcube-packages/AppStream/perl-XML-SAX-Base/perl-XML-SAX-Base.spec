@@ -22,6 +22,7 @@ BuildRequires:  perl(vars)
 BuildRequires:  perl(base)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires: darkcube-rpm-config
 Conflicts:      perl-XML-SAX < 0.99-1
 
 # Move to unversioned documentation directories from F-20

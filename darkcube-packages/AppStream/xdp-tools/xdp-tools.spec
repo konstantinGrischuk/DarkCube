@@ -22,6 +22,7 @@ BuildRequires:    pkgconfig
 BuildRequires:    m4
 BuildRequires:    emacs-nox
 BuildRequires:    wireshark-cli
+BuildRequires: darkcube-rpm-config
 
 %ifnarch i686
 BuildRequires:    bpftool

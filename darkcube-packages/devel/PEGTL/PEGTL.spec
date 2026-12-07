@@ -11,6 +11,7 @@ Source0:        https://github.com/taocpp/%{name}/archive/%{version}.tar.gz
 BuildRequires: make
 BuildRequires:  gcc-c++
 BuildRequires: /usr/bin/make
+BuildRequires: darkcube-rpm-config
 
 Patch0: PEGTL-compiler-warning.patch
 

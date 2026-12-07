@@ -16,6 +16,7 @@ BuildArch: noarch
 Summary: Selected set of bitmap fonts
 BuildRequires: fontpackages-devel
 BuildRequires: mkfontdir bdftopcf fonttosfnt
+BuildRequires: darkcube-rpm-config
 Conflicts: ucs-miscfixed-opentype-fonts
 
 %description

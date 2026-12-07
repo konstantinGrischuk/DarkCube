@@ -18,6 +18,7 @@ BuildRequires:    python3-gobject
 BuildRequires:    python3-pytest
 BuildRequires:    dbus-x11
 BuildRequires:    upower
+BuildRequires: darkcube-rpm-config
 
 %global _description\
 With this program/Python library you can easily create mock objects on\

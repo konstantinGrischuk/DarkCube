@@ -31,6 +31,8 @@ BuildRequires:  jflex
 # /usr/share/java-utils/java-functions
 Requires:       javapackages-tools
 
+
+BuildRequires: darkcube-rpm-config
 %description
 JFlex is a lexical analyzer generator (also known as scanner
 generator) for Java, written in Java.  It is also a rewrite of the

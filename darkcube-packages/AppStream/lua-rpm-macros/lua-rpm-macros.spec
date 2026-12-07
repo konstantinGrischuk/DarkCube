@@ -44,6 +44,9 @@ Requires:       lua-srpm-macros = %{version}-%{release}
 # files were moved from here
 %{?lua_conflict:Conflicts: lua-devel < %{lua_conflict}}
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package contains Lua RPM macros.
 

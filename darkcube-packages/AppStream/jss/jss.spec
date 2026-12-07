@@ -113,6 +113,7 @@ BuildRequires:  %{maven_local}
 BuildRequires:  mvn(org.apache.commons:commons-lang3)
 BuildRequires:  mvn(org.slf4j:slf4j-api)
 BuildRequires:  mvn(org.slf4j:slf4j-jdk14)
+BuildRequires: darkcube-rpm-config
 
 %description
 Java Security Services (JSS) is a java native interface which provides a bridge

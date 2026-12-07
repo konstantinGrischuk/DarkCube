@@ -23,6 +23,7 @@ BuildRequires: kernel-headers
 BuildRequires: systemd
 BuildRequires: zlib-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 
 %description

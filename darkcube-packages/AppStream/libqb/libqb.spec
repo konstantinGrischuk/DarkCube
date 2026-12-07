@@ -23,6 +23,7 @@ BuildRequires:  git-core
 # For doxygen2man
 BuildRequires:  libxml2-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 A "Quite Boring" library that provides high-performance, reusable features for client-server

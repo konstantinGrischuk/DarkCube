@@ -10,6 +10,9 @@ Source0:	https://www.kernel.org/pub/linux/kernel/v6.x/linux-%{version}.tar.xz
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:	noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides source code for system loads used by the rteval package
 

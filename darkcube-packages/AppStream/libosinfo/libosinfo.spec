@@ -46,6 +46,7 @@ BuildRequires: hwdata
 BuildRequires: gobject-introspection-devel
 BuildRequires: osinfo-db
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 Requires: hwdata
 Requires: osinfo-db
 Requires: osinfo-db-tools

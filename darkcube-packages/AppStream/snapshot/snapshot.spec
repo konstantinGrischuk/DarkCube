@@ -61,6 +61,7 @@ BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  /usr/bin/appstream-util
 BuildRequires:  /usr/bin/desktop-file-validate
+BuildRequires: darkcube-rpm-config
 
 # For camerabin
 Requires:       gstreamer1-plugins-bad-free%{_isa}

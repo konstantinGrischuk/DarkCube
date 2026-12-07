@@ -10,6 +10,7 @@ Source:           https://github.com/adobe-type-tools/cmap-resources/archive/%{v
 BuildArch:        noarch
 BuildRequires:    git
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # The cmap-resources package duplicated this one (albeit with different
 # installation paths). It was retired for F36. Provide an upgrade path.

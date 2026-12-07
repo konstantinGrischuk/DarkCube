@@ -64,6 +64,7 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Summary: QPDF Manual
 BuildArch: noarch
 BuildRequires: unzip
+BuildRequires: darkcube-rpm-config
 Requires: %{name}-libs = %{version}-%{release}
 
 %description

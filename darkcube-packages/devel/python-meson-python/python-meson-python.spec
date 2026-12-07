@@ -36,6 +36,7 @@ Patch100:         meson_python-remove-patchelf.patch
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with tests}
 BuildRequires:  gcc

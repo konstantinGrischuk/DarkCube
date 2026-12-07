@@ -23,6 +23,7 @@ BuildRequires:  perl(Module::Install::Base)
 BuildRequires:  perl(Module::Install)
 # Tests:
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Plug-in for Module::Install
 Requires:       perl(Module::Install)
 

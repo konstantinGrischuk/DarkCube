@@ -73,6 +73,7 @@ BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Text::ParseWords)
 # threads::shared not used
 BuildRequires:  perl(utf8)
+BuildRequires: darkcube-rpm-config
 # XSLoader not used
 %if %{with perl_ExtUtils_MakeMaker_enables_optional_test}
 # Optional tests

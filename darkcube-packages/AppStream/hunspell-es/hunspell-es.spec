@@ -61,6 +61,9 @@ Requires: hunspell-es-US = %{epoch}:%{version}-%{release}
 Requires: hunspell-es-VE = %{epoch}:%{version}-%{release}
 Supplements: (hunspell and langpacks-es)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Spanish (Spain, Mexico, etc.) hunspell dictionaries.
 

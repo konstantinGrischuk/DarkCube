@@ -29,6 +29,7 @@ BuildRequires:  pkgconfig(wayland-server)
 BuildRequires:  pkgconfig(wayland-egl)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xrandr)
+BuildRequires: darkcube-rpm-config
 
 Provides:       vulkan%{?_isa} = %{version}-%{release}
 Provides:       vulkan = %{version}-%{release}

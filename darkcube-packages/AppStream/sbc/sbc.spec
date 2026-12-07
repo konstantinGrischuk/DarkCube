@@ -10,6 +10,7 @@ Source0:       http://www.kernel.org/pub/linux/bluetooth/%{name}-%{version}.tar.
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: libsndfile-devel
+BuildRequires: darkcube-rpm-config
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 %description

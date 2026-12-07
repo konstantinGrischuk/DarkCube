@@ -28,6 +28,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: doxygen, autoconf, python3
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 Patch4: gennorm2-man.patch

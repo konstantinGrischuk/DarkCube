@@ -174,6 +174,7 @@ Summary:        %{name} bindings for Python 3
 BuildRequires:  python3-devel
 # Needed since Python 3.12+ drops distutils
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      platform-python-gpg < %{version}-%{release}
 

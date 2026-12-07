@@ -27,6 +27,7 @@ BuildRequires: perl(Test::More) >= 0.47
 BuildRequires: perl(Test::Pod)
 BuildRequires: perl(vars)
 BuildRequires: perl(warnings)
+BuildRequires: darkcube-rpm-config
 
 Requires:      perl(Module::Install) >= 0.85
 

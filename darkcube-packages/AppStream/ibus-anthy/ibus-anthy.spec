@@ -90,6 +90,7 @@ for developers.
 %package  tests
 Summary:        Tests for the %{name} package
 BuildRequires:  python3-pycotap
+BuildRequires: darkcube-rpm-config
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       python3-pycotap
 

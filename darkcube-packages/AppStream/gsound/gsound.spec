@@ -12,6 +12,7 @@ BuildRequires:  pkgconfig(libcanberra)
 BuildRequires:  vala
 BuildRequires:  gtk-doc
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 
 %description

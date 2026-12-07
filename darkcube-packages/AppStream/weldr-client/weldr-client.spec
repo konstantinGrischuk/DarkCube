@@ -37,6 +37,7 @@ BuildRequires:  golang(github.com/stretchr/testify/require)
 BuildRequires: git-core
 BuildRequires: make
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 
 %description

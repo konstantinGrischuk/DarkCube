@@ -35,6 +35,7 @@ Source0:       https://github.com/memtest86plus/memtest86plus/archive/v%{version
 Source1:       memtest86+.kernel-install-plugin
 
 BuildRequires: gcc, make, xorriso, dosfstools, mtools
+BuildRequires: darkcube-rpm-config
 Requires(pre): systemd-udev >= 252
 ExclusiveArch: x86_64 %{ix86}
 

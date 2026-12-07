@@ -31,6 +31,7 @@ BuildRequires: help2man
 BuildRequires: meson
 BuildRequires: gcc gcc-c++
 BuildRequires: gi-docgen
+BuildRequires: darkcube-rpm-config
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: freetype%{?_isa} >= %{freetype_version}

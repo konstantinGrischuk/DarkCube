@@ -64,6 +64,7 @@ access to the memcached binary include files.
 Summary: Selinux policy module
 License: GPL-2.0-only
 BuildRequires: selinux-policy
+BuildRequires: darkcube-rpm-config
 %{?selinux_requires}
 
 %description selinux

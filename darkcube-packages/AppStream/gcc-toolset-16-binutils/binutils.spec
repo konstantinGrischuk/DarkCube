@@ -386,6 +386,7 @@ BuildRequires: autoconf, automake, perl, sed, coreutils, make
 
 # Bison is used to generate gold/yyscript.c and ld/ldgram.c.
 BuildRequires: bison
+BuildRequires: darkcube-rpm-config
 
 %if ! %{bootstrapping}
 # Libatomic is automatically added to the link command line by GTS-gcc.

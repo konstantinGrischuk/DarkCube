@@ -11,6 +11,7 @@ Source:        %{pypi_source appdirs}
 BuildArch:     noarch
 
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 A small Python module for determining appropriate " + " platform-specific

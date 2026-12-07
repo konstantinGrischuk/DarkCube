@@ -24,6 +24,7 @@ BuildRequires: gnupg2
 BuildRequires: libgpg-error-devel >= 1.8
 BuildRequires: libgcrypt-devel >= 1.2.0
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 KSBA (pronounced Kasbah) is a library to make X.509 certificates as

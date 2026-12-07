@@ -18,6 +18,9 @@ BuildArch:      noarch
 Requires:       hunspell
 Supplements: (hunspell and langpacks-te)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Telugu hunspell dictionaries.
 

@@ -16,6 +16,7 @@ BuildRequires: gcc
 BuildRequires: httpd-devel
 BuildRequires: pam-devel
 BuildRequires: pkgconfig
+BuildRequires: darkcube-rpm-config
 Requires: httpd-mmn = %{_httpd_mmn}
 Requires: pam
 

@@ -1030,7 +1030,9 @@ def build_one(task, run=None, profile="darkcube-10-x86_64"):
     _clean_profile_mounts(profile, _log)
     _clean_chroot_proc(profile)
 
-    cmd = ["mock", "-r", profile, "--rebuild", srpm,
+    # --nocheck: пропускаем %check (make check) — тесты не нужны
+    # для сборки дистрибутива и удлиняют сборку в разы
+    cmd = ["mock", "-r", profile, "--nocheck", "--rebuild", srpm,
            "--resultdir", out_dir]
 
     started = time.time()

@@ -14,6 +14,7 @@ BuildRequires: make
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(setuptools)
 BuildRequires:  python3dist(sphinx)
+BuildRequires: darkcube-rpm-config
 
 %description
 SmartyPants is a free web publishing plug-in for Movable

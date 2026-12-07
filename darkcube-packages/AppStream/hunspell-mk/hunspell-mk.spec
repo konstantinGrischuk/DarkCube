@@ -19,6 +19,9 @@ Patch0: hunspell-mk-iconv.patch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mk)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Macedonian hunspell dictionaries.
 

@@ -21,6 +21,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  python3-devel
 BuildRequires:  gtk3-devel
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 Requires:   ibus >= %{require_ibus_version}
 Requires:   libhangul >= %{require_libhangul_version}

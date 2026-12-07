@@ -13,6 +13,7 @@ BuildRequires:  pkgconfig(gobject-2.0)
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  gettext
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %description
 LibGTop is a library for portably obtaining information about processes,

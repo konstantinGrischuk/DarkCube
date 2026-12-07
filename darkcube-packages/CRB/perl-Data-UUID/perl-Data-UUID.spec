@@ -34,6 +34,7 @@ BuildRequires:	perl(strict)
 # Test Suite
 BuildRequires:	perl(Test::More)
 BuildRequires:	perl(threads)
+BuildRequires: darkcube-rpm-config
 %if ! 0%{?_module_build}
 # Optional Tests
 BuildRequires:	perl(Test::Pod) >= 1.14

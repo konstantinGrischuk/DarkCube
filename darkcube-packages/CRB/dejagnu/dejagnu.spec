@@ -12,6 +12,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires: expect texinfo
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Patch0: rhbz460153.patch
 

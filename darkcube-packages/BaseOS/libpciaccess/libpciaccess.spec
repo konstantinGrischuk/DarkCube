@@ -17,6 +17,7 @@ Patch3:		0001-vgaarb-Check-snprintf-return-value.patch
 
 BuildRequires:  autoconf automake libtool pkgconfig xorg-x11-util-macros
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires:       hwdata
 
 %description

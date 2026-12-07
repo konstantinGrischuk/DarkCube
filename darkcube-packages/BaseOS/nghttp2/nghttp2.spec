@@ -44,6 +44,7 @@ BuildRequires: zlib-devel
 
 # For gpg verification of source tarball
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 Requires: libnghttp2%{?_isa} = %{version}-%{release}
 %{?systemd_requires}

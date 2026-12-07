@@ -40,6 +40,7 @@ BuildRequires:  ibus-table-latin
 BuildRequires:  ibus-table-translit
 BuildRequires:  ibus-table-tv
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Obsoletes:   ibus-table-additional < 1.2.0.20100111-5
 

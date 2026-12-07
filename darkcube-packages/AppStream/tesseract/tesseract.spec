@@ -52,6 +52,7 @@ BuildRequires: libwebp-devel
 BuildRequires: pango-devel
 BuildRequires: /usr/bin/asciidoc
 BuildRequires: /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 %if %{with mingw}
 BuildRequires: mingw32-curl

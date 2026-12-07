@@ -26,6 +26,7 @@ BuildRequires: python3-libreport >= %{libreportver}
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: python3-dbus
+BuildRequires: darkcube-rpm-config
 
 %global _description\
 The python-meh package is a python library for handling, saving, and reporting \

@@ -23,6 +23,8 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-component-annotations)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-component-metadata)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Various utility classes and plexus components for supporting
 incremental build functionality in maven plugins.

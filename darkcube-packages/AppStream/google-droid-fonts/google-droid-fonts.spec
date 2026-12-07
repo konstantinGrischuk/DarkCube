@@ -100,6 +100,9 @@ Source24: 69-%{googledroidsans}-fallback-fonts.conf
 
 Name:     google-droid-fonts
 Summary:  A set of general-purpose font families released by Google as part of Android
+
+
+BuildRequires: darkcube-rpm-config
 %description
 %wordwrap -v common_description
 

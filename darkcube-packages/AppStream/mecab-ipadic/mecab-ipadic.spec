@@ -26,6 +26,7 @@ Source3:	LICENSE.Fedora
 
 BuildRequires: make
 BuildRequires:	mecab-devel >= %{mecabver}
+BuildRequires: darkcube-rpm-config
 Requires:	mecab >= %{mecabver}
 
 %description

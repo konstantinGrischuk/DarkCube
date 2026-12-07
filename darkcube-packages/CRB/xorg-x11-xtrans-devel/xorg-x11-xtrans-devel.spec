@@ -22,6 +22,7 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: pkgconfig
 BuildRequires: xorg-x11-util-macros
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 developmental X transport library

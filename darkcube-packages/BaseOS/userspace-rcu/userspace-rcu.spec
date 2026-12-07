@@ -18,6 +18,7 @@ BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  multilib-rpm-config
 BuildRequires:  pkgconfig
+BuildRequires: darkcube-rpm-config
 
 %description
 This data synchronization library provides read-side access which scales

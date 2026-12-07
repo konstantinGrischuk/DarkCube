@@ -13,6 +13,9 @@ URL: http://dict.dv.lv/
 License: LGPL-2.1-or-later
 BuildArch: noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Latvian linguistic dictionaries.
 

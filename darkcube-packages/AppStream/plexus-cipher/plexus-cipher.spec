@@ -23,6 +23,8 @@ BuildRequires:  mvn(org.eclipse.sisu:org.eclipse.sisu.inject)
 BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Plexus Cipher: encryption/decryption Component
 

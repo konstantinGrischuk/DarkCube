@@ -37,6 +37,7 @@ BuildRequires:  pkgconfig(gvncpulse-1.0)
 BuildRequires:  pkgconfig(libhandy-1)
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(fuse3)
+BuildRequires: darkcube-rpm-config
 
 Requires:       hicolor-icon-theme
 

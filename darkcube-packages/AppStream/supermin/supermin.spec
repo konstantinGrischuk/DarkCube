@@ -100,6 +100,7 @@ BuildRequires: kernel-core
 BuildRequires: grubby
 # https://bugzilla.redhat.com/show_bug.cgi?id=1331012
 BuildRequires: systemd-udev
+BuildRequires: darkcube-rpm-config
 
 # This only includes the dependencies needed at runtime, ie.  supermin
 # --build.  For supermin --prepare, dependencies like dnf are placed

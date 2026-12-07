@@ -12,6 +12,7 @@ BuildRequires:  gtk-doc
 BuildRequires:  meson
 BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
 BuildRequires:  pkgconfig(x11)
+BuildRequires: darkcube-rpm-config
 
 %description
 gdk-pixbuf2-xlib contains the deprecated API for integrating gdk-pixbuf2 with

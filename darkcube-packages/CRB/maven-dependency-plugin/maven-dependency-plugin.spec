@@ -42,6 +42,8 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The dependency plugin provides the capability to manipulate
 artifacts. It can copy and/or unpack artifacts from local or remote

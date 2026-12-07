@@ -31,6 +31,7 @@ BuildRequires:	pkgconfig(glib-2.0)
 BuildRequires:	pkgconfig(gmodule-2.0)	>= 2.30
 #BuildRequires:	pkgconfig(libssh2)	>= 1.2.8
 BuildRequires:	%[%{?with_slang}?"pkgconfig(slang) >= 2.0":"ncurses-devel"]
+BuildRequires: darkcube-rpm-config
 Suggests:	mc-python
 
 %description

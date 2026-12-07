@@ -129,6 +129,7 @@ BuildRequires: json-c-devel, perl-interpreter, pkgconfig, gcc
 BuildRequires: userspace-rcu-devel
 BuildRequires: libmount-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 %{name} provides tools to manage multipath devices by

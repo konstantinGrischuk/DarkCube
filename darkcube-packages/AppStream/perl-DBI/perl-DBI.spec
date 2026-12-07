@@ -129,6 +129,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Test::Simple) >= 0.90
+BuildRequires: darkcube-rpm-config
 %if %{with perl_DBI_enables_optional_test}
 # Optional tests
 BuildRequires:  perl(Test::Pod) >= 1.00

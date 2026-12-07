@@ -18,6 +18,7 @@ BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(XML::Catalog)
 BuildRequires:  perl(XML::Parser) >= 2
+BuildRequires: darkcube-rpm-config
 Requires:       perl(IO::File)
 Requires:       perl(XML::Catalog)
 Requires:       perl(XML::Parser) >= 2

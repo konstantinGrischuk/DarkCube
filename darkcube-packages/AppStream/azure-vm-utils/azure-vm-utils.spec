@@ -16,6 +16,7 @@ BuildRequires:  pkgconfig(libudev)
 BuildRequires:  json-c-devel
 BuildRequires:  libcmocka-devel
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 Requires:       util-linux
 Recommends:     mdadm
 

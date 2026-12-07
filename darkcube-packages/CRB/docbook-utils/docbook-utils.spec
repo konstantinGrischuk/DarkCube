@@ -19,6 +19,7 @@ Suggests: lynx
 BuildRequires: perl-generators
 BuildRequires: perl-SGMLSpm, openjade, docbook-style-dsssl
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 BuildArch: noarch
 Source0: ftp://sources.redhat.com/pub/docbook-tools/new-trials/SOURCES/%{name}-%{version}.tar.gz

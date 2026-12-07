@@ -15,6 +15,7 @@ Requires: coreutils
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: readline-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 The which command shows the full pathname of a specified program, if

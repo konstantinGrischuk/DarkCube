@@ -11,6 +11,7 @@ Source:		https://downloads.xiph.org/releases/vorbis/%{name}-%{version}.tar.xz
 BuildRequires:  gcc
 BuildRequires:	pkgconfig(ogg) >= 1.0
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Ogg Vorbis is a fully open, non-proprietary, patent- and royalty-free,

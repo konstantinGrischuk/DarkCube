@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(xext)
 BuildRequires:  mesa-dri-drivers
 BuildRequires:  mutter
 BuildRequires:  xwayland-run
+BuildRequires: darkcube-rpm-config
 
 %{?_without_mesa_glvnd_default:
 %global __provides_exclude_from %{_libdir}/%{name}

@@ -33,6 +33,7 @@ BuildRequires:  gcc
 
 # For tests:
 BuildRequires:  gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %description
 Foreign Function Interface for Python, providing a convenient and

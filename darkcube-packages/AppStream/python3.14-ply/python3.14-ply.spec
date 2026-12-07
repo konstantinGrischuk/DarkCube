@@ -17,6 +17,7 @@ Source0:        https://github.com/dabeaz/ply/archive/%{commit}/%{modname}-%{sho
 BuildArch:      noarch
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 PLY is a straightforward lex/yacc implementation. Here is a list of its 

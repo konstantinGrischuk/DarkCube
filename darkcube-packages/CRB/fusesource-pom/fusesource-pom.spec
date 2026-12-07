@@ -19,6 +19,8 @@ BuildRequires:  javapackages-bootstrap
 BuildRequires:    maven-local
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This is a shared POM parent for FuseSource Maven projects
 

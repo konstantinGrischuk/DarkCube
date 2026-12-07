@@ -21,6 +21,7 @@ BuildRequires:  perl(feature)
 BuildRequires:  perl(version)
 # Tests:
 BuildRequires:  perl(Test::More) >= 0.89
+BuildRequires: darkcube-rpm-config
 # feature is highly recommended on perl >= 5.10
 Requires:       perl(feature)
 

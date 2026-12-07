@@ -23,6 +23,7 @@ BuildRequires: make
 BuildRequires: xorg-x11-util-macros
 BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig(xproto) pkgconfig(x11) pkgconfig(sm)
+BuildRequires: darkcube-rpm-config
 BUildRequires: libX11-devel >= 1.6
 
 %description

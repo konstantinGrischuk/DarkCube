@@ -22,6 +22,7 @@ BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(IO::Handle)
 BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 Conflicts:      perl < 4:5.22.0-347
 
 %description

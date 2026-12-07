@@ -32,6 +32,7 @@ BuildRequires: autoconf
 BuildRequires: systemd
 BuildRequires: gcc
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 
 
 %description

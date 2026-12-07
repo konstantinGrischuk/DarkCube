@@ -10,6 +10,7 @@ Source0:	https://github.com/cisco/libsrtp/archive/v%{version}.tar.gz
 BuildRequires:	gcc, nss-devel, libpcap-devel
 BuildRequires: make
 BuildRequires: procps-ng
+BuildRequires: darkcube-rpm-config
 # Fix shared lib so ldconfig doesn't complain
 Patch0:		libsrtp-2.3.0-shared-fix.patch
 # Fix namespace issue in test/util.c

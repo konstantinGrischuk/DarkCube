@@ -15,6 +15,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ln)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Lingala hunspell dictionaries.
 

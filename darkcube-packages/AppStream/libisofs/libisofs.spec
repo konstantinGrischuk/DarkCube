@@ -14,6 +14,7 @@ Patch0:         libisofs-0.6.16-multilib.patch
 Patch1:         libisofs-1.5.4-rpath.patch
 BuildRequires:  gnupg2
 BuildRequires:  gcc, make, libacl-devel, zlib-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{?rhel} && "%{name}" != "%{pkgname}"
 BuildRequires:  autoconf, automake, libtool
 %endif

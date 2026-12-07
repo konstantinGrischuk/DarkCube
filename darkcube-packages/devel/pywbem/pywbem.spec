@@ -17,6 +17,7 @@ Patch6:         0006-fix_unit_tests.patch
 BuildRequires:  python3-pip python3-PyYAML python3-ply python3-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 BuildArch:      noarch
 
 %description

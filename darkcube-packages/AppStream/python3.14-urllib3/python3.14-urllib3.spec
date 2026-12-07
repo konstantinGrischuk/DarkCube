@@ -84,6 +84,7 @@ Requires:       ca-certificates
 
 # There has historically been a manual hard dependency on python3-idna.
 BuildRequires:  %{py3_dist idna}
+BuildRequires: darkcube-rpm-config
 Requires:       %{py3_dist idna}
 
 %if %{with extradeps}

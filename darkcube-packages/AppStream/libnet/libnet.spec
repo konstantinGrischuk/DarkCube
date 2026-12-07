@@ -10,6 +10,7 @@ Patch1:         https://github.com/libnet/libnet/pull/170.patch
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  %{_bindir}/pod2man
+BuildRequires: darkcube-rpm-config
 
 %description
 Libnet is an API to help with the construction and handling of network

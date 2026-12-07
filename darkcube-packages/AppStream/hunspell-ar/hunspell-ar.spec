@@ -19,6 +19,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ar)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Arabic (Egypt, Algeria, etc.) hunspell dictionaries.
 

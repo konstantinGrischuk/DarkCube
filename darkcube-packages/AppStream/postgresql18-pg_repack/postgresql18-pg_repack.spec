@@ -26,6 +26,7 @@ BuildRequires:  postgresql18-server
 BuildRequires:  postgresql18-static
 BuildRequires:  readline-devel, zlib-devel
 BuildRequires:  python3-docutils
+BuildRequires: darkcube-rpm-config
 Requires(pre):  postgresql18-server
 
 %global precise_version %{?epoch:%epoch:}%version-%release

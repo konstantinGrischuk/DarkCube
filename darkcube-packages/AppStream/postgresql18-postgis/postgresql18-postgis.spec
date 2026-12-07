@@ -75,6 +75,7 @@ BuildRequires: proj-devel >= 5.2.0
 BuildRequires: protobuf-c-devel
 
 BuildRequires: postgresql%{pgversion}-server-devel
+BuildRequires: darkcube-rpm-config
 
 %if %upgrade
 BuildRequires: postgresql%{pgversion}-upgrade-devel

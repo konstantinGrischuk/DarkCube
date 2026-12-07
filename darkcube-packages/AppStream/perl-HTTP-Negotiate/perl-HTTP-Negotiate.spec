@@ -19,6 +19,7 @@ BuildRequires:  perl(HTTP::Headers) >= 6
 # Tests only:
 BuildRequires:  perl(HTTP::Request)
 BuildRequires:  perl(Test)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(HTTP::Headers) >= 6
 Conflicts:      perl-libwww-perl < 6
 

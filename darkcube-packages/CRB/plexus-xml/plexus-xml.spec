@@ -22,6 +22,8 @@ BuildRequires:  maven-local
 BuildRequires:  mvn(org.codehaus.plexus:plexus:pom:)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 A collection of various utility classes to ease working with XML.
 

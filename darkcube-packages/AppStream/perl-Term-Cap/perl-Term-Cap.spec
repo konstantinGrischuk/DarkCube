@@ -20,6 +20,7 @@ BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # ncurses for infocmp tool
 Requires:       ncurses
 Requires:       perl(Carp)

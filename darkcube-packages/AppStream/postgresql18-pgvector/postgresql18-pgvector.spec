@@ -28,6 +28,7 @@ Summary: Open-source vector similarity search for Postgres
 
 BuildRequires:	make gcc
 BuildRequires:	postgresql%{pgversion}-server-devel
+BuildRequires: darkcube-rpm-config
 Requires:	postgresql%{pgversion}-server
 
 %global precise_version %{?epoch:%epoch:}%version-%release

@@ -249,6 +249,7 @@ Python 3 interface to DNF.
 %package automatic
 Summary:        %{pkg_summary} - automated upgrades
 BuildRequires:  systemd
+BuildRequires: darkcube-rpm-config
 Requires:       python3-%{name} = %{version}-%{release}
 %{?systemd_requires}
 

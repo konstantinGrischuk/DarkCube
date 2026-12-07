@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-de)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 German hyphenation rules.
 

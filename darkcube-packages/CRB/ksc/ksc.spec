@@ -21,6 +21,7 @@ Requires:	kernel-devel
 Requires:	python3-requests
 BuildRequires:	python3-devel
 BuildRequires:	python3-setuptools
+BuildRequires: darkcube-rpm-config
 Source0:	https://github.com/RedHatOfficial/ksc/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 Patch0:		0001-manpage.patch
 Patch1:		0002-c9s-notifications.patch

@@ -27,6 +27,7 @@ to use and extend.}
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires: darkcube-rpm-config
 %if %{defined suse_version}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros

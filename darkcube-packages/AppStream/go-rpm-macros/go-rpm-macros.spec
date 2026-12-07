@@ -90,6 +90,8 @@ Provides:  compiler(go-compiler) = 1
 Obsoletes: go-compilers-gcc-go-compiler < %{version}-%{release}
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This package provides build-stage rpm automation to simplify the creation of Go
 language (golang) packages.

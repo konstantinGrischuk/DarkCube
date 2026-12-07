@@ -59,6 +59,7 @@ BuildRequires:  pipewire-devel
 BuildRequires:  clang-devel
 BuildRequires:  openssl-devel
 BuildRequires:  libcurl-devel
+BuildRequires: darkcube-rpm-config
 %ifarch aarch64
 BuildRequires:  libfdt-devel
 %endif

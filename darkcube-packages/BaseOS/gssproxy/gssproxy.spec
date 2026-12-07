@@ -66,6 +66,7 @@ BuildRequires: pkgconfig
 BuildRequires: popt-devel
 BuildRequires: systemd-units
 BuildRequires: systemd-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 A proxy for GSSAPI credential handling

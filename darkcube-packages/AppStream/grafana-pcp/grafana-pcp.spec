@@ -44,6 +44,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  golang
 BuildRequires:  go-srpm-macros
 BuildRequires:  go-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %if %{compile_frontend}
 BuildRequires:  make, nodejs >= 1:14, yarnpkg, golang-github-google-jsonnet

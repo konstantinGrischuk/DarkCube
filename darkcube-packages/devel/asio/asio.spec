@@ -31,6 +31,7 @@ BuildRequires:  openssl-devel
 BuildRequires:    openssl-devel-engine
 %endif
 BuildRequires:  perl-generators
+BuildRequires: darkcube-rpm-config
 
 %description
 The asio package contains a cross-platform C++ library for network programming

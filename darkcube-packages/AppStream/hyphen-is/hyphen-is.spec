@@ -12,6 +12,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-is)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Icelandic hyphenation rules.
 

@@ -16,6 +16,9 @@ Requires: hunspell
 Supplements: (hunspell and langpacks-sr)
 Provides: hunspell-bs = %{version}-%{release}
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Serbian hunspell dictionaries.
 

@@ -20,6 +20,7 @@ BuildRequires:  tex(latex)
 BuildRequires:  tetex-latex
 %endif
 BuildRequires:  xorg-x11-proto-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 VDPAU is the Video Decode and Presentation API for UNIX. It provides an

@@ -29,6 +29,7 @@ BuildRequires:  python3-louis
 BuildRequires:  python3-pyatspi
 BuildRequires:  python3-speechd
 BuildRequires:  /usr/bin/desktop-file-validate
+BuildRequires: darkcube-rpm-config
 
 Requires:       libwnck3
 Requires:       python3-brlapi

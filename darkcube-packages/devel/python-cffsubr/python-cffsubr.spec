@@ -29,6 +29,7 @@ BuildRequires:  python3dist(setuptools-scm)
 # For the unbundled “tx” executable:
 BuildRequires:  adobe-afdko
 BuildRequires:  symlinks
+BuildRequires: darkcube-rpm-config
 
 %description
 Standalone CFF subroutinizer based on the AFDKO tx tool.

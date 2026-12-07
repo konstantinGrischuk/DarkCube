@@ -26,6 +26,7 @@ BuildRequires:  perl(vars)
 # Tests:
 BuildRequires:  perl(Socket)
 BuildRequires:  perl(Test)
+BuildRequires: darkcube-rpm-config
 # Run-time:
 
 # Filter the Perl extension module

@@ -30,6 +30,7 @@ BuildRequires:  /usr/bin/xsltproc
 BuildRequires:  docbook-style-xsl
 BuildRequires:  /usr/bin/desktop-file-validate
 BuildRequires:  /usr/bin/appstream-util
+BuildRequires: darkcube-rpm-config
 
 Requires:       libhandy%{?_isa} >= %{libhandy_version}
 Requires:       udisks2

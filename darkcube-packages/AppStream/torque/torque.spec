@@ -179,6 +179,7 @@ BuildRequires:  tex(listofitems.sty)
 BuildRequires:  tex(newunicodechar.sty)
 BuildRequires:  tex(stackengine.sty)
 BuildRequires:  tex(ulem.sty)
+BuildRequires: darkcube-rpm-config
 
 Requires:        munge
 Requires(post): %{_bindir}/grep %{_bindir}/cat /etc/services

@@ -22,6 +22,7 @@ ExclusiveArch:	x86_64
 
 BuildRequires:	gcc
 BuildRequires:	make
+BuildRequires: darkcube-rpm-config
 
 %description
 %{desc}

@@ -30,6 +30,8 @@ BuildRequires:  mvn(org.codehaus.plexus:plexus-archiver)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The Maven Source Plugin creates a JAR archive of the
 source files of the current project.

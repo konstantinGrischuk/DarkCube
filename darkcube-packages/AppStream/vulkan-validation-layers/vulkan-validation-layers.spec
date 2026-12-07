@@ -35,6 +35,7 @@ BuildRequires:  pkgconfig(wayland-egl)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  pkgconfig(xcb)
+BuildRequires: darkcube-rpm-config
 
 %description
 Vulkan validation layers

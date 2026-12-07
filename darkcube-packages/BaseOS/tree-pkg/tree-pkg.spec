@@ -12,6 +12,7 @@ Source: https://mama.indstate.edu/users/ice/tree/src/tree-%{version}.tgz
 
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 # prevent rpmlint from reporting incorrect-fsf-address
 # Sent upstream via email 20210920

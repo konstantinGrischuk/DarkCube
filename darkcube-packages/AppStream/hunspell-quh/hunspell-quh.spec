@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-quh)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Quechua South Bolivia hunspell dictionaries.
 

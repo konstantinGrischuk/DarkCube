@@ -60,6 +60,7 @@ BuildRequires: pkgconfig(libcupsfilters) >= 2.0b3
 BuildRequires: pkgconfig(zlib)
 # pdftops has to be in buildroot due configure check
 BuildRequires: poppler-utils
+BuildRequires: darkcube-rpm-config
 
 %if %{without tools}
 # libppd exports symbols for compiling PPD compilers, which needs charset

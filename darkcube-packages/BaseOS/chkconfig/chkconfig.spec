@@ -7,6 +7,7 @@ URL: https://github.com/fedora-sysv/chkconfig
 Source: https://github.com/fedora-sysv/chkconfig/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires: gcc gettext libselinux-devel make newt-devel popt-devel pkgconfig(systemd)
+BuildRequires: darkcube-rpm-config
 # beakerlib might not be available on CentOS Stream any more
 %if 0%{?fedora}
 BuildRequires: beakerlib

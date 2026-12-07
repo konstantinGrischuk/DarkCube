@@ -19,6 +19,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-mn)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Mongolian hunspell dictionaries.
 

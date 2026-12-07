@@ -14,6 +14,7 @@ Requires:       systemd >= 190
 
 BuildRequires: make
 BuildRequires:  systemd-devel
+BuildRequires: darkcube-rpm-config
 
 Provides:       crda = 3.18_2019.03.01-3
 Obsoletes:      crda <= 3.18_2019.03.01-2

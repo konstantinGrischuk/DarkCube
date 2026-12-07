@@ -27,6 +27,7 @@ Patch100:	rubygem-rspec-support-3.2.1-callerfilter-searchpath-regex.patch
 
 #BuildRequires:	ruby(release)
 BuildRequires:	rubygems-devel
+BuildRequires: darkcube-rpm-config
 %if %{without bootstrap}
 BuildRequires:	rubygem(rspec)
 BuildRequires:	rubygem(thread_order)

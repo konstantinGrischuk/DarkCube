@@ -34,6 +34,7 @@ BuildRequires:  gettext
 BuildRequires:  glib2-devel >= 2.31.0
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 Requires: glib2 >= 2.31.0
 

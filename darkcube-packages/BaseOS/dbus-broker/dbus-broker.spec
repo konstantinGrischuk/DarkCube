@@ -32,6 +32,7 @@ BuildRequires:        gcc
 BuildRequires:        glibc-devel
 BuildRequires:        meson
 BuildRequires:        python3-docutils
+BuildRequires: darkcube-rpm-config
 Requires:             dbus-common
 
 %description

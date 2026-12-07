@@ -8,6 +8,9 @@ License: LicenseRef-Fedora-Public-Domain
 Requires(pre): setup filesystem
 BuildArch: noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Basesystem defines the components of a basic %{distroname} system 
 (for example, the package installation order to use during bootstrapping).

@@ -15,6 +15,7 @@ BuildRequires:	gcc >= 4.1
 BuildRequires:	hardlink
 BuildRequires:	make
 BuildRequires:	sed
+BuildRequires: darkcube-rpm-config
 
 %description
 Judy is a C library that provides a state-of-the-art core technology that

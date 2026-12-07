@@ -37,6 +37,7 @@ BuildRequires:  python3-devel
 # tests manually and specify the BR’s manually. See %%check.
 BuildRequires:  python3dist(nose2)
 BuildRequires:  python3dist(pytest)
+BuildRequires: darkcube-rpm-config
 
 %description
 %{summary}.

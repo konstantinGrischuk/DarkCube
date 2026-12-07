@@ -61,6 +61,7 @@ BuildRequires:  rubygem(minitest)
 BuildRequires:  rubygem(rdoc)
 BuildRequires:  readline-devel
 BuildRequires:  libxml2-devel
+BuildRequires: darkcube-rpm-config
 %if 0%{verify_tarball_signature}
 BuildRequires:  gnupg2
 %endif

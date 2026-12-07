@@ -18,6 +18,7 @@ BuildRequires: ncurses-devel
 BuildRequires: autoconf automake
 BuildRequires: gcc
 BuildRequires: git
+BuildRequires: darkcube-rpm-config
 
 
 %description

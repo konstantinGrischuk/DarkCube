@@ -13,6 +13,7 @@ Patch0:         regex.patch
 BuildArch:      noarch
 
 BuildRequires:  python3-devel python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 %global _description\
 A framework to implement simple but nice configuration-oriented\

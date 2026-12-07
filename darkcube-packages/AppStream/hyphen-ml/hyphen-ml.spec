@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-ml)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Malayalam hyphenation rules.
 

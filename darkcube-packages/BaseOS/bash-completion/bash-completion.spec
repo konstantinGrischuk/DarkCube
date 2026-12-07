@@ -23,6 +23,7 @@ BuildRequires:  tcllib
 # It should be removed while rebasing to bash-completion-2.8
 BuildRequires:  automake
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Requires:       bash >= 4.1
 
 %description

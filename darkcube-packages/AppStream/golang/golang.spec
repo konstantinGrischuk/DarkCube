@@ -199,6 +199,7 @@ BuildRequires:  perl
 # For building llvm address sanitizer for Go race detector
 BuildRequires: libstdc++-devel
 BuildRequires: clang
+BuildRequires: darkcube-rpm-config
 
 Provides:       go = %{version}-%{release}
 

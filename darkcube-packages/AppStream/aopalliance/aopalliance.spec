@@ -24,6 +24,8 @@ BuildRequires:  ant
 BuildRequires:  javapackages-local
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 Aspect-Oriented Programming (AOP) offers a better solution to many
 problems than do existing technologies, such as EJB.  AOP Alliance

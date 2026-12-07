@@ -10,6 +10,7 @@ License: LPPL-1.3a
 BuildArch: noarch
 Requires: hyphen
 BuildRequires: hyphen-devel
+BuildRequires: darkcube-rpm-config
 Supplements: (hyphen and langpacks-ru)
 
 %description

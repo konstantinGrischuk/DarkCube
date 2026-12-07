@@ -22,6 +22,7 @@ BuildRequires: perl(Carp), perl(Config), perl(Cwd), perl(DB), perl(Exporter),
 BuildRequires: perl(File::Copy), perl(FindBin), perl(IO::File), perl(Sys::Hostname)
 BuildRequires: perl(Unicode::Collate::Locale), perl(lib), perl(strict), perl(vars)
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 BuildArch: noarch
 
 %description

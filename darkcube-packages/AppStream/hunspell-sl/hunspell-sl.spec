@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-sl)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Slovenian hunspell dictionaries.
 

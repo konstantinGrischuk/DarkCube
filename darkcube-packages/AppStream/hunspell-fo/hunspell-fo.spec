@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-fo)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Faroese hunspell dictionaries.
 

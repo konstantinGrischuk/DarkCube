@@ -42,6 +42,7 @@ BuildRequires:  gnutls-utils
 BuildRequires:  libfido2-devel
 BuildRequires:  openssh-sk-dummy
 BuildRequires:  hostname
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-config = %{version}-%{release}
 

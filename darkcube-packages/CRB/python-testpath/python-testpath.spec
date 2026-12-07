@@ -13,6 +13,7 @@ Source0:        %{pypi_source testpath}
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with docs}
 BuildRequires:  python3-sphinx

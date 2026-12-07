@@ -11,6 +11,7 @@ Source0:        http://www.freedesktop.org/software/%{name}/%{name}-%{version}.t
 BuildRequires:  git-core
 BuildRequires:  meson gcc
 BuildRequires:  python3 python3-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %description
 %{name} is a library to wrap kernel evdev devices and provide a proper API

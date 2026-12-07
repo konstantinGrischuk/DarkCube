@@ -8,6 +8,7 @@ URL:                http://github.com/RonnyPfannschmidt/iniconfig
 BuildArch:          noarch
 BuildRequires:      python3-devel
 BuildRequires:      pyproject-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 # pytest 6+ needs this and this uses pytest for tests
 %bcond_without tests

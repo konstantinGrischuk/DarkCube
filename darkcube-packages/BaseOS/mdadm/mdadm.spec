@@ -106,6 +106,7 @@ Patch198:    mdadm-2.5.2-static.patch
 
 BuildRequires: make
 BuildRequires: systemd-rpm-macros binutils-devel gcc systemd-devel
+BuildRequires: darkcube-rpm-config
 %if %{with abrt}
 Requires: libreport-filesystem
 %endif

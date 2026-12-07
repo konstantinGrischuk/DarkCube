@@ -17,6 +17,7 @@ URL: https://gitlab.com/ipcalc/ipcalc
 Source0: https://gitlab.com/ipcalc/ipcalc/-/archive/%{version}/ipcalc-%{version}.tar.gz
 
 BuildRequires: gcc, libmaxminddb-devel, meson, rubygem-ronn-ng
+BuildRequires: darkcube-rpm-config
 Recommends:    libmaxminddb, geolite2-city, geolite2-country
 
 # Explicitly conflict with older initscript packages that ship ipcalc

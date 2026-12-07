@@ -11,6 +11,7 @@ URL:            https://github.com/fontforge/libspiro/
 Source0:        https://github.com/fontforge/libspiro/releases/download/%{version}/libspiro-dist-%{version}.tar.gz
 BuildRequires:  gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 This library will take an array of spiro control points and 

@@ -27,6 +27,7 @@ BuildRequires:    dbus-devel >= 1.2
 BuildRequires:    libcap-devel
 BuildRequires:    polkit-devel
 BuildRequires:    autoconf automake libtool
+BuildRequires: darkcube-rpm-config
 %{?sysusers_requires_compat}
 Source0:          http://0pointer.de/public/%{name}-%{version}.tar.xz
 Source1:          rtkit.sysusers

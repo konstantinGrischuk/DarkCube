@@ -30,6 +30,7 @@ Conflicts:	filesystem < 3
 %endif
 BuildRequires:	libselinux-devel
 BuildRequires:	meson, ninja-build, gcc, gcc-c++
+BuildRequires: darkcube-rpm-config
 %if ! 0%{?el6} && ! 0%{?el7}
 BuildRequires:	systemd-udev
 %endif

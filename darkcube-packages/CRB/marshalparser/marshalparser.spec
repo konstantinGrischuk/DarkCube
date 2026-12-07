@@ -36,6 +36,7 @@ BuildRequires:  python3.13
 %endif
 BuildRequires:  python3.12
 BuildRequires:  python3.14
+BuildRequires: darkcube-rpm-config
 
 %generate_buildrequires
 %pyproject_buildrequires -x test

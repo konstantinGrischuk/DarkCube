@@ -21,6 +21,7 @@ BuildRequires: pkgconfig(tss2-mu)
 BuildRequires: pkgconfig(tss2-sys)
 # tpm2-abrmd depends on tpm2-tss-devel for tss2-mu/sys libs
 BuildRequires: tpm2-tss-devel >= 2.4.0
+BuildRequires: darkcube-rpm-config
 %if 0%{?with_tests}
 BuildRequires: pkgconfig(cmocka)
 %endif

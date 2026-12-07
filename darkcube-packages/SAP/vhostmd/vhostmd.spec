@@ -26,6 +26,7 @@ BuildRequires: autoconf, automake, libtool
 BuildRequires: git
 %{?systemd_requires}
 BuildRequires: systemd
+BuildRequires: darkcube-rpm-config
 
 %if %{have_xen}
 BuildRequires: xen-devel

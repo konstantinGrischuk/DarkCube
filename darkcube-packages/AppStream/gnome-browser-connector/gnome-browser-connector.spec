@@ -23,6 +23,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  meson
 BuildRequires:  python3-devel
 BuildRequires:  python3-gobject-base
+BuildRequires: darkcube-rpm-config
 
 Requires:       dbus
 Requires:       gnome-shell

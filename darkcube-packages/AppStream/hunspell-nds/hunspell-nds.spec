@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-nds)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Lowlands Saxon hunspell dictionaries.
 

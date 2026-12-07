@@ -21,6 +21,7 @@ Patch8: ncurses-config.patch
 Patch9: ncurses-libs.patch
 Patch11: ncurses-urxvt.patch
 BuildRequires: gcc gcc-c++ gnupg2 make pkgconfig
+BuildRequires: darkcube-rpm-config
 %{?with_gpm:BuildRequires: gpm-devel}
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}

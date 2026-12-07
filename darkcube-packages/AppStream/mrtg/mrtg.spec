@@ -59,6 +59,7 @@ BuildRequires: perl-generators
 BuildRequires: systemd-units
 BuildRequires: systemd-rpm-macros
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 
 %global __find_requires %{SOURCE3}
 %global __find_provides %{SOURCE6}

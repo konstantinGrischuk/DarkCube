@@ -42,6 +42,7 @@ Requires: sgml-common
 Requires: xml-common
 
 BuildRequires: unzip
+BuildRequires: darkcube-rpm-config
 
 BuildArch: noarch
 Source0: http://www.oasis-open.org/docbook/sgml/3.0/docbk30.zip

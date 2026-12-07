@@ -13,6 +13,7 @@ Source:         %{crates_source}
 Source1:        https://github.com/mdevctl/mdevctl/releases/download/v%{version}/mdevctl-%{version}-vendor.tar.gz
 
 BuildRequires: make systemd python3-docutils
+BuildRequires: darkcube-rpm-config
 %if 0%{?rhel}
 BuildRequires:  rust-toolset
 %else

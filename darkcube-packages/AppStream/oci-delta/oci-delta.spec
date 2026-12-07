@@ -40,6 +40,7 @@ Source1:        %{archivename}-vendor.tar.bz2
 
 BuildRequires:  go-rpm-macros
 BuildRequires:  pkgconfig(ostree-1)
+BuildRequires: darkcube-rpm-config
 
 %description
 Creates and applies delta files between OCI image archives for bootc

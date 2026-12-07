@@ -24,6 +24,8 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.hamcrest:hamcrest-all)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 This project aims to offer some concurrent data structures
 currently missing from the JDK:

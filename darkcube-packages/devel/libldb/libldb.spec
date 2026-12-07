@@ -40,6 +40,7 @@ BuildRequires: python3-devel
 BuildRequires: python3-talloc-devel
 BuildRequires: python3-tdb
 BuildRequires: python3-tevent
+BuildRequires: darkcube-rpm-config
 %if %{with lmdb}
 BuildRequires: lmdb-devel >= 0.9.16
 %endif

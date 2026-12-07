@@ -27,6 +27,7 @@ URL:           https://github.com/kislyuk/argcomplete
 Source0:       %pypi_source argcomplete
 
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with check}
 BuildRequires: tcsh

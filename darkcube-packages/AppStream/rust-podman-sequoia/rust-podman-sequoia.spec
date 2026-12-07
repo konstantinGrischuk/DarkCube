@@ -59,6 +59,7 @@ BuildRequires:  cargo-rpm-macros >= 26
 %endif
 BuildRequires:  clang-devel >= 3.5
 BuildRequires:  capnproto
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 A polyfill to use Sequoia as a signing backend for containers.}

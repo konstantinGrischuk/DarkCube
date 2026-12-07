@@ -26,6 +26,7 @@ BuildRequires: pkgconfig(libudev)
 BuildRequires: pkgconfig(systemd)
 BuildRequires: polkit-devel
 BuildRequires: systemd
+BuildRequires: darkcube-rpm-config
 %{?systemd_requires}
 
 # for the integration test (optional)

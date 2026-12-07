@@ -34,6 +34,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Test::More)
 # Optional tests:
 BuildRequires:  perl(POSIX)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(Carp)
 
 %{?perl_default_filter}

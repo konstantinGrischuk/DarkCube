@@ -47,6 +47,7 @@ Requires:       %{name} = %{version}-%{release}
 Recommends:     %{name}-doc = %{version}-%{release}
 Requires:       openssl-devel zlib-devel
 BuildRequires:  multilib-rpm-config
+BuildRequires: darkcube-rpm-config
 Conflicts:      %{?fedora:community-}mysql-devel
 
 %description devel

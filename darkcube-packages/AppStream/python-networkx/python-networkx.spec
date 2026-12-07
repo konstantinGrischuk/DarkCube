@@ -37,6 +37,7 @@ BuildArch:      noarch
 
 BuildRequires:  make
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with doctest}
 # Tests

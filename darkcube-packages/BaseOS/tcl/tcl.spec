@@ -14,6 +14,7 @@ BuildRequires: make
 Buildrequires: autoconf
 BuildRequires:  gcc
 BuildRequires: zlib-devel
+BuildRequires: darkcube-rpm-config
 Provides: tcl(abi) = %{majorver}
 Obsoletes: tcl-tcldict <= %{vers}
 Provides: tcl-tcldict = %{vers}

@@ -19,6 +19,9 @@ Supplements: (hunspell and langpacks-et)
 Provides: hunspell-ee = 0.20030606-4
 Obsoletes: hunspell-ee < 0.20030606-4
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Estonian hunspell dictionaries.
 

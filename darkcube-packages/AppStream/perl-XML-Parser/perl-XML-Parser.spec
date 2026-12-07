@@ -48,6 +48,7 @@ BuildRequires:  perl(if)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(IO::File)
 Requires:       perl(IO::Handle)
 Requires:       perl(LWP::UserAgent)

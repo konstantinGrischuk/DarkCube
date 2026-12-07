@@ -29,6 +29,7 @@ BuildRequires:  avahi-gobject-devel
 BuildRequires:  asciidoc
 BuildRequires:  xmlto
 BuildRequires:  libxml2-devel
+BuildRequires: darkcube-rpm-config
 
 %description
 phởdav is a WebDAV server implementation using libsoup3 (RFC 4918).

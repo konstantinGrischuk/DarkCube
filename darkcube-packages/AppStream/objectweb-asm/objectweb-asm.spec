@@ -34,6 +34,8 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 # /usr/share/java-utils/java-functions
 Requires:       javapackages-tools
 
+
+BuildRequires: darkcube-rpm-config
 %description
 ASM is an all purpose Java bytecode manipulation and analysis
 framework.  It can be used to modify existing classes or dynamically

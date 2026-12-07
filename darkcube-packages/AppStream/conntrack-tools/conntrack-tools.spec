@@ -42,6 +42,7 @@ Requires(preun): systemd
 Requires(postun): systemd
 BuildRequires: systemd
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 With conntrack-tools you can setup a High Availability cluster and

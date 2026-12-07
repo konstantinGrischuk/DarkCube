@@ -84,6 +84,7 @@ BuildRequires: bison
 BuildRequires: cmake
 BuildRequires: git
 BuildRequires: gcc-c++ gcc
+BuildRequires: darkcube-rpm-config
 
 Requires: perl-interpreter
 Requires: graphviz

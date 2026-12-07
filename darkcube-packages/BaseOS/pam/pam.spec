@@ -105,6 +105,7 @@ BuildRequires: docbook5-style-xsl
 BuildRequires: elinks
 BuildRequires: libxslt
 BuildRequires: linuxdoc-tools
+BuildRequires: darkcube-rpm-config
 
 %description doc
 PAM (Pluggable Authentication Modules) is a system security tool that

@@ -25,6 +25,8 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
 BuildRequires:  mvn(org.opentest4j:opentest4j)
 %endif
 
+
+BuildRequires: darkcube-rpm-config
 %description
 A rich and intuitive set of strongly-typed assertions to use for unit testing
 (either with JUnit or TestNG).

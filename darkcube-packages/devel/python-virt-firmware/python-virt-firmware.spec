@@ -21,6 +21,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  make help2man
 BuildRequires:  systemd systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %generate_buildrequires
 %pyproject_buildrequires

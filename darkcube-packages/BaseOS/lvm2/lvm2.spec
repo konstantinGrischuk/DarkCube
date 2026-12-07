@@ -88,6 +88,7 @@ BuildRequires: module-init-tools
 BuildRequires: pkgconfig
 BuildRequires: systemd-devel
 BuildRequires: systemd-units
+BuildRequires: darkcube-rpm-config
 %if %{enable_lvmdbusd}
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools

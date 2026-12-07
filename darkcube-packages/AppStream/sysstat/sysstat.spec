@@ -28,6 +28,7 @@ BuildRequires: git
 BuildRequires: lm_sensors-devel
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Requires: findutils
 Requires: xz

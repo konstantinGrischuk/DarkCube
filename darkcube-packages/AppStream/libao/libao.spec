@@ -14,6 +14,7 @@ BuildRequires:  gcc
 BuildRequires:  alsa-lib-devel
 BuildRequires:  pkgconfig(libpulse)
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Libao is a cross-platform audio library that allows programs to output audio

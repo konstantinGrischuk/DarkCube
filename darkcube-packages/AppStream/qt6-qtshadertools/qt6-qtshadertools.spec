@@ -40,6 +40,7 @@ BuildRequires: qt6-qtbase-private-devel
 BuildRequires: glslang-devel
 BuildRequires: spirv-tools-devel
 BuildRequires: pkgconfig(xkbcommon) >= 0.4.1
+BuildRequires: darkcube-rpm-config
 
 Provides: bundled(spirv-cross)
 

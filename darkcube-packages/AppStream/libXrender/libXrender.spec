@@ -27,6 +27,7 @@ BuildRequires: xorg-x11-util-macros
 BuildRequires: autoconf automake libtool
 BuildRequires: pkgconfig
 BuildRequires: libX11-devel >= 1.5.99.902
+BuildRequires: darkcube-rpm-config
 
 %description
 X.Org X11 libXrender runtime library

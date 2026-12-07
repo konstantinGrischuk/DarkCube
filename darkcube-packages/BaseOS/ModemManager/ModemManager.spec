@@ -58,6 +58,7 @@ BuildRequires: systemd
 BuildRequires: systemd-devel >= 209
 BuildRequires: vala
 BuildRequires: polkit-devel
+BuildRequires: darkcube-rpm-config
 
 %global __provides_exclude ^libmm-plugin-
 

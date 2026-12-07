@@ -16,6 +16,7 @@ BuildRequires: autoconf-archive
 BuildRequires: libell-devel
 BuildRequires: systemd-units
 BuildRequires: systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 Source0: https://github.com/multipath-tcp/mptcpd/archive/v%{version}/%{name}-%{version}.tar.gz
 

@@ -13,6 +13,7 @@ BuildRequires:  libxml2-devel
 BuildRequires:  systemd-units
 BuildRequires:  systemd-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Source0:	https://releases.pagure.org/dlm/%{name}-%{version}.tar.gz
 
 Requires:       %{name}-lib = %{version}-%{release}

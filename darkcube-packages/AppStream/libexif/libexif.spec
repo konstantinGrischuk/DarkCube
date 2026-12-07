@@ -17,6 +17,7 @@ BuildRequires:	gettext-devel
 BuildRequires:	libtool
 BuildRequires:	make
 BuildRequires:	pkgconfig
+BuildRequires: darkcube-rpm-config
 
 %description
 Most digital cameras produce EXIF files, which are JPEG files with

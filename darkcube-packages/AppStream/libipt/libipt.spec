@@ -20,6 +20,7 @@ BuildRequires: gcc-c++ cmake
 BuildRequires: pandoc
 %endif
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 ExclusiveArch: %{ix86} x86_64
 
 %description

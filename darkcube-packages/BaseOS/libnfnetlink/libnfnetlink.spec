@@ -8,6 +8,7 @@ Source0:        http://netfilter.org/projects/libnfnetlink/files/%{name}-%{versi
 BuildRequires:	kernel-headers
 BuildRequires:  automake autoconf libtool pkgconfig
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 libnfnetlink is a userspace library that provides some low-level

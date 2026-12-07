@@ -25,6 +25,7 @@ BuildRequires: gnupg2
 BuildRequires: libxslt
 BuildRequires: docbook-style-xsl
 BuildRequires: python3-devel
+BuildRequires: darkcube-rpm-config
 
 Provides: bundled(libreplace)
 Obsoletes: python2-tdb < 1.4.2-1

@@ -33,6 +33,7 @@ BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(if)
 BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More) >= 0.94
+BuildRequires: darkcube-rpm-config
 %if %{with perl_Test_Warnings_enables_optional_test}
 # Optional Tests
 BuildRequires:	perl(CPAN::Meta) >= 2.120900

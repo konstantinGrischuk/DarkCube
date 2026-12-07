@@ -57,6 +57,7 @@ BuildRequires:  gperf
 BuildRequires:  meson
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  vala
+BuildRequires: darkcube-rpm-config
 
 Requires:       fribidi >= %{fribidi_version}
 Requires:       glib2 >= %{glib2_version}

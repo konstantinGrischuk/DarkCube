@@ -18,6 +18,9 @@ BuildArch: noarch
 Requires: hunspell
 Supplements: (hunspell and langpacks-pt)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Portuguese hunspell dictionaries.
 

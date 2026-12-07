@@ -24,6 +24,7 @@ BuildRequires:	perl(Config)
 BuildRequires:	perl(File::Spec::Functions) >= 0.83
 BuildRequires:	perl(File::Temp)
 BuildRequires:	perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Dependencies
 # (none)
 

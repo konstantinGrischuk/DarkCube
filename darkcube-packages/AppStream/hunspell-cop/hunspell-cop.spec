@@ -16,6 +16,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-cop)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Coptic hunspell dictionaries.
 

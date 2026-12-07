@@ -23,6 +23,7 @@ Source:         %{pypi_source pyproject_hooks}
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildRequires: darkcube-rpm-config
 
 %global _description %{expand:
 This is a low-level library for calling build-backends in

@@ -28,6 +28,7 @@ BuildRequires: gettext
 BuildRequires: multilib-rpm-config
 BuildRequires: make
 BuildRequires: libicu-devel
+BuildRequires: darkcube-rpm-config
 
 Obsoletes: postgresql-libs < %obsoletes_version
 Provides: postgresql-libs = %version-%release

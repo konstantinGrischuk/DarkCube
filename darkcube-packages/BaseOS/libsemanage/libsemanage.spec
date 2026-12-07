@@ -31,6 +31,7 @@ BuildRequires: gnupg2
 BuildRequires: python3
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 Requires: bzip2-libs audit-libs
 Requires: libselinux%{?_isa} >= %{libselinuxver}

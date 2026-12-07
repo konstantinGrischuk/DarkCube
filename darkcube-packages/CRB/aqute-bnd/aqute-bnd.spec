@@ -66,6 +66,8 @@ BuildRequires:  mvn(org.sonatype.plexus:plexus-build-api)
 # /usr/share/java-utils/java-functions
 Requires:       javapackages-tools
 
+
+BuildRequires: darkcube-rpm-config
 %description
 The bnd tool helps you create and diagnose OSGi bundles.
 The key functions are:

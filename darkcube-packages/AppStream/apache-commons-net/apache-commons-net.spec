@@ -15,6 +15,7 @@ BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
 BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-engine)
 BuildRequires:  mvn(org.junit.vintage:junit-vintage-engine)
+BuildRequires: darkcube-rpm-config
 
 %description
 This is an Internet protocol suite Java library originally developed by

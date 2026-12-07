@@ -48,6 +48,7 @@ BuildRequires: libnl3-devel
 BuildRequires: systemd-units
 BuildRequires: docbook-utils
 BuildRequires: gcc
+BuildRequires: darkcube-rpm-config
 Requires(post): systemd-sysv
 Requires(post): systemd
 Requires(preun): systemd

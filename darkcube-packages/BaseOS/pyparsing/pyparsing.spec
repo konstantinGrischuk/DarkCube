@@ -30,6 +30,7 @@ BuildRequires:  python3-rpm-generators
 %bcond tests    1
 
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with doc}
 BuildRequires:  python%{python3_pkgversion}-sphinx

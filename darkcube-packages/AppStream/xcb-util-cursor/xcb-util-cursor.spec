@@ -12,6 +12,7 @@ BuildRequires:	pkgconfig(xcb-render)
 BuildRequires:	pkgconfig(xcb-renderutil)
 BuildRequires:	pkgconfig(xcb-image)
 BuildRequires:	m4
+BuildRequires: darkcube-rpm-config
 
 %description
 XCB util-cursor module provides the following libraries:

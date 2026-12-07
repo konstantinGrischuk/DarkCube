@@ -18,6 +18,7 @@ Patch3:		slang-sast.patch
 
 BuildRequires: make
 BuildRequires:	gcc libpng-devel zlib-devel
+BuildRequires: darkcube-rpm-config
 %{?with_oniguruma:BuildRequires: oniguruma-devel}
 # static removed in 2.3.1a-3
 Obsoletes:	 slang-static < 2.3.1a-3

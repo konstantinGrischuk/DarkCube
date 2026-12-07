@@ -22,6 +22,7 @@ BuildRequires:    systemd
 BuildRequires:    autoconf-archive
 BuildRequires:    gcc
 BuildRequires:    gcc-c++
+BuildRequires: darkcube-rpm-config
 Requires(post):   systemd, coreutils
 Requires(preun):  systemd
 Requires(postun): systemd

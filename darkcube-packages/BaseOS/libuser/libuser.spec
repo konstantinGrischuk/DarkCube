@@ -25,6 +25,7 @@ BuildRequires: libtool
 BuildRequires: gettext-devel
 BuildRequires: gtk-doc
 BuildRequires: audit-libs-devel
+BuildRequires: darkcube-rpm-config
 
 Summary: A user and group account administration library
 

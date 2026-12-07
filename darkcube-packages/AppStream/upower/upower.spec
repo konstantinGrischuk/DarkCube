@@ -32,6 +32,7 @@ BuildRequires:  gobject-introspection-devel
 BuildRequires:  gtk-doc
 BuildRequires:  polkit-devel
 BuildRequires:  systemd
+BuildRequires: darkcube-rpm-config
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       udev

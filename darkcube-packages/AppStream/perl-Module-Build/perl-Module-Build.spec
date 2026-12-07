@@ -81,6 +81,7 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
 BuildRequires:  perl(version) >= 0.87
 BuildRequires:  perl(warnings)
+BuildRequires: darkcube-rpm-config
 Requires:       perl(CPAN::Meta) >= 2.142060
 Requires:       perl(CPAN::Meta::Converter) >= 2.141170
 Requires:       perl(CPAN::Meta::Merge)

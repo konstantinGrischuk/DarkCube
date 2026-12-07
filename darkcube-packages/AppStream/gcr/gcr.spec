@@ -37,6 +37,7 @@ BuildRequires:  /usr/bin/gpg2
 BuildRequires:  /usr/bin/ssh-add
 BuildRequires:  /usr/bin/ssh-agent
 BuildRequires:  /usr/bin/xsltproc
+BuildRequires: darkcube-rpm-config
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: /usr/bin/gpg2

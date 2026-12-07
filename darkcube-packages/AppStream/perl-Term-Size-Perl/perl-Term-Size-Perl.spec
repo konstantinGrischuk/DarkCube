@@ -19,6 +19,7 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(strict)
 # Tests only
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 
 # although the resulting rpm appears to be noarch, the build is arch-dependent
 # and produces different code for ppc and x86

@@ -113,6 +113,7 @@ BuildRequires:  qt6-qtshadertools
 BuildRequires:  nasm
 %endif
 BuildRequires:  libgudev-devel
+BuildRequires: darkcube-rpm-config
 %if %{with amr}
 BuildRequires:  opencore-amr-devel
 %endif

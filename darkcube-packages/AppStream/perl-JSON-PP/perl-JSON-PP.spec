@@ -40,6 +40,7 @@ BuildRequires:	perl(Test::More)
 BuildRequires:	perl(Tie::Array)
 BuildRequires:	perl(Tie::Hash)
 BuildRequires:	perl(vars)
+BuildRequires: darkcube-rpm-config
 # Optional Tests
 %if %{with perl_JSON_PP_enables_optional_test}
 # Note: t/rt_122270_old_xs_boolean.t is testing for compatibility with old

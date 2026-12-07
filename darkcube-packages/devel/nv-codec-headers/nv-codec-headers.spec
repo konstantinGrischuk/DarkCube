@@ -9,6 +9,7 @@ Source0:        %{url}/archive/n%{version}/%{name}-n%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %description
 FFmpeg version of headers required to interface with Nvidias codec APIs.

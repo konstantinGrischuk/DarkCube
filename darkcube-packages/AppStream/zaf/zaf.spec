@@ -10,6 +10,9 @@ URL: http://zaf.sourceforge.net/
 License: LGPL-2.1-or-later
 BuildArch: noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 South Africa hyphenation rules.
 

@@ -9,6 +9,7 @@ URL: http://www.gnu.org/software/gperf/
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 Gperf is a perfect hash function generator written in C++. Simply

@@ -36,6 +36,7 @@ BuildRequires:      libtool
 BuildRequires:      make
 BuildRequires:      readline-devel
 BuildRequires:      systemd
+BuildRequires: darkcube-rpm-config
 Requires:           libconfig
 Requires:           libnl3
 Requires:           readline

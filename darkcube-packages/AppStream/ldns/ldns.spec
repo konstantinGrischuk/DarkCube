@@ -78,6 +78,7 @@ BuildRequires: openssl-devel >= 1.0.2k
 BuildRequires: gcc-c++
 BuildRequires: doxygen
 BuildRequires: gnupg2
+BuildRequires: darkcube-rpm-config
 
 %if %{with python2}
 BuildRequires: python2-devel, swig

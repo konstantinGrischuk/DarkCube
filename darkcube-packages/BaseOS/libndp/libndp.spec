@@ -8,6 +8,7 @@ Source: http://www.libndp.org/files/libndp-%{version}.tar.gz
 
 BuildRequires:  gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 %description
 This package contains a library which provides a wrapper
 for IPv6 Neighbor Discovery Protocol.  It also provides a tool

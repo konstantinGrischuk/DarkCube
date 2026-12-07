@@ -9,6 +9,7 @@ Source: https://github.com/vcrhonek/hwdata/archive/v%{version}-%{?uprelease}.tar
 URL:    https://github.com/vcrhonek/hwdata
 BuildArch: noarch
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 hwdata contains various hardware identification and configuration data,

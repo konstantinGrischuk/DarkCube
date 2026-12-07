@@ -69,6 +69,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::Harness) >= 2.26
 BuildRequires:  perl(Test::More)
+BuildRequires: darkcube-rpm-config
 # Optional tests:
 %if %{with perl_Archive_Tar_enables_optional_test} && !%{defined perl_bootstrap}
 BuildRequires:  perl(IPC::Cmd)

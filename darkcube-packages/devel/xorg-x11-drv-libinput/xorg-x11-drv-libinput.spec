@@ -29,6 +29,7 @@ BuildRequires: autoconf automake libtool
 BuildRequires: xorg-x11-server-devel >= 1.14.0
 BuildRequires: libudev-devel libevdev-devel libinput-devel >= 0.6.0-3
 BuildRequires: xorg-x11-util-macros
+BuildRequires: darkcube-rpm-config
 
 Requires: Xorg %(xserver-sdk-abi-requires ansic)
 Requires: Xorg %(xserver-sdk-abi-requires xinput)

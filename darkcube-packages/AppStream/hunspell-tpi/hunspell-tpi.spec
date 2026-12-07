@@ -15,6 +15,9 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-tpi)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Tok Pisin hunspell dictionaries.
 

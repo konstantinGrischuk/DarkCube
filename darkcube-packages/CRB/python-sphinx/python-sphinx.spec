@@ -72,6 +72,7 @@ BuildArch:     noarch
 BuildRequires: make
 BuildRequires: python%{python3_pkgversion}-devel
 BuildRequires: pyproject-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 %if %{with sphinxcontrib}
 # applehelp and jsmath have been orphaned, we cannot use the [docs] extra directly

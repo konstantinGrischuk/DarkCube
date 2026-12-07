@@ -22,6 +22,7 @@ BuildRequires:  elfutils-devel >= 0.154
 BuildRequires:  autoconf automake libtool
 BuildRequires:  gnupg2
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 Requires:       lib%{name}%{?_isa} = %{version}-%{release}
 

@@ -122,6 +122,7 @@ BuildRequires: nbdkit-file-plugin
 BuildRequires: nbdkit-null-plugin
 BuildRequires: nbdkit-cow-filter
 BuildRequires: mingw-srvany-redistributable >= 1.1-6
+BuildRequires: darkcube-rpm-config
 %ifarch x86_64
 BuildRequires: glibc-static
 %endif

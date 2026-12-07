@@ -16,6 +16,7 @@ URL: http://www.it46.se
 License: LGPL-2.1-or-later
 BuildArch: noarch
 BuildRequires: hunspell-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-sw)

@@ -9,6 +9,7 @@ BuildRequires:  autoconf, automake, libtool
 BuildRequires:  autoconf-archive
 BuildRequires:  doxygen
 BuildRequires:  make
+BuildRequires: darkcube-rpm-config
 
 %description
 datrie is an implementation of double-array structure for representing trie.

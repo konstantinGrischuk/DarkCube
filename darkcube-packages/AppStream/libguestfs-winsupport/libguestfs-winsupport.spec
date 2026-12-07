@@ -41,6 +41,7 @@ BuildRequires:  gcc
 BuildRequires:  libtool, libattr-devel
 BuildRequires:  libconfig-devel, libgcrypt-devel, gnutls-devel, libuuid-devel
 BuildRequires:  autoconf, automake, libtool, fuse-devel
+BuildRequires: darkcube-rpm-config
 
 # This package shouldn't be installed without installing the base
 # libguestfs package.

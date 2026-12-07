@@ -14,6 +14,7 @@ Patch5: %{name}-9.60-sysfs-fclose.patch
 
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 Provides: /sbin/hdparm
 

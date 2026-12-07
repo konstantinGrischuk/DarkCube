@@ -25,6 +25,7 @@ BuildRequires:  mingw64-libgomp
 
 BuildRequires:  gcc
 BuildRequires:  meson
+BuildRequires: darkcube-rpm-config
 
 
 %description

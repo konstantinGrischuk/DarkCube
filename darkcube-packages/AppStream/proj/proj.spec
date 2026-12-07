@@ -29,6 +29,7 @@ BuildRequires:  gtest-devel >= 1.8.0
 BuildRequires:  make
 BuildRequires:  libtiff-devel
 BuildRequires:  sqlite-devel
+BuildRequires: darkcube-rpm-config
 
 %if %{with mingw}
 BuildRequires: mingw32-curl

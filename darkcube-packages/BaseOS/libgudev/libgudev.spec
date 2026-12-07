@@ -16,6 +16,7 @@ BuildRequires:  meson
 # For tests
 BuildRequires:  umockdev-devel
 BuildRequires:  glibc-langpack-fr
+BuildRequires: darkcube-rpm-config
 
 # Upstream promises to remove libgudev from systemd before this version
 Provides:       libgudev1 = %{version}-%{release}

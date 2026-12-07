@@ -14,6 +14,7 @@ BuildRequires:  pkgconfig(wayland-client) pkgconfig(wayland-protocols)
 BuildRequires:  xkeyboard-config-devel
 BuildRequires:  pkgconfig(xcb-xkb) >= 1.10
 BuildRequires:  libxml2-devel
+BuildRequires: darkcube-rpm-config
 
 Requires:       xkeyboard-config
 

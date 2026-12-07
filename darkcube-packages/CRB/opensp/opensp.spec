@@ -15,6 +15,7 @@ License: X11
 
 BuildRequires: make
 BuildRequires:  gcc-c++
+BuildRequires: darkcube-rpm-config
 
 %if ! 0%{?_module_build}
 BuildRequires: xmlto, jadetex

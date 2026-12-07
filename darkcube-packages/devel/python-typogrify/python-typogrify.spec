@@ -13,6 +13,7 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(setuptools)
+BuildRequires: darkcube-rpm-config
 
 %description
 Typogrify provides a set of custom filters that automatically apply various

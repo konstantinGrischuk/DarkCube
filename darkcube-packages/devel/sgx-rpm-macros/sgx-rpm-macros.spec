@@ -19,6 +19,9 @@ Source1: MIT-0
 
 BuildArch: noarch
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 RPM macros for working with the SGX SDK
 

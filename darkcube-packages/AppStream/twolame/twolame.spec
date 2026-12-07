@@ -14,6 +14,7 @@ BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  libtool
 BuildRequires:  pkgconfig(sndfile) >= 1.0.0
+BuildRequires: darkcube-rpm-config
 
 %description
 TwoLAME is an optimized MPEG Audio Layer 2 (MP2) encoder. It should be able to

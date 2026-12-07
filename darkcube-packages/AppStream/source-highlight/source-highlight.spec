@@ -14,6 +14,7 @@ BuildRequires: make
 BuildRequires: bison, flex, boost-devel
 BuildRequires: help2man, chrpath, pkgconfig(bash-completion)
 BuildRequires: gcc, gcc-c++
+BuildRequires: darkcube-rpm-config
 %if 0%{!?rhel:1} || 0%{?rhel} < 9
 BuildRequires: ctags
 Requires: ctags

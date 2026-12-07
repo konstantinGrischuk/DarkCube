@@ -41,6 +41,7 @@ BuildRequires: doxygen
 BuildRequires: pkgconfig
 BuildRequires: check-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 A meta-package that pulls in libcollection, libdhash, libini_config,

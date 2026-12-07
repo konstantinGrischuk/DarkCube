@@ -14,6 +14,7 @@ Requires: anaconda >= 34.25
 Requires: hicolor-icon-theme
 BuildRequires: intltool gettext
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Obsoletes: kexec-tools-anaconda-addon < 2.0.17-9
 Provides: kexec-tools-anaconda-addon = %{version}-%{release}
 

@@ -13,6 +13,7 @@ Source0: https://github.com/projectmallard/%{srcname}/archive/%{version}/%{versi
 BuildArch:     noarch
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
+BuildRequires: darkcube-rpm-config
 
 %description
 Parse Ducktype files and convert them to Mallard.

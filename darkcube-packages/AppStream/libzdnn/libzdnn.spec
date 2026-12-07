@@ -14,6 +14,7 @@ BuildRequires:	make
 BuildRequires:	gawk
 BuildRequires:	automake
 BuildRequires:	autoconf
+BuildRequires: darkcube-rpm-config
 	
 # Be explicit about the soversion in order to avoid unintentional changes.
 %global soversion 0

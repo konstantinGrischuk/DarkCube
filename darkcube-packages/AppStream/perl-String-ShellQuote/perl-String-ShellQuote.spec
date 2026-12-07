@@ -19,6 +19,7 @@ BuildRequires:  perl(Exporter)
 # RS::Handy is never used
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 # Tests only
 Requires:       perl(Carp)
 Requires:       perl(Getopt::Long)

@@ -73,6 +73,7 @@ BuildRequires:  gnupg2
 BuildRequires:  make
 BuildRequires:  sed
 BuildRequires:  texinfo
+BuildRequires: darkcube-rpm-config
 
 %description
 The GNU time utility runs another program, collects information about

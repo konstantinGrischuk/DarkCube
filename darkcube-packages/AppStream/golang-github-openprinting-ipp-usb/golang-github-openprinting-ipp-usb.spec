@@ -43,6 +43,7 @@ BuildRequires:  pkgconfig(libusb-1.0) >= 1.0
 BuildRequires:  pkgconf-pkg-config
 # for macros in rpm scriptlets
 BuildRequires:  systemd-rpm-macros
+BuildRequires: darkcube-rpm-config
 
 
 %package -n ipp-usb

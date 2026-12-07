@@ -24,6 +24,7 @@ BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 # Tests
 BuildRequires:  perl(Test)
+BuildRequires: darkcube-rpm-config
 Recommends:     perl(Digest::base)
 
 %description

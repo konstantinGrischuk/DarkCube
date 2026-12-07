@@ -39,6 +39,7 @@ BuildRequires: systemd-rpm-macros
 BuildRequires: systemd-devel >= 221
 BuildRequires: libudev-devel >= 174
 BuildRequires: libuuid-devel
+BuildRequires: darkcube-rpm-config
 %if %{enable_mod_block_blkid}
 BuildRequires: libblkid-devel
 %endif

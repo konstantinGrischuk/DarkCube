@@ -38,6 +38,7 @@ BuildRequires:  perl(Storable)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
+BuildRequires: darkcube-rpm-config
 # Runtime
 Requires:       perl(CPAN::Meta::YAML) >= 0.011
 Requires:       perl(Encode)

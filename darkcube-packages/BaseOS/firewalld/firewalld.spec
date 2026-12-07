@@ -22,6 +22,7 @@ BuildRequires: libxslt
 BuildRequires: iptables, ebtables, ipset
 BuildRequires: python3-devel
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 Recommends: iptables, ebtables, ipset
 Suggests: iptables-nft
 Requires(post): systemd

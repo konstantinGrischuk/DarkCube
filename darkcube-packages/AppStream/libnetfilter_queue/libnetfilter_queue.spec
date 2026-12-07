@@ -12,6 +12,7 @@ Source0:        http://netfilter.org/projects/%{name}/files/%{name}-%{version}.t
 BuildRequires:  libnfnetlink-devel >= %{libnfnetlink}, pkgconfig, kernel-headers
 BuildRequires:  autoconf, automake, libtool, libmnl-devel >= 1.0.3
 BuildRequires: make
+BuildRequires: darkcube-rpm-config
 
 %description
 libnetfilter_queue is a userspace library providing an API to packets that have

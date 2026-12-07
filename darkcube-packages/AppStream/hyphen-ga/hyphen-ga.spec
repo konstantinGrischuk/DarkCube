@@ -10,6 +10,9 @@ BuildArch: noarch
 Requires: hyphen
 Supplements: (hyphen and langpacks-ga)
 
+
+
+BuildRequires: darkcube-rpm-config
 %description
 Irish hyphenation rules.
 

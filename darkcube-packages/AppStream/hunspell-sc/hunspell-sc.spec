@@ -15,6 +15,7 @@ URL: http://extensions.services.openoffice.org/project/Dict_sc
 License: AGPL-3.0-or-later AND GPL-2.0-only
 BuildArch: noarch
 BuildRequires: hunspell-devel
+BuildRequires: darkcube-rpm-config
 
 Requires: hunspell
 Supplements: (hunspell and langpacks-sc)

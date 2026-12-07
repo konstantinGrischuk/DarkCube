@@ -831,10 +831,11 @@ def _rebuild_target(name, rel):
     from build.worker import _spec_for
     from build.models import BuildTask
 
-    pkg_root = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(
-            os.path.abspath(__file__)))), "..", "darkcube-packages")
-    pkg_root = os.path.abspath(pkg_root)
+    # views.py -> repo -> darkcube -> DarkCube
+    pkg_root = os.path.abspath(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),  # repo/
+        "..", "..",                                    # -> DarkCube/
+        "darkcube-packages"))
 
     candidates = [package]
     # bzip2-static → bzip2, bzip2-devel → bzip2

@@ -1102,14 +1102,26 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
 
     Уровень 1 (max_temp):        пауза — новые пакеты не берём,
                                   текущие mock дорабатывают.
-    Уровень 2 (max_temp + 10):   SIGTERM mock — мягкая остановка,
-                                  mock успевает завершиться.
+    Уровень 2 (max_temp + 10):   SIGTERM mock — мягкая остановка.
+
+    ВАЖНО: тяжёлые пакеты (llvm, boost, kernel, rust, gcc, glibc)
+    НЕ убиваются на уровне 2 — они собираются 20-60 минут, и убийство
+    означает потерю всей работы. Для них только пауза.
 
     Пауза снимается, когда температура опустится на 5° ниже лимита.
     """
     import time
     from . import sysinfo
     from .models import BuildSettings
+
+    # пакеты, которые нельзя убивать
+    PROTECTED = {
+        "llvm", "boost", "kernel", "rust", "gcc", "glibc", "binutils",
+        "clang", "mpich", "openmpi", "valgrind", "libomp", "numpy",
+        "firefox", "thunderbird", "libreoffice", "webkit2gtk3",
+        "webkitgtk", "gtk3", "gtk4", "python3.12", "perl", "systemd",
+        "qt5-qtbase", "qt6-qtbase", "mariadb", "postgresql",
+    }
 
     paused = False
     stopping = False
@@ -1143,17 +1155,30 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
             paused = True
             pause_flag.set()
 
-        # ── уровень 2: мягкая остановка ─────────────────────
+        # ── уровень 2: мягкая остановка (кроме тяжёлых) ─────
         if temp >= stop_at and not stopping:
-            pids = _mock_pids()
-            log("СТОРОЖ: %d°C >= %d°C — SIGTERM mock (%d)"
-                % (temp, stop_at, len(pids)))
-            for pid in pids:
-                try:
-                    os.kill(pid, 15)   # SIGTERM, не KILL
-                except OSError:
-                    pass
-            stopping = True
+            # какие тяжёлые сейчас собираются?
+            heavy_running = []
+            try:
+                for t in BuildTask.objects.filter(state="building"):
+                    if t.package in PROTECTED:
+                        heavy_running.append(t.package)
+            except Exception:
+                pass
+
+            if heavy_running:
+                log("СТОРОЖ: %d°C, но собирается тяжёлый (%s) — не убиваю"
+                    % (temp, ", ".join(heavy_running[:3])))
+            else:
+                pids = _mock_pids()
+                log("СТОРОЖ: %d°C >= %d°C — SIGTERM mock (%d)"
+                    % (temp, stop_at, len(pids)))
+                for pid in pids:
+                    try:
+                        os.kill(pid, 15)
+                    except OSError:
+                        pass
+                stopping = True
 
         # ── возврат к работе ────────────────────────────────
         if paused and temp <= resume_at:

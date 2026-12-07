@@ -1098,16 +1098,22 @@ def _mock_pids():
 
 
 def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
-    """Сторож: при перегреве ставит паузу и аккуратно останавливает mock.
+    """Сторож: двухуровневый контроль температуры.
 
-    Использует SIGTERM (не KILL), чтобы mock успел завершиться
-    корректно и задача не упала с кодом 2.
+    Уровень 1 (max_temp):        пауза — новые пакеты не берём,
+                                  текущие mock дорабатывают.
+    Уровень 2 (max_temp + 10):   SIGTERM mock — мягкая остановка,
+                                  mock успевает завершиться.
+
+    Пауза снимается, когда температура опустится на 5° ниже лимита.
     """
     import time
     from . import sysinfo
     from .models import BuildSettings
 
     paused = False
+    stopping = False
+
     while not stop_flag.is_set():
         time.sleep(interval)
         if stop_flag.is_set():
@@ -1118,32 +1124,43 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
             if paused:
                 pause_flag.clear()
                 paused = False
+                stopping = False
             continue
 
         snap = sysinfo.snapshot()
         temp = snap.get("temp")
+        if not temp or not cfg.max_temp:
+            continue
 
-        critical = temp and cfg.max_temp and temp >= cfg.max_temp
+        pause_at = cfg.max_temp            # 80°
+        stop_at = cfg.max_temp + 10        # 90°
+        resume_at = cfg.max_temp - 5       # 75°
 
-        if critical:
-            if not paused:
-                log("СТОРОЖ: %d°C >= %d°C — пауза" % (temp, cfg.max_temp))
-                paused = True
-                pause_flag.set()
+        # ── уровень 1: пауза ────────────────────────────────
+        if temp >= pause_at and not paused:
+            log("СТОРОЖ: %d°C >= %d°C — пауза (новые пакеты не берём)"
+                % (temp, pause_at))
+            paused = True
+            pause_flag.set()
 
+        # ── уровень 2: мягкая остановка ─────────────────────
+        if temp >= stop_at and not stopping:
             pids = _mock_pids()
+            log("СТОРОЖ: %d°C >= %d°C — SIGTERM mock (%d)"
+                % (temp, stop_at, len(pids)))
             for pid in pids:
                 try:
                     os.kill(pid, 15)   # SIGTERM, не KILL
                 except OSError:
                     pass
-            if pids:
-                log("СТОРОЖ: SIGTERM mock: " + str(len(pids)))
-        else:
-            if paused and temp and temp <= (cfg.max_temp - 5):
-                log("СТОРОЖ: %d°C — норма, продолжаю" % temp)
-                paused = False
-                pause_flag.clear()
+            stopping = True
+
+        # ── возврат к работе ────────────────────────────────
+        if paused and temp <= resume_at:
+            log("СТОРОЖ: %d°C — норма, продолжаю" % temp)
+            paused = False
+            stopping = False
+            pause_flag.clear()
 
 
 def run_queue(limit=10, priority_max=1000, run_id=None, log=print,

@@ -514,16 +514,98 @@ def reset_lock(log=print):
         return {"ok": False, "error": str(e)}
 
 
+def _clean_profile_mounts(profile, log=None):
+    """Размонтирует зависшие монтирования в chroot профиля.
+
+    Вызывается перед сборкой: mock падает с 'Operation not permitted'
+    на /proc/dma, если в chroot остались старые монтирования.
+    """
+    log = log or (lambda s: None)
+    root = os.path.join("/var/lib/mock", profile or "darkcube-10-x86_64", "root")
+
+    mounts = []
+    try:
+        with open("/proc/mounts", "r", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) >= 2 and root in parts[1]:
+                    mounts.append(parts[1])
+    except OSError:
+        return 0
+
+    if not mounts:
+        return 0
+
+    log("чищу монтирования chroot: " + str(len(mounts)))
+
+    unmounted = 0
+    for mnt in sorted(mounts, reverse=True):
+        for flags in (["-l"], [], ["-f"], ["-l", "-f"]):
+            try:
+                p = subprocess.run(["umount"] + flags + [mnt],
+                                   stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL, timeout=60)
+                if p.returncode == 0:
+                    unmounted += 1
+                    break
+            except (subprocess.TimeoutExpired, OSError):
+                pass
+
+    if unmounted:
+        log("размонтировано: " + str(unmounted))
+    return unmounted
+
+
+def _reset_profile_chroot(profile, log=None):
+    """Полностью сбрасывает chroot профиля, если он сломан.
+
+    Удаляет root-каталог и кэш, чтобы mock создал заново.
+    """
+    import shutil
+
+    log = log or _log
+    name = profile or "darkcube-10-x86_64"
+
+    # 1. размонтируем
+    _clean_profile_mounts(name, log)
+
+    # 2. удаляем root
+    root_dir = os.path.join("/var/lib/mock", name)
+    if os.path.isdir(root_dir):
+        shutil.rmtree(root_dir, ignore_errors=True)
+        log("chroot удалён: " + name)
+
+    # 3. удаляем кэш
+    cache_dir = os.path.join("/var/cache/mock", name)
+    if os.path.isdir(cache_dir):
+        shutil.rmtree(cache_dir, ignore_errors=True)
+        log("кэш удалён: " + name)
+
+    return True
+
+
 def _ensure_chroot_for(profile=None):
     """Готовит chroot указанного профиля (для пула).
 
-    Если chroot уже есть — сразу True. Иначе mock --init.
+    Всегда сначала чистит зависшие монтирования.
+    Если chroot битый — пересоздаёт.
     """
     from repo import mocksetup
+
+    # 1. чистим монтирования (частая причина 'Operation not permitted')
+    _clean_profile_mounts(profile, _log)
 
     if mocksetup.chroot_ready_for(profile):
         return True
 
+    # 2. chroot не готов — создаём
+    res = mocksetup.chroot_init(profile=profile, log=_log)
+    if res.get("ok"):
+        return True
+
+    # 3. не получилось — сбрасываем и пробуем ещё раз
+    _log("chroot не создался — сбрасываю профиль")
+    _reset_profile_chroot(profile, _log)
     res = mocksetup.chroot_init(profile=profile, log=_log)
     return bool(res.get("ok"))
 
@@ -1791,13 +1873,25 @@ def reset_lock(log=print):
 def _ensure_chroot_for(profile=None):
     """Готовит chroot указанного профиля (для пула).
 
-    Если chroot уже есть — сразу True. Иначе mock --init.
+    Всегда сначала чистит зависшие монтирования.
+    Если chroot битый — пересоздаёт.
     """
     from repo import mocksetup
+
+    # 1. чистим монтирования (частая причина 'Operation not permitted')
+    _clean_profile_mounts(profile, _log)
 
     if mocksetup.chroot_ready_for(profile):
         return True
 
+    # 2. chroot не готов — создаём
+    res = mocksetup.chroot_init(profile=profile, log=_log)
+    if res.get("ok"):
+        return True
+
+    # 3. не получилось — сбрасываем и пробуем ещё раз
+    _log("chroot не создался — сбрасываю профиль")
+    _reset_profile_chroot(profile, _log)
     res = mocksetup.chroot_init(profile=profile, log=_log)
     return bool(res.get("ok"))
 

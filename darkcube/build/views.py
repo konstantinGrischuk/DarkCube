@@ -38,7 +38,6 @@ def _log_write(text):
         pass
 
 
-@login_required
 def worker_pids():
     """PID процессов сборки (run_queue / mock)."""
     import subprocess
@@ -56,6 +55,7 @@ def worker_pids():
     return pids
 
 
+@login_required
 def build_page(request):
     """Страница сборки: состояние, очередь, настройка."""
     from repo import mocksetup

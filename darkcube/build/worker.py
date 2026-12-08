@@ -859,7 +859,23 @@ def _createrepo(repo):
     # индексируем repodata в хранилище — иначе 404 по HTTP
     repodata = os.path.join(path, "repodata")
     if os.path.isdir(repodata):
-        for f in sorted(os.listdir(repodata)):
+        # createrepo_c каждый раз создаёт НОВЫЕ файлы с хешем в имени
+        # (a4c5ada9...-primary.xml.zst), а старые удаляет с диска.
+        # Если не удалить их из БД — копятся фантомные TreeFile
+        # (за 150 запусков набежало 1632 фантома).
+        from repo.models import TreeFile
+        on_disk = set(sorted(os.listdir(repodata)))
+        stale = []
+        for tf in TreeFile.objects.filter(repo=repo,
+                                          filename__startswith="repodata/"):
+            name = tf.filename[len("repodata/"):]
+            if name not in on_disk:
+                stale.append(tf.id)
+        if stale:
+            TreeFile.objects.filter(id__in=stale).delete()
+            _log("repodata: удалено старых записей " + str(len(stale)))
+
+        for f in sorted(on_disk):
             try:
                 store.add_path(repo, os.path.join(repodata, f),
                                filename="repodata/" + f)

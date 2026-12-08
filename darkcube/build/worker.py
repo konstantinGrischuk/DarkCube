@@ -395,6 +395,32 @@ def _build_srpm(task, log=None, profile=None):
 
     # копируем все файлы из корня пакета и patches/ в sources/
     # (Source-файлы часто лежат в корне, а mock ищет в sources/)
+    #
+    # ВАЖНО: patches/ — ИСТОЧНИК ИСТИНЫ. Перезаписываем sources/,
+    # если файл в patches/ новее или если в sources/ пустышка.
+    # Раньше стояло "if not os.path.exists(dst)" — из-за этого
+    # правки патчей не доходили до сборки, а 25 пустых файлов
+    # llvm так и остались нулевыми.
+    def _sync(src_path, dst_path):
+        """Копирует src_path -> dst_path при необходимости."""
+        try:
+            if not os.path.exists(dst_path):
+                shutil.copy2(src_path, dst_path)
+                return True
+            # пустой приёмник — обязательно заполнить
+            if os.path.getsize(dst_path) == 0 \
+                    and os.path.getsize(src_path) > 0:
+                shutil.copy2(src_path, dst_path)
+                return True
+            # источник новее — обновить
+            if os.path.getmtime(src_path) > os.path.getmtime(dst_path) \
+                    and os.path.getsize(src_path) > 0:
+                shutil.copy2(src_path, dst_path)
+                return True
+        except OSError:
+            pass
+        return False
+
     try:
         for name in os.listdir(pkg_dir):
             if name.endswith(".spec"):
@@ -402,13 +428,11 @@ def _build_srpm(task, log=None, profile=None):
             p = os.path.join(pkg_dir, name)
             if not os.path.isfile(p):
                 continue
-            dst = os.path.join(src_dir, name)
-            if not os.path.exists(dst):
-                shutil.copy2(p, dst)
+            _sync(p, os.path.join(src_dir, name))
     except OSError as e:
         log("предупреждение: " + str(e))
 
-    # то же для patches/
+    # то же для patches/ — здесь ВСЕГДА перезаписываем
     patches_dir = os.path.join(pkg_dir, "patches")
     if os.path.isdir(patches_dir):
         try:
@@ -417,8 +441,7 @@ def _build_srpm(task, log=None, profile=None):
                 if not os.path.isfile(p):
                     continue
                 dst = os.path.join(src_dir, name)
-                if not os.path.exists(dst):
-                    shutil.copy2(p, dst)
+                _sync(p, dst)
         except OSError:
             pass
 

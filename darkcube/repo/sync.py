@@ -412,10 +412,77 @@ def _list_srpm_dir(url):
     return out
 
 
-def sync_srpm_dir(repo, url, workers=6, log=print, skip_existing=True):
-    """Скачивает все SRPM из каталога Vault, которых ещё нет в хранилище.
+def _srpm_name_evr(filename):
+    """Разбирает имя SRPM на (имя_пакета, version, release).
+
+    kernel-6.12.0-264.24.1.el10_3.src.rpm
+      -> ("kernel", "6.12.0", "264.24.1.el10_3")
+    lshw-B.02.20-9.el10.src.rpm
+      -> ("lshw", "B.02.20", "9.el10")
+    """
+    if not filename.endswith(".src.rpm"):
+        return None
+    base = filename[:-8]
+    parts = base.rsplit("-", 2)
+    if len(parts) != 3:
+        return None
+    return parts[0], parts[1], parts[2]
+
+
+def _newest_only(names, log=print):
+    """Из списка SRPM оставляет только САМЫЕ НОВЫЕ версии каждого пакета.
+
+    Vault хранит все версии за всю историю (kernel × 9, grafana × 5),
+    из-за чего в хранилище копился мусор (305 файлов, 14 ГБ).
+
+    Возвращает (оставшиеся_имена, сколько_отброшено).
+    """
+    import rpm as _rpm
+
+    groups = {}
+    unknown = []
+
+    for name in names:
+        parsed = _srpm_name_evr(name)
+        if not parsed:
+            unknown.append(name)
+            continue
+        pkg, ver, rel = parsed
+        groups.setdefault(pkg, []).append((name, ver, rel))
+
+    keep = list(unknown)
+    dropped = 0
+
+    for pkg, items in groups.items():
+        if len(items) == 1:
+            keep.append(items[0][0])
+            continue
+
+        newest = items[0]
+        for cand in items[1:]:
+            if _rpm.labelCompare(("", cand[1], cand[2]),
+                                 ("", newest[1], newest[2])) > 0:
+                newest = cand
+
+        keep.append(newest[0])
+        dropped += len(items) - 1
+
+    if dropped:
+        log(f"только последние версии: отброшено старых {dropped} "
+            f"из {len(names)}")
+
+    return keep, dropped
+
+
+def sync_srpm_dir(repo, url, workers=6, log=print, skip_existing=True,
+                  newest_only=True):
+    """Скачивает SRPM из каталога Vault, которых ещё нет в хранилище.
 
     У Vault нет repodata — только HTML-листинг каталога Source/Packages.
+
+    newest_only=True: качаем ТОЛЬКО последнюю версию каждого пакета.
+    Vault хранит всю историю (kernel × 9 версий), без фильтра
+    хранилище распухает на десятки ГБ мусора.
     """
     reset_cancel()
     started = time.time()
@@ -439,6 +506,12 @@ def sync_srpm_dir(repo, url, workers=6, log=print, skip_existing=True):
         return 1, 0, 0
 
     log(f"в каталоге SRPM: {len(names)}")
+
+    # Vault хранит ВСЕ версии — берём только последние
+    if newest_only:
+        names, dropped = _newest_only(names, log=log)
+        if dropped:
+            log(f"к скачиванию (последние версии): {len(names)}")
 
     # что уже есть в дереве — пропускаем
     existing = set()

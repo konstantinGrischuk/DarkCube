@@ -1405,6 +1405,22 @@ def _mock_pids():
     return res
 
 
+def _set_cpu_max_freq(freq, log=print):
+    """Меняет максимальную частоту CPU через cpupower (нужен root).
+
+    freq=None — вернуть штатные 3 ГГц (значение из unit-файла).
+    Ошибки игнорируются: без root просто не сработает.
+    """
+    target = "3000MHz" if freq is None else str(freq // 1000) + "MHz"
+    try:
+        subprocess.run(["sudo", "-n", "/usr/bin/cpupower",
+                        "frequency-set", "-u", target],
+                       stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=30)
+    except (subprocess.TimeoutExpired, OSError):
+        pass
+
+
 def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
     """Сторож: двухуровневый контроль температуры.
 
@@ -1433,6 +1449,7 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
 
     paused = False
     stopping = False
+    killed = False
 
     while not stop_flag.is_set():
         time.sleep(interval)
@@ -1452,48 +1469,61 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
         if not temp or not cfg.max_temp:
             continue
 
-        pause_at = cfg.max_temp            # 80°
-        stop_at = cfg.max_temp + 10        # 90°
-        resume_at = cfg.max_temp - 5       # 75°
+        pause_at = cfg.max_temp             # 75°
+        stop_at = cfg.max_temp + 10         # 85° — SIGTERM
+        kill_at = cfg.max_temp + 15         # 90° — SIGKILL (жёстко)
+        resume_at = cfg.max_temp - 5        # 70°
 
-        # ── уровень 1: пауза ────────────────────────────────
+        # ── уровень 1: пауза + снижение частоты ─────────────
         if temp >= pause_at and not paused:
             log("СТОРОЖ: %d°C >= %d°C — пауза (новые пакеты не берём)"
                 % (temp, pause_at))
             paused = True
             pause_flag.set()
+            _set_cpu_max_freq(1800000, log)   # 1.8 ГГц — быстрее остынет
 
-        # ── уровень 2: мягкая остановка (кроме тяжёлых) ─────
+        # ── уровень 2: мягкая остановка ─────────────────────
         if temp >= stop_at and not stopping:
-            # какие тяжёлые сейчас собираются?
-            heavy_running = []
-            try:
-                for t in BuildTask.objects.filter(state="building"):
-                    if t.package in PROTECTED:
-                        heavy_running.append(t.package)
-            except Exception:
-                pass
+            pids = _mock_pids()
+            log("СТОРОЖ: %d°C >= %d°C — SIGTERM mock (%d)"
+                % (temp, stop_at, len(pids)))
+            for pid in pids:
+                try:
+                    os.kill(pid, 15)
+                except OSError:
+                    pass
+            stopping = True
 
-            if heavy_running:
-                log("СТОРОЖ: %d°C, но собирается тяжёлый (%s) — не убиваю"
-                    % (temp, ", ".join(heavy_running[:3])))
-            else:
-                pids = _mock_pids()
-                log("СТОРОЖ: %d°C >= %d°C — SIGTERM mock (%d)"
-                    % (temp, stop_at, len(pids)))
-                for pid in pids:
-                    try:
-                        os.kill(pid, 15)
-                    except OSError:
-                        pass
-                stopping = True
+        # ── уровень 3: ЖЁСТКО (SIGKILL) ─────────────────────
+        # SIGTERM mock дорабатывает текущий rpmbuild — при 98 °C
+        # это минуты, ноут успевает выключиться аппаратно.
+        if temp >= kill_at and not killed:
+            pids = _mock_pids()
+            log("СТОРОЖ: %d°C >= %d°C — SIGKILL mock (%d) — аварийно"
+                % (temp, kill_at, len(pids)))
+            for pid in pids:
+                try:
+                    os.kill(pid, 9)
+                except OSError:
+                    pass
+            # добиваем rpmbuild/cc1 внутри chroot
+            for pat in ("rpmbuild", "cc1plus", "cc1", "make", "ld"):
+                try:
+                    os.system("pkill -9 -f " + pat + " >/dev/null 2>&1")
+                except OSError:
+                    pass
+            killed = True
+            # сбрасываем частоту ещё ниже
+            _set_cpu_max_freq(1200000, log)
 
         # ── возврат к работе ────────────────────────────────
         if paused and temp <= resume_at:
             log("СТОРОЖ: %d°C — норма, продолжаю" % temp)
             paused = False
             stopping = False
+            killed = False
             pause_flag.clear()
+            _set_cpu_max_freq(None, log)   # вернуть штатную частоту
 
 
 def run_queue(limit=10, priority_max=1000, run_id=None, log=print,

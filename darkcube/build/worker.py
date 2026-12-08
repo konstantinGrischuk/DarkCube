@@ -17,7 +17,7 @@ from .models import BuildRun, BuildTask, AuditLog, audit
 BUILD_ROOT = "/home/user/PycharmProjects/DarkCube/storage/build"
 LOCK_FILE = "/home/user/PycharmProjects/DarkCube/storage/build/build.lock"
 # сколько минут без вывода считать зависанием
-STALL_MINUTES = 45
+STALL_MINUTES = 120
 
 
 def _log(msg):

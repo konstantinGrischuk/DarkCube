@@ -41,8 +41,60 @@ def memory():
             "available": avail, "percent": pct}
 
 
+# датчики CPU в порядке приоритета (name из /sys/class/hwmon/*/name)
+CPU_SENSORS = ("k10temp", "coretemp", "zenpower", "k8temp")
+
+
+def _read_temp_file(path):
+    """Читает temp-файл, возвращает °C или None."""
+    try:
+        with open(path, "r") as fh:
+            val = int(fh.read().strip())
+    except (OSError, ValueError):
+        return None
+    if val > 1000:
+        val = val // 1000
+    return val if 0 < val < 150 else None
+
+
 def temperature():
-    """Максимальная температура CPU (°C) или None."""
+    """Температура CPU (°C) или None.
+
+    ВАЖНО: приоритет у настоящих датчиков CPU (k10temp для AMD,
+    coretemp для Intel). acpitz показывает температуру корпуса и
+    может отставать от ядер на 20-30 °C — по нему guard
+    срабатывает слишком поздно.
+    """
+    # 1. сначала настоящие датчики CPU
+    for hw in sorted(os.listdir("/sys/class/hwmon")) \
+            if os.path.isdir("/sys/class/hwmon") else []:
+        base = os.path.join("/sys/class/hwmon", hw)
+        try:
+            with open(os.path.join(base, "name"), "r") as fh:
+                name = fh.read().strip()
+        except OSError:
+            continue
+        if name not in CPU_SENSORS:
+            continue
+
+        # Tctl/Tdie (k10temp), Package id 0 (coretemp)
+        best = None
+        for fname in ("temp1_input", "temp2_input", "temp3_input",
+                      "temp4_input"):
+            path = os.path.join(base, fname)
+            if not os.path.isfile(path):
+                continue
+            val = _read_temp_file(path)
+            if val is None:
+                continue
+            # пропускаем Tccd (уже Tctl) и мусор ниже 10 °C
+            if val < 10:
+                continue
+            best = val if best is None else max(best, val)
+        if best is not None:
+            return best
+
+    # 2. fallback — все датчики, максимум
     temps = []
     for zone in ("/sys/class/thermal", "/sys/class/hwmon"):
         if not os.path.isdir(zone):
@@ -51,18 +103,9 @@ def temperature():
             base = os.path.join(zone, name)
             for fname in ("temp", "temp1_input", "temp2_input",
                           "temp3_input"):
-                path = os.path.join(base, fname)
-                if not os.path.isfile(path):
-                    continue
-                try:
-                    with open(path, "r") as fh:
-                        val = int(fh.read().strip())
-                    if val > 1000:
-                        val = val // 1000
-                    if 0 < val < 150:
-                        temps.append(val)
-                except (OSError, ValueError):
-                    pass
+                val = _read_temp_file(os.path.join(base, fname))
+                if val is not None:
+                    temps.append(val)
     return max(temps) if temps else None
 
 

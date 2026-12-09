@@ -126,8 +126,48 @@ def disk_total(path="/"):
         return 0.0
 
 
+# кеш размеров chroot: du по 3-5 ГБ занимает секунды,
+# а /pool/status/ опрашивается каждые 2 с — панель висла
+_CHROOT_SIZE_CACHE = {}       # name -> (size_mb, monotonic_ts)
+_CHROOT_SIZE_TTL = 600        # секунд (du дорогой)
+
+
+def _cached_chroot_size(name, root):
+    """Размер chroot в МБ с кешем на 120 с.
+
+    ВАЖНО: du по 9 ГБ идёт несколько секунд. Эта функция
+    вызывается на КАЖДЫЙ запрос /pool/status/ (каждые 2 с),
+    поэтому результат кешируется, включая 0.
+    """
+    import time as _time
+    now = _time.monotonic()
+    hit = _CHROOT_SIZE_CACHE.get(name)
+    if hit and (now - hit[1]) < _CHROOT_SIZE_TTL:
+        return hit[0]
+
+    size = 0
+    try:
+        # -s: только итог, -x: не уходить на другие ФС,
+        # -l: не считать дважды hardlink
+        p = subprocess.run(["du", "-smlx", root],
+                           stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL,
+                           text=True, timeout=180)
+        # ВАЖНО: rc может быть 1 из-за "Отказано в доступе" на
+        # отдельных подкаталогах chroot (root/var/cache/ldconfig),
+        # но stdout всё равно содержит правильный размер.
+        # Поэтому парсим stdout независимо от returncode.
+        if p.stdout.strip():
+            size = int(p.stdout.split()[0])
+    except (subprocess.TimeoutExpired, OSError, ValueError, IndexError):
+        pass
+
+    _CHROOT_SIZE_CACHE[name] = (size, now)
+    return size
+
+
 def chroots():
-    """Список chroot-каталогов mock с размерами."""
+    """Список chroot-каталогов mock с размерами (с кешем)."""
     base = "/var/lib/mock"
     res = []
     if not os.path.isdir(base):
@@ -141,31 +181,10 @@ def chroots():
         # размер root (без вложенных монтирований: -x и -l)
         size = 0
         root = os.path.join(path, "root")
-        try:
-            p = subprocess.run(["du", "-sm", "-x", root],
-                               stdout=subprocess.PIPE,
-                               stderr=subprocess.DEVNULL,
-                               text=True, timeout=120)
-            if p.returncode == 0 and p.stdout.strip():
-                size = int(p.stdout.split()[0])
-            elif os.path.isdir(root):
-                # fallback: считаем сами без монтирований
-                total = 0
-                for dp, dirs, files in os.walk(root, onerror=lambda e: None):
-                    # пропускаем каталоги-монтирования
-                    if dp.startswith(root + "/proc") or \
-                       dp.startswith(root + "/sys") or \
-                       dp.startswith(root + "/dev"):
-                        dirs[:] = []
-                        continue
-                    for f in files:
-                        try:
-                            total += os.path.getsize(os.path.join(dp, f))
-                        except OSError:
-                            pass
-                size = total // (1024 * 1024)
-        except (subprocess.TimeoutExpired, OSError, ValueError, IndexError):
-            pass
+        if os.path.isdir(root):
+            # только кеш/du. os.walk по 9 ГБ занимает секунды и
+            # вешает панель — не используем его на горячем пути.
+            size = _cached_chroot_size(name, root)
         # монтирования (точное совпадение пути, не подстрока!)
         mounted = 0
         try:

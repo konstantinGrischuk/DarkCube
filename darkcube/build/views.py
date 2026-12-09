@@ -6,6 +6,7 @@ import sys
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
@@ -76,9 +77,10 @@ def build_page(request):
     tasks += list(BuildTask.objects.filter(state="built").order_by("-finished_at"))
     tasks += list(BuildTask.objects.filter(state="skipped").order_by("package"))
     tasks = tasks[:300]
-    counts = {}
-    for t in BuildTask.objects.values_list("state", flat=True):
-        counts[t] = counts.get(t, 0) + 1
+    # агрегация в SQL — иначе на каждый запрос читаем ВСЕ строки
+    counts = dict(BuildTask.objects.values_list("state")
+                  .annotate(n=Count("id"))
+                  .values_list("state", "n"))
 
     total = sum(counts.values())
     built = counts.get("built", 0)
@@ -330,9 +332,10 @@ def build_progress(request):
     """JSON с прогрессом сборки."""
     from django.http import JsonResponse
 
-    counts = {}
-    for st in BuildTask.objects.values_list("state", flat=True):
-        counts[st] = counts.get(st, 0) + 1
+    # агрегация в SQL — эта вьюха дёргается каждые 8 с
+    counts = dict(BuildTask.objects.values_list("state")
+                  .annotate(n=Count("id"))
+                  .values_list("state", "n"))
 
     active = BuildTask.objects.filter(state="building").first()
     return JsonResponse({

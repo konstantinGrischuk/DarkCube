@@ -347,16 +347,22 @@ def pool_status(log=print):
         ready = os.path.isdir(chroot)
         size = 0
         if ready:
+            # берём из общего кеша sysinfo — иначе двойной du
+            # на каждый вызов (страница пула дёргается часто)
             try:
-                import subprocess
-                r = subprocess.run(["du", "-sm", chroot],
-                                   stdout=subprocess.PIPE,
-                                   stderr=subprocess.DEVNULL,
-                                   text=True, timeout=60)
-                if r.returncode == 0:
-                    size = int(r.stdout.split()[0])
+                from build import sysinfo as _si
+                size = _si._cached_chroot_size(name, chroot)
             except Exception:
-                pass
+                try:
+                    import subprocess
+                    r = subprocess.run(["du", "-sm", chroot],
+                                       stdout=subprocess.PIPE,
+                                       stderr=subprocess.DEVNULL,
+                                       text=True, timeout=60)
+                    if r.returncode == 0:
+                        size = int(r.stdout.split()[0])
+                except Exception:
+                    pass
         res.append({
             "name": name,
             "profile": p,

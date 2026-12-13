@@ -589,6 +589,29 @@ def reset_lock(log=print):
 CLEAN_HELPER = "/usr/local/sbin/darkcube-clean-chroot"
 
 
+def _clean_mock_locks(profile):
+    """Удаляет buildroot.lock и другие lock-файлы mock.
+
+    mock оставляет /var/lib/mock/<profile>/buildroot.lock при
+    аварийном завершении. Файл переживает перезагрузку и
+    блокирует сборку с 'Build root is locked by another process'.
+    """
+    base = os.path.join("/var/lib/mock", profile or "darkcube-10-x86_64")
+    if not os.path.isdir(base):
+        return 0
+
+    removed = 0
+    for name in ("buildroot.lock", "lock", "pid"):
+        p = os.path.join(base, name)
+        if os.path.exists(p):
+            try:
+                os.unlink(p)
+                removed += 1
+            except OSError:
+                pass
+    return removed
+
+
 def _clean_chroot_proc(profile):
     """Размонтирует и чистит proc/sys внутри chroot.
 
@@ -1153,6 +1176,10 @@ def build_one(task, run=None, profile="darkcube-10-x86_64"):
     # иначе падает с "Operation not permitted: /proc/dma"
     _clean_profile_mounts(profile, _log)
     _clean_chroot_proc(profile)
+    # lock от прошлого аварийного прогона блокирует сборку
+    n_locks = _clean_mock_locks(profile)
+    if n_locks:
+        _log("снято lock-файлов mock: " + str(n_locks))
 
     # --nocheck: пропускаем %check (make check) — тесты не нужны
     # для сборки дистрибутива и удлиняют сборку в разы

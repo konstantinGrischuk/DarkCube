@@ -39,7 +39,10 @@ Essential RPM build macros for alternative packaging.
 %autosetup -p1
 
 %build
-%cmake .
+# DarkCube: тесты не собираем. GCC 14 в el10 требует явного
+# #include <stdint.h> для uintptr_t, а upstream tests/test_scllib.c
+# его не включает -> 'uintptr_t undeclared' на этапе сборки.
+%cmake . -DBUILD_TESTING=OFF
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS"
 
 %install

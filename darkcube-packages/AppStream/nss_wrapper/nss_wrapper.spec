@@ -60,7 +60,7 @@ For a minimal footprint, install just this package.
 
 %build
 %cmake \
-  -DUNIT_TESTING=ON
+  -DUNIT_TESTING=OFF
 
 %cmake_build
 

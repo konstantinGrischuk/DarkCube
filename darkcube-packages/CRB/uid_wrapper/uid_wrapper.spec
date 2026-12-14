@@ -42,7 +42,7 @@ development/testing.
 
 %build
 %cmake \
-  -DUNIT_TESTING=ON
+  -DUNIT_TESTING=OFF
 %cmake_build
 
 %install

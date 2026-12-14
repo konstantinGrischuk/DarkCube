@@ -590,15 +590,45 @@ CLEAN_HELPER = "/usr/local/sbin/darkcube-clean-chroot"
 
 
 def _clean_mock_locks(profile):
-    """Удаляет buildroot.lock и другие lock-файлы mock.
+    """Размонтирует bind-mounts кеша и удаляет lock-файлы mock.
 
-    mock оставляет /var/lib/mock/<profile>/buildroot.lock при
-    аварийном завершении. Файл переживает перезагрузку и
-    блокирует сборку с 'Build root is locked by another process'.
+    1. mock монтирует <chroot>/var/cache/dnf и /var/cache/yum как
+       bind-mount с хост-ФС. При clean() он не снимает их, и падает:
+         OSError: [Errno 16] Device or resource busy:
+           .../root/var/cache/dnf
+       Это блокировало llvm, pesign и другие пакеты.
+    2. mock оставляет buildroot.lock при аварийном завершении —
+       'Build root is locked by another process'.
     """
     base = os.path.join("/var/lib/mock", profile or "darkcube-10-x86_64")
     if not os.path.isdir(base):
         return 0
+
+    # ── размонтируем всё внутри профиля ──
+    root = os.path.join(base, "root")
+    if os.path.isdir(root):
+        mounts = []
+        try:
+            with open("/proc/mounts", "r", encoding="utf-8") as fh:
+                for line in fh:
+                    parts = line.split()
+                    if len(parts) >= 2 and parts[1].startswith(root + "/"):
+                        mounts.append(parts[1])
+        except OSError:
+            pass
+
+        # глубже — раньше
+        mounts.sort(key=lambda m: m.count("/"), reverse=True)
+        for mnt in mounts:
+            for flags in (["-l", "-f"], ["-l"], ["-f"], []):
+                try:
+                    p = subprocess.run(["umount"] + flags + [mnt],
+                                       stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, timeout=30)
+                    if p.returncode == 0:
+                        break
+                except (subprocess.TimeoutExpired, OSError):
+                    pass
 
     removed = 0
     for name in ("buildroot.lock", "lock", "pid"):

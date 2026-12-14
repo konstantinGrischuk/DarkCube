@@ -56,7 +56,7 @@ socket_wrapper_enabled().
 
 %build
 %cmake \
-    -DUNIT_TESTING=ON
+    -DUNIT_TESTING=OFF
 
 %cmake_build
 

@@ -1,19 +1,25 @@
-From: DarkCube Project <packaging@darkcube.example>
+From: DarkCube Project <packaging@darkcube.ru>
 Subject: [PATCH] crypto: add GOST 34.12-2018 block ciphers
 
-Add Magma and Kuznyechik to the kernel CryptoAPI as skcipher
-algorithms, with the ECB/CBC modes registered both as "x(y)" and
-"x-y" names so that dm-crypt and cryptsetup find them.  Kuznyechik
-also provides XTS, which LUKS2 requires; Magma cannot since XTS
-needs a 128-bit block.
+Adds Magma and Kuznyechik to the kernel CryptoAPI as skcipher
+algorithms with ECB/CBC modes, registered as both x(y) and
+x-y names so dm-crypt and cryptsetup find them. Kuznyechik
+also provides XTS, which LUKS2 requires; Magma cannot since
+XTS needs a 128-bit block.
 
-Both are verified against the RFC test vectors (RFC 8891, RFC 7801).
+Verified against RFC 8891 (Magma) and RFC 7801 (Kuznyechik).
 
+Signed-off-by: DarkCube Project <packaging@darkcube.ru>
 ---
-diff --git a/crypto/Kconfig b/crypto/Kconfig
+ crypto/Kconfig                 |  24 +++++++
+ crypto/Makefile                |   2 +
+ crypto/kuznyechik_generic.c    | 750 ++++++++++++++++++++++++++++++
+ crypto/magma_generic.c         | 379 +++++++++++++++++++
+ 4 files changed, 1155 insertions(+)
+
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
-@@ -1032,6 +1032,30 @@ config CRYPTO_SM3_GENERIC
+@@ -1025,6 +1025,30 @@
  	  http://www.oscca.gov.cn/UpFile/20101222141857786.pdf
  	  https://datatracker.ietf.org/doc/html/draft-shen-sm3-hash
  
@@ -44,10 +50,9 @@ diff --git a/crypto/Kconfig b/crypto/Kconfig
  config CRYPTO_STREEBOG
  	tristate "Streebog"
  	select CRYPTO_HASH
-diff --git a/crypto/Makefile b/crypto/Makefile
 --- a/crypto/Makefile
 +++ b/crypto/Makefile
-@@ -80,6 +80,8 @@ obj-$(CONFIG_CRYPTO_SHA3) += sha3_generic.o
+@@ -83,6 +83,8 @@
  obj-$(CONFIG_CRYPTO_SM3) += sm3.o
  obj-$(CONFIG_CRYPTO_SM3_GENERIC) += sm3_generic.o
  obj-$(CONFIG_CRYPTO_STREEBOG) += streebog_generic.o
@@ -56,7 +61,7 @@ diff --git a/crypto/Makefile b/crypto/Makefile
  obj-$(CONFIG_CRYPTO_WP512) += wp512.o
  CFLAGS_wp512.o := $(call cc-option,-fno-schedule-insns)  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79149
  obj-$(CONFIG_CRYPTO_BLAKE2B) += blake2b_generic.o
-diff --git a/new/crypto/kuznyechik_generic.c b/crypto/kuznyechik_generic.c
+diff --git a/crypto/kuznyechik_generic.c b/crypto/kuznyechik_generic.c
 new file mode 100644
 --- /dev/null
 +++ b/crypto/kuznyechik_generic.c
@@ -811,7 +816,7 @@ new file mode 100644
 +MODULE_ALIAS_CRYPTO("kuznyechik-ecb");
 +MODULE_ALIAS_CRYPTO("kuznyechik-cbc");
 +MODULE_ALIAS_CRYPTO("kuznyechik-xts");
-diff --git a/new/crypto/magma_generic.c b/crypto/magma_generic.c
+diff --git a/crypto/magma_generic.c b/crypto/magma_generic.c
 new file mode 100644
 --- /dev/null
 +++ b/crypto/magma_generic.c

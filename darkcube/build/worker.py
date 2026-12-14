@@ -448,17 +448,39 @@ def _build_srpm(task, log=None, profile=None):
     out_dir = os.path.join(BUILD_ROOT, "srpm", task.package)
     os.makedirs(out_dir, exist_ok=True)
 
-    # если готовый SRPM новее нашего spec — используем его, не пересобираем
+    # если готовый SRPM новее ЛЮБОГО нашего источника — используем его.
+    #
+    # ВАЖНО: раньше сравнивали только со spec. Но патчи и исходники
+    # меняются чаще (kernel: spec от 7 дек, патч переписан 14 дек) —
+    # SRPM считался «актуальным» и сборка шла со СТАРЫМ патчем.
+    # Теперь берём максимальную mtime по spec + sources/ + patches/.
+    src_mtime = 0
     try:
-        spec_mtime = os.path.getmtime(spec)
+        src_mtime = os.path.getmtime(spec)
     except OSError:
-        spec_mtime = 0
+        src_mtime = 0
+    for watch_dir in (os.path.join(pkg_dir, "sources"),
+                      os.path.join(pkg_dir, "patches")):
+        if not os.path.isdir(watch_dir):
+            continue
+        try:
+            for wname in os.listdir(watch_dir):
+                wp = os.path.join(watch_dir, wname)
+                if os.path.isfile(wp):
+                    try:
+                        src_mtime = max(src_mtime,
+                                        os.path.getmtime(wp))
+                    except OSError:
+                        pass
+        except OSError:
+            pass
+
     for f in sorted(os.listdir(out_dir)):
         if not f.endswith(".src.rpm"):
             continue
         p = os.path.join(out_dir, f)
         try:
-            if os.path.getmtime(p) >= spec_mtime:
+            if os.path.getmtime(p) >= src_mtime:
                 log("SRPM актуален: " + f)
                 return p
         except OSError:
@@ -1243,11 +1265,25 @@ def build_one(task, run=None, profile="darkcube-10-x86_64"):
 
             while p.poll() is None:
                 time.sleep(10)
-                # обновляем активность по размеру лога
+                # обновляем активность по размеру лога.
+                #
+                # ВАЖНО: mock пишет вывод в <out_dir>/build.log, а в
+                # stdout отдаёт лишь короткий поток. Раньше следили
+                # только за log_file (logs/<pkg>.log) — он почти не
+                # растёт, и детектор «зависания» убивал нормально
+                # идущие долгие сборки (llvm: 120 мин тишины -> -9).
+                # Теперь берём максимум из двух файлов.
                 try:
                     size = os.path.getsize(log_file)
                 except OSError:
                     size = 0
+                mock_log = os.path.join(out_dir, "build.log")
+                try:
+                    size2 = os.path.getsize(mock_log)
+                    if size2 > size:
+                        size = size2
+                except OSError:
+                    pass
 
                 if size != last_output:
                     last_output = size

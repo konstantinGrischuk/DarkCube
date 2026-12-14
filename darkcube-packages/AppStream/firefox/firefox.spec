@@ -257,9 +257,9 @@ Source50:       wasi-sdk-30.tar.gz
 
 # Bundled libraries
 Source401:      nss-setup-flags-env.inc
-Source402:      nspr-4.36.0-2.el8_2.src.rpm
-Source403:      nss-3.112.0-4.el8_2.src.rpm
-Source404:      nss-3.112.0-1.el9_4.src.rpm
+Source402:      nspr-4.39.0-3.el8_10.src.rpm
+Source403:      nss-3.124.0-5.el8_10.src.rpm
+Source404:      nss-3.124.0-5.el9_6.src.rpm
 
 # ---- RHEL specific patches ---
 # -- Downstream only --

@@ -302,7 +302,10 @@ Patch1064: openssh-9.9p1-ssh-copy-id-fail.patch
 
 # DarkCube: ГОСТ 34.11-2012 (Streebog) и ГОСТ 34.10-2012
 Patch902: darkcube-0001-digest-gost-streebog.patch
-Patch903: darkcube-0002-sshkey-gost-2012.patch
+# Patch903 отключён: требует 200+ строк правок в 8 файлах
+# (sshkey.h, sshkey.c, ssh-ecdsa.c, authfd.c, sshconnect2.c...)
+# и линковки с GOST-провайдером. Вернёмся после сборки gost-engine.
+# Patch903: darkcube-0002-sshkey-gost-2012.patch
 License: BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 Requires: /sbin/nologin
 
@@ -431,7 +434,7 @@ gpgv2 --quiet --keyring %{SOURCE3} %{SOURCE1} %{SOURCE0}
 
 # DarkCube: ГОСТ-патчи
 %patch -P 902 -p1 -b .darkcube-gost
-%patch -P 903 -p1 -b .darkcube-gost-key
+# %patch -P 903 -p1 -b .darkcube-gost-key
 
 %patch -P 400 -p1 -b .role-mls
 %patch -P 404 -p1 -b .privsep-selinux

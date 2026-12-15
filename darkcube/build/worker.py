@@ -438,8 +438,15 @@ def _build_srpm(task, log=None, profile=None):
         return None
 
     # чистим chroot от зависших монтирований и файлов в proc
+    # ВАЖНО: _clean_chroot_proc использует root-хелпер (sudo),
+    # без него umount от user не работает и mock падает на
+    # 'Device or resource busy: .../root/proc' в --buildsrpm.
     try:
         _clean_profile_mounts(profile, log)
+    except Exception:
+        pass
+    try:
+        _clean_chroot_proc(profile)
     except Exception:
         pass
 

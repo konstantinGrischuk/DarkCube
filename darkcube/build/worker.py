@@ -1858,12 +1858,26 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                 # тяжёлые пакеты (llvm, gcc, clang...) собираем
                 # ПО ОДНОМУ — 4 таких параллельно = 12-20 ГБ RAM
                 # при 14 ГБ -> OOM killer убивал KDE.
+                #
+                # ВАЖНО: если HEAVY занят, воркер НЕ должен простаивать.
+                # Раньше он вставал в _hl.acquire() и ждал (100+ минут),
+                # пока лёгкие пакеты лежали в очереди без дела.
+                # Теперь: не удалось взять HEAVY -> вернуть задачу в
+                # очередь и взять следующую (лёгкую).
                 if task.package in HEAVY:
                     _hl = _heavy_lock_get()
                     if not _hl.acquire(blocking=False):
-                        log("тяжёлый пакет %s — жду, пока идёт другой"
+                        # вернуть задачу в очередь и попробовать другую
+                        try:
+                            BuildTask.objects.filter(pk=task.pk).update(
+                                state="new")
+                        except Exception:
+                            pass
+                        # положим её обратно в конец очереди
+                        q.put(task_id)
+                        log("тяжёлый пакет %s — занят, беру другой"
                             % task.package)
-                        _hl.acquire()
+                        continue
                     try:
                         ok, err = build_one(task, run=None, profile=prof)
                     finally:

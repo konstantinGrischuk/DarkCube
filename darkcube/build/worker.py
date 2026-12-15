@@ -1172,6 +1172,13 @@ def _package_in_repo(task, log=None):
     return {"found": True, "version": version, "files": files}
 
 
+# Пакеты LLVM, которые в devel являются УСТАРЕВШИМИ дубликатами
+# (версия 18.1.8, требует llvm-devel = 18.1.8). Полный комплект
+# 22.1.8 уже собран в AppStream (из пакета llvm) — эти задачи
+# пропускаем всегда, чтобы не было цикла fail -> new -> fail.
+LLVM_DEVEL_DUP = {"clang", "compiler-rt", "lld", "lldb", "libomp"}
+
+
 def _should_skip_build(task, log=None):
     """Решает, нужно ли пропустить сборку.
 
@@ -1182,6 +1189,11 @@ def _should_skip_build(task, log=None):
     Возвращает (skip, reason).
     """
     log = log or _log
+
+    # devel-дубликаты LLVM — пропускаем всегда
+    if task.component == "devel" and task.package in LLVM_DEVEL_DUP:
+        return True, ("устаревший дубликат: 22.1.8 уже в AppStream "
+                      "(из пакета llvm)")
 
     info = _package_in_repo(task, log)
     if not info:

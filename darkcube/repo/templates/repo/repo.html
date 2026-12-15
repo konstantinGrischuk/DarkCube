@@ -184,62 +184,128 @@ setMode('srpm');
     <h3 style="margin:0">Открытые</h3>
     <span class="badge ok">доступны без входа</span>
   </div>
-  {% if public %}
-  <table>
-    <thead><tr><th>Путь</th><th>Файлов</th><th>Объём</th><th>Обновлён</th>
-               <th style="text-align:right">Действия</th></tr></thead>
-    <tbody>
-    {% for r in public %}
-      <tr>
-        <td class="mono"><a href="/{{ r.url_path }}/">{{ r.url_path }}</a>
-          {% if r.upstream %}<div class="hint" style="font-size:10px">{{ r.upstream|truncatechars:52 }}</div>{% endif %}</td>
-        <td class="cnt-files" data-repo="{{ r.id }}">{{ r.files }}</td>
-        <td class="cnt-size" data-repo="{{ r.id }}">{{ r.size_total|filesizeformat }}</td>
-        <td class="mono" style="font-size:11px">{{ r.updated|date:"d.m H:i" }}</td>
-        <td><div class="act">
-          <form method="post" action="/repo/{{ r.id }}/toggle/" style="margin:0">
-            {% csrf_token %}
-            <label class="chk on" title="Снять — перенести в приватный">
-              <input type="checkbox" checked onchange="this.form.submit()">
-              приватный</label>
-          </form>
-          <form method="post" action="/repo/{{ r.id }}/to-build/" style="margin:0"
-                title="Добавить пакеты этого репозитория в очередь сборки">
-            {% csrf_token %}
-            <button class="chk btn-like" type="submit">→ в сборку</button>
-          </form>
-          <form method="post" action="/repo/{{ r.id }}/unpack/" style="margin:0"
-                onsubmit="return confirm('Распаковать {{ r.url_path }} в структуру пакетов?')">
-            {% csrf_token %}
-            <button class="chk btn-like" type="submit"
-                    title="Разложить SRPM по папкам: spec, patches, sources">⊞ распаковать</button>
-          </form>
-          <form method="post" action="/repo/{{ r.id }}/force/" style="margin:0"
-                onsubmit="return confirm('Докачать {{ r.url_path }} из источника?')">
-            {% csrf_token %}
-            <button class="chk btn-like" type="submit"
-                    title="Докачать недостающие файлы из источника">⟳ докачать</button>
-          </form>
-          <form method="post" action="/repo/{{ r.id }}/reindex/" style="margin:0">
-            {% csrf_token %}
-            <button class="chk btn-like" type="submit" title="Пересчитать файлы на диске">
-              ⟲ учёт</button>
-          </form>
-          <form method="post" action="/repo/{{ r.id }}/delete/" style="margin:0"
-                onsubmit="return confirm('Удалить {{ r.url_path }}?')">
-            {% csrf_token %}
-            <label class="chk del" title="Отметить — удалить">
-              <input type="checkbox" onchange="this.form.submit()">
-              удалить</label>
-          </form>
-        </div></td>
-      </tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  {% else %}
-  <p class="sub" style="margin:0">Открытых репозиториев нет</p>
-  {% endif %}
+
+  <!-- Бинарные RPM -->
+  <div class="subgroup">
+    <h4 style="margin:6px 0 8px;font-size:12px;color:#7d8fa8">
+      Бинарные RPM <span class="hint">({{ public_rpm|length }})</span></h4>
+    {% if public_rpm %}
+    <table>
+      <thead><tr><th>Путь</th><th>Файлов</th><th>Объём</th><th>Обновлён</th>
+                 <th style="text-align:right">Действия</th></tr></thead>
+      <tbody>
+      {% for r in public_rpm %}
+        <tr>
+          <td class="mono"><a href="/{{ r.url_path }}/">{{ r.url_path }}</a>
+            {% if r.upstream %}<div class="hint" style="font-size:10px">{{ r.upstream|truncatechars:52 }}</div>{% endif %}</td>
+          <td class="cnt-files" data-repo="{{ r.id }}">{{ r.files }}</td>
+          <td class="cnt-size" data-repo="{{ r.id }}">{{ r.size_total|filesizeformat }}</td>
+          <td class="mono" style="font-size:11px">{{ r.updated|date:"d.m H:i" }}</td>
+          <td><div class="act">
+            <form method="post" action="/repo/{{ r.id }}/toggle/" style="margin:0">
+              {% csrf_token %}
+              <label class="chk on" title="Снять — перенести в приватный">
+                <input type="checkbox" checked onchange="this.form.submit()">
+                приватный</label>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/to-build/" style="margin:0"
+                  title="Добавить пакеты этого репозитория в очередь сборки">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit">→ в сборку</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/unpack/" style="margin:0"
+                  onsubmit="return confirm('Распаковать {{ r.url_path }} в структуру пакетов?')">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit"
+                      title="Разложить SRPM по папкам: spec, patches, sources">⊞ распаковать</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/force/" style="margin:0"
+                  onsubmit="return confirm('Докачать {{ r.url_path }} из источника?')">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit"
+                      title="Докачать недостающие файлы из источника">⟳ докачать</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/reindex/" style="margin:0">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit" title="Пересчитать файлы на диске">
+                ⟲ учёт</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/delete/" style="margin:0"
+                  onsubmit="return confirm('Удалить {{ r.url_path }}?')">
+              {% csrf_token %}
+              <button class="chk del btn-like" type="submit"
+                      title="Удалить репозиторий">✕ удалить</button>
+            </form>
+          </div></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="sub" style="margin:0">Открытых RPM-репозиториев нет</p>
+    {% endif %}
+  </div>
+
+  <!-- Исходники SRPM -->
+  <div class="subgroup" style="margin-top:16px">
+    <h4 style="margin:6px 0 8px;font-size:12px;color:#7d8fa8">
+      Исходники SRPM <span class="hint">({{ public_srpm|length }})</span></h4>
+    {% if public_srpm %}
+    <table>
+      <thead><tr><th>Путь</th><th>Файлов</th><th>Объём</th><th>Обновлён</th>
+                 <th style="text-align:right">Действия</th></tr></thead>
+      <tbody>
+      {% for r in public_srpm %}
+        <tr>
+          <td class="mono"><a href="/{{ r.url_path }}/">{{ r.url_path }}</a>
+            {% if r.upstream %}<div class="hint" style="font-size:10px">{{ r.upstream|truncatechars:52 }}</div>{% endif %}</td>
+          <td class="cnt-files" data-repo="{{ r.id }}">{{ r.files }}</td>
+          <td class="cnt-size" data-repo="{{ r.id }}">{{ r.size_total|filesizeformat }}</td>
+          <td class="mono" style="font-size:11px">{{ r.updated|date:"d.m H:i" }}</td>
+          <td><div class="act">
+            <form method="post" action="/repo/{{ r.id }}/toggle/" style="margin:0">
+              {% csrf_token %}
+              <label class="chk on" title="Снять — перенести в приватный">
+                <input type="checkbox" checked onchange="this.form.submit()">
+                приватный</label>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/to-build/" style="margin:0"
+                  title="Добавить пакеты этого репозитория в очередь сборки">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit">→ в сборку</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/unpack/" style="margin:0"
+                  onsubmit="return confirm('Распаковать {{ r.url_path }} в структуру пакетов?')">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit"
+                      title="Разложить SRPM по папкам: spec, patches, sources">⊞ распаковать</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/force/" style="margin:0"
+                  onsubmit="return confirm('Докачать {{ r.url_path }} из источника?')">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit"
+                      title="Докачать недостающие файлы из источника">⟳ докачать</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/reindex/" style="margin:0">
+              {% csrf_token %}
+              <button class="chk btn-like" type="submit" title="Пересчитать файлы на диске">
+                ⟲ учёт</button>
+            </form>
+            <form method="post" action="/repo/{{ r.id }}/delete/" style="margin:0"
+                  onsubmit="return confirm('Удалить {{ r.url_path }}?')">
+              {% csrf_token %}
+              <button class="chk del btn-like" type="submit"
+                      title="Удалить репозиторий">✕ удалить</button>
+            </form>
+          </div></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="sub" style="margin:0">Открытых SRPM-репозиториев нет</p>
+    {% endif %}
+  </div>
 </div>
 
 <!-- ── приватные ─────────────────────────────────────────────── -->
@@ -292,9 +358,8 @@ setMode('srpm');
           <form method="post" action="/repo/{{ r.id }}/delete/" style="margin:0"
                 onsubmit="return confirm('Удалить {{ r.url_path }}?')">
             {% csrf_token %}
-            <label class="chk del" title="Отметить — удалить">
-              <input type="checkbox" onchange="this.form.submit()">
-              удалить</label>
+            <button class="chk del btn-like" type="submit"
+                    title="Удалить репозиторий">✕ удалить</button>
           </form>
         </div></td>
       </tr>

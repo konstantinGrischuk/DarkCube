@@ -29,7 +29,11 @@ RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")
 @login_required
 def repo_page(request):
     """Список репозиториев: публичные и приватные."""
-    public = Repository.objects.filter(removed=False, visibility="public")
+    # Разделяем открытые на две группы: бинарные RPM и исходники SRPM.
+    public = (Repository.objects.filter(removed=False, visibility="public")
+              .order_by("kind", "family", "release", "component", "arch"))
+    public_rpm = [r for r in public if (r.kind or "rpm") != "srpm"]
+    public_srpm = [r for r in public if r.kind == "srpm"]
     private = Repository.objects.filter(removed=False, visibility="private")
 
     return render(request, "repo/repo.html", {
@@ -37,6 +41,8 @@ def repo_page(request):
         "crumbs": [{"label": "Обзор", "url": "/"},
                    {"label": "Репозитории"}],
         "public": public,
+        "public_rpm": public_rpm,
+        "public_srpm": public_srpm,
         "private": private,
         "stats": store.stats(),
         "runs": Run.objects.all()[:20],

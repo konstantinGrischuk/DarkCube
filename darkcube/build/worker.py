@@ -28,6 +28,15 @@ def _log(msg):
             f.write(line + "\n")
     except OSError:
         pass
+    # ВАЖНО: НЕ печатаем в stdout — при запуске из панели
+    # start_background перенаправляет stdout в тот же build.log,
+    # и каждая строка дублировалась (print + f.write).
+    # Печатаем только если stdout НЕ указывает на build.log.
+    try:
+        if not sys.stdout or not sys.stdout.isatty():
+            return
+    except Exception:
+        return
     print(line)
 
 
@@ -1553,6 +1562,32 @@ def _set_cpu_max_freq(freq, log=print):
         pass
 
 
+# Пакеты, которым нужно много RAM/CPU: их нельзя собирать в
+# параллель с другими (llvm, gcc и т.п. по 3-6 ГБ каждый ->
+# на 14 ГБ OOM killer убивал KDE).
+HEAVY = {
+    "llvm", "clang", "gcc", "gcc-toolset-15-gcc", "gcc-toolset-16-gcc",
+    "gcc-toolset-15-binutils", "compiler-rt", "libomp", "lld", "lldb",
+    "binutils", "kernel", "firefox", "thunderbird", "libreoffice",
+    "glibc", "boost", "rust", "numpy", "scipy", "swig",
+    "webkit2gtk3", "qt6-qtbase", "qt6-qtdeclarative",
+    "mariadb10.11", "mariadb11.8", "mysql8.4", "postgresql",
+    "java-21-openjdk", "java-25-openjdk", "dotnet8.0", "dotnet9.0",
+    "python3.12", "systemd", "perl", "mpich", "openmpi",
+}
+
+_heavy_lock = None
+
+
+def _heavy_lock_get():
+    """Глобальный lock для тяжёлых пакетов (один в момент)."""
+    global _heavy_lock
+    if _heavy_lock is None:
+        import threading
+        _heavy_lock = threading.Lock()
+    return _heavy_lock
+
+
 def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
     """Сторож: двухуровневый контроль температуры.
 
@@ -1598,6 +1633,24 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
 
         snap = sysinfo.snapshot()
         temp = snap.get("temp")
+
+        # ── КОНТРОЛЬ ПАМЯТИ ────────────────────────────────────
+        # Раньше память проверялась только в _wait_cool (перед
+        # новой задачей). Во время сборки 4 тяжёлых C++ проектов
+        # (clang, gcc, compiler-rt, gcc-toolset) RAM уходила в 100%,
+        # OOM killer убивал KDE. Теперь сторож следит за памятью.
+        mem = (snap.get("mem") or {}).get("percent") or 0
+        if cfg.max_mem_percent and mem:
+            if mem >= cfg.max_mem_percent and not paused:
+                log("СТОРОЖ: память %d%% >= %d%% — пауза"
+                    % (mem, cfg.max_mem_percent))
+                paused = True
+                pause_flag.set()
+                continue
+            if mem < cfg.max_mem_percent - 10 and paused:
+                paused = False
+                pause_flag.clear()
+
         if not temp or not cfg.max_temp:
             continue
 
@@ -1736,7 +1789,23 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                     break
                 # ждём остывания перед запуском
                 _wait_cool(log)
-                ok, err = build_one(task, run=None, profile=prof)
+
+                # тяжёлые пакеты (llvm, gcc, clang...) собираем
+                # ПО ОДНОМУ — 4 таких параллельно = 12-20 ГБ RAM
+                # при 14 ГБ -> OOM killer убивал KDE.
+                if task.package in HEAVY:
+                    _hl = _heavy_lock_get()
+                    if not _hl.acquire(blocking=False):
+                        log("тяжёлый пакет %s — жду, пока идёт другой"
+                            % task.package)
+                        _hl.acquire()
+                    try:
+                        ok, err = build_one(task, run=None, profile=prof)
+                    finally:
+                        _hl.release()
+                else:
+                    ok, err = build_one(task, run=None, profile=prof)
+
                 with lock:
                     stats["done"] += 1
                     if ok:

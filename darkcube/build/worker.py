@@ -209,6 +209,43 @@ def _find_srpm_by_provide(name):
     return None
 
 
+def _provide_in_repo(req):
+    """Есть ли уже RPM в репозитории, предоставляющий req.
+
+    Ищет по basename: если есть готовый RPM с именем
+    <req>-<ver>.<arch>.rpm (или <req>.rpm) в любом компоненте —
+    зависимость удовлетворена, в очередь ставить нечего.
+    """
+    try:
+        root = os.path.join(store_root(), "trees", "rpm", "10")
+        if not os.path.isdir(root):
+            return False
+        base = req.strip()
+        for suffix in ("-devel", "-libs", "-static", "-tools"):
+            if base.endswith(suffix):
+                base = base[: -len(suffix)]
+                break
+        # отрезаем pkgconfig(...)
+        if base.startswith("pkgconfig(") and base.endswith(")"):
+            base = base[10:-1]
+        if not base or "/" in base:
+            return False
+
+        # ищем в деревьях rpm
+        for comp in os.listdir(root):
+            cdir = os.path.join(root, comp, "x86_64", "os")
+            if not os.path.isdir(cdir):
+                continue
+            for f in os.listdir(cdir):
+                if not f.endswith(".rpm"):
+                    continue
+                if f.startswith(base + "-") or f == base + ".rpm":
+                    return True
+        return False
+    except Exception:
+        return False
+
+
 def queue_missing_deps(task, missing, log=None):
     """Добавляет в очередь пакеты, которые предоставляют missing.
 
@@ -222,6 +259,15 @@ def queue_missing_deps(task, missing, log=None):
 
     for item in missing or []:
         req = item[0] if isinstance(item, (list, tuple)) else item
+
+        # ВАЖНО: если req уже предоставлен RPM в репозитории —
+        # не ищем SRPM. Иначе для "clang" найдётся devel/clang
+        # (старый 18.1.8, несовместимый с llvm 22.1.8) и он
+        # навсегда застрянет в цикле fail -> new -> fail.
+        if _provide_in_repo(req):
+            log("уже в репозитории: " + req)
+            continue
+
         found = _find_srpm_by_provide(req)
         if not found:
             log("не найден источник для " + req)

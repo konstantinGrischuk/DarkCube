@@ -142,7 +142,12 @@
 %endif
 %if 0%{?rhel} == 10
 %ifarch x86_64
-%global build_cross 1
+# DarkCube: кросс-компиляторы (aarch64/ppc64le/s390x) требуют
+# sysroot-aarch64-el10-glibc, sysroot-ppc64le-el10-glibc,
+# sysroot-s390x-el10-glibc. Их производит glibc при сборке
+# для этих архитектур, но наш репо собирает только x86_64 ->
+# sysroot есть только x86_64. Отключаем кросс-сборку.
+%global build_cross 0
 %else
 %global build_cross 0
 %endif

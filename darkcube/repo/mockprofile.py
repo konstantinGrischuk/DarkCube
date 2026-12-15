@@ -37,6 +37,18 @@ def profile_text(local_repos=None):
     out.append("config_opts[%scleanup_on_failure%s] = False" % (q, q))
     out.append("config_opts[%suse_bootstrap%s] = False" % (q, q))
     out.append("config_opts[%suse_nspawn%s] = False" % (q, q))
+
+    # ── ОТКЛЮЧАЕМ yum_cache ────────────────────────────────────
+    # Плагин yum_cache монтирует <chroot>/var/cache/dnf и
+    # /var/cache/yum с хост-ФС как bind-mount и НЕ снимает их
+    # при clean(). mock 6.9 падает:
+    #   OSError: [Errno 16] Device or resource busy:
+    #     /var/lib/mock/<profile>/root/var/cache/dnf
+    # Это валило ~38 пакетов (dotnet, SDL2, uid_wrapper, ceph...).
+    # Без плагина кеш остаётся внутри chroot — чуть медленнее,
+    # зато без падений.
+    out.append("config_opts[%splugin_conf%s][%syum_cache_enable%s] = False"
+               % (q, q, q, q))
     # сеть и DNS внутри chroot — иначе dnf не видит AlmaLinux-репо
     # ("Could not resolve host: mirrors.almalinux.org")
     out.append("config_opts[%senable_network%s] = True" % (q, q))

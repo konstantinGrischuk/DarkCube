@@ -1637,8 +1637,13 @@ HEAVY = {
     "glibc", "boost", "rust", "numpy", "scipy", "swig",
     "webkit2gtk3", "qt6-qtbase", "qt6-qtdeclarative",
     "mariadb10.11", "mariadb11.8", "mysql8.4", "postgresql",
-    "java-21-openjdk", "java-25-openjdk", "dotnet8.0", "dotnet9.0",
+    "java-21-openjdk", "java-25-openjdk",
+    "dotnet8.0", "dotnet9.0", "dotnet10.0", "dotnet11.0",
     "python3.12", "systemd", "perl", "mpich", "openmpi",
+    "ceph", "389-ds-base", "gost-engine", "SDL2",
+    "libyang", "mariadb", "postgresql", "mysql",
+    "qt5-qtbase", "qt6-qtwayland", "qt6-qtdeclarative",
+    "thunderbird", "firefox", "libreoffice", "webkitgtk",
 }
 
 _heavy_lock = None
@@ -1679,7 +1684,9 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
         "qt5-qtbase", "qt6-qtbase", "mariadb", "postgresql",
     }
 
-    paused = False
+    paused = False          # пауза (общая: temp или память)
+    paused_mem = False      # пауза по памяти (отдельно!)
+    paused_temp = False     # пауза по температуре (отдельно!)
     stopping = False
     killed = False
 
@@ -1706,15 +1713,21 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
         # OOM killer убивал KDE. Теперь сторож следит за памятью.
         mem = (snap.get("mem") or {}).get("percent") or 0
         if cfg.max_mem_percent and mem:
-            if mem >= cfg.max_mem_percent and not paused:
+            if mem >= cfg.max_mem_percent and not paused_mem:
                 log("СТОРОЖ: память %d%% >= %d%% — пауза"
                     % (mem, cfg.max_mem_percent))
+                paused_mem = True
                 paused = True
                 pause_flag.set()
                 continue
-            if mem < cfg.max_mem_percent - 10 and paused:
-                paused = False
-                pause_flag.clear()
+            if mem < cfg.max_mem_percent - 10 and paused_mem:
+                # Память отпустило — снимаем ТОЛЬКО память-паузу.
+                # Температурная (paused_temp) остаётся, если она есть.
+                paused_mem = False
+                if not paused_temp:
+                    paused = False
+                    pause_flag.clear()
+                log("СТОРОЖ: память %d%% — норма" % mem)
 
         if not temp or not cfg.max_temp:
             continue
@@ -1725,9 +1738,10 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
         resume_at = cfg.max_temp - 5        # 70°
 
         # ── уровень 1: пауза + снижение частоты ─────────────
-        if temp >= pause_at and not paused:
+        if temp >= pause_at and not paused_temp:
             log("СТОРОЖ: %d°C >= %d°C — пауза (новые пакеты не берём)"
                 % (temp, pause_at))
+            paused_temp = True
             paused = True
             pause_flag.set()
             _set_cpu_max_freq(1800000, log)   # 1.8 ГГц — быстрее остынет
@@ -1767,13 +1781,20 @@ def _thermal_guard(stop_flag, pause_flag, log=print, interval=10):
             _set_cpu_max_freq(1200000, log)
 
         # ── возврат к работе ────────────────────────────────
-        if paused and temp <= resume_at:
+        # ВАЖНО: снимаем ТОЛЬКО температурную паузу.
+        # Раньше здесь было if paused and temp <= resume_at:
+        # из-за общей переменной paused сбрасывалась и память-пауза —
+        # при mem 91% и temp 57°C пауза дёргалась туда-сюда
+        # ('память 92% — пауза' / '57°C — норма, продолжаю').
+        if paused_temp and temp <= resume_at:
             log("СТОРОЖ: %d°C — норма, продолжаю" % temp)
-            paused = False
+            paused_temp = False
             stopping = False
             killed = False
-            pause_flag.clear()
             _set_cpu_max_freq(None, log)   # вернуть штатную частоту
+            if not paused_mem:
+                paused = False
+                pause_flag.clear()
 
 
 def run_queue(limit=10, priority_max=1000, run_id=None, log=print,

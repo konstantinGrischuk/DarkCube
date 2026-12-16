@@ -1852,6 +1852,27 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                     _t.sleep(5)
                 if stop_flag.is_set():
                     break
+                # ВАЖНО: проверяем _should_skip_build ДО HEAVY-лока.
+                # Иначе devel-дубликаты LLVM (clang, lld, lldb,
+                # compiler-rt) застревают: они в HEAVY, лок занят
+                # (идёт llvm) -> state="new" -> снова в очередь ->
+                # бесконечный цикл. А _should_skip_build вызывался
+                # только внутри build_one (после HEAVY).
+                _sk, _why = _should_skip_build(task)
+                if _sk:
+                    _log(task.package + ": " + _why + " — пропускаем")
+                    BuildTask.objects.filter(pk=task.pk).update(
+                        state="built", error="", percent=100,
+                        finished_at=timezone.now())
+                    with lock:
+                        stats["done"] += 1
+                        stats["built"] += 1
+                        if run_id:
+                            BuildRun.objects.filter(pk=run_id).update(
+                                built=stats["built"],
+                                failed=stats["failed"])
+                    continue
+
                 # ждём остывания перед запуском
                 _wait_cool(log)
 

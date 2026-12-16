@@ -199,7 +199,16 @@ end
 %bcond_with pgo
 %else
 %if 0%{?fedora} >= 43 || 0%{?rhel} >= 9
-%bcond_without pgo
+# DarkCube: PGO ОТКЛЮЧЁН. Сборка instrumented LLVM + perf-training
+# (generate-profdata) падает:
+#   clang: error: '/opt/rh/gcc-toolset-15/root//usr/lib/gcc/
+#   x86_64-redhat-linux/15' does not contain a GCC installation
+# Наш GCC target = x86_64-darkcube-linux (%_vendor darkcube),
+# а perf-training запускает clang без /tmp/clang.cfg (--config),
+# поэтому clang ищет x86_64-redhat-linux.
+# PGO — оптимизация производительности, не обязательна для
+# сборки. Отключаем.
+%bcond_with pgo
 %else
 %bcond_with pgo
 %endif

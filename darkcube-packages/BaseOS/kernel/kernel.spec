@@ -2056,11 +2056,14 @@ ApplyOptionalPatch()
 
 %{log_msg "Untar kernel tarball"}
 %setup -q -n kernel-%{tarfile_release} -c
-%patch9000 -p1
 mv linux-%{tarfile_release} linux-%{KVERREL}
 
 cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
+# DarkCube: патч применяется ПОСЛЕ cd в распакованное ядро.
+# Раньше %patch9000 стоял до cd (в каталоге kernel-.../), а
+# crypto/Kconfig лежит в подкаталоге linux-.../ -> 'No file to patch'.
+%patch9000 -p1
 
 %{log_msg "Start of patch applications"}
 %if !%{nopatches}

@@ -1558,9 +1558,12 @@ cd llvm/utils/lit
 %endif
 
 %ifarch x86_64_v2
-%global gcc_triple --gcc-triple=x86_64-redhat-linux
+# DarkCube: наш GCC target = x86_64-darkcube-linux (%_vendor darkcube).
+# Clang по умолчанию ищет x86_64-redhat-linux -> не находит GCC
+# installation в gcc-toolset-15 (firefox падал).
+%global gcc_triple --gcc-triple=x86_64-darkcube-linux
 %else
-%global gcc_triple --gcc-triple=%{_target_cpu}-redhat-linux
+%global gcc_triple --gcc-triple=%{_target_cpu}-darkcube-linux
 %endif
 
 %global cfg_file_content %{gcc_triple}
@@ -1573,9 +1576,9 @@ cd llvm/utils/lit
 
 %if %{defined gts_version}
 %ifarch x86_64_v2
-%global cfg_file_content %{cfg_file_content} --gcc-install-dir=/opt/rh/gcc-toolset-%{gts_version}/root/%{_exec_prefix}/lib/gcc/x86_64-redhat-linux/%{gts_version}
+%global cfg_file_content %{cfg_file_content} --gcc-install-dir=/opt/rh/gcc-toolset-%{gts_version}/root/%{_exec_prefix}/lib/gcc/x86_64-darkcube-linux/%{gts_version}
 %else
-%global cfg_file_content %{cfg_file_content} --gcc-install-dir=/opt/rh/gcc-toolset-%{gts_version}/root/%{_exec_prefix}/lib/gcc/%{_target_cpu}-redhat-linux/%{gts_version}
+%global cfg_file_content %{cfg_file_content} --gcc-install-dir=/opt/rh/gcc-toolset-%{gts_version}/root/%{_exec_prefix}/lib/gcc/%{_target_cpu}-darkcube-linux/%{gts_version}
 %endif
 %endif
 

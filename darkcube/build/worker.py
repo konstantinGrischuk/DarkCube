@@ -1851,6 +1851,9 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
     stats = {"built": 0, "failed": 0, "done": 0}
     lock = threading.Lock()
 
+    deferred = []           # HEAVY-задачи, отложенные до конца батча
+    deferred_lock = threading.Lock()
+
     def worker(slot):
         prof = profiles[slot] if slot < len(profiles) else profiles[0]
         # стартовый разброс: не все сразу
@@ -1909,15 +1912,19 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                 if task.package in HEAVY:
                     _hl = _heavy_lock_get()
                     if not _hl.acquire(blocking=False):
-                        # вернуть задачу в очередь и попробовать другую
+                        # HEAVY-лок занят — НЕ возвращаем задачу в q
+                        # (иначе воркеры крутят спин-цикл: берут те же
+                        # HEAVY-задачи по кругу — 1.2 млн строк в логе).
+                        # Откладываем до конца батча: then взят взял
+                        # следующую (лёгкую), а HEAVY пойдут в след. батче.
                         try:
                             BuildTask.objects.filter(pk=task.pk).update(
                                 state="new")
                         except Exception:
                             pass
-                        # положим её обратно в конец очереди
-                        q.put(task_id)
-                        log("тяжёлый пакет %s — занят, беру другой"
+                        with deferred_lock:
+                            deferred.append(task_id)
+                        log("тяжёлый пакет %s — занят, отложил"
                             % task.package)
                         continue
                     try:
@@ -1977,6 +1984,16 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
 
             for th in threads:
                 th.join()
+
+            # отложенные HEAVY-задачи НЕ возвращаем в q: они уже
+            # в БД со state=new, следующий батч возьмёт их сам по
+            # приоритету. Раньше q.put(tid) после th.join() давал
+            # дубли: задача бралась и из q, и из БД.
+            if deferred:
+                with deferred_lock:
+                    n_def = len(deferred)
+                    deferred.clear()
+                log("отложенных HEAVY-задач: %d (в след. батч)" % n_def)
 
             # собираем итоги
             total_built = stats["built"]

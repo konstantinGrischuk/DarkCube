@@ -6,7 +6,11 @@
 # build, the flag below needs to be set to 1. When winpthreads
 # is available then this flag needs to be set to 0 to avoid
 # a file conflict with the winpthreads headers.
-%global bundle_dummy_pthread_headers 0
+# DarkCube: bootstrap — winpthreads ещё не собран (цикл
+# headers -> winpthreads -> crt -> gcc -> headers).
+# 1 = не требовать winpthreads (dummy-заголовки в headers).
+# После шагов mingw-crt + mingw-winpthreads вернуть 0 и пересобрать.
+%global bundle_dummy_pthread_headers 1
 
 Name:           mingw-headers
 Version:        12.0.0

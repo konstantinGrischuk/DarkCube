@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 from django.contrib import admin
 from django.urls import include, path, re_path
+from django.views.static import serve as static_serve
+from django.conf import settings
+from pathlib import Path
 
 # главная, вход, выход — отдельный модуль,
 # чтобы не зависеть от build/views.py
@@ -33,6 +36,11 @@ urlpatterns = [
     path("repo/", include("repo.urls")),
     path("branding/", rviews.branding_page, name="branding_page"),
     path("admin/", admin.site.urls),
+
+    # статика панели: img/logo.png и пр. (DEBUG=False, поэтому
+    # django.contrib.staticfiles не раздаёт — serve напрямую)
+    path("static/<path:path>", static_serve,
+         {"document_root": str(Path(settings.BASE_DIR).parent / "img")}),
 
     # раздача деревьев: любой путь, который есть в хранилище
     re_path(r"^(?P<path>.+)$", rviews.serve_file),

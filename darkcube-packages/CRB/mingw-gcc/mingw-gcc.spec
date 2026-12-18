@@ -5,10 +5,9 @@
 %undefine _auto_set_build_flags
 
 # NOTE See mingw-filesystem/README.md for the build steps!
-# DarkCube: ШАГ 1 bootstrap — mingw-gcc без crt/winpthreads
-# (цикл mingw-gcc <-> mingw-crt). После шагов mingw-crt и
-# mingw-winpthreads вернуть bootstrap 0 и пересобрать.
-%global bootstrap 1
+# DarkCube: bootstrap мингв-цепочки завершён (mingw-crt и
+# mingw-winpthreads собраны) -> полный mingw-gcc.
+%global bootstrap 0
 
 %global build_isl 0
 

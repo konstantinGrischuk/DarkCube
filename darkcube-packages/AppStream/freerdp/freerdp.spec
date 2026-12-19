@@ -24,13 +24,10 @@
 %{!?rhel:%global _with_soxr 1}
 %{!?rhel:%global _with_uriparser 1}
 
-# Disable support for AAD WebView popup since it uses webkit2gtk-4.0
-#global _with_webview 1
-
 Name:           freerdp
 Epoch:          2
-Version:        3.28.0
-Release:        4%{?dist}
+Version:        3.33.1
+Release:        1%{?dist}
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 
 # The effective license is Apache-2.0 but:
@@ -47,74 +44,9 @@ URL:            http://www.freerdp.com/
 Source0:        FreeRDP-%{version}-repack.tar.gz
 Source1:        freerdp_download_and_repack.sh
 
-# CVE-2026-68580
-# https://github.com/FreeRDP/FreeRDP/commit/3bf07d4470bbe42faf4ef8197c8fe1b6b759b00f
-# https://github.com/FreeRDP/FreeRDP/commit/9ca0aa69c4679b2be274ac59f30e76d0fa81aaf4
-Patch:          channels-audin-limit-FramesPerPacket.patch
-Patch:          channels-audin-tighten-parameter-checks.patch
-
-# CVE-2026-67299
-# https://github.com/FreeRDP/FreeRDP/commit/172edbddd24f33033b9eafae6ea1fff0641a24f4
-Patch:          core-message-fix-update_message_WindowIcon.patch
-
-# CVE-2026-67289
-# https://github.com/FreeRDP/FreeRDP/commit/f163b2d2080d922cb725800781f43f16bc2882c0
-# https://github.com/FreeRDP/FreeRDP/commit/ab5905cbada0d34cf85ffd32881cacaf8275744f
-# https://github.com/FreeRDP/FreeRDP/commit/1db16b4b121a1221c0454f7d223096cac87bf244
-Patch:          winpr-crt-add-functions-to-test-string.patch
-Patch:          core-redirection-check-redirection-values-for-validity.patch
-Patch:          core-redirection-relax-checks.patch
-
-# CVE-2026-67298
-# https://github.com/FreeRDP/FreeRDP/commit/b0deb3293b6d3d7506c29336ba14e3a2421c6210
-Patch:          channels-rail-ensure-valid-packet-when-reading-header.patch
-
-# CVE-2026-73242
-# https://github.com/FreeRDP/FreeRDP/commit/0adf5e30d01be84e190a359a7bdd37bc51d740cc
-Patch:          winpr-sspi-tighten-bounds-checks-for-kerberos.patch
-
-# CVE-2026-67288
-# https://github.com/FreeRDP/FreeRDP/commit/efe40e15d508f9754b7a3af851de4d2a0b1128d8
-Patch:          scard-handle-nullptr-for-LookupName.patch
-
-# CVE-2026-67291
-# https://github.com/FreeRDP/FreeRDP/commit/649efd9326b3c5b236d39467b6e7de92d70efb59
-Patch:          cache-glyph-tighten-bounds-checks.patch
-
-# CVE-2026-67296
-# https://github.com/FreeRDP/FreeRDP/commit/21417d6aca4a211b11418553a6884b2d4723da9b
-Patch:          channels-rdpei-add-RDPINPUT_MAX_PDU_LENGTH.patch
-
-# CVE-2026-67297
-# https://github.com/FreeRDP/FreeRDP/commit/494721493799ec62bb3f8a02d813c66b3f7a298c
-Patch:          core-gateway-http-add-chunked-response-size-check.patch
-
-# CVE-2026-67301
-# https://github.com/FreeRDP/FreeRDP/commit/d0bf57c721b28c50d698cd5ffebea46fe86f6507
-Patch:          core-message-fix-PolygonSC-and-PolygonCB-async-updates.patch
-
-# CVE-2026-67304
-# https://github.com/FreeRDP/FreeRDP/commit/39279e0c891cba1aa4a3bd2e6339e91d15329a99
-Patch:          utils-smartcard-update-struct-counts-after-allocation.patch
-
-# CVE-2026-69159
-# https://github.com/FreeRDP/FreeRDP/commit/75a1ec61d444179ea64a4ec0835214cb9c4f7c18
-Patch:          codec-planar-fix-input-checks.patch
-
-# CVE-2026-73241
-# https://github.com/FreeRDP/FreeRDP/commit/b05a9510787c83c87ffc5fa8d7cc9f06ed971695
-# https://github.com/FreeRDP/FreeRDP/commit/d620ba92b29efa61467cd9bf538b712479c7b8e3
-# https://github.com/FreeRDP/FreeRDP/commit/8cc061211378a621908ee7056977bc855e870c7c
-# https://github.com/FreeRDP/FreeRDP/commit/bab8c7126257d762a6a24ae90578d9c6fa5cd91a
-# https://github.com/FreeRDP/FreeRDP/commit/7bfd78bbd247e46771b8de36ece3ff76d22b114c
-Patch:          core-rdstls-tighten-state-and-bounds-checks.patch
-Patch:          core-rdstls-improve-version-handling.patch
-Patch:          core-rdstls-Fix-version-validation-macro.patch
-Patch:          core-rdstls-accept-matching-autoreconnect-cookies.patch
-Patch:          core-rdstls-validate-cookie-session-ID-length.patch
-
-# https://github.com/FreeRDP/FreeRDP/commit/374f4bcea4fbaf255c33187a48bf485c1f3f9a4c
-Patch:          winpr-sspi-negotiate-NULL-check-sub-credentials-acce.patch
+# Deactivate timezone tests to fix build
+# https://github.com/FreeRDP/FreeRDP/commit/09fb47ae8298ef89a82737be85586b7b68eae6ae
+Patch:          winpr-timezone-deactivate-tests.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -141,7 +73,7 @@ BuildRequires:  libXv-devel
 %{?_with_openh264:BuildRequires:  openh264-devel}
 %{?_with_x264:BuildRequires:  x264-devel}
 %{?_with_server:BuildRequires:  pam-devel}
-BuildRequires:  xmlto
+BuildRequires:  python3-devel
 BuildRequires:  zlib-devel
 BuildRequires:  multilib-rpm-config
 
@@ -168,7 +100,6 @@ BuildRequires:  pkgconfig(opus)
 %{?_with_soxr:BuildRequires:  pkgconfig(soxr)}
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-scanner)
-%{?_with_webview:BuildRequires:  pkgconfig(webkit2gtk-4.0)}
 BuildRequires:  pkgconfig(xkbcommon)
 
 %{?_with_ffmpeg:
@@ -182,6 +113,9 @@ BuildRequires: darkcube-release
 Provides:       xfreerdp = %{?epoch}:%{version}-%{release}
 Requires:       %{name}-libs%{?_isa} = %{?epoch}:%{version}-%{release}
 Requires:       libwinpr%{?_isa} = %{?epoch}:%{version}-%{release}
+Requires:       python3
+Requires:       xdg-utils
+Requires:       desktop-file-utils
 
 %description
 The xfreerdp & wlfreerdp Remote Desktop Protocol (RDP) clients from the FreeRDP
@@ -247,6 +181,8 @@ developing applications that use %{name}-libwinpr.
 %prep
 %autosetup -p1 -n FreeRDP-%{version}
 
+%py3_shebang_fix client/common/xdg-aad-helper/xdg-aad-helper.py client/common/xdg-aad-helper/freerdp_aad_handler.py
+
 # Rpmlint fixes
 find . -name "*.h" -exec chmod 664 {} \;
 find . -name "*.c" -exec chmod 664 {} \;
@@ -254,6 +190,7 @@ find . -name "*.c" -exec chmod 664 {} \;
 %build
 %cmake \
     -DBUILD_TESTING=ON \
+    -DBUILD_TESTING_NO_H264=ON \
     -DCHANNEL_RDP2TCP=ON \
     -DCHANNEL_RDP2TCP_CLIENT=ON \
     -DCHANNEL_RDPEWA=ON \
@@ -300,9 +237,9 @@ find . -name "*.c" -exec chmod 664 {} \;
     -DWITH_VERBOSE_WINPR_ASSERT=OFF \
     -DWITH_VIDEO_FFMPEG=%{?_with_ffmpeg:ON}%{?!_with_ffmpeg:OFF} \
     -DWITH_WAYLAND=ON \
-    -DWITH_WEBVIEW=%{?_with_webview:ON}%{?!_with_webview:OFF} \
     -DWITH_X11=ON \
     -DWITH_XCURSOR=ON \
+    -DWITH_XDG_AAD_AUTH_HELPER=ON \
     -DWITH_XEXT=ON \
     -DWITH_XKBFILE=ON \
     -DWITH_XI=ON \
@@ -356,6 +293,8 @@ find %{buildroot} -name "*.a" -delete
 %{_bindir}/winpr-makecert
 %{_bindir}/wlfreerdp
 %{_bindir}/xfreerdp
+%{_libexecdir}/freerdp-aad-handler
+%{_libexecdir}/freerdp-xdg-aad-helper
 %{?_with_sdl_client:
 %{_mandir}/man1/sdl-freerdp.1*
 }
@@ -381,6 +320,7 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/libuwac0.so.*
 }
 %{_libdir}/librdtk0.so.*
+%{_mandir}/man7/freerdp.*
 %{_mandir}/man7/wlog.*
 
 %files devel
@@ -449,6 +389,33 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools3.pc
 
 %changelog
+* Wed Nov 25 2026 Jan Grulich <jgrulich@redhat.com> - 2:3.33.1-1
+- Update to 3.33.1
+- Enable the XDG AAD authentication helper
+  Resolves: RHEL-298831
+
+* Tue Oct 20 2026 Jan Grulich <jgrulich@redhat.com> - 2:3.32.2-1
+- Update to 3.32.2
+- Backport gateway freeze and busy-loop fixes, including partial-header handling
+- Reset completed RDG header state before control-packet dispatch
+- Keep WebSocket and chunked-transfer decoder state separate
+  Resolves: RHEL-277443
+  Resolves: RHEL-282664, RHEL-283680, RHEL-283687, RHEL-283716, RHEL-285000
+  Resolves: RHEL-285013, RHEL-285032, RHEL-285056, RHEL-286608, RHEL-288165
+
+* Fri Oct 09 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2:3.28.0-4.2
+- Backport several CVE fixes (CVE-2026-85089, CVE-2026-91945, CVE-2026-91946,
+  CVE-2026-91947, CVE-2026-91948, CVE-2026-91950, CVE-2026-91951,
+  CVE-2026-91953, CVE-2026-91954, CVE-2026-91956, CVE-2026-91959,
+  CVE-2026-91960, CVE-2026-91963, CVE-2026-91964)
+  Resolves: RHEL-253893, RHEL-260717, RHEL-260746, RHEL-260765, RHEL-260775,
+  Resolves: RHEL-260779, RHEL-260796, RHEL-260809, RHEL-260822, RHEL-260823,
+  Resolves: RHEL-260845, RHEL-260861, RHEL-260893, RHEL-260904
+
+* Mon Sep 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2:3.28.0-4.1
+- Abort after PROTOCOL_FAILED_NEGO (CVE-2026-91949)
+  Resolves: RHEL-264911
+
 * Tue Sep 08 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2:3.28.0-4
 - Backport several CVE fixes (CVE-2026-67288, CVE-2026-67291, CVE-2026-67296,
   CVE-2026-67297, CVE-2026-67301, CVE-2026-67304, CVE-2026-69159,

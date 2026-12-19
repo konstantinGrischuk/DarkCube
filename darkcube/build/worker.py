@@ -1969,7 +1969,17 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
             BuildTask.objects.filter(pk__in=ids).update(
                 state="new", error="", percent=0)
 
-            log("=== батч %d: %d пакетов, %d воркеров ===" % (batch_no, len(cands), jobs))
+            # ЗАЩИТА ОТ OOM: если в батче есть HEAVY-пакет (firefox,
+            # thunderbird, llvm, gcc, kernel...), собираем ВСЁ в один
+            # поток. Иначе 4 mock + тяжёлый rustc = 14 ГБ RAM и
+            # OOM killer убивает rustc (signal 9) — сборка падает.
+            batch_is_heavy = any(t.package in HEAVY for t in cands)
+            run_jobs = 1 if batch_is_heavy else jobs
+            if batch_is_heavy and jobs > 1:
+                log("батч с HEAVY-пакетом — воркеров 1 (защита от OOM)")
+
+            log("=== батч %d: %d пакетов, %d воркеров ==="
+                % (batch_no, len(cands), run_jobs))
 
             # заполняем очередь
             for i in ids:
@@ -1977,7 +1987,7 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
 
             # запускаем воркеров
             threads = []
-            for s in range(min(jobs, len(ids))):
+            for s in range(min(run_jobs, len(ids))):
                 th = threading.Thread(target=worker, args=(s,), daemon=True)
                 th.start()
                 threads.append(th)

@@ -15,7 +15,7 @@
 # The last version on which the full testsuite has been run
 # In case of further rebuilds of that version, don't require full testsuite to be run
 # run only "main" suite
-%global last_tested_version 10.11.18
+%global last_tested_version 10.11.19
 # Set to 1 to force run the testsuite even if it was already tested in current version
 %global force_run_testsuite 0
 
@@ -123,7 +123,7 @@
 # See mariadb-libfmt.patch for detailed description.
 %bcond bundled_fmt 1
 %if %{with bundled_fmt}
-%global fmt_bundled_version 11.0.2
+%global fmt_bundled_version 12.2.0
 %endif
 
 # Include systemd files
@@ -161,6 +161,9 @@ URL:              http://mariadb.org
 License:          ( GPL-2.0-only OR Apache-2.0 ) AND ( GPL-2.0-or-later OR Apache-2.0 ) AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-4.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND ( GPL-3.0-or-later WITH Bison-exception-2.2 ) AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OpenSSL AND MIT AND OFL-1.1 AND CC0-1.0 AND PHP-3.0 AND PHP-3.01 AND zlib AND dtoa AND FSFAP AND blessing AND Info-ZIP AND Boehm-GC
 
 Source0:          https://downloads.mariadb.org/interstitial/mariadb-%{version}/source/mariadb-%{version}.tar.gz
+Source19:         mariadb-check-user.sh
+# AlmaLinux Source
+Source1003:       fmt-588b3a0f-fix-fallback-uint128-bitwise-not.patch
 %if %{with bundled_fmt}
 Source1:          https://github.com/fmtlib/fmt/releases/download/%{fmt_bundled_version}/fmt-%{fmt_bundled_version}.zip
 %endif
@@ -224,7 +227,7 @@ Patch15:          pcre_bundling.patch
 
 # DarkCube Patch
 Patch1001: mark-RISC-V64-as-64-bit-architecture.patch
-Patch1002: MDEV-40470-grant-proxy-empty-password-privilege-check.patch
+Patch1002: mariadb-libfmt-apply-fmt-588b3a0f.patch
 
 # This macro is used for package/sub-package names in the entire specfile
 %if %?mariadb_default
@@ -843,6 +846,7 @@ rm -r debian
 %if %{with bundled_fmt}
 mkdir -p darkcube-linux-build/extra/libfmt/
 mv %{SOURCE1} darkcube-linux-build/extra/libfmt/
+cp %{SOURCE1003} darkcube-linux-build/extra/libfmt/
 %endif
 
 # Remove JAR files that upstream puts into tarball
@@ -871,7 +875,7 @@ rm -r storage/rocksdb/
 
 # Applying DarkCube Patch
 %patch -P1001 -p1 -b .mark-RISC-V64-as-64-bit-architecture
-%patch -P1002 -p1 -b .MDEV-40470-grant-proxy-empty-password-privilege-check
+%patch -P1002 -p1 -b .fmt-588b3a0f
 
 # generate a list of tests that fail, but are not disabled by upstream
 cat %{SOURCE50} | tee -a mysql-test/unstable-tests

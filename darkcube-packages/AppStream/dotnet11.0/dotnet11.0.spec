@@ -123,6 +123,7 @@ Patch0:         runtime-re-enable-implicit-rejection.patch
 Patch1:         runtime-openssl-sha1.patch
 # fix an error caused by combining Fedora's CFLAGS with how .NET builds some assembly files
 Patch2:         runtime-disable-fortify-on-ilasm-parser.patch
+Patch3:         dotnet11-nu1605.patch
 
 
 
@@ -516,6 +517,7 @@ if [[ ${release_json_tag} != %{upstream_tag} ]]; then
 fi
 
 %setup -q -n dotnet-%{upstream_tag_without_v}
+%patch -P3 -p1
 
 # Fail early if an upstream update changes a bundled library without updating
 # the RPM's bundled() metadata. Some version files prefix their version with v.

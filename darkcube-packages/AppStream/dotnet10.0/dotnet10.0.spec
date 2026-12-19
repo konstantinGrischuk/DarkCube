@@ -115,6 +115,7 @@ Patch0:         runtime-re-enable-implicit-rejection.patch
 Patch1:         runtime-openssl-sha1.patch
 # fix an error caused by combining Fedora's CFLAGS with how .NET builds some assembly files
 Patch2:         runtime-disable-fortify-on-ilasm-parser.patch
+Patch3:         dotnet10-nu1605.patch
 
 
 ExclusiveArch:  aarch64 ppc64le s390x x86_64
@@ -466,6 +467,7 @@ if [[ ${release_json_tag} != %{upstream_tag} ]]; then
 fi
 
 %setup -q -n dotnet-%{upstream_tag_without_v}
+%patch -P3 -p1
 
 # Remove all prebuilts and binaries
 rm -rf .dotnet/

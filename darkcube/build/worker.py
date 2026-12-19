@@ -449,6 +449,12 @@ def _build_srpm(task, log=None, profile=None):
         _clean_chroot_proc(profile)
     except Exception:
         pass
+    # lock-файл mock от аварийного прогона блокирует --buildsrpm
+    # ('Build root is locked by another process') -> снимаем
+    try:
+        _clean_mock_locks(profile)
+    except Exception:
+        pass
 
     pkg_dir = os.path.dirname(spec)
     src_dir = os.path.join(pkg_dir, "sources")

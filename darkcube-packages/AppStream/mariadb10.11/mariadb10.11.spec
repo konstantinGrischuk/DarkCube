@@ -1,6 +1,6 @@
 # Plain package name for cases, where %%{name} differs (e.g. for versioned packages)
 %global majorname mariadb
-%define package_version 10.11.18
+%define package_version 10.11.19
 %define majorversion %(echo %{package_version} | cut -d'.' -f1-2 )
 
 # Set if this package will be the default one in distribution
@@ -841,8 +841,8 @@ rm -r storage/columnstore
 rm -r debian
 
 %if %{with bundled_fmt}
-mkdir -p redhat-linux-build/extra/libfmt/
-mv %{SOURCE1} redhat-linux-build/extra/libfmt/
+mkdir -p darkcube-linux-build/extra/libfmt/
+mv %{SOURCE1} darkcube-linux-build/extra/libfmt/
 %endif
 
 # Remove JAR files that upstream puts into tarball

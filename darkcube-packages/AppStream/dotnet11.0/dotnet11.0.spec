@@ -71,7 +71,7 @@
 %global include_macros 0
 %endif
 
-%{!?runtime_id:%global runtime_id %(. /etc/os-release ; echo "${ID}.${VERSION_ID%%.*}")-%{runtime_arch}}
+%{!?runtime_id:%global runtime_id %(. /etc/os-release ; echo "${ID}.${VERSION_ID}")-%{runtime_arch}}
 
 # Define macros for OS backwards compat
 %if %{undefined bash_completions_dir}

@@ -517,7 +517,6 @@ if [[ ${release_json_tag} != %{upstream_tag} ]]; then
 fi
 
 %setup -q -n dotnet-%{upstream_tag_without_v}
-%patch -P3 -p1
 
 # Fail early if an upstream update changes a bundled library without updating
 # the RPM's bundled() metadata. Some version files prefix their version with v.

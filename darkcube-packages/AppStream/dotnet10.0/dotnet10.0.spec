@@ -467,7 +467,6 @@ if [[ ${release_json_tag} != %{upstream_tag} ]]; then
 fi
 
 %setup -q -n dotnet-%{upstream_tag_without_v}
-%patch -P3 -p1
 
 # Remove all prebuilts and binaries
 rm -rf .dotnet/

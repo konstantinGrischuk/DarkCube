@@ -1876,10 +1876,13 @@ echo "export MALLOC_MMAP_MAX_=0" >> .mozconfig
 MOZ_SMP_FLAGS=-j4
 [ -z "$RPM_BUILD_NCPUS" ] && \
        RPM_BUILD_NCPUS="`/usr/bin/getconf _NPROCESSORS_ONLN`"
+# DarkCube: -j2 вместо -j8 — rustc (firefox-on-glean) на 14 ГБ RAM
+# при 8 потоках OOM killer убивал rustc (signal 9). 2 потока безопасно.
+MOZ_SMP_FLAGS=-j2
 [ "$RPM_BUILD_NCPUS" -ge 2 ] && MOZ_SMP_FLAGS=-j2
-[ "$RPM_BUILD_NCPUS" -ge 4 ] && MOZ_SMP_FLAGS=-j4
-[ "$RPM_BUILD_NCPUS" -ge 8 ] && MOZ_SMP_FLAGS=-j8
-[ "$RPM_BUILD_NCPUS" -ge 16 ] && MOZ_SMP_FLAGS=-j12
+[ "$RPM_BUILD_NCPUS" -ge 4 ] && MOZ_SMP_FLAGS=-j2
+[ "$RPM_BUILD_NCPUS" -ge 8 ] && MOZ_SMP_FLAGS=-j2
+[ "$RPM_BUILD_NCPUS" -ge 16 ] && MOZ_SMP_FLAGS=-j2
 
 echo "mk_add_options MOZ_MAKE_FLAGS=\"$MOZ_SMP_FLAGS\"" >> .mozconfig
 echo "mk_add_options MOZ_SERVICES_SYNC=1" >> .mozconfig

@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           gost-engine
-Version:        3.0.0
+Version:        3.0.5
 Release:        1%{?dist}
 Summary:        GOST 2012 cryptographic engine for OpenSSL
 License:        OpenSSL
@@ -41,6 +41,7 @@ the GOST engine.
 
 %build
 %cmake \
+    -DOPENSSL_ROOT_DIR=/usr \
     -DOPENSSL_ENGINES_DIR=%{_libdir}/engines-3 \
     -DOPENSSL_MODULES_DIR=%{_libdir}/ossl-modules \
     -DCMAKE_BUILD_TYPE=Release
@@ -50,11 +51,20 @@ the GOST engine.
 %cmake_install
 
 %files
-%{_libdir}/engines-3/gost.so
+# OpenSSL 3.5 удалил ENGINE API -> gost.so (engine) не собирается.
+# Остаётся провайдер: gostprov.so (ossl-modules) + libgostprov.so.
 %{_libdir}/ossl-modules/gostprov.so
+%{_libdir}/libgostprov.so
+%{_bindir}/gostsum
+%{_bindir}/gost12sum
+%{_mandir}/man1/gostsum.1.gz
+%{_mandir}/man1/gost12sum.1.gz
 %doc README.md
 
 %files devel
+%dir %{_datadir}/cmake/GostProvider
+%{_datadir}/cmake/GostProvider/GostProviderConfig.cmake
+%{_datadir}/cmake/GostProvider/GostProviderConfig-release.cmake
 %doc README.md
 
 %changelog

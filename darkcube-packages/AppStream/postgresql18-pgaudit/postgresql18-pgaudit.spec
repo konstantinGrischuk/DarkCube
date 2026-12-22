@@ -10,7 +10,6 @@ Summary:	PostgreSQL Audit Extension
 License:	PostgreSQL
 URL:		http://pgaudit.org
 
-# Temporary source until postgresql18 support is released
 Source0:	https://github.com/%{majorname}/%{majorname}/archive/refs/heads/main.tar.gz
 
 %if %?postgresql_default
@@ -71,14 +70,11 @@ trail or audit log. The term audit log is used in this documentation.
 %prep
 %autosetup -p1 -n %{majorname}-main
 
-
 %build
 %make_build USE_PGXS=1 PG_CONFIG=/usr/bin/pg_server_config
 
-
 %install
 %make_install USE_PGXS=1 PG_CONFIG=/usr/bin/pg_server_config
-
 
 %files -n %{pkgname}
 %doc README.md
@@ -90,9 +86,3 @@ trail or audit log. The term audit log is used in this documentation.
 %endif
 %{_datadir}/pgsql/extension/%{majorname}--1*.sql
 %{_datadir}/pgsql/extension/%{majorname}.control
-
-
-%changelog
-* Mon Dec 01 2025 Lukas Javorsky <ljavorsk@redhat.com> - 17.1-1
-- Initial commit on c10s
-- Resolves: RHEL-128174

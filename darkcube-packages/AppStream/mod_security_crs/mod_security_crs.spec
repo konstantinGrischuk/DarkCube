@@ -11,10 +11,6 @@ BuildArch: noarch
 Requires: mod_security >= 2.9.6
 Obsoletes: mod_security_crs-extras < 3.0.0
 
-# Patch0: mod_security_crs-XXX.patch
-
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -42,7 +38,6 @@ This package provides the base rules for mod_security.
 
 %post
 if [ $1 == 1 ]; then
-     # activate base_rules
      for f in `ls %{_datarootdir}/mod_modsecurity_crs/rules/` ; do 
          %{__ln_s} %{_datarootdir}/mod_modsecurity_crs/rules/$f %{_sysconfdir}/httpd/modsecurity.d/activated_rules/$f; 
      done
@@ -70,7 +65,3 @@ exit 0
 %config(noreplace) %{_sysconfdir}/httpd/modsecurity.d/activated_rules/*
 %config(noreplace) %{_sysconfdir}/httpd/modsecurity.d/crs-setup.conf
 %config(noreplace) %{_sysconfdir}/httpd/modsecurity.d/plugins/*
-
-%changelog
-* Thu Jul 23 2026 Luboš Uhliarik <luhliari@redhat.com> - 4.22.0-1
-- Resolves: RHEL-188069 - add mod_security_crs

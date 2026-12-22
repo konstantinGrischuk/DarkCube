@@ -10,8 +10,6 @@ Requires:       epel-release
 Requires(post): epel-release
 Provides: darkcube-release-synergy = 10
 
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -33,7 +31,3 @@ fi
 %files
 %defattr(-,root,root)
 %config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-synergy.repo
-
-%changelog
-* Thu May 22 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10-1
-- Initial release

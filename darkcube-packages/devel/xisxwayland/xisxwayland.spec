@@ -34,32 +34,3 @@ Xwayland server and 1 otherwise.
 %license COPYING
 %{_bindir}/xisxwayland
 %{_mandir}/man1/xisxwayland.1*
-
-%changelog
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Sep 08 2023 Peter Hutterer <peter.hutterer@redhat.com>
-- SPDX migration: MIT, nothing to do
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Aug 24 2022 Peter Hutterer <peter.hutterer@redhat.com> - 2-1
-- xisxwayland 2
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Thu Feb 25 2021 Peter Hutterer <peter.hutterer@redhat.com> 1-1
-- Split xisxwayland out from xorg-x11-server-utils into its own package
-  (#1932760)

@@ -1,44 +1,12 @@
-#
-# All modifications and additions to the file contributed by third parties
-# remain the property of their copyright owners, unless otherwise agreed
-# upon. The license for this file, and modifications and additions to the
-# file, is the same license as for the pristine package itself (unless the
-# license for the pristine package is not an Open Source License, in which
-# case the license is the MIT License). An "Open Source License" is a
-# license that conforms to the Open Source Definition (Version 1.9)
-# published by the Open Source Initiative.
-#
 
-# Below is the script used to generate a new source file
-# from the resource-agent upstream git repo.
-#
-# TAG=$(git log --pretty="format:%h" -n 1)
-# distdir="ClusterLabs-resource-agents-${TAG}"
-# TARFILE="${distdir}.tar.gz"
-# rm -rf $TARFILE $distdir
-# git archive --prefix=$distdir/ HEAD | gzip > $TARFILE
-#
 
 %global upstream_prefix ClusterLabs-resource-agents
 %global upstream_version 56e76b01
 
-# Whether this platform defaults to using systemd as an init system
-# (needs to be evaluated prior to BuildRequires being enumerated and
-# installed as it's intended to conditionally select some of these, and
-# for that there are only few indicators with varying reliability:
-# - presence of systemd-defined macros (when building in a full-fledged
-#   environment, which is not the case with ordinary mock-based builds)
-# - systemd-aware rpm as manifested with the presence of particular
-#   macro (rpm itself will trivially always be present when building)
-# - existence of /usr/lib/os-release file, which is something heavily
-#   propagated by systemd project
-# - when not good enough, there's always a possibility to check
-#   particular distro-specific macros (incl. version comparison)
 %define systemd_native (%{?_unitdir:1}%{!?_unitdir:0}%{nil \
   } || %{?__transaction_systemd_inhibit:1}%{!?__transaction_systemd_inhibit:0}%{nil \
   } || %(test -f /usr/lib/os-release; test $? -ne 0; echo $?))
 
-# determine the ras-set to process based on configure invokation
 %bcond_with rgmanager
 %bcond_without linuxha
 
@@ -148,14 +116,12 @@ Patch95:	RHEL-224054-1-Route-update-destination-parameter-to-non-unique.patch
 Patch96:	RHEL-224054-2-Route-update-destination-description-and-add-warning-message.patch
 Patch97:	RHEL-235765-powervs-subnet-fix-plaintext-token-file-support.patch
 
-# bundled ha-cloud-support libs
 Patch500:	ha-cloud-support-aliyun.patch
 Patch501:	ha-cloud-support-gcloud.patch
 
 Obsoletes:	heartbeat-resources <= %{version}
 Provides:	heartbeat-resources = %{version}
 
-# Build dependencies
 BuildRequires: make
 BuildRequires: automake autoconf pkgconfig gcc
 BuildRequires: perl
@@ -169,7 +135,6 @@ BuildRequires: python3-devel
 BuildRequires: python-devel
 %endif
 
-# for pgsqlms
 BuildRequires: perl-devel perl-English perl-FindBin
 
 %ifarch x86_64
@@ -193,13 +158,10 @@ BuildRequires:  libglue-devel
 BuildRequires:  libxslt docbook_4 docbook-xsl-stylesheets
 %endif
 
-# dependencies for powervs-subnet
 BuildRequires: python3-requests python3-urllib3
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-## Runtime deps
-# system tools shared by several agents
 Requires: /bin/bash /usr/bin/grep /bin/sed /bin/gawk
 Requires: /bin/ps /usr/bin/pkill /usr/bin/hostname /usr/bin/netstat
 Requires: /bin/mount
@@ -209,7 +171,6 @@ Requires: /usr/bin/fuser
 Requires: /usr/sbin/fuser
 %endif
 
-# Filesystem / fs.sh / netfs.sh
 %if 0%{?fedora} > 39 || 0%{?rhel} > 9 || 0%{?suse_version}
 Requires: /usr/sbin/fsck
 %else
@@ -234,13 +195,10 @@ Recommends: /usr/sbin/mount.cifs
 %endif
 %endif
 
-# IPaddr2
 Requires: /sbin/ip
 
-# LVM / lvm.sh
 Requires: /usr/sbin/lvm
 
-# nfsserver / netfs.sh
 %if 0%{?fedora} > 40 || 0%{?rhel} > 9 || 0%{?suse_version}
 Recommends: /usr/sbin/rpc.statd
 %else
@@ -256,19 +214,14 @@ Recommends: /usr/sbin/rpc.nfsd /usr/sbin/rpc.mountd
 Requires: /usr/sbin/rpc.nfsd /usr/sbin/rpc.mountd
 %endif
 
-# ocf.py
 Requires: python3
 
-# ethmonitor
 Requires: bc
 
-# rgmanager
 %if %{with rgmanager}
-# ip.sh
 Requires: /usr/sbin/ethtool
 Requires: /sbin/rdisc /usr/sbin/arping /bin/ping /bin/ping6
 
-# nfsexport.sh
 %if 0%{?fedora} > 39 || 0%{?rhel} > 9
 Requires: /usr/sbin/findfs
 Requires: /usr/sbin/quotaon /usr/sbin/quotacheck
@@ -418,7 +371,6 @@ exit 1
 %patch -p1 -P 96
 %patch -p1 -P 97
 
-# bundled ha-cloud-support libs
 %patch -p1 -P 500
 %patch -p1 -P 501
 
@@ -475,8 +427,6 @@ make %{_smp_mflags}
 rm -rf %{buildroot}
 make install DESTDIR=%{buildroot}
 
-## tree fixup
-# remove docs (there is only one and they should come from doc sections in files)
 rm -rf %{buildroot}/usr/share/doc/resource-agents
 
 %files
@@ -535,9 +485,6 @@ rm -rf %{buildroot}/usr/share/doc/resource-agents
 %{_mandir}/man7/*.7*
 %{_mandir}/man8/ocf-tester.8*
 
-###
-# Supported, but in another sub package
-###
 %exclude /usr/lib/ocf/resource.d/heartbeat/aliyun-vpc-move-ip*
 %exclude /usr/lib/ocf/resource.d/heartbeat/aws*
 %exclude /usr/lib/ocf/resource.d/heartbeat/azure-*
@@ -550,16 +497,10 @@ rm -rf %{buildroot}/usr/share/doc/resource-agents
 %exclude %{_mandir}/man7/*pgsqlms*
 %exclude %{_usr}/lib/ocf/lib/heartbeat/OCF_*.pm
 
-###
-# Moved to separate packages
-###
 %exclude /usr/lib/ocf/resource.d/heartbeat/SAP*
 %exclude /usr/lib/ocf/lib/heartbeat/sap*
 %exclude %{_mandir}/man7/*SAP*
 
-###
-# Unsupported
-###
 %exclude %{_usr}/lib/ocf/resource.d/heartbeat/AoEtarget
 %exclude %{_usr}/lib/ocf/resource.d/heartbeat/AudibleAlarm
 %exclude %{_usr}/lib/ocf/resource.d/heartbeat/ClusterMon
@@ -700,10 +641,6 @@ rm -rf %{buildroot}/usr/share/doc/resource-agents
 %exclude %{_mandir}/man7/ocf_heartbeat_vsftpd.7.gz
 %exclude %{_mandir}/man7/ocf_heartbeat_zabbixserver.7.gz
 
-###
-# Other excluded files.
-###
-# ldirectord is not supported
 %exclude /etc/ha.d/resource.d/ldirectord
 %exclude %{_sysconfdir}/rc.d/init.d/ldirectord
 %exclude %{_unitdir}/ldirectord.service
@@ -711,7 +648,6 @@ rm -rf %{buildroot}/usr/share/doc/resource-agents
 %exclude /usr/sbin/ldirectord
 %exclude %{_mandir}/man8/ldirectord.8.gz
 
-# For compatability with pre-existing agents
 %dir %{_sysconfdir}/ha.d
 %{_sysconfdir}/ha.d/shellfuncs
 
@@ -747,372 +683,3 @@ rm -rf %{buildroot}/usr/share/doc/resource-agents
 %{_usr}/lib/ocf/resource.d/heartbeat/pgsqlms
 %{_mandir}/man7/*pgsqlms*
 %{_usr}/lib/ocf/lib/heartbeat/OCF_*.pm
-
-%changelog
-* Mon Aug 17 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-74
-- powervs-subnet: fix plaintext token file support
-
-  Resolves: RHEL-235765
-
-* Tue Aug 04 2026 Arslan Ahmad <arahmad@redhat.com> - 4.16.0-73
-- Route: update 'destination' description and add warning message
-  when 'default' destination is used
-
-  Resolves: RHEL-224054
-
-* Thu Jul 02 2026 Arslan Ahmad <arahmad@redhat.com> - 4.16.0-72
-- db2: avoid promoting in STANDBY/REMOTE_CATCHUP_PENDING state
-
-  Resolves: RHEL-166371
-
-* Fri Jun 19 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-71
-- portblock: add IPv6 support
-- portblock: fix IPv6 rule detection in the iptables backend
-
-  Resolves: RHEL-171167, RHEL-183131
-
-* Thu Jun 11 2026 Arslan Ahmad <arahmad@redhat.com> - 4.16.0-70
-- nfsserver: monitor nfsdcld and nfs-mountd services to trigger
-  recovery on failure
-
-  Resolves: RHEL-182592
-
-* Wed Jun 10 2026 Arslan Ahmad <arahmad@redhat.com> - 4.16.0-69
-- nfsserver: stop fsidd when stopping nfsserver
-
-  Resolves: RHEL-180765
-
-* Thu Jun 04 2026 Arslan Ahmad <arahmad@redhat.com> - 4.16.0-68
-- sybaseASE: dont report error about missing sybaseASE env file
-
-  Resolves: RHEL-156729
-
-* Tue Jun  2 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-66
-- IPaddr2: dont return OCF_ERR_INSTALLED during monitor
-- aws-vpc-move-ip: add awscli_timeout parameter
-
-  Resolves: RHEL-180733, RHEL-162109
-
-* Mon Jun 01 2026 Arslan Ahmad <arahmad@redhat.com> - 4.16.0-65
-- pgsqlms: use monitor_user for monitor-calls and use .pgpass when
-  monitor_password is not specified
-
-  Resolves: RHEL-150841
-
-* Thu May 28 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-64
-- iSCSILogicalUnit: add block size override and backstore type selection
-
-  Resolves: RHEL-173129
-
-* Wed May 27 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-63
-- IPaddr2: fix interfaces named with keywords like primary, secondary,
-  etc
-
-  Resolves: RHEL-176288
-
-* Wed May 20 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-61
-- podman-etcd: fix port 2380 binding race
-- podman-etcd: fix machine deletion deadlock
-- podman-etcd: fix learner start deadlock
-
-  Resolves: RHEL-176357, RHEL-177543, RHEL-177544
-
-* Tue May 19 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-60
-- pgsql: use monitor_user for monitor-calls and use .pgpass when
-  monitor_password is not specified
-
-  Resolves: RHEL-150849
-
-* Wed May 13 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-59
-- Filesystem: always return OCF_ERR_GENERIC when another device is
-  mounted on mountpoint to ensure relocation after trying to restart
-  (default behaviour)
-
-  Resolves: RHEL-159646
-
-* Tue Apr 28 2026 Arslan Ahmad <arahmad@redhat.com> - 4.16.0-57
-- db2: do not use db2stop to avoid divergence in the log
-
-  Resolves: RHEL-134709
-
-* Thu Mar 26 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-56
-- podman-etcd: hardened monitor/stop actions
-
-  Resolves: RHEL-158905
-
-* Thu Mar 19 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-55
-- podman etcd: ignore learners when considering which node has higher revision
-- podman etcd: handle existing peer URLs gracefully during force_new_cluster recovery
-- db2: set reintegration when promotion is successful
-
-  Resolves: RHEL-156691, RHEL-156855, RHEL-150958
-
-* Thu Feb 26 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-54
-- portblock: check inverse action state file for non-promotable
-  resources to avoid issues when doing e.g. block followed by unblock
-- podman-etcd: set attributes if they fail during force-new-cluster
-
-  Resolves: RHEL-116149, RHEL-150697
-
-* Mon Feb 16 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-53
-- IPsrcaddr: fix grep expression, so it doesnt log "stray \ before
-  white space" with newer versions of grep
-
-  Resolves: RHEL-149738
-
-* Wed Feb  4 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-52
-- podman-etcd: enhance etcd data backup with snapshots and retention
-
-  Resolves: RHEL-145622
-
-* Tue Feb  3 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-51
-- portblock: add promotable and nftables support, and method and
-  status_check parameters
-
-  Resolves: RHEL-116149, RHEL-116152
-
-* Thu Jan 22 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-50
-- powervs-move-ip/powervs-subnet: fix error logging
-
-  Resolves: RHEL-143524
-
-* Mon Jan 12 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-49
-- powervs-subnet: new resource agent
-
-  Resolves: RHEL-50380
-
-* Thu Jan  8 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-48
-- podman-etcd: verify that no static pod containers are running or
-  being deleted before starting
-
-  Resolves: RHEL-139066
-
-* Mon Dec  8 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-47
-- podman-etcd: align environment variable names with Etcd v3.6 Pod
-  manifest
-
-  Resolves: RHEL-133928
-
-* Tue Dec  2 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-46
-- podman-etcd: prevent retries on fatal errors
-
-  Resolves: RHEL-132047
-
-* Thu Nov 27 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-45
-- podman-etcd: prevent learner from starting before cluster is ready
-
-  Resolves: RHEL-131181
-
-* Mon Nov 24 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-44
-- podman-etcd: add container crash detection with coordinated recovery
-
-  Resolves: RHEL-126083
-
-* Mon Nov 24 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-43
-- podman-etcd: prevent last active member from leaving the etcd member
-  list
-
-  Resolves: RHEL-130576
-
-* Tue Nov 18 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-42
-- nginx: fix validate warnings, and restore SELinux context for
-  pid-file during validate-all action
-
-  Resolves: RHEL-112443
-
-* Thu Nov 13 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-41
-- podman-etcd: exclude stopping resources from active count
-
-  Resolves: RHEL-127840
-
-* Mon Nov 10 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-40
-- storage_mon: fix handling of 4k block devices
-
-  Resolves: RHEL-126791
-
-* Tue Nov  4 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-39
-- pgsqlms: fix validate warnings
-- Filesystem: speed up get PIDs
-
-  Resolves: RHEL-102779, RHEL-121985
-
-* Mon Nov  3 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-38
-- powervs-move-ip: new resource agent
-
-  Resolves: RHEL-109013
-
-* Fri Oct 31 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-37
-- nfsserver: add ability to set e.g. "pipefs-directory=/run/nfs/rpc_pipefs"
-  in /etc/nfs.conf to avoid issues with non-clustered Kerberized mounts
-
-  Resolves: RHEL-109486
-
-* Wed Oct 29 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-35
-- MailTo: add s-nail support for multiple recipients
-- oracle: improve monpassword description
-
-  Resolves: RHEL-92707, RHEL-124881
-
-* Wed Oct 29 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-34
-- db2: add "skip_basic_sql_health_check" parameter to avoid failing on
-  systems with high load
-- db2: add "monitor_retries", "monitor_sleep", and "monitor_retry_all_errors"
-  parameters to be able to avoid failing on first try
-
-  Resolves: RHEL-102255, RHEL-102319
-
-* Tue Oct 28 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-33
-- podman-etcd: add support for cert rotation
-- podman-etcd: compute dynamic revision bump from maxRaftIndex
-
-  Resolves: RHEL-124203, RHEL-124206
-
-* Wed Oct 22 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-32
-- db2: use reintegration flag to avoid race condition on cluster
-  reintegration
-
-  Resolves: RHEL-115495
-
-* Fri Oct 10 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-31
-- podman-etcd: add automatic learner member promotion
-
-  Resolves: RHEL-119504
-
-* Wed Oct  8 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-30
-- build: make nfs-utils a weak dependency
-
-  Resolves: RHEL-113500
-
-* Mon Sep 22 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-27
-- podman-etcd: wrap ipv6 address in brackets
-- podman-etcd: preserve containers for debugging
-- podman-etcd: add cluster-wide force_new_cluster attribute check
-- lvmlockd: remove unsupported agent
-
-
-  Resolves: RHEL-113817, RHEL-113816, RHEL-116205, RHEL-116202
-
-* Tue Sep  9 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-23
-- podman-etcd: new resource agent
-- podman-etcd: add oom parameter to be able to tune the Out-Of-Memory (OOM)
-  score for etcd containers
-
-  Resolves: RHEL-88431, RHEL-113104
-
-* Tue Jul 15 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-22
-- ocf-shellfuncs/AWS agents: dont sleep after the final try in
-  curl_retry()
-
-  Resolves: RHEL-102728
-
-* Thu Jul  3 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-20
-- Filesystem: fix issue with Vormetric mounts
-
-  Resolves: RHEL-97216
-
-* Wed Jun 25 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-19
-- Filesystem: remove unreliable validate-all fstype check
-
-  Resolves: RHEL-99743
-
-* Tue Jun 17 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-18
-- IPaddr2/IPsrcaddr: fix to avoid duplicate route issues
-- IPaddr2: add link status DOWN/LOWERLAYERDOWN check
-
-  Resolves: RHEL-93680, RHEL-85014
-
-* Mon Apr 28 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-15
-- Filesystem: avoid chance of getting the wrong bind mount
-
-  Resolves: RHEL-88538
-
-* Thu Apr 24 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-14
-- crypt: new resource agent
-
-  Resolves: RHEL-13089
-
-* Wed Apr  9 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-12
-- tomcat: fix CATALINA_PID not set, and catalina_base and catalina_out
-  parameter defaults
-
-  Resolves: RHEL-85057
-
-* Tue Apr  1 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-11
-- powervs-subnet: build for ppc64le
-
-  Resolves: RHEL-85023
-
-* Thu Feb 20 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-9
-- portblock: fix iptables version detection
-- Remove unsupported agents
-
-  Resolves: RHEL-79822, RHEL-80293
-
-
-* Tue Feb 11 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-8
-- ocf-shellfuncs: fix syntax error in crm_mon_no_validation()
-
-  Resolves: RHEL-73689
-
-* Mon Jan 27 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-7
-- storage-mon: fix daemon mode bug that caused delayed initial score
-
-  Resolves: RHEL-76037
-
-* Thu Jan 23 2025 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-3
-- openstack-cinder-volume: wait for volume to be available
-- All agents: use grep -E/-F
-- Filesystem: dont report warnings when creating resource
-
-  Resolves: RHEL-72954, RHEL-75574, RHEL-76007
-
-* Tue Nov 26 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.16.0-1
-- Rebase to resource-agents 4.16.0 upstream release
-- AWS agents: reuse IMDS token until it expires
-- awsvip: add interface parameter
-- ethmonitor: add bc dependency
-- build: use /usr/sbin path for nfs-utils dependencies
-
-  Resolves: RHEL-65331, RHEL-66293, RHEL-68740, RHEL-53615, RHEL-68840
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 4.15.1-1.1
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Fri Jul 26 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.15.1-1
-- Rebase to resource-agents 4.15.1 upstream release
-- IPaddr2: change default for lvs_ipv6_addrlabel to true to avoid
-  last added IP becoming src IP
-
-  Resolves: RHEL-50378, RHEL-46557
-
-* Thu Jun 27 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.13.0-6
-- apache: prefer curl due to wget2 issues, and dont use -L for wget2
-
-  Resolves: RHEL-40720
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 4.13.0-4.1
-- Bump release for June 2024 mass rebuild
-
-* Wed Jun 12 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.13.0-4
-- cloud agents: set support library path
-- pgsqlms: add to -paf subpackage
-
-* Tue Jan 30 2024 Zbigniew Jedrzejewski-Szmek <zbyszek@in.waw.pl> - 4.13.0-2.3
-- Replace /sbin by /usr/sbin in some paths so that the package remains
-  installable without full filepath metadata (rhbz#2229951)
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.13.0-2.2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.13.0-2.1
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Jan 10 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.13.0-2
-- configure: fix "C preprocessor "gcc -E" fails sanity check" error
-  with autoconf 2.72+
-
-  Resolves: rhbz#2256836
-
-* Wed Oct 11 2023 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.13.0-1
-- Rebase to resource-agents 4.13.0 upstream release.

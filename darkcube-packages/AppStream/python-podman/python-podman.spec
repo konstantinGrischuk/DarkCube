@@ -1,5 +1,3 @@
-# RHEL 8 envs has slightly different python deps
-# and also doesn't support dynamic (build)requires.
 %if %{defined rhel} && 0%{?rhel} == 8
 %define rhel8_py 1
 %endif
@@ -15,18 +13,11 @@ Epoch: 102
 %else
 Epoch: 3
 %endif
-# DO NOT TOUCH the Version string!
-# The TRUE source of this specfile is:
-# https://github.com/containers/podman/blob/main/rpm/python-podman.spec
-# If that's what you're reading, Version must be 0, and will be updated by Packit for
-# copr and koji builds.
-# If you're reading this on dist-git, the version is automatically filled in by Packit.
 Version: 5.8.0
 License: Apache-2.0
 Release: 1%{?dist}
 Summary: RESTful API for Podman
 URL: https://github.com/containers/%{pypi_name}-py
-# Tarball fetched from upstream
 Source0: %{url}/archive/v%{version}.tar.gz
 BuildArch: noarch
 
@@ -97,24 +88,3 @@ export PBR_VERSION="0.0.0"
 %endif
 %license LICENSE
 %doc README.md
-
-%changelog
-* Fri Apr 24 2026 Jindrich Novy <jnovy@redhat.com> - 3:5.8.0-1
-- update to https://github.com/containers/podman-py/releases/tag/v5.8.0
-- Resolves: RHEL-170867
-
-* Tue Feb 03 2026 Jindrich Novy <jnovy@redhat.com> - 3:5.7.0-1
-- update to https://github.com/containers/podman-py/releases/tag/v5.7.0
-- Related: RHEL-122178
-
-* Fri Sep 12 2025 Jindrich Novy <jnovy@redhat.com> - 3:5.6.0-1
-- update to https://github.com/containers/podman-py/releases/tag/v5.6.0
-- Related: RHEL-111917
-
-* Fri Jun 20 2025 Jindrich Novy <jnovy@redhat.com> - 3:5.5.0-1
-- update to https://github.com/containers/podman-py/releases/tag/v5.5.0
-- Related: RHEL-80817
-
-* Mon Mar 03 2025 Jindrich Novy <jnovy@redhat.com> - 3:5.4.0.1-1
-- update to https://github.com/containers/podman-py/releases/tag/v5.4.0.1
-- Resolves: RHEL-81950

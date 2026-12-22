@@ -1,25 +1,4 @@
-#
-# spec file for package ceph
-#
-# Copyright (C) 2004-2019 The Ceph Project Developers. See COPYING file
-# at the top-level directory of this distribution and at
-# https://github.com/ceph/ceph/blob/master/COPYING
-#
-# All modifications and additions to the file contributed by third parties
-# remain the property of their copyright owners, unless otherwise agreed
-# upon.
-#
-# This file is under the GNU Lesser General Public License, version 2.1
-#
-# Please submit bugfixes or comments via http://tracker.ceph.com/
-#
 
-#################################################################################
-# conditional build section
-#
-# please read this for explanation of bcond syntax:
-# https://rpm-software-management.github.io/rpm/manual/conditionalbuilds.html
-#################################################################################
 %bcond_with server
 
 %if %{without server}
@@ -104,23 +83,17 @@
 %endif
 %bcond_with ocf
 %bcond_with selinux
-#Compat macro for _fillupdir macro introduced in Nov 2017
 %if ! %{defined _fillupdir}
 %global _fillupdir /var/adm/fillup-templates
 %endif
-#luarocks
 %if 0%{?is_opensuse}
-# openSUSE
 %bcond_without lua_packages
 %if 0%{?sle_version}
-# openSUSE Leap
 %global luarocks_package_name lua53-luarocks
 %else
-# openSUSE Tumbleweed
 %global luarocks_package_name lua54-luarocks
 %endif
 %else
-# SLE
 %bcond_with lua_packages
 %endif
 %endif
@@ -131,18 +104,14 @@
 %bcond_without jaeger
 %endif
 %if 0%{?fedora} || 0%{?suse_version} >= 1500 || 0%{?rhel} >= 10
-# distros that ship cmd2 and/or colorama
 %bcond_without cephfs_shell
 %else
-# distros that do _not_ ship cmd2/colorama
 %bcond_with cephfs_shell
 %endif
 %if 0%{?fedora} || 0%{?rhel} >= 9
 %bcond_without system_arrow
 %bcond_without system_utf8proc
 %else
-# for centos 8, utf8proc-devel comes from the subversion-devel module which isn't available in EPEL8
-# this is tracked in https://bugzilla.redhat.com/2152265
 %bcond_with system_arrow
 %bcond_with system_utf8proc
 %endif
@@ -151,8 +120,6 @@
 %endif
 %endif
 %if %{with selinux}
-# get selinux policy version
-# Force 0.0.0 policy version for centos builds to avoid repository sync issues between rhel and centos
 %if 0%{?centos}
 %global _selinux_policy_version 0.0.0
 %else
@@ -168,7 +135,6 @@
 %{!?gts_prefix: %global gts_prefix gcc-toolset-11}
 
 %if ! 0%{?suse_version}
-# use multi-threaded xz compression: xz level 7 using ncpus threads
 %global _source_payload w7T%{_smp_build_ncpus}.xzdio
 %global _binary_payload w7T%{_smp_build_ncpus}.xzdio
 %endif
@@ -182,28 +148,17 @@
 
 %if 0%{?_smp_ncpus_max} == 0
 %if 0%{?__isa_bits} == 32
-# 32-bit builds can use 3G memory max, which is not enough even for -j2
 %global _smp_ncpus_max 1
 %else
-# 3.0 GiB mem per job
-# SUSE distros use limit_build in the place of smp_limit_mem_per_job, please
-# be sure to update it (in the build section, below) as well when changing this
-# number.
 %global _smp_ncpus_max %{smp_limit_mem_per_job 3000000}
 %endif
 %endif
 
-# disable -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1, as gcc-toolset-{10,11}-annobin
-# do not provide gcc-annobin.so anymore, despite that they provide annobin.so. but
-# redhat-rpm-config still passes -fplugin=gcc-annobin to the compiler.
 %undefine _annotated_build
 %if 0%{?rhel} == 8 && 0%{?enable_devtoolset11:1}
 %enable_devtoolset11
 %endif
 
-#################################################################################
-# main package definition
-#################################################################################
 Name:		ceph
 Version:	18.2.1
 Release:	4%{?dist}
@@ -211,18 +166,14 @@ Release:	4%{?dist}
 Epoch:		2
 %endif
 
-# define _epoch_prefix macro which will expand to the empty string if epoch is
-# undefined
 %global _epoch_prefix %{?epoch:%{epoch}:}
 
 Summary:	User space components of the Ceph file system
 License:	(LGPLv2+ or LGPLv3) and CC-BY-SA-3.0 and GPLv2 and Boost and BSD and MIT
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 URL:		http://ceph.com/
 Source0:	https://download.ceph.com/tarballs/ceph-%{version}.tar.gz
-#Source0:	https://1.chacra.ceph.com/r/ceph/quincy/
 Patch0001:	0001-src-common-crc32c_intel_fast.patch
 Patch0003:	0003-src-common-bitstr.h.patch
 Patch0008:	0008-cmake-modules-Finduring.cmake.patch
@@ -243,15 +194,10 @@ Patch0035:	0035-src-CMakeLists.txt.patch
 Patch0036:	0036-18.2.1.release.patch
 Patch0038:	ceph-c99-2.patch
 Patch0039:	0039-src-common-dout.h.patch
-# ceph 14.0.1 does not support 32-bit architectures, bugs #1727788, #1727787
 ExcludeArch:	i686 armv7hl
 %if 0%{?suse_version}
-# _insert_obs_source_lines_here
 ExclusiveArch:	x86_64 aarch64 ppc64le s390x
 %endif
-#################################################################################
-# dependencies that apply across all distro families
-#################################################################################
 Requires:	ceph-osd = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-mds = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
@@ -297,7 +243,6 @@ BuildRequires:	gcc-c++
 BuildRequires:	mold
 %endif
 %if 0%{with tcmalloc}
-# libprofiler did not build on ppc64le until 2.7.90
 %if 0%{?fedora} || 0%{?rhel} >= 8
 BuildRequires:	gperftools-devel >= 2.7.90
 BuildRequires:	libunwind-devel
@@ -315,7 +260,6 @@ BuildRequires:	cryptsetup-devel
 BuildRequires:	libcurl-devel
 BuildRequires:	libcap-devel
 BuildRequires:	libcap-ng-devel
-#BuildRequires:	fmt-devel >= 6.2.1
 %if ! (0%{?fedora} || 0%{?rhel} >= 10)
 BuildRequires:	rocksdb-devel
 Requires:	rocksdb
@@ -435,9 +379,6 @@ BuildRequires:	%{gts_prefix}-libubsan-devel
 BuildRequires:	%{gts_prefix}-libasan-devel
 %endif
 %endif
-#################################################################################
-# distro-conditional dependencies
-#################################################################################
 %if 0%{?suse_version}
 BuildRequires:	pkgconfig(systemd)
 BuildRequires:	systemd-rpm-macros
@@ -452,15 +393,12 @@ BuildRequires:	keyutils-devel
 BuildRequires:	libopenssl-devel
 BuildRequires:	ninja
 BuildRequires:	openldap2-devel
-#BuildRequires:	krb5
-#BuildRequires:	krb5-devel
 BuildRequires:	cunit-devel
 BuildRequires:	python%{python3_pkgversion}-PrettyTable
 BuildRequires:	python%{python3_pkgversion}-PyYAML
 BuildRequires:	python%{python3_pkgversion}-Sphinx
 BuildRequires:	rdma-core-devel
 BuildRequires:	liblz4-devel >= 1.7
-# for prometheus-alerts
 BuildRequires:	golang-github-prometheus-prometheus
 BuildRequires:	jsonnet
 %endif
@@ -474,7 +412,6 @@ BuildRequires:	libatomic
 BuildRequires:	libibverbs-devel
 BuildRequires:	librdmacm-devel
 BuildRequires:	openldap-devel
-#BuildRequires:	krb5-devel
 BuildRequires:	openssl-devel
 BuildRequires:	CUnit-devel
 BuildRequires:	python%{python3_pkgversion}-devel
@@ -483,7 +420,6 @@ BuildRequires:	python%{python3_pkgversion}-pyyaml
 BuildRequires:	python%{python3_pkgversion}-sphinx
 BuildRequires:	lz4-devel >= 1.7
 %endif
-# distro-conditional make check dependencies
 %if 0%{with make_check}
 BuildRequires:	golang
 %if 0%{?fedora} || 0%{?rhel}
@@ -518,7 +454,6 @@ BuildRequires:	xmlsec1-devel
 BuildRequires:	xmlsec1-openssl-devel
 %endif
 %endif
-# lttng and babeltrace for rbd-replay-prep
 %if %{with lttng}
 %if 0%{?fedora} || 0%{?rhel}
 BuildRequires:	lttng-ust-devel
@@ -535,7 +470,6 @@ BuildRequires:	libexpat-devel
 %if 0%{?rhel} || 0%{?fedora}
 BuildRequires:	expat-devel
 %endif
-#hardened-cc1
 %if 0%{?fedora} || 0%{?rhel}
 BuildRequires:	redhat-rpm-config
 %endif
@@ -554,16 +488,11 @@ BuildRequires:	libnuma-devel
 Ceph is a massively scalable, open-source, distributed storage system that runs
 on commodity hardware and delivers object, block and file system storage.
 
-
-#################################################################################
-# subpackages
-#################################################################################
 %if %{with server}
 
 %package base
 Summary:	Ceph Base Package
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Provides:	ceph-test:/usr/bin/ceph-kvstore-tool
 Requires:	ceph-common = %{_epoch_prefix}%{version}-%{release}
@@ -581,8 +510,6 @@ Requires:	psmisc
 Requires:	util-linux
 Requires:	which
 %if 0%{?rhel} && 0%{?rhel} < 8
-# The following is necessary due to tracker 36508 and can be removed once the
-# associated upstream bugs are resolved.
 %if 0%{with tcmalloc}
 Requires:	gperftools-libs >= 2.6.1
 %endif
@@ -618,7 +545,6 @@ with systemd and podman.
 %package -n ceph-common
 Summary:	Ceph Common
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
@@ -651,7 +577,6 @@ Comprised of files that are common to Ceph clients and servers.
 %package mds
 Summary:	Ceph Metadata Server Daemon
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 %description mds
@@ -662,7 +587,6 @@ namespace, coordinating access to the shared OSD cluster.
 %package mon
 Summary:	Ceph Monitor Daemon
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Provides:	ceph-test:/usr/bin/ceph-monstore-tool
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
@@ -675,7 +599,6 @@ of cluster membership, configuration, and state.
 %package mgr
 Summary:	Ceph Manager Daemon
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-mgr-modules-core = %{_epoch_prefix}%{version}-%{release}
@@ -697,7 +620,6 @@ exposes all these to the python modules.
 Summary:	Ceph Dashboard
 BuildArch:	noarch
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-grafana-dashboards = %{_epoch_prefix}%{version}-%{release}
@@ -729,7 +651,6 @@ detailed feature overview.
 Summary:	Ceph Manager module for predicting disk failures
 BuildArch:	noarch
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-numpy
@@ -745,7 +666,6 @@ disk failures using local algorithms and machine-learning databases.
 Summary:	Ceph Manager modules which are always enabled
 BuildArch:	noarch
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	python%{python3_pkgversion}-bcrypt
 Requires:	python%{python3_pkgversion}-pecan
@@ -774,7 +694,6 @@ enabled by ceph-mgr.
 BuildArch:	noarch
 Summary:	Ceph Manager module for Rook-based orchestration
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-kubernetes
@@ -787,7 +706,6 @@ a Rook backend.
 BuildArch:	noarch
 Summary:	Ceph Manager module to orchestrate ceph-events to kubernetes' events API
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-kubernetes
@@ -799,7 +717,6 @@ to kubernetes' events API
 Summary:	Ceph Manager module for cephadm-based orchestration
 BuildArch:	noarch
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-asyncssh
@@ -822,7 +739,6 @@ the integrated cephadm deployment tool management operations.
 %package fuse
 Summary:	Ceph fuse-based client
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	fuse
 Requires:	python%{python3_pkgversion}
@@ -832,7 +748,6 @@ FUSE based client for Ceph distributed network file system
 %package -n cephfs-mirror
 Summary:	Ceph daemon for mirroring CephFS snapshots
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
@@ -843,7 +758,6 @@ Daemon for mirroring CephFS snapshots between Ceph clusters.
 %package -n ceph-exporter
 Summary: Daemon for exposing perf counters as Prometheus metrics
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 %description -n ceph-exporter
@@ -852,7 +766,6 @@ Daemon for exposing perf counters as Prometheus metrics
 %package -n rbd-fuse
 Summary:	Ceph fuse-based client
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
@@ -862,7 +775,6 @@ FUSE based client to map Ceph rbd images to files
 %package -n rbd-mirror
 Summary:	Ceph daemon for mirroring RBD images
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
@@ -874,7 +786,6 @@ changes asynchronously.
 %package immutable-object-cache
 Summary:	Ceph daemon for immutable object cache
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
@@ -884,7 +795,6 @@ Daemon for immutable object cache.
 %package -n rbd-nbd
 Summary:	Ceph RBD client base on NBD
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
@@ -894,7 +804,6 @@ NBD based client to map Ceph rbd images to local device
 %package radosgw
 Summary:	Rados REST gateway
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 %if 0%{with selinux}
@@ -927,7 +836,6 @@ in realtime.
 Summary:	OCF-compliant resource agents for Ceph daemons
 BuildArch:	noarch
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}
 Requires:	resource-agents
@@ -940,7 +848,6 @@ managers such as Pacemaker.
 %package osd
 Summary:	Ceph Object Storage Daemon
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Provides:	ceph-test:/usr/bin/ceph-osdomap-tool
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
@@ -958,7 +865,6 @@ and providing access to them over the network.
 %package crimson-osd
 Summary:	Ceph Object Storage Daemon (crimson)
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-osd = %{_epoch_prefix}%{version}-%{release}
 Requires:	binutils
@@ -972,7 +878,6 @@ and providing access to them over the network.
 Summary: Ceph OSD deployment and inspection tool
 BuildArch: noarch
 %if 0%{?suse_version}
-Group: System/Filesystems
 %endif
 Requires:	ceph-osd = %{_epoch_prefix}%{version}-%{release}
 Requires:	cryptsetup
@@ -993,7 +898,6 @@ way of preparing, activating, and starting the deployed OSD.
 %package -n librados2
 Summary:	RADOS distributed object store client library
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 %if 0%{?rhel} || 0%{?fedora}
 Obsoletes:	ceph-libs < %{_epoch_prefix}%{version}-%{release}
@@ -1007,7 +911,6 @@ store using a simple file-like interface.
 %package -n librados-devel
 Summary:	RADOS headers
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	ceph-devel < %{_epoch_prefix}%{version}-%{release}
@@ -1020,7 +923,6 @@ that use RADOS object store.
 %package -n libradospp-devel
 Summary:	RADOS headers
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados-devel = %{_epoch_prefix}%{version}-%{release}
@@ -1033,7 +935,6 @@ that use RADOS object store.
 %package -n librgw2
 Summary:	RADOS gateway client library
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 %description -n librgw2
@@ -1043,7 +944,6 @@ This package provides a library implementation of the RADOS gateway
 %package -n librgw-devel
 Summary:	RADOS gateway client library
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	librados-devel = %{_epoch_prefix}%{version}-%{release}
 Requires:	librgw2 = %{_epoch_prefix}%{version}-%{release}
@@ -1056,7 +956,6 @@ that use RADOS gateway client library.
 %package -n python%{python3_pkgversion}-rgw
 Summary:	Python 3 libraries for the RADOS gateway
 %if 0%{?suse_version}
-Group:		Development/Libraries/Python
 %endif
 Requires:	librgw2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-rados = %{_epoch_prefix}%{version}-%{release}
@@ -1072,7 +971,6 @@ gateway.
 %package -n python%{python3_pkgversion}-rados
 Summary:	Python 3 libraries for the RADOS object store
 %if 0%{?suse_version}
-Group:		Development/Libraries/Python
 %endif
 Requires:	python%{python3_pkgversion}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
@@ -1086,7 +984,6 @@ object store.
 %package -n libcephsqlite
 Summary:	SQLite3 VFS for Ceph
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 %description -n libcephsqlite
@@ -1096,7 +993,6 @@ distributed object store.
 %package -n libcephsqlite-devel
 Summary:	SQLite3 VFS for Ceph headers
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	sqlite-devel
 Requires:	libcephsqlite = %{_epoch_prefix}%{version}-%{release}
@@ -1113,7 +1009,6 @@ distributed object store.
 %package -n libradosstriper1
 Summary:	RADOS striping interface
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 %description -n libradosstriper1
@@ -1124,7 +1019,6 @@ an interface very similar to the rados one.
 %package -n libradosstriper-devel
 Summary:	RADOS striping interface headers
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	libradosstriper1 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados-devel = %{_epoch_prefix}%{version}-%{release}
@@ -1140,7 +1034,6 @@ that use RADOS striping interface.
 %package -n librbd1
 Summary:	RADOS block device client library
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 %if 0%{?suse_version}
@@ -1158,7 +1051,6 @@ shared library allowing applications to manage these block devices.
 %package -n librbd-devel
 Summary:	RADOS block device headers
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados-devel = %{_epoch_prefix}%{version}-%{release}
@@ -1173,7 +1065,6 @@ that use RADOS block device.
 %package -n python%{python3_pkgversion}-rbd
 Summary:	Python 3 libraries for the RADOS block device
 %if 0%{?suse_version}
-Group:		Development/Libraries/Python
 %endif
 Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-rados = %{_epoch_prefix}%{version}-%{release}
@@ -1187,7 +1078,6 @@ block device.
 %package -n libcephfs2
 Summary:	Ceph distributed file system client library
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 Obsoletes:	libcephfs1 < %{_epoch_prefix}%{version}-%{release}
 %if 0%{?rhel} || 0%{?fedora}
@@ -1203,7 +1093,6 @@ POSIX-like interface.
 %package -n libcephfs-devel
 Summary:	Ceph distributed file system headers
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	libcephfs2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados-devel = %{_epoch_prefix}%{version}-%{release}
@@ -1217,7 +1106,6 @@ that use Ceph distributed file system.
 %package -n python%{python3_pkgversion}-cephfs
 Summary:	Python 3 libraries for Ceph distributed file system
 %if 0%{?suse_version}
-Group:		Development/Libraries/Python
 %endif
 Requires:	libcephfs2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-rados = %{_epoch_prefix}%{version}-%{release}
@@ -1232,7 +1120,6 @@ file system.
 %package -n python%{python3_pkgversion}-ceph-argparse
 Summary:	Python 3 utility libraries for Ceph CLI
 %if 0%{?suse_version}
-Group:		Development/Libraries/Python
 %endif
 %{?python_provide:%python_provide python%{python3_pkgversion}-ceph-argparse}
 %description -n python%{python3_pkgversion}-ceph-argparse
@@ -1250,7 +1137,6 @@ Requires:	python%{python3_pkgversion}-pyyaml
 Requires:	python%{python3_pkgversion}-PyYAML
 %endif
 %if 0%{?suse_version}
-Group:		Development/Libraries/Python
 %endif
 %{?python_provide:%python_provide python%{python3_pkgversion}-ceph-common}
 %description -n python%{python3_pkgversion}-ceph-common
@@ -1273,7 +1159,6 @@ works like an FTP client.
 %package -n ceph-test
 Summary:	Ceph benchmarks and test tools
 %if 0%{?suse_version}
-Group:		System/Benchmark
 %endif
 Requires:	ceph-common = %{_epoch_prefix}%{version}-%{release}
 Requires:	xmlstarlet
@@ -1290,7 +1175,6 @@ This package contains Ceph benchmarks and test tools.
 %package -n libcephfs_jni1
 Summary:	Java Native Interface library for CephFS Java bindings
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 Requires:	java
 Requires:	libcephfs2 = %{_epoch_prefix}%{version}-%{release}
@@ -1301,7 +1185,6 @@ bindings.
 %package -n libcephfs_jni-devel
 Summary:	Development files for CephFS Java Native Interface library
 %if 0%{?suse_version}
-Group:		Development/Libraries/Java
 %endif
 Requires:	java
 Requires:	libcephfs_jni1 = %{_epoch_prefix}%{version}-%{release}
@@ -1315,7 +1198,6 @@ library.
 %package -n cephfs-java
 Summary:	Java libraries for the Ceph File System
 %if 0%{?suse_version}
-Group:		System/Libraries
 %endif
 Requires:	java
 Requires:	libcephfs_jni1 = %{_epoch_prefix}%{version}-%{release}
@@ -1329,7 +1211,6 @@ This package contains the Java libraries for the Ceph File System.
 %package -n rados-objclass-devel
 Summary:	RADOS object class development kit
 %if 0%{?suse_version}
-Group:		Development/Libraries/C and C++
 %endif
 Requires:	libradospp-devel = %{_epoch_prefix}%{version}-%{release}
 %description -n rados-objclass-devel
@@ -1341,7 +1222,6 @@ class plugins.
 %package selinux
 Summary:	SELinux support for Ceph MON, OSD and MDS
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	policycoreutils, libselinux-utils
@@ -1361,7 +1241,6 @@ populated file-systems.
 Summary:	The set of Grafana dashboards for monitoring purposes
 BuildArch:	noarch
 %if 0%{?suse_version}
-Group:		System/Filesystems
 %endif
 %description grafana-dashboards
 This package provides a set of Grafana dashboards for monitoring of
@@ -1373,7 +1252,6 @@ integrated with the Ceph Manager Dashboard web UI.
 %package prometheus-alerts
 Summary:	Prometheus alerts for a Ceph deplyoment
 BuildArch:	noarch
-Group:		System/Monitoring
 %description prometheus-alerts
 This package provides Ceph default alerts for Prometheus.
 
@@ -1381,28 +1259,21 @@ This package provides Ceph default alerts for Prometheus.
 Summary:	MIB for SNMP alerts
 BuildArch:	noarch
 %if 0%{?suse_version}
-Group:		System/Monitoring
 %endif
 %description mib
 This package provides a Ceph MIB for SNMP traps.
 
 %endif
 
-#################################################################################
-# common
-#################################################################################
 %prep
 %autosetup -p1 -n %{name}-%{version}
 
 %build
-# Disable lto on systems that do not support symver attribute
-# See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48200 for details
 %if ( 0%{?rhel} && 0%{?rhel} < 9 ) || ( 0%{?suse_version} && 0%{?suse_version} <= 1500 )
  %define _lto_cflags %{nil}
 %endif
 
 %if 0%{with cephfs_java}
-# Find jni.h
 for i in /usr/{lib64,lib}/jvm/java/include{,/linux}; do
     [ -d $i ] && java_inc="$java_inc -I$i"
 done
@@ -1418,10 +1289,7 @@ export CXXFLAGS="$RPM_OPT_FLAGS"
 export LDFLAGS="$RPM_LD_FLAGS"
 
 %if 0%{with seastar}
-# seastar uses longjmp() to implement coroutine. and this annoys longjmp_chk()
 export CXXFLAGS=$(echo $RPM_OPT_FLAGS | sed -e 's/-Wp,-D_FORTIFY_SOURCE=2//g')
-# remove from CFLAGS too because it causes the arrow submodule to fail with:
-#   warning _FORTIFY_SOURCE requires compiling with optimization (-O)
 export CFLAGS=$(echo $RPM_OPT_FLAGS | sed -e 's/-Wp,-D_FORTIFY_SOURCE=2//g')
 %endif
 
@@ -1429,7 +1297,6 @@ env | sort
 
 %{?!_vpath_builddir:%global _vpath_builddir %{_target_platform}}
 
-# TODO: drop this step once we can use `cmake -B`
 %{cmake} \
     -GNinja \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -1559,18 +1426,13 @@ export GCC_COLORS=
 
 %if 0%{with make_check}
 %check
-# run in-tree unittests
-# cd %{_vpath_builddir}
-# ctest "$CEPH_MFLAGS_JOBS"
 %endif
 
 %install
 %cmake_install
-# we have dropped sysvinit bits
 rm -f %{buildroot}/%{_sysconfdir}/init.d/ceph
 
 %if 0%{with seastar}
-# package crimson-osd with the name of ceph-osd
 install -m 0755 %{buildroot}%{_bindir}/crimson-osd %{buildroot}%{_bindir}/ceph-osd
 %endif
 
@@ -1602,17 +1464,14 @@ chmod 0600 %{buildroot}%{_sharedstatedir}/cephadm/.ssh/authorized_keys
 
 %endif
 
-# firewall templates and /sbin/mount.ceph symlink
 %if 0%{?suse_version} && 0%{?suse_version} < 1550
 mkdir -p %{buildroot}/sbin
 ln -sf %{_sbindir}/mount.ceph %{buildroot}/sbin/mount.ceph
 %endif
 
-# udev rules
 install -m 0644 -D udev/50-rbd.rules %{buildroot}%{_udevrulesdir}/50-rbd.rules
 
 %if 0%{with server}
-# sudoers.d
 install -m 0440 -D sudoers.d/ceph-smartctl %{buildroot}%{_sysconfdir}/sudoers.d/ceph-smartctl
 %endif
 
@@ -1620,7 +1479,6 @@ install -m 0440 -D sudoers.d/ceph-smartctl %{buildroot}%{_sysconfdir}/sudoers.d/
 %py3_shebang_fix %{buildroot}%{_bindir}/* %{buildroot}%{_sbindir}/*
 %endif
 
-#set up placeholder directories
 mkdir -p %{buildroot}%{_sysconfdir}/ceph
 mkdir -p %{buildroot}%{_localstatedir}/run/ceph
 mkdir -p %{buildroot}%{_localstatedir}/log/ceph
@@ -1643,15 +1501,12 @@ mkdir -p %{buildroot}%{_localstatedir}/lib/ceph/bootstrap-mgr
 mkdir -p %{buildroot}%{_localstatedir}/lib/ceph/bootstrap-rbd
 mkdir -p %{buildroot}%{_localstatedir}/lib/ceph/bootstrap-rbd-mirror
 
-# prometheus alerts
 install -m 644 -D monitoring/ceph-mixin/prometheus_alerts.yml %{buildroot}/etc/prometheus/ceph/ceph_default_alerts.yml
 
-# SNMP MIB
 install -m 644 -D -t %{buildroot}%{_datadir}/snmp/mibs monitoring/snmp/CEPH-MIB.txt
 
 %else
 
-# Remove the rbd/fuse bits
 rm -f %{buildroot}%{_bindir}/ceph-fuse
 rm -f %{buildroot}%{_mandir}/man8/ceph-fuse.8*
 rm -f %{buildroot}%{_sbindir}/mount.fuse.ceph
@@ -1661,7 +1516,6 @@ rm -f %{buildroot}%{_unitdir}/ceph-fuse.target
 rm -f %{buildroot}%{_bindir}/rbd-fuse
 rm -f %{buildroot}%{_mandir}/man8/rbd-fuse.8*
 
-# Remove the ceph-base package
 rm -f %{buildroot}%{_bindir}/ceph-crash
 rm -f %{buildroot}%{_bindir}/crushtool
 rm -f %{buildroot}%{_bindir}/monmaptool
@@ -1692,28 +1546,23 @@ rm -f %{buildroot}%{_mandir}/man8/osdmaptool.8*
 rm -f %{buildroot}%{_mandir}/man8/monmaptool.8*
 rm -f %{buildroot}%{_mandir}/man8/ceph-kvstore-tool.8*
 
-# Remove the ceph-mds package
 rm -f %{buildroot}%{_bindir}/ceph-mds
 rm -f %{buildroot}%{_mandir}/man8/ceph-mds.8*
 rm -f %{buildroot}%{_unitdir}/ceph-mds@.service
 rm -f %{buildroot}%{_unitdir}/ceph-mds.target
 
-# Remove the ceph-mgr package
 rm -f %{buildroot}%{_unitdir}/ceph-mgr@.service
 rm -f %{buildroot}%{_unitdir}/ceph-mgr.target
 
-# Remove the ceph-mon package
 rm -f %{buildroot}%{_bindir}/ceph-mon
 rm -f %{buildroot}%{_bindir}/ceph-monstore-tool
 rm -f %{buildroot}%{_mandir}/man8/ceph-mon.8*
 rm -f %{buildroot}%{_unitdir}/ceph-mon@.service
 rm -f %{buildroot}%{_unitdir}/ceph-mon.target
 
-# Remove the ceph-radosgw package
 rm -f %{buildroot}%{_unitdir}/ceph-radosgw@.service
 rm -f %{buildroot}%{_unitdir}/ceph-radosgw.target
 
-# Remove the ceph-osd package
 rm -f %{buildroot}%{_bindir}/ceph-clsinfo
 rm -f %{buildroot}%{_bindir}/ceph-bluestore-tool
 rm -f %{buildroot}%{_bindir}/ceph-erasure-code-tool
@@ -1727,47 +1576,38 @@ rm -f %{buildroot}%{_mandir}/man8/ceph-bluestore-tool.8*
 rm -f %{buildroot}%{_unitdir}/ceph-osd@.service
 rm -f %{buildroot}%{_unitdir}/ceph-osd.target
 
-# Remove rbd-mirror
 rm -f %{buildroot}%{_bindir}/rbd-mirror
 rm -f %{buildroot}%{_mandir}/man8/rbd-mirror.8*
 rm -f %{buildroot}%{_unitdir}/ceph-rbd-mirror@.service
 rm -f %{buildroot}%{_unitdir}/ceph-rbd-mirror.target
 
-# Remove rbd-nbd
 rm -f %{buildroot}%{_bindir}/rbd-nbd
 rm -f %{buildroot}%{_mandir}/man8/rbd-nbd.8*
 
-# Remove cephfs-top
 rm -rf %{buildroot}%{python3_sitelib}/cephfs_top-*.egg-info
 rm -f %{buildroot}%{_bindir}/cephfs-top
 rm -f %{buildroot}%{_mandir}/man8/cephfs-top.8*
 
-# Remove additional files
 rm -f %{buildroot}%{_bindir}/ceph-diff-sorted
 rm -f %{buildroot}%{_mandir}/man8/ceph-diff-sorted.8*
 
-# Remove immutable-object-cache
 rm -f %{buildroot}%{_bindir}/ceph-immutable-object-cache
 rm -f %{buildroot}%{_mandir}/man8/ceph-immutable-object-cache.8*
 rm -f %{buildroot}%{_unitdir}/ceph-immutable-object-cache@.service
 rm -f %{buildroot}%{_unitdir}/ceph-immutable-object-cache.target
 
-# Remove cephfs-mirror
 rm -f %{buildroot}%{_bindir}/cephfs-mirror
 rm -f %{buildroot}%{_mandir}/man8/cephfs-mirror.8*
 rm -f %{buildroot}%{_unitdir}/cephfs-mirror@.service
 rm -f %{buildroot}%{_unitdir}/cephfs-mirror.target
 
-# Remove cephadm
 rm -f %{buildroot}%{_sbindir}/cephadm
 rm -f %{buildroot}%{_mandir}/man8/cephadm.8*
 
 %endif
 
 %if 0%{?suse_version}
-# create __pycache__ directories and their contents
 %py3_compile %{buildroot}%{python3_sitelib}
-# hardlink duplicate files under /usr to save space
 %fdupes %{buildroot}%{_prefix}
 %endif
 
@@ -1775,9 +1615,6 @@ rm -f %{buildroot}%{_mandir}/man8/cephadm.8*
 %py_byte_compile %{__python3} %{buildroot}%{python3_sitelib}
 %endif
 
-#################################################################################
-# files and systemd scriptlets
-#################################################################################
 %files
 
 %if 0%{with server}
@@ -1823,7 +1660,6 @@ rm -f %{buildroot}%{_mandir}/man8/cephadm.8*
 %{_mandir}/man8/osdmaptool.8*
 %{_mandir}/man8/monmaptool.8*
 %{_mandir}/man8/ceph-kvstore-tool.8*
-#set up placeholder directories
 %attr(750,ceph,ceph) %dir %{_localstatedir}/lib/ceph/crash
 %attr(750,ceph,ceph) %dir %{_localstatedir}/lib/ceph/crash/posted
 %attr(750,ceph,ceph) %dir %{_localstatedir}/lib/ceph/tmp
@@ -1989,7 +1825,6 @@ exit 0
 %tmpfiles_create %{_tmpfilesdir}/ceph-common.conf
 
 %postun common
-# Package removal cleanup
 if [ "$1" -eq "0" ] ; then
     rm -rf %{_localstatedir}/log/ceph
     rm -rf %{_sysconfdir}/ceph
@@ -2028,8 +1863,6 @@ fi
 %postun mds
 %systemd_postun ceph-mds@\*.service ceph-mds.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2073,8 +1906,6 @@ fi
 %postun mgr
 %systemd_postun ceph-mgr@\*.service ceph-mgr.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2213,8 +2044,6 @@ fi
 %postun mon
 %systemd_postun ceph-mon@\*.service ceph-mon.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2262,8 +2091,6 @@ fi
 %postun -n cephfs-mirror
 %systemd_postun cephfs-mirror@\*.service cephfs-mirror.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2310,8 +2137,6 @@ fi
 %postun -n rbd-mirror
 %systemd_postun ceph-rbd-mirror@\*.service ceph-rbd-mirror.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2351,8 +2176,6 @@ fi
 %postun immutable-object-cache
 %systemd_postun ceph-immutable-object-cache@\*.service ceph-immutable-object-cache.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2407,8 +2230,6 @@ fi
 %postun radosgw
 %systemd_postun ceph-radosgw@\*.service ceph-radosgw.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2464,8 +2285,6 @@ fi
 %postun osd
 %systemd_postun ceph-osd@\*.service ceph-volume@\*.service ceph-osd.target
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2511,8 +2330,6 @@ fi
 %postun volume
 %systemd_postun ceph-volume@\*.service
 if [ $1 -ge 1 ] ; then
-  # Restart on upgrade, but only if "CEPH_AUTO_RESTART_ON_UPGRADE" is set to
-  # "yes". In any case: if units are not running, do not touch them.
   SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
   if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
@@ -2741,50 +2558,39 @@ fi
 %{_mandir}/man8/ceph_selinux.8*
 
 %post selinux
-# backup file_contexts before update
 . /etc/selinux/config
 FILE_CONTEXT=/etc/selinux/${SELINUXTYPE}/contexts/files/file_contexts
 cp ${FILE_CONTEXT} ${FILE_CONTEXT}.pre
 
-# Install the policy
 /usr/sbin/semodule -i %{_datadir}/selinux/packages/ceph.pp
 
-# Load the policy if SELinux is enabled
 if ! /usr/sbin/selinuxenabled; then
-    # Do not relabel if selinux is not enabled
     exit 0
 fi
 
 if diff ${FILE_CONTEXT} ${FILE_CONTEXT}.pre > /dev/null 2>&1; then
-   # Do not relabel if file contexts did not change
    exit 0
 fi
 
-# Stop ceph.target while relabeling if CEPH_AUTO_RESTART_ON_UPGRADE=yes
 SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
 if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
     source $SYSCONF_CEPH
 fi
 
-# Check whether the daemons are running
 /usr/bin/systemctl status ceph.target > /dev/null 2>&1
 STATUS=$?
 
-# Stop the daemons if they were running
 if test $STATUS -eq 0; then
     if [ "X$CEPH_AUTO_RESTART_ON_UPGRADE" = "Xyes" ] ; then
         /usr/bin/systemctl stop ceph.target > /dev/null 2>&1
     fi
 fi
 
-# Relabel the files fix for first package install
 /usr/sbin/fixfiles -C ${FILE_CONTEXT}.pre restore 2> /dev/null
 
 rm -f ${FILE_CONTEXT}.pre
-# The fixfiles command won't fix label for /var/run/ceph
 /usr/sbin/restorecon -R /var/run/ceph > /dev/null 2>&1
 
-# Start the daemons iff they were running before
 if test $STATUS -eq 0; then
     if [ "X$CEPH_AUTO_RESTART_ON_UPGRADE" = "Xyes" ] ; then
         /usr/bin/systemctl start ceph.target > /dev/null 2>&1 || :
@@ -2794,31 +2600,24 @@ exit 0
 
 %postun selinux
 if [ $1 -eq 0 ]; then
-    # backup file_contexts before update
     . /etc/selinux/config
     FILE_CONTEXT=/etc/selinux/${SELINUXTYPE}/contexts/files/file_contexts
     cp ${FILE_CONTEXT} ${FILE_CONTEXT}.pre
 
-    # Remove the module
     /usr/sbin/semodule -n -r ceph > /dev/null 2>&1
 
-    # Reload the policy if SELinux is enabled
     if ! /usr/sbin/selinuxenabled ; then
-        # Do not relabel if SELinux is not enabled
         exit 0
     fi
 
-    # Stop ceph.target while relabeling if CEPH_AUTO_RESTART_ON_UPGRADE=yes
     SYSCONF_CEPH=%{_sysconfdir}/sysconfig/ceph
     if [ -f $SYSCONF_CEPH -a -r $SYSCONF_CEPH ] ; then
         source $SYSCONF_CEPH
     fi
 
-    # Check whether the daemons are running
     /usr/bin/systemctl status ceph.target > /dev/null 2>&1
     STATUS=$?
 
-    # Stop the daemons if they were running
     if test $STATUS -eq 0; then
         if [ "X$CEPH_AUTO_RESTART_ON_UPGRADE" = "Xyes" ] ; then
             /usr/bin/systemctl stop ceph.target > /dev/null 2>&1
@@ -2827,10 +2626,8 @@ if [ $1 -eq 0 ]; then
 
     /usr/sbin/fixfiles -C ${FILE_CONTEXT}.pre restore 2> /dev/null
     rm -f ${FILE_CONTEXT}.pre
-    # The fixfiles command won't fix label for /var/run/ceph
     /usr/sbin/restorecon -R /var/run/ceph > /dev/null 2>&1
 
-    # Start the daemons if they were running before
     if test $STATUS -eq 0; then
         if [ "X$CEPH_AUTO_RESTART_ON_UPGRADE" = "Xyes" ] ; then
            /usr/bin/systemctl start ceph.target > /dev/null 2>&1 || :
@@ -2862,222 +2659,3 @@ exit 0
 %{_datadir}/snmp/mibs
 
 %endif
-
-%changelog
-* Wed Mar 06 2024 David Abdurachmanov <davidlt@rivosinc.com> - 2:18.2.1-4
-- Add support for riscv64
-
-* Wed Jan 24 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.2.1-3
-- gcc-14 
-
-* Tue Dec 19 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.2.1-2
-- ceph-18.2.1, incorporate changes from *final* 18.2.1 release from
-  https://download.ceph.com/rpm-18.2.1/el9/SRPMS/ceph-18.2.1-0.el9.src.rpm
-
-* Wed Nov 15 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.2.1-1
-- ceph-18.2.1 GA
-
-* Fri Aug 4 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.2.0-1
-- ceph-18.2.0 GA
-
-* Wed Aug 2 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.3-0.2
-- ceph-18.1.3 RC4, rebuild with libarrow-13.0.0
-
-* Wed Jul 26 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.3-0.1
-- ceph-18.1.3 RC4
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2:18.1.2-0.5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-- revert python3-Cython -> python3dist(cython) < 3~~
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2:18.1.2-0.4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-- with python3-Cython -> python3dist(cython) < 3~~
-
-* Tue Jul 11 2023 František Zatloukal <fzatlouk@redhat.com> - 2:18.1.2-0.3
-- Rebuilt for ICU 73.2
-
-* Fri Jun 30 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.2-0.2
-- Rebuilt for Python 3.12
-
-* Fri Jun 30 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.2-0.1
-- ceph-18.1.2 RC3
-
-* Sun Jun 18 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.1-0.2
-- Rebuilt for Python 3.12
-
-* Sun Jun 18 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.1-0.1
-- ceph-18.1.1 RC2
-
-* Thu Jun 15 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.0-0.4
-- Rebuilt for Python 3.12
-
-* Thu Jun 15 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.0-0.3
-- remove requires for nonexistant libjaeger, rhbz#2215320
-- sync w/ upstream ceph.spec(.in), sanity check
-
-* Thu Jun 15 2023 Python Maint <python-maint@redhat.com> - 2:18.1.0-0.2
-- Rebuilt for Python 3.12
-
-* Tue Jun 13 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:18.1.0-0.1
-- ceph-18.1.0 RC1
-
-* Wed Jun 07 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 2:17.2.6-8
-- Do not use mold in RHEL/ELN builds
-
-* Tue May 9 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.6-7
-- ceph-17.2.6, use ldconfig and ldconfig_scriptlet macros
-
-* Tue May 9 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.6-6
-- ceph-17.2.6, log create of global_legacy_options.h
-
-* Mon May 1 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.6-5
-- ceph-17.2.6, rebuild with libarrow-12.0.0
-
-* Sun Apr 30 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.6-4
-- ceph-17.2.6, rebuild bundled boost asm with IBT, SHSTK (librgw.so)
-
-* Thu Apr 27 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.6-3
-- ceph-17.2.6, rebuild bundled boost with -fcf-protection (libceph_common.so)
-
-* Thu Apr 20 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.6-2
-- ceph-17.2.6, rebuild with bundled rocksdb until ready for rocksdb-8.x
-
-* Fri Apr 7 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.6-1
-- ceph-17.2.6 GA
-
-* Wed Feb 22 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-13
-- ceph-17.2.5, rebuild with bundled boost until boost-1.81 compatible
-
-* Mon Feb 20 2023 Jonathan Wakely <jwakely@redhat.com> - 2:17.2.5-12
-- Rebuilt for Boost 1.81
-
-* Fri Feb 17 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-11
-- ceph-17.2.5, rebuild with libarrow-11, this time for real
-
-* Wed Feb 15 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-10
-- ceph-17.2.5, rebuild with libarrow-11
-
-* Fri Jan 27 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-9
-- ceph-17.2.5, more ELN (rhel 10)
-
-* Thu Jan 26 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-8
-- ceph-17.2.5, rocksdb on ELN (rhel 10)
-
-* Tue Jan 24 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-7
-- ceph-17.2.5, rebuild with gtest-13 rhbz#2163823
-
-* Fri Jan 20 2023 Siddhesh Poyarekar <siddhesh@redhat.com> - 2:17.2.5-6
-- Use _fortify_level to disable fortification.
-
-* Thu Jan 19 2023 Ondrej Mosnacek <omosnace@redhat.com>
-- Prepare for anon inode SELinux controls enablement
-
-* Wed Jan 18 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2:17.2.5-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Tue Jan 17 2023 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-4
-- ceph-17.2.5, rebuild with gcc-13
-
-* Sat Dec 31 2022 Pete Walter <pwalter@fedoraproject.org> - 2:17.2.5-3
-- Rebuild for ICU 72
-
-* Thu Dec 1 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-2
-- ceph-17.2.5, rebuild with libarrow-10
-
-* Fri Nov 11 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com>
-- SPDX migration
-
-* Tue Oct 18 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.5-1
-- ceph-17.2.5 GA
-
-* Fri Sep 30 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.4-1
-- ceph-17.2.4 GA
-
-* Mon Aug 22 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.3-5
-- ceph-17.2.3 revised patch for libarrow-9.0.0
-
-* Wed Aug 3 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.3-4
-- ceph-17.2.3 rebuild with libarrow-9.0.0
-
-* Wed Aug 3 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.3-3
-- ceph-17.2.3 fmt for ELN
-
-* Mon Aug 01 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 2:17.2.3-2
-- Rebuilt for ICU 71.1
-
-* Fri Jul 29 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.3-1
-- ceph-17.2.3 GA
-
-* Fri Jul 22 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.2-1
-- ceph-17.2.2 GA
-
-* Wed Jul 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2:17.2.1-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Jul 18 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.1-6
-- Rebuild for fmt-9, src/mon/LogMonitor.cc fix
-
-* Sun Jul 17 2022 Robert-André Mauchin <zebob.m@gmail.com> - 2:17.2.1-5
-- Rebuild for new fmt
-
-* Wed Jul 6 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.1-3
-- enable cephfs-shell
-
-* Tue Jun 28 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.1-2
-- ceph-17.2.1, rhbz#2101744, rebuild with gtest, gmock 1.12.0
-- fix inconsistent tabs, spaces
-- temporarily disable cephfs-shell until install issues (python3-11?) are resolved
-
-* Thu Jun 23 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.1-1
-- ceph-17.2.1 GA
-
-* Fri Jun 17 2022 Robert-André Mauchin <zebob.m@gmail.com> - 2:17.2.0-7
-- Rebuilt for CVE-2022-1996, CVE-2022-24675, CVE-2022-28327, CVE-2022-27191,
-  CVE-2022-29526, CVE-2022-30629
-
-* Wed Jun 15 2022 Python Maint <python-maint@redhat.com> - 2:17.2.0-6
-- Rebuilt for Python 3.11
-
-* Thu May 19 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.0-5
-- Rebuild for rocksdb 7.2.2
-
-* Wed May 11 2022 Thomas Rodgers <trodgers@redhat.com> - 2:17.2.0-4
-- Rebuilt for Boost 1.78
-
-* Wed May 4 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.0-3
-- 17.2.0 w/ -DWITH_SYSTEM_ARROW
-
-* Wed May 04 2022 Thomas Rodgers <trodgers@redhat.com> - 2:17.2.0-2
-- Rebuilt for Boost 1.78
-
-* Wed Apr 20 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.2.0-1
-- 17.2.0 GA
-
-* Thu Apr 14 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.10.201.gcc420538
-- 17.1.0 snapshot 201
-
-* Fri Apr 8 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.9.175.g086c8f84
-- 17.1.0 snapshot 175
-
-* Mon Mar 28 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.7.123.g14f44feb
-- 17.1.0 snapshot 123
-
-* Thu Mar 24 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.6.70-g06806b4d
-- 17.1.0 snapshot 70
-
-* Mon Mar 21 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.5.56-g60fdd357
-- 17.1.0 snapshot 56
-
-* Thu Mar 17 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.4.31-g1ccf6db7
-- 17.1.0 snapshot 31 plus rhbz#2064219 (ceph #53266, #54561)
-
-* Wed Mar 16 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.3.28-g77b78287
-- 17.1.0 snapshot 28
-
-* Sat Mar 12 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.2.rc1
-- 17.1.0 RC1
-
-* Mon Feb 28 2022 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:17.1.0-0.1.rc1
-- 17.1.0 RC1
-

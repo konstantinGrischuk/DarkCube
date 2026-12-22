@@ -27,7 +27,6 @@ BuildRequires:  mvn(org.ow2.asm:asm)
 BuildRequires:  mvn(org.ow2.asm:asm-commons)
 %endif
 
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -60,36 +59,3 @@ cp -p %{SOURCE1} .
 
 %files javadoc -f .mfiles-javadoc
 %license LICENSE-2.0.txt
-
-%changelog
-* Wed Nov 13 2024 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.9-9
-- Fix generated main-class module attributes
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.9-8
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Aug 05 2024 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.9-7
-- Switch Java compiler source/target to 1.8
-- Resolves: RHEL-52701
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 1.9-7
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.9-6
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.9-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.9-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.9-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Feb 23 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.9-2
-- Implement bootstrap mode
-
-* Thu Feb 16 2023 Marian Koncek <mkoncek@redhat.com> - 1.9-2
-- Initial build

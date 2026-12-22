@@ -12,8 +12,6 @@ BuildArch:      noarch
 Requires:       curl
 Requires:       coreutils
 
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -27,14 +25,3 @@ install -m 0755 %{SOURCE0} %{buildroot}%{_bindir}/rpm-sign
 
 %files
 %{_bindir}/rpm-sign
-
-%changelog
-* Fri Mar 06 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 0.1-3
-- Make package noarch
-- Add rsadgstsign support
-
-* Tue Mar 04 2025 Andrew Lukoshko <alukoshko@almalinux.org> - 0.1-2
-- Only install rpm-sign on s390x and ppc64le
-
-* Tue Mar 04 2025 Andrew Lukoshko <alukoshko@almalinux.org> - 0.1-1
-- Initial package

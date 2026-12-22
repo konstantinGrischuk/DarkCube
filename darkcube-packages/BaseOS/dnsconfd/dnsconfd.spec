@@ -35,7 +35,6 @@ Requires:  (%{name}-unbound = %{version}-%{release} if %{name}-unbound)
 %description
 Dnsconfd configures local DNS cache services.
 
-# SELinux subpackage
 %package selinux
 Summary:             dnsconfd SELinux policy
 BuildArch:           noarch
@@ -104,8 +103,6 @@ Dnsconfd dracut module
 make -f %{_datadir}/selinux/devel/Makefile %{modulename}.pp
 bzip2 -9 %{modulename}.pp
 
-### micro part
-
 pushd micro-dnsconfd
 %cmake
 %cmake_build
@@ -145,7 +142,6 @@ install -m 0644 -p distribution/dracut_module/*.conf %{buildroot}%{_prefix}/lib/
 touch %{buildroot}%{_rundir}/dnsconfd/unbound.conf
 chmod 0644 %{buildroot}%{_rundir}/dnsconfd/unbound.conf
 
-# hook to inform us about unbound stop
 install -m 0644 -p distribution/dnsconfd.service.d-unbound.conf %{buildroot}%{_unitdir}/unbound.service.d/dnsconfd.conf
 
 install -m 0644 -p distribution/unbound-dnsconfd.conf %{buildroot}%{_sysconfdir}/unbound/conf.d/unbound.conf
@@ -159,8 +155,6 @@ install -m 0644 -p distribution/dnsconfd-status.8 %{buildroot}/%{_mandir}/man8/d
 install -m 0644 -p distribution/dnsconfd.conf.5 %{buildroot}/%{_mandir}/man5/dnsconfd.conf.5
 
 install -p -D -m 0644 distribution/dnsconfd.sysusers %{buildroot}%{_sysusersdir}/dnsconfd.conf
-
-### micro part
 
 pushd micro-dnsconfd
 %cmake_install
@@ -240,79 +234,3 @@ fi
 
 %files dracut
 %{_prefix}/lib/dracut/modules.d/99dnsconfd
-
-%changelog
-* Wed May 13 2026 Tomas Korbar <tkorbar@redhat.com> - 1.7.5-2
-- Minimize selinux requirements
-- Resolves: RHEL-173630
-
-* Thu Jan 08 2026 Tomas Korbar <tkorbar@redhat.com> - 1.7.5-1
-- Rebase to 1.7.5
-- Resolves: RHEL-139870
-
-* Thu Jun 05 2025 Tomas Korbar <tkorbar@redhat.com> - 1.7.3-2
-- Rebuild because of infrastructure problems
-- Resolves: RHEL-92412
-- Resolves: RHEL-88534
-- Resolves: RHEL-81709
-
-* Tue Jun 03 2025 Tomas Korbar <tkorbar@redhat.com> - 1.7.3-1
-- Rebase to 1.7.3
-- Resolves: RHEL-92412
-- Resolves: RHEL-88534
-- Resolves: RHEL-81709
-
-* Fri Feb 28 2025 Tomas Korbar <tkorbar@redhat.com> - 1.7.2-1
-- Rebase to 1.7.2
-- Resolves: RHEL-80304
-
-* Thu Feb 13 2025 Tomas Korbar <tkorbar@redhat.com> - 1.7.1-1
-- Rebase to 1.7.1
-- Resolves: RHEL-79172
-
-* Thu Feb 13 2025 Tomas Korbar <tkorbar@redhat.com> - 1.7.0-1
-- Rebase to 1.7.0
-- Resolves: RHEL-79172
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.2.0-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Fri Aug 16 2024 Tomas Korbar <tkorbar@redhat.com> - 1.2.0-1
-- Release 1.2.0
-
-* Tue Jul 30 2024 Tomas Korbar <tkorbar@redhat.com> - 1.1.2-1
-- Release 1.1.2
-
-* Fri Jun 28 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.2-2
-- Initial build
-
-* Thu Jun 27 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.2-1
-- Release 1.0.2
-
-* Wed Jun 26 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.1-2
-- Fix /var/run selinux rules
-
-* Wed Jun 26 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.1-1
-- Release 1.0.1
-
-* Fri Jun 07 2024 Python Maint <python-maint@redhat.com> - 1.0.0-2
-- Rebuilt for Python 3.13
-
-* Mon May 27 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.0-1
-- Release 1.0.0
-
-* Fri May 17 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.6-1
-- Release 0.0.6
-
-* Fri May 03 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.5-1
-- Release 0.0.5
-
-* Tue Apr 30 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.4-2
-- Fix dnsconfd user installation
-
-* Mon Apr 29 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.4-1
-- Release 0.0.4
-
-* Sun Jan 28 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.2-1
-- Initial version of the package

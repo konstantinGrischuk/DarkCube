@@ -37,7 +37,6 @@ which simplifies testing of modules. You can combine it with the cmocka
 unit testing framework or you can use the provided Python bindings to
 write tests for your module in Python.
 
-
 %package -n libpamtest
 Summary:        A tool to test PAM applications and PAM modules
 License:        GPLv3+
@@ -47,7 +46,6 @@ Requires:       pam_wrapper = %{version}-%{release}
 If you plan to test a PAM module you can use this library, which simplifies
 testing of modules.
 
-
 %package -n libpamtest-devel
 Summary:        A tool to test PAM applications and PAM modules
 License:        GPLv3+
@@ -56,7 +54,6 @@ Requires:       libpamtest = %{version}-%{release}
 
 Recommends:     cmake
 Recommends:     pkgconfig
-
 
 %description -n libpamtest-devel
 If you plan to develop tests for a PAM module you can use this library,
@@ -70,7 +67,6 @@ License:        GPLv3+
 %description -n libpamtest-doc
 Documentation for libpamtest development.
 
-
 %package -n python3-libpamtest
 Summary:        A python wrapper for libpamtest
 License:        GPLv3+
@@ -81,15 +77,11 @@ Requires:       libpamtest = %{version}-%{release}
 If you plan to develop python tests for a PAM module you can use this
 Python module to quickly write tests in Python.
 
-
 %prep
 %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1
-# Not compatible with Python 3.12 headers
 sed -i -e '/Werror=declaration-after-statement/d' CompilerChecks.cmake
-# renamed in Python 3.2, old name dropped in 3.12
 sed -i -e 's/assertRaisesRegexp/assertRaisesRegex/' tests/pypamtest_test.py
-
 
 %build
 %cmake \
@@ -99,14 +91,12 @@ sed -i -e 's/assertRaisesRegexp/assertRaisesRegex/' tests/pypamtest_test.py
 %cmake_build
 %__cmake --build %{__cmake_builddir} --target doc
 
-
 %install
 %cmake_install
 
 %ldconfig_scriptlets
 
 %ldconfig_scriptlets -n libpamtest
-
 
 %check
 %ctest
@@ -144,134 +134,3 @@ sed -i -e 's/assertRaisesRegexp/assertRaisesRegex/' tests/pypamtest_test.py
 
 %files -n python3-libpamtest
 %{python3_sitearch}/pypamtest.so
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.1.4-14
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.1.4-13
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-12
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Nov 24 2023 Andreas Schneider <asn@redhat.com> - 1.1.4-10
-- Fix description of python3-libpamtest
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jun 13 2023 Python Maint <python-maint@redhat.com> - 1.1.4-8
-- Rebuilt for Python 3.12
-
-* Mon Mar 06 2023 Andreas Schneider <asn@redhat.com> - 1.1.4-7
-- Update License to SPDX expression
-
-* Mon Feb 27 2023 Andreas Schneider <asn@redhat.com> - 1.1.4-6
-- Fix building with cmocka >= 1.1.6
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Jun 13 2022 Python Maint <python-maint@redhat.com> - 1.1.4-3
-- Rebuilt for Python 3.11
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Oct 28 2021 Andreas Schneider <asn@redhat.com> - 1.1.4-1
-- Update to version 1.1.4
-
-* Wed Sep 15 2021 Jakub Jelen <jjelen@redhat.com> - 1.1.3-9
-- Fix PID range as reported in #1881377
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.3-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Fri Jun 04 2021 Python Maint <python-maint@redhat.com> - 1.1.3-7
-- Rebuilt for Python 3.10
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.3-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Aug 05 2020 Andreas Schneider <asn@redhat.com> - 1.1.3-5
-- Build using new cmake macros
-
-* Sat Aug 01 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.3-4
-- Second attempt - Rebuilt for
-  https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.3-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Tue May 26 2020 Miro Hrončok <mhroncok@redhat.com> - 1.1.3-2
-- Rebuilt for Python 3.9
-
-* Thu Mar 26 2020 Andreas Schneider <asn@redhat.com> - 1.1.3-1
-- Update to version 1.1.3
-  * https://gitlab.com/cwrap/pam_wrapper/-/blob/master/CHANGELOG
-  * resolves: #1816943
-
-* Tue Mar 24 2020 Andreas Schneider <asn@redhat.com> - 1.1.2-1
-- Update to version 1.1.2
-  * https://gitlab.com/cwrap/pam_wrapper/-/blob/master/CHANGELOG
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.7-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Wed Jan 22 2020 Bastien Nocera <bnocera@redhat.com> - 1.0.7-5
-+ pam_wrapper-1.0.7-5
-- Fix crash in pam_wrapper
-
-* Mon Aug 19 2019 Miro Hrončok <mhroncok@redhat.com> - 1.0.7-4
-- Rebuilt for Python 3.8
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.7-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Wed Sep 26 2018 Andreas Schneider <asn@redhat.com> - 1.0.7-1
-- Update to version 1.0.7
-- resolves: #1627401 - Create python3 packages
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Thu Jul 27 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Fri Apr  7 2017 Jakub Hrozek <jakub.hrozek@posteo.se> - 1.0.3-1
-- New upstream release 1.0.3
-
-* Sat Feb 11 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Tue Jul 19 2016 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.0.2-2
-- https://fedoraproject.org/wiki/Changes/Automatic_Provides_for_Python_RPM_Packages
-
-* Thu Jun  2 2016 Jakub Hrozek <jakub.hrozek@posteo.se> - 1.0.2-1
-- New upstream release 1.0.2
-
-* Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Tue Jan 19 2016 Jakub Hrozek <jakub.hrozek@posteo.se> - 1.0.1-2
-- Fix review comments from rhbz#1299637
-
-* Mon Jan 18 2016 Jakub Hrozek <jakub.hrozek@posteo.se> - 1.0.1-1
-- New upstream release
-
-* Wed Dec 16 2015 Jakub Hrozek <jakub.hrozek@posteo.se> - 1.0.0-1
-- Initial packaging

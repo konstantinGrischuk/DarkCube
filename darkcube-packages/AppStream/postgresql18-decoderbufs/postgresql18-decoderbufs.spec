@@ -79,9 +79,3 @@ Just-in-time compilation support for %{majorname}.
 %{_libdir}/pgsql/bitcode/decoderbufs.index.bc
 %{_libdir}/pgsql/bitcode/decoderbufs/
 %endif
-
-
-%changelog
-* Mon Dec 08 2025 Lukas Javorsky <ljavorsk@redhat.com> - 3.2.0-1.Final
-- Initial commit on c10s
-- Resolves: RHEL-127261

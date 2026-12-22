@@ -1,9 +1,5 @@
-#global commit 1781de18ab8ebc3e42a607851d8effb3b0355c87
 %{?commit:%global shortcommit %(c=%{commit}; echo ${c:0:7})}
 
-# We ship a .pc file but don't want to have a dep on pkg-config. We
-# strip the automatically generated dep here and instead co-own the
-# directory.
 %global __requires_exclude pkg-config
 
 %global pkgdir %{_prefix}/lib/systemd
@@ -22,54 +18,39 @@
 %bcond zlib      1
 %bcond zstd      1
 
-# Bootstrap may be needed to break circular dependencies with cryptsetup,
-# e.g. when re-building cryptsetup on a json-c SONAME-bump.
 %bcond bootstrap 0
 %bcond tests     1
 %bcond lto       1
 %bcond docs      1
 
-# Build from git main
 %bcond upstream  0
 
-# When bootstrap, libcryptsetup is disabled
-# but auto-features causes many options to be turned on
-# that depend on libcryptsetup (e.g. libcryptsetup-plugins)
 %if %{with bootstrap}
 %global __meson_auto_features disabled
 %endif
 
-# Override %%autorelease. This is ugly, but rpmautospec doesn't implement
-# autorelease correctly if the macro is conditionalized in the Release field.
 %{?release_override:%global autorelease %{release_override}%{?dist}}
 
 Name:           systemd
 Url:            https://systemd.io
-# Allow users to specify the version and release when building the rpm by 
-# setting the %%version_override and %%release_override macros.
 Version:        %{?version_override}%{!?version_override:257}
 Release:        33%{?dist}
 
 %global stable %(c="%version"; [ "$c" = "${c#*.*}" ]; echo $?)
 
-# For a breakdown of the licensing, see README
 License:        LGPL-2.1-or-later AND MIT AND GPL-2.0-or-later
 Summary:        System and Service Manager
 
-# download tarballs with "spectool -g systemd.spec"
 %if %{defined commit}
 Source0:        https://github.com/systemd/systemd/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 %else
 Source0:        https://github.com/systemd/systemd/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
 %endif
-# This file must be available before %%prep.
-# It is generated during systemd build and can be found in build/src/core/.
 Source1:        triggers.systemd
 Source2:        split-files.py
 Source3:        purge-nobody-user
 Source4:        test_sysusers_defined.py
 
-# Prevent accidental removal of the systemd package
 Source5:        yum-protect-systemd.conf
 
 Source6:        inittab
@@ -78,7 +59,6 @@ Source8:        systemd-journal-remote.xml
 Source9:        systemd-journal-gatewayd.xml
 Source10:       20-yama-ptrace.conf
 Source11:       systemd-udev-trigger-no-reload.conf
-# https://fedoraproject.org/wiki/How_to_filter_libabigail_reports
 Source13:       .abignore
 
 Source14:       10-oomd-defaults.conf
@@ -103,13 +83,7 @@ GIT_DIR=../../src/systemd/.git git diffab -M v233..master@{2017-06-15} -- hwdb/[
 %endif
 
 %if %{without upstream}
-# Backports of patches from upstream (0000–0499)
-#
-# Any patches which are "in preparation" upstream should be listed here, rather
-# than in the next section. Packit CI will drop any patches in this range before
-# applying upstream pull requests.
 
-# RHEL-specific
 Patch0001: 0001-Create-CNAME.patch
 Patch0002: 0002-sd-json-sd-varlink-drop-unexported-functions-from-pu.patch
 Patch0003: 0003-test-modernize-generate-sym-test.py.patch
@@ -1011,7 +985,6 @@ Patch0898: 0898-hwdb-Make-Apple-DebugUSB-work-out-of-box.patch
 Patch0899: 0899-hwdb-mark-Razer-BlackShark-V3-Pro-as-headset.patch
 Patch0900: 0900-Update-hwdb.patch
 
-# Downstream-only patches (9000–9999)
 %endif
 
 %ifarch x86_64 aarch64 riscv64
@@ -1035,7 +1008,6 @@ BuildRequires:  cryptsetup-devel
 %endif
 BuildRequires:  dbus-devel
 BuildRequires:  util-linux
-# /usr/bin/getfacl is needed by test-acl-util
 BuildRequires:  acl
 BuildRequires:  libacl-devel
 BuildRequires:  gobject-introspection-devel
@@ -1099,18 +1071,15 @@ BuildRequires:  python3dist(zstd)
 %if 0%{?want_bootloader}
 BuildRequires:  python3dist(pyelftools)
 %endif
-# gzip and lzma are provided by the stdlib
 BuildRequires:  firewalld-filesystem
 BuildRequires:  libseccomp-devel
 BuildRequires:  meson >= 0.43
 BuildRequires:  gettext
-# We use RUNNING_ON_VALGRIND in tests, so the headers need to be available
 %ifarch %{valgrind_arches}
 BuildRequires:  valgrind-devel
 %endif
 
 %ifnarch %ix86
-# bpftool is not built for i368
 BuildRequires:  bpftool
 %global have_bpf 1
 %endif
@@ -1118,14 +1087,12 @@ BuildRequires:  bpftool
 %if 0%{?fedora}
 %ifarch x86_64 aarch64
 %global have_xen 1
-# That package is only built for those two architectures
 BuildRequires:  xen-devel
 %endif
 %endif
 
 Requires(post): coreutils
 Requires(post): grep
-# systemd-machine-id-setup requires libssl
 Requires(post): openssl-libs
 Requires:       dbus >= 1.9.18
 Requires:       %{name}-pam%{_isa} = %{version}-%{release}
@@ -1141,9 +1108,7 @@ Provides:       syslog
 Provides:       systemd-units = %{version}-%{release}
 Obsoletes:      system-setup-keyboard < 0.9
 Provides:       system-setup-keyboard = 0.9
-# systemd-sysv-convert was removed in f20: https://fedorahosted.org/fpc/ticket/308
 Obsoletes:      systemd-sysv < 206
-# self-obsoletes so that dnf will install new subpackages on upgrade (#1260394)
 Obsoletes:      %{name} < 249~~
 Provides:       systemd-sysv = 206
 Conflicts:      initscripts < 9.56.1
@@ -1158,11 +1123,8 @@ Conflicts:      selinux-policy-any < 41.1
 %endif
 
 %if 0%{?fedora} >= 41
-# Make sure that dracut supports systemd-executor and the renames done for v255,
-# and dlopen libraries and read-only fs in initrd.
 Conflicts:      dracut < 060-2
 %else
-# Make sure that dracut supports systemd-executor and the renames done for v255.
 Conflicts:      dracut < 059-16
 %endif
 
@@ -1172,7 +1134,6 @@ Provides:       %{name}-tmpfiles = %{version}-%{release}
 Provides:       %{name}-sysusers = %{version}-%{release}
 Provides:       %{name}-shutdown = %{version}-%{release}
 
-# Recommends to replace normal Requires deps for stuff that is dlopen()ed
 Recommends:     libidn2.so.0%{?elf_suffix}
 Recommends:     libidn2.so.0(IDN2_0.0.0)%{?elf_bits}
 Recommends:     libpcre2-8.so.0%{?elf_suffix}
@@ -1184,23 +1145,15 @@ Recommends:     libqrencode.so.4%{?elf_suffix}
 Recommends:     libbpf.so.1%{?elf_suffix}
 Recommends:     libbpf.so.1(LIBBPF_0.4.0)%{?elf_bits}
 
-# used by systemd-coredump and systemd-analyze
 Recommends:     libdw.so.1%{?elf_suffix}
 Recommends:     libdw.so.1(ELFUTILS_0.186)%{?elf_bits}
 Recommends:     libelf.so.1%{?elf_suffix}
 Recommends:     libelf.so.1(ELFUTILS_1.7)%{?elf_bits}
 
-# used by dissect, integritysetup, veritysetyp, growfs, repart, cryptenroll, home
 Recommends:     libcryptsetup.so.12%{?elf_suffix}
 Recommends:     libcryptsetup.so.12(CRYPTSETUP_2.4)%{?elf_bits}
 
-# Libkmod is used to load modules.
 Recommends:     libkmod.so.2%{?elf_suffix}
-# kmod_list_next, kmod_load_resources, kmod_module_get_initstate,
-# kmod_module_get_module, kmod_module_get_name, kmod_module_new_from_lookup,
-# kmod_module_probe_insert_module, kmod_module_unref, kmod_module_unref_list,
-# kmod_new, kmod_set_log_fn, kmod_unref, kmod_validate_resources
-# are part of LIBKMOD_5.
 Recommends:     libkmod.so.2(LIBKMOD_5)%{?elf_bits}
 
 Recommends:     libarchive.so.13%{?elf_suffix}
@@ -1275,7 +1228,6 @@ Requires(preun):  systemd%{_isa} = %{version}-%{release}
 Requires(postun): systemd%{_isa} = %{version}-%{release}
 Requires(post): grep
 Requires:       kmod >= 18-4
-# https://bodhi.fedoraproject.org/updates/FEDORA-2020-dd43dd05b1
 Obsoletes:      systemd < 245.6-1
 Provides:       udev = %{version}
 Provides:       udev%{_isa} = %{version}
@@ -1283,39 +1235,29 @@ Obsoletes:      udev < 183
 Requires:       (grubby > 8.40-72 if grubby)
 Requires:       (sdubby > 1.0-3 if sdubby)
 
-# Libkmod is used to load modules. Assume that if we need udevd, we certainly
-# want to load modules, so make this into a hard dependency here.
 Requires:       libkmod.so.2%{?elf_suffix}
 Requires:       libkmod.so.2(LIBKMOD_5)%{?elf_bits}
 
-# Recommends to replace normal Requires deps for stuff that is dlopen()ed
-# used by dissect, integritysetup, veritysetyp, growfs, repart, cryptenroll, home
 Recommends:     libcryptsetup.so.12%{?elf_suffix}
 Recommends:     libcryptsetup.so.12(CRYPTSETUP_2.4)%{?elf_bits}
 
-# used by systemd-coredump and systemd-analyze
 Recommends:     libdw.so.1%{?elf_suffix}
 Recommends:     libdw.so.1(ELFUTILS_0.186)%{?elf_bits}
 Recommends:     libelf.so.1%{?elf_suffix}
 Recommends:     libelf.so.1(ELFUTILS_1.7)%{?elf_bits}
 
-# used by home, cryptsetup, cryptenroll, logind
 Recommends:     libfido2.so.1%{?elf_suffix}
 Recommends:     libp11-kit.so.0%{?elf_suffix}
 Recommends:     libtss2-esys.so.0%{?elf_suffix}
 Recommends:     libtss2-mu.so.0%{?elf_suffix}
 Recommends:     libtss2-rc.so.0%{?elf_suffix}
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=1377733#c9
 Suggests:       systemd-bootchart
-# https://bugzilla.redhat.com/show_bug.cgi?id=1408878
 Requires:       kbd
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=1753381
 Provides:       u2f-hidraw-policy = 1.0.2-40
 Obsoletes:      u2f-hidraw-policy < 1.0.2-40
 
-# self-obsoletes to install both packages after split of systemd-boot
 Obsoletes:      systemd-udev < 252.2^
 
 Provides:       %{name}-repart = %{version}-%{release}
@@ -1334,8 +1276,6 @@ machine, and to create or grow partitions and make file systems automatically.
 Summary:        Tool to build Unified Kernel Images
 Requires:       %{name} = %{version}-%{release}
 
-# DarkCube: sd-boot is not built for i686, so ukify must not require
-# systemd-boot on x86-32 (the i686 port would get a stale one).
 Requires:       (systemd-boot if %{shrink:(
         filesystem(x86-64) or
         filesystem(aarch64) or
@@ -1348,7 +1288,6 @@ Requires:       python3dist(cryptography)
 Recommends:     python3dist(pillow)
 %endif
 
-# for tests
 BuildRequires:  binutils
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -1367,11 +1306,9 @@ Summary: UEFI boot manager (unsigned version)
 Provides: systemd-boot-unsigned-%{efi_arch} = %version-%release
 Provides: systemd-boot = %version-%release
 Provides: systemd-boot%{_isa} = %version-%release
-# A provides with just the version, no release or dist, used to build systemd-boot
 Provides: version(systemd-boot-unsigned) = %version
 Provides: version(systemd-boot-unsigned)%{_isa} = %version
 
-# self-obsoletes to install both packages after split of systemd-boot
 Obsoletes:      systemd-udev < 252.2^
 
 %description boot-unsigned
@@ -1384,15 +1321,12 @@ the version that works with Secure Boot.
 %endif
 
 %package container
-# Name is the same as in Debian
 Summary: Tools for containers and VMs
 Requires:       %{name}%{_isa} = %{version}-%{release}
 Requires(post):   systemd%{_isa} = %{version}-%{release}
 Requires(preun):  systemd%{_isa} = %{version}-%{release}
 Requires(postun): systemd%{_isa} = %{version}-%{release}
-# obsolete parent package so that dnf will install new subpackage on upgrade (#1260394)
 Obsoletes:      %{name} < 229-5
-# Bias the system towards libcurl-minimal if nothing pulls in full libcurl (#1997040)
 Suggests:       libcurl-minimal
 License:        LGPL-2.1-or-later
 
@@ -1403,7 +1337,6 @@ This package contains systemd-nspawn, machinectl, systemd-machined,
 and systemd-importd.
 
 %package journal-remote
-# Name is the same as in Debian
 Summary:        Tools to send journal events over the network
 Requires:       %{name}%{_isa} = %{version}-%{release}
 License:        LGPL-2.1-or-later
@@ -1411,7 +1344,6 @@ Requires:       firewalld-filesystem
 Provides:       %{name}-journal-gateway = %{version}-%{release}
 Provides:       %{name}-journal-gateway%{_isa} = %{version}-%{release}
 Obsoletes:      %{name}-journal-gateway < 227-7
-# Bias the system towards libcurl-minimal if nothing pulls in full libcurl (#1997040)
 Suggests:       libcurl-minimal
 
 %description journal-remote
@@ -1449,8 +1381,6 @@ occurs in kernel space.
 %package tests
 Summary:       Internal unit tests for systemd
 Requires:      %{name}%{_isa} = %{version}-%{release}
-# This dependency is provided transitively. Also add it explicitly to
-# appease rpminspect, https://github.com/rpminspect/rpminspect/issues/1231:
 Requires:      %{name}-libs%{_isa} = %{version}-%{release}
 Requires:      python3dist(psutil)
 
@@ -1463,8 +1393,6 @@ useful to test systemd internals.
 %prep
 %autosetup -S git
 
-# Disable user lockdown until rpm implements it natively.
-# https://github.com/rpm-software-management/rpm/issues/3450
 sed -r -i 's/^u!/u/' sysusers.d/*.conf*
 
 %build
@@ -1530,15 +1458,12 @@ CONFIGURE_OPTS=(
         -Db_ndebug=false
         -Dman=%[%{with docs}?"enabled":"disabled"]
         -Dversion-tag=%{version}%[%{without upstream}?"-%{release}":""]
-        # https://bugzilla.redhat.com/show_bug.cgi?id=1906010
         -Dshared-lib-tag=%{version_no_tilde}%[%{without upstream}?"-%{release}":""]
         -Dlink-executor-shared=false
         -Dfallback-hostname="localhost"
         -Ddefault-dnssec=no
         -Ddefault-dns-over-tls=no
-        # https://bugzilla.redhat.com/show_bug.cgi?id=1867830
         -Ddefault-mdns=no
-        # https://bugzilla.redhat.com/show_bug.cgi?id=2028169
         -Dstatus-unit-format-default=combined
         -Dconfigfiledir=/usr/lib
         -Doomd=true
@@ -1564,15 +1489,10 @@ CONFIGURE_OPTS=(
         -Dsystemd-journal-gid=190
         -Dsystemd-network-uid=192
         -Dsystemd-resolve-uid=193
-        # -Dsystemd-timesync-uid=, not set yet
 
-        # For now, let's build the bootloader in the same places where we
-        # built with gnu-efi. Later on, we might want to extend coverage, but
-        # considering that that support is untested, let's not do this now.
         -Dbootloader=%[%{?want_bootloader}?"enabled":"disabled"]
         -Dukify=enabled
 
-        # RHEL10 bootstrapping
         -Dstandalone-binaries=false
         -Dnscd=false
         -Dportabled=false
@@ -1594,7 +1514,6 @@ CONFIGURE_OPTS=(
         -Dlibidn=disabled
         -Dgnutls=disabled
         -Ddefault-compression=zstd
-        # https://issues.redhat.com/browse/RHEL-16810
         -Dsbat-distro-url=mailto:security@darkcube.org
         -Dsshconfdir=no
         -Dsshdconfdir=no
@@ -1619,16 +1538,12 @@ fi
 %install
 %meson_install
 
-# udev links
 mkdir -p %{buildroot}/%{_sbindir}
 ln -sf ../bin/udevadm %{buildroot}%{_sbindir}/udevadm
 
-# Compatiblity and documentation files
 touch %{buildroot}/etc/crypttab
 chmod 600 %{buildroot}/etc/crypttab
 
-# Config files that were moved under /usr.
-# We need to %ghost them so that they are not removed on upgrades.
 touch %{buildroot}/etc/systemd/coredump.conf \
       %{buildroot}/etc/systemd/journald.conf \
       %{buildroot}/etc/systemd/journal-remote.conf \
@@ -1645,14 +1560,11 @@ touch %{buildroot}/etc/systemd/coredump.conf \
 
 install -D -t %{buildroot}/usr/lib/systemd/ %{SOURCE3}
 
-# /etc/initab
 install -Dm0644 -t %{buildroot}/etc/ %{SOURCE6}
 
-# /etc/sysctl.conf compat
 install -Dm0644 %{SOURCE7} %{buildroot}/etc/sysctl.conf
 ln -s ../sysctl.conf %{buildroot}/etc/sysctl.d/99-sysctl.conf
 
-# Make sure these directories are properly owned
 mkdir -p %{buildroot}%{system_unit_dir}/basic.target.wants
 mkdir -p %{buildroot}%{system_unit_dir}/default.target.wants
 mkdir -p %{buildroot}%{system_unit_dir}/dbus.target.wants
@@ -1664,11 +1576,9 @@ chmod 0664 %{buildroot}%{_localstatedir}/log/lastlog
 touch %{buildroot}/run/utmp
 touch %{buildroot}%{_localstatedir}/log/{w,b}tmp
 
-# Make sure the user generators dir exists too
 mkdir -p %{buildroot}%{pkgdir}/system-generators
 mkdir -p %{buildroot}%{pkgdir}/user-generators
 
-# Create new-style configuration files so that we can ghost-own them
 touch %{buildroot}%{_sysconfdir}/hostname
 touch %{buildroot}%{_sysconfdir}/vconsole.conf
 touch %{buildroot}%{_sysconfdir}/locale.conf
@@ -1678,11 +1588,9 @@ touch %{buildroot}%{_sysconfdir}/localtime
 mkdir -p %{buildroot}%{_sysconfdir}/X11/xorg.conf.d
 touch %{buildroot}%{_sysconfdir}/X11/xorg.conf.d/00-keyboard.conf
 
-# Make sure the shutdown/sleep drop-in dirs exist
 mkdir -p %{buildroot}%{pkgdir}/system-shutdown/
 mkdir -p %{buildroot}%{pkgdir}/system-sleep/
 
-# Make sure directories in /var exist
 mkdir -p %{buildroot}%{_localstatedir}/lib/systemd/coredump
 mkdir -p %{buildroot}%{_localstatedir}/lib/systemd/catalog
 mkdir -p %{buildroot}%{_localstatedir}/lib/systemd/backlight
@@ -1699,73 +1607,56 @@ touch %{buildroot}%{_sysconfdir}/udev/hwdb.bin
 touch %{buildroot}%{_localstatedir}/lib/systemd/random-seed
 touch %{buildroot}%{_localstatedir}/lib/private/systemd/journal-upload/state
 
-# Install rc.local
 mkdir -p %{buildroot}%{_sysconfdir}/rc.d/
 install -m 0644 %{SOURCE26} %{buildroot}%{_sysconfdir}/rc.d/rc.local
 ln -s rc.d/rc.local %{buildroot}%{_sysconfdir}/rc.local
 
-# Install yum protection fragment
 install -Dm0644 %{SOURCE5} %{buildroot}/etc/dnf/protected.d/systemd.conf
 
 install -Dm0644 -t %{buildroot}/usr/lib/firewalld/services/ %{SOURCE8} %{SOURCE9}
 
-# Install additional docs
-# https://bugzilla.redhat.com/show_bug.cgi?id=1234951
 install -Dm0644 -t %{buildroot}%{_pkgdocdir}/ %{SOURCE10}
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=1378974
 install -Dm0644 -t %{buildroot}%{system_unit_dir}/systemd-udev-trigger.service.d/ %{SOURCE11}
 
 install -Dm0644 -t %{buildroot}%{_prefix}/lib/systemd/ %{SOURCE13}
 
-# systemd-oomd default configuration
 install -Dm0644 -t %{buildroot}%{_prefix}/lib/systemd/oomd.conf.d/ %{SOURCE14}
 install -Dm0644 -t %{buildroot}%{system_unit_dir}/system.slice.d/ %{SOURCE15}
 install -Dm0644 -t %{buildroot}%{user_unit_dir}/slice.d/ %{SOURCE15}
 
-# https://fedoraproject.org/wiki/Changes/IncreaseVmMaxMapCount
 install -Dm0644 -t %{buildroot}%{_prefix}/lib/sysctl.d/ %{SOURCE17}
 
 sed -i 's|#!/usr/bin/env python3|#!%{__python3}|' %{buildroot}/usr/lib/systemd/tests/run-unit-tests.py || :
 
 install -m 0644 -D -t %{buildroot}%{_rpmconfigdir}/macros.d/ %{SOURCE21}
-# Use rpm's own sysusers provides where available
 %if ! (0%{?fedora} >= 39 || 0%{?rhel} >= 10)
 install -m 0644 -D -t %{buildroot}%{_rpmconfigdir}/fileattrs/ %{SOURCE22}
 install -m 0755 -D -t %{buildroot}%{_rpmconfigdir}/ %{SOURCE23}
 %endif
 install -m 0755 -D -t %{buildroot}%{_rpmconfigdir}/ %{SOURCE24}
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=2107754
 install -Dm0644 -t %{buildroot}%{_prefix}/lib/systemd/network/ %{SOURCE25}
 
 ln -s --relative %{buildroot}%{_bindir}/kernel-install %{buildroot}%{_sbindir}/installkernel
 
 %if "%{_sbindir}" == "%{_bindir}"
-# Systemd has the split-sbin option which is also used to select the directory
-# for alias symlinks. We need to keep split-sbin=true for now, to support
-# unmerged systems. Move the symlinks here instead.
 mv -v %{buildroot}/usr/sbin/* %{buildroot}%{_bindir}/
 %endif
 
 %if 0%{?fedora} >= 41
-# This requires https://pagure.io/setup/pull-request/50
-# and https://src.fedoraproject.org/rpms/setup/pull-request/10.
 %{python3} %{SOURCE4} /usr/lib/sysusers.d/20-setup-{users,groups}.conf %{buildroot}/usr/lib/sysusers.d/basic.conf
 rm %{buildroot}/usr/lib/sysusers.d/basic.conf
 %endif
 
 %find_lang %{name}
 
-# Split files in build root into rpms
 python3 %{SOURCE2} %buildroot %{!?want_bootloader:--no-bootloader}
 
 %check
 %if %{with tests}
 meson test -C %{_vpath_builddir} -t 6 --print-errorlogs
 %endif
-
-#############################################################################################
 
 %include %{SOURCE1}
 
@@ -1778,13 +1669,6 @@ systemd-machine-id-setup &>/dev/null || :
 systemd-sysusers || :
 systemd-tmpfiles --create &>/dev/null || :
 
-# We reset the enablement of all services upon initial installation
-# https://bugzilla.redhat.com/show_bug.cgi?id=1118740#c23
-# This will fix up enablement of any preset services that got installed
-# before systemd due to rpm ordering problems:
-# https://bugzilla.redhat.com/show_bug.cgi?id=1647172.
-# We also do this for user units, see
-# https://fedoraproject.org/wiki/Changes/Systemd_presets_for_user_units.
 systemctl preset-all &>/dev/null || :
 systemctl --global preset-all &>/dev/null || :
 
@@ -1799,17 +1683,11 @@ fi
 
 %systemd_postun_with_restart systemd-timedated.service systemd-hostnamed.service systemd-journald.service systemd-localed.service
 
-# FIXME: systemd-logind.service is excluded (https://github.com/systemd/systemd/pull/17558)
-
-# This is the expanded form of %%systemd_user_daemon_reexec. We
-# can't use the macro because we define it ourselves.
 if [ $1 -ge 1 ] && [ -x "/usr/lib/systemd/systemd-update-helper" ]; then
-    # Package upgrade, not uninstall
     /usr/lib/systemd/systemd-update-helper user-reexec || :
 fi
 
 %triggerun -- systemd < 256
-# This is for upgrades from previous versions before systemd restart was moved to %%postun
 systemctl daemon-reexec || :
 
 %triggerpostun -- systemd < 256-9
@@ -1821,7 +1699,6 @@ fi
 %global udev_services systemd-udev{d,-settle,-trigger}.service systemd-udevd-{control,kernel}.socket %{?want_bootloader:systemd-boot-update.service} systemd-pstore.service remote-cryptsetup.target
 
 %post udev
-# Move old stuff around in /var/lib
 mv %{_localstatedir}/lib/random-seed %{_localstatedir}/lib/systemd/random-seed &>/dev/null
 mv %{_localstatedir}/lib/backlight %{_localstatedir}/lib/systemd/backlight &>/dev/null
 
@@ -1829,12 +1706,9 @@ udevadm hwdb --update &>/dev/null
 
 %systemd_post %udev_services
 
-# Try to save the random seed, but don't complain if /dev/urandom is unavailable
 /usr/lib/systemd/systemd-random-seed save 2>&1 | \
     grep -v 'Failed to open /dev/urandom' || :
 
-# Replace obsolete keymaps
-# https://bugzilla.redhat.com/show_bug.cgi?id=1151958
 grep -q -E '^KEYMAP="?fi-latin[19]"?' /etc/vconsole.conf 2>/dev/null &&
     sed -i.rpm.bak -r 's/^KEYMAP="?fi-latin[19]"?/KEYMAP="fi"/' /etc/vconsole.conf || :
 
@@ -1842,10 +1716,7 @@ grep -q -E '^KEYMAP="?fi-latin[19]"?' /etc/vconsole.conf 2>/dev/null &&
 %systemd_preun %udev_services
 
 %postun udev
-# Restart some services.
-# Others are either oneshot services, or sockets, and restarting them causes issues (#1378974)
 %systemd_postun_with_restart systemd-udevd.service
-
 
 %global journal_remote_units_restart systemd-journal-gatewayd.service systemd-journal-remote.service systemd-journal-upload.service
 %global journal_remote_units_norestart systemd-journal-gatewayd.socket systemd-journal-remote.socket
@@ -1881,7 +1752,6 @@ if [ $1 -eq 0 ] ; then
         if [ -L /etc/resolv.conf ] && \
             realpath /etc/resolv.conf | grep ^/run/systemd/resolve/; then
                 rm -f /etc/resolv.conf # no longer useful
-                # if network manager is enabled, move to it instead
                 [ -f /run/NetworkManager/resolv.conf ] && \
                 systemctl -q is-enabled NetworkManager.service &>/dev/null && \
                     ln -fsv ../run/NetworkManager/resolv.conf /etc/resolv.conf
@@ -1909,7 +1779,6 @@ getent passwd systemd-oom &>/dev/null || useradd -r -l -g systemd-oom -d / -s /s
 %files -f %{name}.lang -f .file-list-main
 %doc %{_pkgdocdir}
 %exclude %{_pkgdocdir}/LICENSE*
-# Only the licenses texts for the licenses in License line are included.
 %license LICENSE.GPL2
 %license LICENSES/MIT.txt
 %ghost %dir %attr(0755,-,-) /etc/systemd/system/basic.target.wants
@@ -1962,793 +1831,3 @@ rm -rf $RPM_BUILD_ROOT
 rm -f 10-timeout-abort.conf.user
 rm -f .file-list-*
 rm -f %{name}.lang
-
-%changelog
-* Mon Sep 07 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 257-33.alma.2
-- Debrand for DarkCube
-
-* Mon Sep 07 2026 Eduard Abdullin <eabdullin@almalinux.org> - 257-33.alma.2
-- Don't require systemd-boot on i686, sd-boot is not built there anymore
-
-* Tue Aug 18 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-33
-- hwdb,rules: add 82-net-auto-link-local.{hwdb,rules} to build (RHEL-72703)
-- Expand hwdb entries for additional hardware wallets (RHEL-72703)
-- hwdb: keyboard: hp omnibook ultra flip (RHEL-72703)
-- quirks: keyboard: d330 keyboard rework (RHEL-72703)
-- hwdb: sensor: correct D330 respecting panel mount (RHEL-72703)
-- hwdb: sensor: recover Duet 3 10IGL5 normal and LTE (RHEL-72703)
-- hwdb: sensor: remove Asus T101HA and T101HAF (RHEL-72703)
-- hwdb: quote invalid patterns in error messages (RHEL-72703)
-- Add sensor entry for Toshiba Encore WT10A-108 (RHEL-72703)
-- quirks: sensor: squash toshiba tablets (RHEL-72703)
-- Revert "hwdb: fix arrow keys on HP Elite Dragonfly G3" (RHEL-72703)
-- hwdb: don't error on empty hwdb file (RHEL-72703)
-- udev: rules: guess devices if internal or external (RHEL-72703)
-- udev: rules: integration add spi bus for input dev (RHEL-72703)
-- udev: rules: integration fix (RHEL-72703)
-- hwdb: update (RHEL-72703)
-- hwdb: update autosuspend rules (RHEL-72703)
-- hwdb: sensor: say that model sort is groupped (RHEL-72703)
-- hwdb: sensor: acer refactor and rework (RHEL-72703)
-- hwdb: sensor: aquarius rework (RHEL-72703)
-- hwdb: sensor: archos in-line commenting (RHEL-72703)
-- hwdb: sensor: asus refactor and rework (RHEL-72703)
-- hwdb: sensor: axxo fix previous search and replace (RHEL-72703)
-- hwdb: sensor: ayaneo refactor and rework (RHEL-72703)
-- hwdv: sensor: bmax add fixme notes (RHEL-72703)
-- hwdb: sensor: bush minor changes (RHEL-72703)
-- hwdb: sensor: chuwi refactor (RHEL-72703)
-- hwdb: sensor: connect fix (RHEL-72703)
-- hwdb: sensor: csl fix (RHEL-72703)
-- hwdb: sensor: cyberbook add comment (RHEL-72703)
-- hwdb: sensor: cytrix fix (RHEL-72703)
-- hwdb: sensor: cube refactor (RHEL-72703)
-- hwdb: sensor: dell rework (RHEL-72703)
-- hwdb: sensor: dere add comments (RHEL-72703)
-- hwdb: sensor: dexp rework (RHEL-72703)
-- hwdb: sensor: digibras in-line comment (RHEL-72703)
-- hwdb: sensor: digma in-line comment (RHEL-72703)
-- hwdb: sensor: endless add comment (RHEL-72703)
-- hwdb: sensor: estar add comment (RHEL-72703)
-- hwdb: sensor: eve in-line comment (RHEL-72703)
-- hwdb: sensor: exo add in-line comment (RHEL-72703)
-- hwdb: sensor: geo add in-line comment (RHEL-72703)
-- hwdb: sensor: glavey add colon to sensor dmi (RHEL-72703)
-- hwdb: sensor: gp add colon to sensor dmi (RHEL-72703)
-- hwdb: sensor: gpd refactor (RHEL-72703)
-- hwdb: sensor: hometech fix formatting (RHEL-72703)
-- hwdb: sensor: hp refactor (RHEL-72703)
-- hwdb: sensor: huawei add in-line comment (RHEL-72703)
-- hwdb: sensor: iota 360 is the model (RHEL-72703)
-- hwdb: sensor: it-works refactor (RHEL-72703)
-- hwdb: sensor: irbis in-line comentting (RHEL-72703)
-- hwdb: sensor: jumper prefer bios version over ct (RHEL-72703)
-- hwdb: sensor: kazam add in-line comment (RHEL-72703)
-- hwdb: sensor: kd kurio add in-line comment (RHEL-72703)
-- hwdb: sensor: lamina add comments (RHEL-72703)
-- hwdb: sensor: lenovo refactor (RHEL-72703)
-- hwdb: sensor: linx in-line comment (RHEL-72703)
-- hwdb: sensor: mediacom in-line comment (RHEL-72703)
-- hwdb: sensor: medion add fixme notes (RHEL-72703)
-- hwdb: sensor: metaphyuni in-line comment (RHEL-72703)
-- hwdb: sensor: microtech in-line comment (RHEL-72703)
-- hwdb: sensor: mpman in-line comment (RHEL-72703)
-- hwdb: sensor: msi add comment (RHEL-72703)
-- hwdb: sensor: myria in-line comment (RHEL-72703)
-- hwdb: sensor: nuvision refactor (RHEL-72703)
-- hwdb: sensor: odys add comment (RHEL-72703)
-- hwdb: sensor: onda refactor (RHEL-72703)
-- hwdb: sensor: one-netbook refactor (RHEL-72703)
-- hwdb: sensor: orangepi in-line comment (RHEL-72703)
-- hwdb: sensor: passion in-line comment (RHEL-72703)
-- hwdb: sensor: peaq add comment (RHEL-72703)
-- hwdb: sensor: pine64 in-line comment (RHEL-72703)
-- hwdb: sensor: pipo refactor (RHEL-72703)
-- hwdb: sensor: ployer in-line comment (RHEL-72703)
-- hwdb: sensor: point-of-view refactor (RHEL-72703)
-- hwdb: sensor: positivo simplify dmi matches (RHEL-72703)
-- hwdb: sensor: predia reformat dmi match (RHEL-72703)
-- hwdb: sensor: prowise add comment (RHEL-72703)
-- hwdb: sensor: purism in-line comment (RHEL-72703)
-- hwdb: sensor: reeder in-line comment (RHEL-72703)
-- hwdb: sensor: rca in-line comment (RHEL-72703)
-- hwdb: sensor: schneider remove number part match (RHEL-72703)
-- hwdb: sensor: teclast refactor (RHEL-72703)
-- hwdb: sensor: thundersoft reformat dmi match (RHEL-72703)
-- hwdb: sensor: toshiba refactor (RHEL-72703)
-- hwdb: sensor: trekstor in-line comment (RHEL-72703)
-- hwdb: sensor: voyo fix dmi match format (RHEL-72703)
-- hwdb: sensor: wortmann in-line comment (RHEL-72703)
-- hwdb: sensor: yours add comment (RHEL-72703)
-- hwdb: sensor: unknown add colon to sensor match (RHEL-72703)
-- hwdb: add Vernier Go Direct sensors (RHEL-72703)
-- hwdb: sensor: hp use board product name as hp-wmi (RHEL-72703)
-- hwdb: fix typos (RHEL-72703)
-- Add BNCF NewBook 11 ACCEL_MOUNT_MATRIX  to 60-sensor.hwdb (RHEL-72703)
-- udev: hwdb: replace ID_INPUT_JOYSTICK_INTEGRATION (RHEL-72703)
-- udev: rules: improve usb integration detection (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- Update hwdb autosuspend (RHEL-72703)
-- hwdb: drop trailing whitespace (RHEL-72703)
-- hwdb: fix typos reported by Copilot, reword comment (RHEL-72703)
-- hwdb: use more modern python syntax in one more place (RHEL-72703)
-- hwdb: add one more USB ID for 3D Connexion SpaceMouse Wireless BT (#40890) (RHEL-72703)
-- hwdb/keyboard: Map FN key on Positron Proxima 15 (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- hwdb: map Xiaomi Mi Notebook Pro star key to KEY_MACRO (RHEL-72703)
-- Fix media keys for Lenovo ThinkBook 14 2-in-1 G5 IAU (RHEL-72703)
-- hwdb: sensor: bncf reformat match (RHEL-72703)
-- hwdb: update HP Envy x360 patterns to cover newer 14-fc0xxx models (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- hwdb/keyboard: fix Positron vendor location (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- hwdb: fix ABS_PRESSURE axis range for Goodix GXTP5100 touchpad (RHEL-72703)
-- hwdb/keyboard: Map FN key on Wareus B15 (RHEL-72703)
-- sensor: gpd fix matches (RHEL-72703)
-- hwdb: sensor: fix bncf newbook 11 (RHEL-72703)
-- hwdb: keyboard: erase entry that will never match (RHEL-72703)
-- hwdb: Add PXN HB S handbrake (RHEL-72703)
-- hwdb: Add keymaps for Acer Nitro 5 AN517-54 (RHEL-72703)
-- hwdb: Silence spurrious F23 key-press from Fn key on Thinkpad T14s (RHEL-72703)
-- hwdb/keyboard: fix enter key for X+ piccolo (RHEL-72703)
-- hwdb: sensor: aquarius improve comments (RHEL-72703)
-- hwdb: cooler master rgb controller is not a mouse (RHEL-72703)
-- hwdb: Add extended SteelSeries Arctis headset device support (#41628) (RHEL-72703)
-- sensor: gpd remove pocket 3 and 4 (RHEL-72703)
-- hwdb: sensor: add accel mount matrix for GPD WIN 5 (RHEL-72703)
-- hwdb: Add missing Steelseries Arctis Pro Wireless (RHEL-72703)
-- hwdb: add correct keyboard mapping for touchpad_toggle event on msi gs66 stealth laptop (RHEL-72703)
-- hwdb: add SOUND_FORM_FACTOR for Edifier M60 and Fractal Scape Dongle (RHEL-72703)
-- hwdb: add Fn-key mappings for MSI GE76 Raider 10UG (RHEL-72703)
-- hwdb: add force-release to Nitro AN515-58 backlight keys (RHEL-72703)
-- hwdb/keyboard: fix KP_Enter on Clevo PA70ES (RHEL-72703)
-- hwdb/keyboard: use vendor/product specific match for X+ Piccolo (RHEL-72703)
-- Revert "hwdb/keyboard: fix KP_Enter on Clevo PA70ES" (RHEL-72703)
-- hwdb/keyboard: Map f21 key on Wareus B15 (RHEL-72703)
-- 60-sensor.hwdb iio/accel fix for Advan Evo-X 13 (#42037) (RHEL-72703)
-- hwdb: Add keymap for Lenovo 15IRX9 (#42141) (RHEL-72703)
-- parse_hwdb: introduce local variable for boolean syntax (RHEL-72703)
-- hwdb/acpi-update: apply "ruff format" (RHEL-72703)
-- hwdb/ids_parser: apply "ruff format" and "ruff check --fix" (RHEL-72703)
-- hwdb/parse_hwdb: apply "ruff format" and "ruff check --fix" (RHEL-72703)
-- hwdb/ids_parser: make text_eol a proper function (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- Update hwdb autosuspend rules (RHEL-72703)
-- hwdb/keyboard: fix match for for X+ Piccolo, again (RHEL-72703)
-- hwdb: add Infinix Y3 Max YL-613 touchpad properties (RHEL-72703)
-- hwdb: add Infinix Y3 Max YL-613 keys (RHEL-72703)
-- hwdb: Add Native Instruments Traktor MX2 (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- hwdb: add Griffin PowerMate (RHEL-72703)
-- (hwdb) Update MSI Claw Entries - Add support for MSI Claw A8 BZ2EM. - Switch to using rn vice pn as MSI uses a unique pn for variants of the   same model. This prevents needing to update this file when a low volume   variant is released (I.E. Polar White AI 8+). (RHEL-72703)
-- Update 60-sensor.hwdb (RHEL-72703)
-- hwdb: fix match for MSI Claw entries (RHEL-72703)
-- Update 60-sensor.hwdb - Add support for Juno Tab 4 (Wifi) (RHEL-72703)
-- hwdb: Make Samsung download mode work out-of-the-box (RHEL-72703)
-- Add Elecom Huge Plus information for wired usb, wireless usb, and bluetooth (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- Update hwdb autosuspend (RHEL-72703)
-- Steam deck lcd screen is a tablet LCD rotated in the kernel into portrait mode. (RHEL-72703)
-- Update hwdb (RHEL-72703)
-- Update hwdb autosuspend (RHEL-72703)
-- hwdb: Map Acer Nitro AN515-58 NitroSense button to prog1 (RHEL-72703)
-- hwdb: map Brazilian ThinkPad T14 Gen 1 slash key to KEY_RO (RHEL-72703)
-- hwbd: correctly map Bluetooth Key on MSI Modern 15 H AI C1MG laptop (RHEL-72703)
-- hwdb: add touchpad toggle mapping for MSI Katana GF66 12UD (RHEL-72703)
-- hwdb: map mic-mute key on Logitech K950 (Bluetooth) (RHEL-72703)
-- hwdb: Make Amlogic burn mode work out-of-box (RHEL-72703)
-- hwdb: add MSI Claw 8 EX AI+ CG3EM to keyboard hwdb list (RHEL-72703)
-- hwdb: sensor: Add Odys Windesk X10 accel mount matrix (RHEL-72703)
-- hwdb: classify PlayStation controller audio as controller form-factor (RHEL-72703)
-- hwdb: add numlock mapping for PATEN/Labtec USB Numpad (RHEL-72703)
-- hwdb: Add accelerometer matrix for OneXPlayer Super X (RHEL-72703)
-- hwdb: Fix Brazilian ABNT2 KEY_RO scancode for HP ProBook x360 435 G7 (#43151) (RHEL-72703)
-- hwdb: mark Microsoft Surface Type Cover touchpad as internal (#43262) (RHEL-72703)
-- hwdb: mark Adesso wireless keyboard trackball as trackball (#43263) (RHEL-72703)
-- hwdb: fix Lenovo B570e touchpad ABS ranges for edge scrolling (#43264) (RHEL-72703)
-- hwdb: mark ASUS ROG Flow Z13 (GZ302EA) touchpad as internal (RHEL-72703)
-- hwdb: Add accelerometer matrix for SHIFTbook 1 (RHEL-72703)
-- hwdb: Add HP EliteBook 845 G7 Fn+F11 airplane mode key mapping (RHEL-72703)
-- hwdb: Make Apple DebugUSB work out-of-box (RHEL-72703)
-- hwdb: mark Razer BlackShark V3 Pro as headset (RHEL-72703)
-- Update hwdb (RHEL-72703)
-
-* Fri Jul 31 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-32
-- resolved: replace assert() with error return in DNSSEC verify functions (RHEL-158349)
-- pid1: normalize oom error handling a bit (RHEL-169656)
-- sd-path: don't chop off trailing slash in sd_path apis, when user provided them (RHEL-169656)
-- systemd-path: order all listed paths by their ID alphabetically (RHEL-169656)
-- systemd-path: guarantee that tool exit status is zero on success (RHEL-169656)
-- systemd-path: add the usual ANSI sequences to --help text (RHEL-169656)
-- sd-path: expose credential store in sd-path (RHEL-169656)
-- execute: introduce a user-scoped credstore (RHEL-169656)
-- pid1: add support for decrypting per-user credentials (RHEL-169656)
-- test: add integration test that makes sure unpriv creds work correctly (RHEL-169656)
-- man: document the new per-use credstore paths (RHEL-169656)
-- update TODO (RHEL-169656)
-- cryptenroll/repart/creds: no longer default to binding against literal PCR 7 (RHEL-115813)
-- cryptenroll,repart: print a log message if no access restrictions are applied to TPM-based encryption (RHEL-115813)
-- repart: correct argument comment (RHEL-115813)
-- repart: use iovec structure for --key-file (RHEL-115813)
-- repart: make --tpm2-pcrs also configurable in repart.d/* (RHEL-115813)
-- repart: make --key-file also configurable in repart.d/* (RHEL-115813)
-- man/repart: fix typo (RHEL-115813)
-- man: systemd-measure. Remove 'tpm2-pcrs=' from cryptenroll command (#39590) (RHEL-115813)
-
-* Mon Jul 27 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-31
-- core: make manager event loop rate limit configurable (RHEL-161564)
-
-* Thu Jul 16 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-30
-- nss-systemd: avoid ELF TLS for recursion guard (RHEL-186510)
-
-* Tue Jul 07 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-29
-- udev: drop redundant checks (RHEL-180923)
-- TEST-71-HOSTNAME: specify job mode for the stop job (#38413) (RHEL-180923)
-- test: wait for coredump to appear before parsing (RHEL-155454)
-- TEST-87-AUX-UTILS-VM: make coredumps stored in archived journal file (RHEL-155454)
-- TEST-87-AUX-UTILS-VM: rotate journal at one more place (RHEL-155454)
-- udev-rules: add missing device name prefix in log message (RHEL-180929)
-
-* Wed Jul 01 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-28
-- man: reword the description of "secure pager" handling (RHEL-102939)
-- pager: also check for $SUDO_UID (RHEL-102939)
-- Revert "mount-setup: tune down log level if usrquota is not supported, apply usrquota when smack is in use too" (RHEL-143028)
-- Revert "nspawn: enable usrquota support on /tmp/ and /dev/shm/" (RHEL-143028)
-- Revert "units: enable usrquota support on /tmp/" (RHEL-143028)
-- Revert "pid1: enable usrquota support on /dev/shm" (RHEL-143028)
-- Revert "udev-builtin-net-id: print cescaped bad attributes" (RHEL-180922)
-- homectl: apply all --member-of= groups from a comma-separated list (RHEL-180924)
-- udevadm: gracefully handle when a maked file is specified to udevadm verify/cat (RHEL-180917)
-
-* Mon Jun 15 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-27
-- Do not build efi stub on i686 anymore (RHEL-176073)
-
-* Mon Jun 08 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-26
-- fstab-generator: fix spurious quota warning for xfs (RHEL-169955)
-
-* Tue May 12 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-25
-- core: cleanup unit's dropin directories from global cache (RHEL-171097)
-- libsystemd: drop "const" decorators on public inline functions (RHEL-155454)
-- sd-id128: Drop _sd_const_ from sd_id128_in_setv() (RHEL-155454)
-- test: wrap mount/umount when running with sanitizers (RHEL-155454)
-- test: wrap even more binaries when running with sanitizers (RHEL-155454)
-- test: temporarily ignore sanitizer warning about blocked ptrace() (RHEL-155454)
-- test: slightly reduce the performance/memory overhead for wrapped binaries (RHEL-155454)
-- fstab-generator: support swap on network block devices (RHEL-128058)
-- man: add tags for the next few versions (RHEL-128058)
-- test: drop some extraneous whitespaces (RHEL-155021)
-- shared: fix segfault when processing matchHostname field (RHEL-155021)
-- shared: don't exclude valid min/max values for cgroup weight fields (RHEL-155021)
-- shared: don't leak memory from array fields (RHEL-155021)
-- man: fix short option for userdbctl's --from-file= (RHEL-155021)
-- fuzz: add a fuzzer for user records (RHEL-155021)
-- user-record: extract user_record_image_is_blockdev() common helper (RHEL-155021)
-- udev/net_id: introduce naming scheme for RHEL-9.9 (RHEL-72814)
-- udev/net_id: introduce naming scheme for RHEL-10.3 (RHEL-72814)
-- Tag accel devices for uaccess-render (RHEL-153030)
-- udev: tag kfd devices for xaccess-render (#40888) (RHEL-153030)
-
-* Thu Apr 16 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-24
-- ci: re-enable bpf-framework option for build and unit test jobs (RHEL-155454)
-- ci: add bpftool workaround to codeql job too (RHEL-155454)
-- ci: fix workaround about bpftool for codeql (RHEL-155454)
-- ci: add bpftool workaround to coverity too (RHEL-155454)
-- Revert "man: mention RHEL documentation in systemctl's man page" (RHEL-155805)
-- path-util: add flavour of path_startswith() that leaves a leading slash in place (RHEL-155396)
-- cgroup: port some code over to path_startswith_full() (RHEL-155396)
-- path-util: invert PATH_STARTSWITH_ACCEPT_DOT_DOT flag (RHEL-155396)
-- sd-json: fix off-by-one issue when updating parent for array elements (RHEL-155396)
-- core/cgroup: avoid one unnecessary strjoina() (RHEL-155396)
-- core: validate input cgroup path more prudently (RHEL-155396)
-- nspawn: apply BindUser/Ephemeral from settings file only if trusted (RHEL-158303)
-- nspawn: normalize pivot_root paths (RHEL-158303)
-- udev: check for invalid chars in various fields received from the kernel (RHEL-158354)
-- udev: ensure there is space for trailing NUL before calling sprintf (RHEL-158354)
-- udev: ensure tag parsing stays within bounds (RHEL-158354)
-- udev: fix review mixup (RHEL-158354)
-- udev/scsi-id: check for invalid chars in various fields received from the kernel (RHEL-158354)
-- udev-builtin-net-id: print cescaped bad attributes (RHEL-158354)
-- core: only activate transaction that contain useful jobs (RHEL-143728)
-- journald: extend STDOUT_STREAMS_MAX to 64k (RHEL-168098)
-- string-util: introduce strprepend() helper (RHEL-143028)
-- missing: add quotactl_fd() wrapper (RHEL-143028)
-- homed: always use quotactl_fd() if its available (RHEL-143028)
-- pid1: add GracefulOptions= setting to .mount units (RHEL-143028)
-- pid1: enable usrquota support on /dev/shm (RHEL-143028)
-- units: enable usrquota support on /tmp/ (RHEL-143028)
-- nspawn: enable usrquota support on /tmp/ and /dev/shm/ (RHEL-143028)
-- nspawn: downgrade log message about usrquota to debug (RHEL-143028)
-- mount-setup: drop outdated comment (RHEL-143028)
-- mount-setup: tune down log level if usrquota is not supported, apply usrquota when smack is in use too (RHEL-143028)
-- devnum-util: add macros to safely convert dev_t to pointers and back (RHEL-143028)
-- user-record: add fields for setting limits on /tmp/ and /dev/shm/ (RHEL-143028)
-- user-runtime-dir: some smaller modernizations/refactorings (RHEL-143028)
-- user-runtime-dir: enforce /tmp/ and /dev/shm/ quota (RHEL-143028)
-- homectl: add support for configuring tmpfs limits (RHEL-143028)
-- test: add test case for tmpfs quota logic + PAMName= ask-password logic (RHEL-143028)
-- update TODO (RHEL-143028)
-- core/dbus-service: fix alignment (RHEL-143028)
-- core/mount: filter out "fail" option as well (RHEL-143028)
-- core/mount: check parameters_fragment first in mount_enter_(re)mounting() (RHEL-143028)
-- core/mount: report accurate can_start and can_reload (RHEL-143028)
-- core/mount: trivial coding style cleanups (RHEL-143028)
-- core/dbus-mount: add missing ReloadResult and CleanResult properties (RHEL-143028)
-- bus-unit-util: add missing assertions (RHEL-143028)
-- core/mount: rework GracefulOptions= to be just x-systemd.graceful-option= (RHEL-143028)
-- mountpoint-util: assume fsopen() works in mount_option_supported() (RHEL-143028)
-- core/mount: log only once about fs not supporting new mount API (RHEL-143028)
-- user-runtime-dir: correct quota size calculation (RHEL-143028)
-- test-display-quota: add a little helper binary to show quota on tmpfs (RHEL-143028)
-- TEST-46-HOMED: check for support on /dev/shm and /tmp separately (RHEL-143028)
-- TEST-46-HOMED: conditionally skip usrquota tests (RHEL-143028)
-
-* Tue Feb 17 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-23
-- test-journal-dump: dump the headers of journal files (RHEL-106795)
-- journal: store counts, not byte sizes, in table size constants (RHEL-106795)
-- journal: treble field hash table size (RHEL-106795)
-- nspawn: move uid shift/chown() code into shared/ (RHEL-143036)
-- user-classification: add new "foreign" UID range (RHEL-143036)
-- userdb: synthesize stub user records for the foreign UID (RHEL-143036)
-- dissect: add new --shift command (RHEL-143036)
-- userdb: optionally parse numeric UIDs/GIDs where a username is expected (RHEL-143036)
-- userdbd: separate parameter structure of GetMemberships() varlink call from the GetUserRecord() one (RHEL-143036)
-- userdb: move setting of 'service' varlink parameter into userdb_connect() (RHEL-143036)
-- user-record: make a NULL UserDBMatch be equivalent to no filtering (RHEL-143036)
-- sd-varlink: add sd_varlink_get_description() call (RHEL-143036)
-- user-record: add helper for dispatching a disposition mask (RHEL-143036)
-- user-record: rename USER_DISPOSITION_MASK_MAX → USER_DISPOSITION_MASK_ALL (RHEL-143036)
-- user-record: add some helpers for working with UserDBMatch (RHEL-143036)
-- varlink: add new calls for server-side user record filtering to varlink IDL + to spec (RHEL-143036)
-- userdb: move UserDBMatch handling from userdbctl into generic userdb code to allow it to be done server side (RHEL-143036)
-- userdbd: implement server side filtering in the Multiplexer API (RHEL-143036)
-- homectl: port has_regular_user() + acquire_group_list() to use server-side filtering (RHEL-143036)
-- update TODO (RHEL-143036)
-- JSON User/Group records: Add properties for UUIDs (RHEL-143036)
-- userdb: add support for printing the UUID from user and group records (RHEL-143036)
-- userdb: add support for looking up users or groups by uuid. (RHEL-143036)
-- userdbctl: add --uuid filtering option (RHEL-143036)
-- userdbctl: add missing --uuid= to --help text (RHEL-143036)
-- userdb: fix typo (RHEL-143036)
-- man/userdbctl: fixup version info (RHEL-143036)
-- user-record: add a concept of inverting per-host matching sections in user record (RHEL-143034)
-- homectl: add interface for controlling storage for negative machine ID matches (RHEL-143034)
-- logind: also save pidfdid as part of session state, even if we don't parse it (RHEL-53112)
-- logind: support deserializing session leader through pidfdid (RHEL-53112)
-- TEST-35-LOGIN: test coldplug without fdstore on kernels with pidfd id (RHEL-53112)
-- logind: fix potential fd leak in deliver_session_leader_fd_consume() (RHEL-53112)
-- Revert "coredump: lock down EnterNamespace= mount even more" (RHEL-95219)
-- coredump: add compat support for SYSTEMD_COREDUMP_ALLOW_NAMESPACE_CHANGE (RHEL-95219)
-
-* Fri Feb 06 2026 systemd maintenance team <systemd-maint@redhat.com> - 257-22
-- fstab-generator: fix options in systemd.mount-extra= arg (RHEL-125822)
-- hwdb: Add Accelerometer mount matrix for Irbis TW43 (RHEL-72702)
-- hwdb: map FN key on TongFang X4SP4NAL laptops (RHEL-72702)
-- hwdb: update rules (RHEL-72702)
-- hwdb: update autosuspend rules (RHEL-72702)
-- Add Razer Cobra mouse to hwdb (RHEL-72702)
-- hwdb: enable autosuspend for Dell DW5826e WWAN modem (RHEL-72702)
-- hwdb: sort SDR devices by vendor name (RHEL-72702)
-- 70-mouse.hwdb: Add Razer Basilisk V3, Asus Cerberus, +2 more (RHEL-72702)
-- hwdb: run "update-hwdb" (RHEL-72702)
-- Add Hantek DSO-6022 oscilloscopes and compatible devices (RHEL-72702)
-- Update 60-sensor.hwdb - Add support for Lenovo Legion Go (RHEL-72702)
-- hwdb: add Airspy devices (RHEL-72702)
-- hwdb: add more devices (RHEL-72702)
-- hwdb: add MiriSDR MSi2500 devices (RHEL-72702)
-- hwdb: add missing Ettus Research B200 rule (RHEL-72702)
-- hwdb: add LimeSDR XTRX devices (RHEL-72702)
-- hwdb: add HydraSDR RFOne (RHEL-72702)
-- hwdb: add SDRplay devices (RHEL-72702)
-- hwdb: update (RHEL-72702)
-- hwdb: fix calibrate rotation sensor for Positivo K116J (#39189) (RHEL-72702)
-- Add Nulea M501 trackball to hwdb (RHEL-72702)
-- add comment to 70-mouse.hwdb regarding generic name for Nulea M501 USB dongle (RHEL-72702)
-- remove extra space from new hwdb.d/70-mouse.hwdb entries to fix failing test (RHEL-72702)
-- remove bonus line (RHEL-72702)
-- hwdb: drop trailing whitespace (RHEL-72702)
-- remove Nulea M501 usb entry from hwdb (RHEL-72702)
-- test/parse_hwdb: wrap Or inside an And in a Group (RHEL-72702)
-- rules: extend 60-input-id.rules to allow for bus/vid/pid/name matches (RHEL-72702)
-- hwdb: don't tag a named Mouse device as pointingstick (RHEL-72702)
-- hwdb: Add V64x_V65xAU to list of Clevo models where scancode f7+f8 get mapped to touchpad-toggle (RHEL-72702)
-- hwdb: gpd micropc2 sensor (#39493) (RHEL-72702)
-- hwdb: add support for the Logitech MX Master 4 (#39490) (RHEL-72702)
-- hwdb: add entry for Acer Switch One 10 (SW1-011) (#39716) (RHEL-72702)
-- keymap: Ignore brightness keys on Dell Inspiron 3505 to avoid double events (RHEL-72702)
-- Update hwdb (RHEL-72702)
-- hwdb: Add Elecom IST Pro trackball (#39762) (RHEL-72702)
-- hwdb: Fix keyboard backlight keys on Acer Nitro 5 AN515-58 (#39769) (RHEL-72702)
-- hwdb: Add alternative mode for Beacn Mic (#39868) (RHEL-72702)
-- Update hwdb (RHEL-72702)
-- hwdb: add ProtoArc EM01 NL mouse configuration (RHEL-72702)
-- hwdb: add Magic Trackpad v2 USB-C (2024) to quirks (#40032) (RHEL-72702)
-- hwdb: sensor: Remove Lenovo IdeaPad D330 accel mount matrix (RHEL-72702)
-- Update hwdb (RHEL-72702)
-- hwdb: update autosuspend rules (RHEL-72702)
-- hwdb: Add ACCEL_MOUNT_MATRIX for variant of TERRA PAD 1061 (RHEL-72702)
-- hwdb: sensor: Add HP OmniBook Ultra Flip 14 accel mount matrix (#40076) (RHEL-72702)
-- hwdb: sensor: Remove Lenovo IdeaPad Duet 3 accel mount matrix (#40075) (RHEL-72702)
-- hwdb: Fix ACCEL_MOUNT_MATRIX for Lenovo Ideapad MIIX 310-ICR (#40067) (RHEL-72702)
-- hwdb: fix unstable button triggering on Mipad 2 under GNOME (#40071) (RHEL-72702)
-- Update hwdb (RHEL-72702)
-- hwdb: touchpad config for Apple MacbookPro12,1 Early 2015 (RHEL-72702)
-- Add Lenovo Y50-70 touchpad to 60-evdev.hwdb (RHEL-72702)
-- quirks: sensor: add info about ACPI accel_matrix (RHEL-72702)
-- quirks: Re-add D330 accel_matrix as identity one (#40226) (RHEL-72702)
-- quirks: touchpad: Set Duet 3 bt touchpad internal (RHEL-72702)
-- hwdb: Add missing scancodes for Lenovo Legion devices (RHEL-72702)
-- hwdb: Add missing vendor names for older AYANEO devices Adds AYADEVICE and AYA NEO vendor names. Early founders editon and 2021 models used these DMI values instead of AYANEO (RHEL-72702)
-- hwdb: add matrix for ASUS 2-in-1 T101HA (RHEL-72702)
-- hwdb: add HP EliteBoard Mic mute key mapping (RHEL-72702)
-- hwdb: Add GPD Pocket 4 chassis quirk (RHEL-72702)
-- hwdb: make three more hwdb files parsed by parse_hwdb.py (RHEL-72702)
-- hwdb: set touchpad resolution for all ThinkPad T49x chassis laptops (RHEL-72702)
-- hwdb: Update Lenovo Legion Go Models - Different BIOS versions of the Legion Go 2 can init the keyboard   device as set 1 (appears as raw set 2) or as set 2 (appears as   translated set 2). Add the Legion Go 2 to the Translated list. - While at it, specify the models in a more verbose manner for   posterity. (RHEL-72702)
-- hwdb: Add extended SteelSeries Arctis headset device support (#40479) (RHEL-72702)
-- hwdb: keyboard: fix typo CAPSLOCK to NUMLOCK (RHEL-72702)
-- hwdb: keyboard: uppercase apple id (RHEL-72702)
-- integritysetup: Add support for hmac-sha512 (RHEL-27852)
-- integritysetup: Add PHMAC algorithm to list of known algorithms (RHEL-27852)
-- core: increment start limit counter only when we can start the unit (RHEL-115032)
-- TEST-07-PID1: wait for systemd-resolved being stopped (RHEL-115032)
-- test: extend start limit interval (RHEL-115032)
-- userdbctl: optionally show user/group data from JSON filerather than from system (RHEL-143029)
-- man: fix typo (RHEL-143029)
-- test: fix test with -Dnetworkd=false (RHEL-143029)
-- ci: run apt-get update before running mkosi (RHEL-115001)
-
-* Wed Dec 17 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-21
-- add GUID for clock group (RHEL-113051)
-
-* Thu Nov 27 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-20
-- tools/check-version-history: avoid DeprecationWarning with newer lxml (RHEL-128767)
-- man: don't duplicate version in History section (RHEL-128767)
-- tools: ignore root element explicitly in check-version-history (RHEL-128767)
-- systemd-logind: Add signal section in man systemd-logind (RHEL-128767)
-- timer: rebase the next elapse timestamp only if timer didn't already run (RHEL-118216)
-- timer: rebase last_trigger timestamp if needed (RHEL-118216)
-
-* Fri Nov 21 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-19
-- man: fix a missing word (RHEL-120277)
-- sd_bus_open_user_machine(): Don't shortcut without necessary env (RHEL-129179)
-- udev: set clock group for PTP and RTC devices (RHEL-113051)
-- coredump: handle ENOBUFS and EMSGSIZE the same way (RHEL-126122)
-- strv: introduce string_strv_hashmap_remove() (RHEL-126937)
-- unit-file: introduce unit_file_remove_from_name_map() (RHEL-126937)
-- core/unit: remove path to transient unit file from unit name maps on stop (RHEL-126937)
-- TEST-07-PID1: add reprudcer for issue #35190 (RHEL-126937)
-
-* Thu Nov 20 2025 Lukáš Zaoral <lzaoral@redhat.com> - 257-18
-- spec: ukify: require python3-zstandard (RHEL-103523)
-
-* Wed Nov 05 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-17
-- pam_systemd: honor session class provided via PAM environment (RHEL-109832)
-- udev/net_id: introduce naming scheme for RHEL-10.2 (RHEL-72813)
-- udev/net_id: introduce naming scheme for RHEL-9.8 (RHEL-72813)
-- test: split VM-only subtests from TEST-74-AUX-UTILS to new VM-only test (RHEL-112205)
-- core/transaction: first drop unmergable jobs for anchor jobs (RHEL-112205)
-- test: add test case for issue #38765 (RHEL-112205)
-- strv: add strv_equal_ignore_order() helper (RHEL-109902)
-- pam: minor coding style tweaks (RHEL-109902)
-- user-record: add helper that checks if a provided user name matches a record (RHEL-109902)
-- user-record: add support for alias user names to user record (RHEL-109902)
-- pam_systemd_home: use right field name in error message (RHEL-109902)
-- pam_systemd_home: support login with alias names + user names with realms (RHEL-109902)
-- homed: support user record aliases (RHEL-109902)
-- homectl: add support for creating users with alias names (RHEL-109902)
-- test: add test for homed alias and realm user resolution (RHEL-109902)
-- update TODO (RHEL-109902)
-- udev: create symlinks for s390 PTP devices (RHEL-120177)
-- test: build the crashing test binary outside of the test (RHEL-113920)
-- test: exclude test-stacktrace(-not)?-symbolized from the coredump check (RHEL-113920)
-- mkosi: install test dependencies for EnterNamespace= test (RHEL-113920)
-- coredump: verify pidfd after parsing data in usermode helper (RHEL-104135)
-- coredump: restore compatibility with older patterns (RHEL-104135)
-- coredump: wrap long lines, fix grammar in comments (RHEL-104135)
-- coredump: get rid of _META_MANDATORY_MAX (RHEL-104135)
-- coredump: use %d in kernel core pattern (RHEL-104135)
-- coredump: also stop forwarding non-dumpable processes (RHEL-104135)
-- coredump: get rid of a bogus assertion (RHEL-104135)
-- coredump: add support for new %F PIDFD specifier (RHEL-104135)
-- coredump: when %F/pidfd is used, again allow forwarding to containers (RHEL-104135)
-- coredump: introduce an enum to wrap dumpable constants (RHEL-104135)
-- Define helper to call PR_SET_DUMPABLE (RHEL-104135)
-- coredump: fix 0-passed-as-pointer warning (RHEL-104135)
-
-* Thu Oct 02 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-16
-- test: rename TEST-53-ISSUE-16347 to TEST-53-TIMER (RHEL-118216)
-- test: restarting elapsed timer shouldn't trigger the corresponding service (RHEL-118216)
-- test: check the next elapse timer timestamp after deserialization (RHEL-118216)
-- timer: don't run service immediately after restart of a timer (RHEL-118216)
-- test: store and compare just the property value (RHEL-118216)
-
-* Mon Sep 29 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-15
-- coredump: drop RestrictSUIDSGID= option (#38640) (RHEL-113920)
-- ukify: fix insertion of padding in merged sections (RHEL-114414)
-- core: introduce Unit.dependency_generation counter and restart loop when dependency is updated in the loop (RHEL-112203)
-- core/unit: use UNIT_FOREACH_DEPENDENCY_SAFE() at several more places (RHEL-112203)
-
-* Mon Sep 15 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-14
-- test: add test case for AddDependencyUnitFiles assert (RHEL-108257)
-- TEST-17: drop unnecessary $PATH setting (RHEL-108242)
-- chase: check the result is a directory or regular file only when the resolved path exists (RHEL-108006)
-- bootctl: stop printing "Stub/Boot loader set partition information" (RHEL-108251)
-- ukify: rstrip and escape binary null characters from 'inspect' output (#38607) (RHEL-109552)
-
-* Fri Aug 15 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-13
-- core/transaction: do not attempt to log "n/a" as a journal field (RHEL-106260)
-
-* Wed Aug 13 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-12
-- mkosi: use C10S repo for building RPMs (RHEL-79976)
-- test: adapt TEST-22 to the downstream --purge behavior (RHEL-79976)
-- mkosi: reconfigure the CI for CentOS Stream 10 (RHEL-79976)
-- test: skip tests for components not shipped in RHEL 10 (RHEL-79976)
-- ci: add a unique identifier to each GH Actions job (RHEL-79976)
-- test: limit logging when running TEST-21-DFUZZER (RHEL-79976)
-- man: mention RHEL documentation in systemctl's man page (RHEL-97762)
-- ukify: switch from zstd to zstandard (RHEL-97625)
-- ukify: fix zboot parsing with zstd (RHEL-97625)
-- ukify: if the specified kernel is not a valid PE file try to decompress it (RHEL-97625)
-- ukify: fix version detection for aarch64 zboot kernels with gzip or lzma compression (RHEL-97625)
-- ukify: when decompressing kernel before signing, call verify on decompressed file (RHEL-97625)
-- udev/net_id: introduce naming scheme for RHEL-10.1 (RHEL-44419)
-- udev/net_id: introduce naming scheme for RHEL-9.7 (RHEL-44419)
-- sd-event: drop inotify event from buffer when no event source is triggered (RHEL-104555)
-- test: add test case for issue #38265 (RHEL-104555)
-- tree-wide: check more log message format in log_struct() and friends (RHEL-106260)
-- core: output log cycle path in one log message, not many (RHEL-106260)
-- core: make log cycle messages recognizable via message IDs (RHEL-106260)
-- core: change ordering cycle log message log levels (RHEL-106260)
-- core: cast log_oom() got void (RHEL-106260)
-- core: when removing a job from a transaction, include in structured log message which (RHEL-106260)
-- catalog: add entries for the order cycle log messages (RHEL-106260)
-- flush_ports: flush POSIX message queues properly (RHEL-100553)
-- Add --entry-type=type1|type2 option to kernel-install. (RHEL-103354)
-- kernel-install: regroup options in help meesage (RHEL-103354)
-- kernel-install: do not mix || and && (RHEL-103354)
-- man/kernel-install: mention --entry-type= option in the man page (RHEL-103354)
-- bootspec: rename boot_entry_type_to_string() to boot_entry_type_description_to_string() (RHEL-103354)
-- bootspec: include 'UKI' in descriptive name for type #2 (RHEL-103354)
-- bootspec: rename BootEntryType values (RHEL-103354)
-- bootspec: rename boot_entry_source_to_string() to boot_entry_source_description_to_string() (RHEL-103354)
-- bootspec: boot_entry_source_to_json_string() to boot_entry_source_to_string() (RHEL-103354)
-- 90-uki-copy.install: Skip removing UKI related when BOOT_ENTRY_TYPE=type1 (RHEL-103354)
-- hwdb: add front button support for MSI Claw 7 AI+ A2VM (RHEL-72701)
-- hwdb: add accel orientation and location for the BMAX Y14 (RHEL-72701)
-- hwdb.d: add support for Akoya P15645 (RHEL-72701)
-- hwdb.d: add ANP09 Intel n100 tablet sensor configuration (#36390) (RHEL-72701)
-- hwdb: add axis range corrections for the Lenovo Yoga Slim 7 14ARE05 (RHEL-72701)
-- hwdb: add GOLD WARRIOR SIM PhoenixRC 10411R (RHEL-72701)
-- hwdb: add Code Mercenaries Hard- und Software GmbH Virtual RC USB (RHEL-72701)
-- hwdb: Add accel orientation quirk for the GPD Pocket 4 (RHEL-72701)
-- hwdb: add rotation profile matrix for Rog Ally X (2024) (#36591) (RHEL-72701)
-- hwdb: fix backspace not working on HP Pavilion laptop (#36777) (RHEL-72701)
-- hwdb/keyboard: Map FN key on TUXEDO NB02 devices (RHEL-72701)
-- hwdb/keyboard: Map FN key on TUXEDO InfinityFlex 14 Gen1 (RHEL-72701)
-- hwdb: add G-Mode key support (#37175) (RHEL-72701)
-- Add emulated release to G-Mode key (RHEL-72701)
-- hwdb: keyboard: Add Alienware special keys (RHEL-72701)
-- hwdb: add bladeRF SDR devices (RHEL-72701)
-- hwdb: append ID_SOFTWARE_RADIO to hwdb parser (RHEL-72701)
-- hwdb.d: reword and simplify boilerplate texts (RHEL-72701)
-- hwdb.d: update/expand boilerplate on various hwdb files (RHEL-72701)
-- hwdb: say that settings can be also set to 0 (RHEL-72701)
-- hwdb: add Analog Devices PLUTO SDR (RHEL-72701)
--  hwdb: append ID_MM_DEVICE_IGNORE to hwdb parser (RHEL-72701)
-- hwdb: run "update-hwdb" (RHEL-72701)
-- hwdb: run "update-hwdb-autosuspend" (RHEL-72701)
-- hwdb: add missing PLUTO SDR vendor name (RHEL-72701)
-- hwdb: add Ettus Research SDR devices (RHEL-72701)
-- hwdb: add RTL-SDR devices (RHEL-72701)
-- hwdb: merge entries for Ettus Research B200 (RHEL-72701)
-- hwdb: make Saitek PLC Pro Flight Rudder Pedals a joystick (#37601) (RHEL-72701)
-- hwdb: fix touchpad for ASUS X1504ZA (#37696) (RHEL-72701)
-- hwdb: add support for Loupedeck devices (RHEL-72701)
-- hwdb: Acer Nitro ANV15-51 Mic Toggle (RHEL-72701)
-- hwdb: Added Beacn and TC-Helicon Audio controllers (#37798) (RHEL-72701)
-- hwdb: Add support for Lenovo IdeaPad Slim 5 series (RHEL-72701)
-- hwdb: Add hwbd definitions for maker tools (RHEL-72701)
-- hwdb: Add accel orientation quirk for the Microtech e-tab Pro (RHEL-72701)
-- hwdb: add 70-maker-tools.hwdb to meson.build (RHEL-72701)
-- hwdb: fix typo in 70-maker-tools.hwdb (RHEL-72701)
-- hwdb: update (RHEL-72701)
-- Fix Positivo K116J search key and www shortcut (RHEL-72701)
-- hwdb: Acer Nitro ANV15-51 Nitro Sense Toggle (RHEL-72701)
-- hwdb: several cleanups (RHEL-72701)
-- hwdb: disable Asus ROG keyboards sending poweroff (RHEL-72701)
-- hwdb: update (RHEL-72701)
-- hwdb: update autosuspend rules (RHEL-72701)
-- hwdb: set touchpad resolution for ThinkPad T14 Gen2a (RHEL-72701)
-- Revert "hwdb: disable Asus ROG keyboards sending poweroff" (RHEL-72701)
-- hwdb: Add launch emoji keyboard mapping for Asus M1607KA (RHEL-72701)
-- Enable KEY_PERFORMANCE key present on Linux 6.17 (RHEL-72701)
-- hwdb: add HP 150 Wired Mouse (#37341) (RHEL-72701)
-
-* Tue Apr 15 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-11
-- fuzz-journal-remote: use ASSERT_OK() and friends (RHEL-79976)
-- logs-show: skip journal entry with an invalid timestamp (RHEL-79976)
-- man: mention that rhel-9.0 net naming scheme is the same as v251 (RHEL-87179)
-- backlight: Drop support for actual_brightness (RHEL-86713)
-
-* Fri Apr 11 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-10
-- resolved: pick up new DNSSEC KSC from 2024 (RHEL-77718)
-- test_ukify: Skip on riscv64 (RHEL-85854)
-
-* Fri Feb 14 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-9
-- Add BuildRequires for git-core (RHEL-71409)
-
-* Fri Feb 14 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-8
-- Rebase to new upstream stable release v257.3 (RHEL-71409)
-- udev: introduce several features to make debugging rules easier (RHEL-75774)
-
-* Mon Feb 10 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-7
-- Rebase to new upstream stable version v257.2+ (RHEL-71409)
-
-* Wed Feb 05 2025 Pat Riehecky <riehecky@fnal.gov> - 257-6
-- Enable systemd-userdb (RHEL-59934)
-
-* Mon Feb 03 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-5
-- Rebase to new upstream stable version v257.2+ (RHEL-71409)
-
-* Thu Jan 30 2025 systemd maintenance team <systemd-maint@redhat.com> - 257-4
-- ci: use ubuntu 22:04 for deploy of man pages (RHEL-57603)
-- tree-wide: Fix python formatting (RHEL-57603)
-- ci: fix Packit (RHEL-57603)
-- ci: drop testing farm test (RHEL-57603)
-- dbus: stash the subscriber list when we disconenct from the bus (RHEL-73780)
-- manager: s/deserialized_subscribed/subscribed_as_strv (RHEL-73780)
-- shared/bus-util: move bus_message_read_id128() to bus-message-util (RHEL-73780)
-- shared/bus-util: move bus_message_hash_ops to bus-message-util (RHEL-73780)
-- shared/bus-util: move string set append/get funcs to bus-message-util and bus-get-properties, respectively (RHEL-73780)
-- shared/serialize: make input params const (RHEL-73780)
-- shared/serialize: introduce serialize_id128() (RHEL-73780)
-- bus-util: do not reset the count returned by sd_bus_track_count_name() (RHEL-73780)
-- core/manager: use FOREACH_ARRAY at one more place (RHEL-73780)
-- core/manager: drop duplicate bus track deserialization (RHEL-73780)
-- bus-util: introduce bus_get_instance_id() (RHEL-73780)
-- core: serialize API bus id and validate before deserializing bus tracks (RHEL-73780)
-- core/manager: restore bus track deserialization cleanup in manager_reload() (RHEL-73780)
-- shared/bus-util: add missing `set.h` include (RHEL-73780)
-- udevadm-test: add missing oom check (RHEL-75774)
-- udev-rules: replace 'type *func()' -> 'type* func()' (RHEL-75774)
-- udev-rules: do not change maximum log level when running in test mode (RHEL-75774)
-- udevadm-test: introduce -v/--verbose option to show verbose log messages (RHEL-75774)
-- udev-rules: show original token string in log_event_error() and friends (RHEL-75774)
-- udev-rules: logs result of format substitution (RHEL-75774)
-- udev-rules: add more trace logs for string match (RHEL-75774)
-- udev-rules: introduce udev_replace_chars_and_log() (RHEL-75774)
-- udev-rules: ignore whole command result if it is too long and does not contain newline (RHEL-75774)
-- udev-rules: update log messages (RHEL-75774)
-- udev-rules: add trace logs for GOTO and parent conditions (RHEL-75774)
-
-* Wed Jan 08 2025 Jan Macku <jamacku@redhat.com> - 257-3
-- udev/net_id: introduce naming scheme for RHEL-9.6 (RHEL-44417)
-- Rebase to new upstream stable release v257.2 (RHEL-71409)
-
-* Fri Dec 20 2024 Jan Macku <jamacku@redhat.com> - 257-2
-- Rebase to new upstream stable release v257.1 (RHEL-71409)
-
-* Tue Dec 17 2024 Jan Macku <jamacku@redhat.com> - 257-1
-- Rebase to new upstream release v257 (RHEL-71409)
-- netif-naming-scheme: introduce rhel-10.0 scheme (RHEL-44417)
-
-* Tue Nov 19 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-18
-- add %%pre sysuser scriptlet for resolved subpackage (RHEL-50564)
-
-* Tue Nov 12 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-17
-- socket: fix socket activation of stopped services with pinned FD store (RHEL-60896)
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com>
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Tue Oct 15 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-15
-- ci: rename beta branch to match dist-git name (RHEL-57603)
-- udev: Handle PTP device symlink properly on udev action 'change' (RHEL-59871)
-- Fix detection of TDX confidential VM on Azure platform (RHEL-56144)
-- confidential-virt: split caching of CVM detection into separate method (RHEL-56144)
-- confidential-virt: add detection for s390x target (RHEL-56144)
-- man/systemd-detect-virt: fix row spanning for VM header (RHEL-56144)
-- man/systemd-detect-virt: list known CVM technologies (RHEL-56144)
-
-* Fri Aug 30 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-14
-- Revert "cgroup-util: Don't try to open pidfd for kernel threads" (RHEL-52634)
-- ukify: Skip test on architectures without UEFI (RHEL-52634)
-
-* Thu Aug 22 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-13
-- systemctl: do not try to acquire triggering units for template units (RHEL-55132)
-- core/unit: add one assertion for u->manager (RHEL-55734)
-- core/service: destroy runtime data when Type=oneshot services exit (RHEL-55734)
-- cgroup-util: Ignore kernel threads in cg_kill_items() (RHEL-55746)
-- cgroup-util: Don't try to open pidfd for kernel threads (RHEL-55746)
-- cgroup-util: fix typo (RHEL-55746)
-- netif-naming-scheme: rename rhel-10.0 to rhel-10.0.beta (RHEL-55728)
-- net-naming-scheme: disable NAMING_FIRMWARE_NODE_SUN (RHEL-55728)
-- net-naming-scheme: remove NAMING_FIRMWARE_NODE_SUN from 9.5 (RHEL-55728)
-- make systemd-ukify subpackage arch dependent (RHEL-52634)
-
-* Thu Aug 15 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-12
-- netif-naming-scheme: add rhel-9.5 scheme (RHEL-44416)
-- udev-builtin-net_id: use firmware_node/sun for ID_NET_NAME_SLOT (RHEL-44416)
-- man/net-naming-scheme: add missing period (RHEL-44416)
-- Revert "packit: drop the dependency on python3-zstd" (RHEL-36636)
-
-* Tue Jul 30 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-11
-- fix OpenScanHub builds (RHEL-40924)
-
-* Mon Jul 29 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-10
-- fix updgrade from versions before removal of systemd-ssh-generator - follow-up (RHEL-50131)
-
-* Thu Jul 25 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-9
-- fix updgrade from versions before removal of systemd-ssh-generator (RHEL-50131)
-
-* Tue Jul 23 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-8
-- Avoid /tmp being mounted as tmpfs without the user's will (RHEL-40924)
-- unit: don't add Requires for tmp.mount (RHEL-40924)
-- units: add [Install] section to tmp.mount (RHEL-40924)
-- units: don't enable tmp.mount statically in local-fs.target (RHEL-40924)
-
-* Mon Jul 22 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-7
-- drop 10-timeout-abort.conf snippet (RHEL-46280)
-- don't ship systemd-userdbd (RHEL-46280)
-
-* Fri Jul 19 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-6
-- doc: add downstream CONTRIBUTING document (RHEL-40924)
-- ci: allow `policy` as rhel-only keyword (RHEL-40924)
--  ci: run mkosi test only for Fedora and CentOS Stream (RHEL-40924)
-- taint: remove unused variable `usr_sbin` (RHEL-40924)
-- packit: drop the libarchive workaround (RHEL-40924)
-- packit: drop the dependency on python3-zstd (RHEL-40924)
-- coredump: by default process and store core files up to 1GiB (RHEL-46778)
-- don't ship systemd-ssh-generator harder (RHEL-40924)
-
-* Wed Jul 17 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-5
-- don't ship systemd-ssh-generator (RHEL-40924)
-
-* Tue Jul 16 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-4
-- reenable systemd-firstboot (RHEL-48822)
-- don't create /var/log/journal (RHEL-40924)
-
-* Mon Jul 08 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-3
-- taint: remove unmerged-bin (RHEL-46277)
-- presets: remove resolved (RHEL-46576)
-- remove resolved scriptlets
-- don't install tests
-
-* Thu Jul 04 2024 systemd maintenance team <systemd-maint@redhat.com> - 256-2
-- logind: set RemoveIPC to false by default (RHEL-40924)
-- tmpfiles: don't create resolv.conf -> stub-resolv.conf symlink (RHEL-40924)
-- rc-local: order after network-online.target (RHEL-40924)
-- random-util: increase random seed size to 1024 (RHEL-40924)
-- journal: don't enable systemd-journald-audit.socket by default (RHEL-40924)
-- journald.conf: don't touch current audit settings (RHEL-40924)
-- rules: add elevator= kernel command line parameter (RHEL-40924)
-- pid1: bump DefaultTasksMax to 80% of the kernel pid.max value (RHEL-40924)
-- udev/net-setup-link: change the default MACAddressPolicy to "none" (RHEL-40924)
-- core: decrease log level of messages about use of KillMode=none (RHEL-40924)
-- meson: rename libbasic to libbasic_static (RHEL-46020)
-- meson: build libsystemd-core via an intermediate static library (RHEL-46020)
-- meson: add option to build systemd-executor "statically" (RHEL-46020)
-
-* Wed Jun 26 2024 Jan Macku <jamacku@redhat.com> - 256-1
-- Initial import and bootsprap from Fedora
-  * remove standalone packages
-  * remove networkd package
-  * remove homed
-  * remove portabled
-  * remove timesyncd
-  * remove tests package
-  * move oomd to separate package
-  * revert bin-sbin merge related changes
-- remove autorelease stuff
-  * for changelog history see changelog file
-- rules: copy 40-redhat.rules from RHEL 9 (RHEL-40360)
-- net-naming-scheme: start rhel10 naming and include rhel8 and rhel9 ones (RHEL-22621)
-- fedora: use system-auth in pam systemd-user (RHEL-40924)
-- tmpfiles: make --purge hard to (mis-)use (RHEL-40924)
-- journal: again create user journals for users with high uids (RHEL-40924)
-- (origin/rhel-10.0.beta, rhel-10.0.beta) ci: allow to pass parameters together with rhel-only note (RHEL-36636)
-- ci: reconfigure Packit for RHEL 10 (RHEL-36636)
-- ci: deploy systemd man to GitHub Pages (RHEL-36636)
-- ci: setup source-git automation (RHEL-36636)
-- ci: update workflows to run on source-git setup (RHEL-36636)

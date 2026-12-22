@@ -19,12 +19,6 @@ Epoch: 103
 %else
 Epoch: 6
 %endif
-# DO NOT TOUCH the Version string!
-# The TRUE source of this specfile is:
-# https://github.com/containers/podman/blob/main/rpm/podman.spec
-# If that's what you're reading, Version must be 0, and will be updated by Packit for
-# copr and koji builds.
-# If you're reading this on dist-git, the version is automatically filled in by Packit.
 Version: 0.8.7
 License: Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT
 Release: 2%{?dist}
@@ -35,7 +29,6 @@ ExclusiveArch: aarch64 ppc64le s390x x86_64
 %endif
 Summary: Go replacement for libslirp and VPNKit
 URL: https://github.com/containers/%{name}
-# All SourceN files fetched from upstream
 Source0: %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildRequires: gcc
 BuildRequires: glib2-devel
@@ -81,7 +74,6 @@ Recommends: %{name} = %{epoch}:%{version}-%{release}
 %set_build_flags
 export CGO_CFLAGS=$CFLAGS
 
-# These extra flags present in $CFLAGS have been skipped for now as they break the build
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-flto=auto//g')
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-Wp,D_GLIBCXX_ASSERTIONS//g')
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-specs=\/usr\/lib\/rpm\/redhat\/redhat-annobin-cc1//g')
@@ -90,20 +82,16 @@ CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-specs=\/usr\/lib\/rpm\/redhat\/redhat-an
 export CGO_CFLAGS+=" -m64 -mtune=generic -fcf-protection=full"
 %endif
 
-# reset LDFLAGS for plugins and gvisor binaries
 LDFLAGS=''
 
-# build gvisor-tap-vsock binaries
 %gobuild -o bin/gvproxy ./cmd/gvproxy
 %gobuild -o bin/gvforwarder ./cmd/vm
 
 %install
-# install gvproxy
 install -dp %{buildroot}%{_gvisor_installdir}
 install -p -m0755 bin/gvproxy %{buildroot}%{_gvisor_installdir}
 install -p -m0755 bin/gvforwarder %{buildroot}%{_gvisor_installdir}
 
-#define license tag if not already defined
 %{!?_licensedir:%global license %doc}
 
 %files
@@ -115,48 +103,3 @@ install -p -m0755 bin/gvforwarder %{buildroot}%{_gvisor_installdir}
 %files gvforwarder
 %dir %{_gvisor_installdir}
 %{_gvisor_installdir}/gvforwarder
-
-%changelog
-* Wed Mar 11 2026 Christophe Fergeau <cfergeau@redhat.com> - 6:0.8.7-2
-- rebuild for CVE-2025-68121, CVE-2025-61726, CVE-2025-61729, CVE-2025-61728, CVE-2025-61729
-- Resolves: RHEL-140518
-- Resolves: RHEL-145414
-- Resolves: RHEL-146723
-- Resolves: RHEL-146928
-- Resolves: RHEL-149248
-
-* Fri Aug 29 2025 Jindrich Novy <jnovy@redhat.com> - 6:0.8.7-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.7
-- Resolves: RHEL-111948
-
-* Wed Jun 11 2025 Jindrich Novy <jnovy@redhat.com> - 6:0.8.6-2
-- rebuild for CVE-2025-22871
-- Resolves: RHEL-90008
-
-* Fri May 09 2025 Jindrich Novy <jnovy@redhat.com> - 6:0.8.6-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.6
-- Related: RHEL-80817
-
-* Tue Mar 18 2025 Jindrich Novy <jnovy@redhat.com> - 6:0.8.5-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.5
-- Related: RHEL-80817
-
-* Tue Mar 11 2025 Jindrich Novy <jnovy@redhat.com> - 6:0.8.4-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.4
-- Resolves: RHEL-83030
-
-* Tue Feb 04 2025 Jindrich Novy <jnovy@redhat.com> - 6:0.8.3-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.3
-- Related: RHEL-58990
-
-* Mon Jan 20 2025 Jindrich Novy <jnovy@redhat.com> - 6:0.8.2-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.2
-- Related: RHEL-58990
-
-* Tue Dec 03 2024 Jindrich Novy <jnovy@redhat.com> - 6:0.8.1-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.1
-- Resolves: RHEL-67315
-
-* Wed Nov 13 2024 Jindrich Novy <jnovy@redhat.com> - 6:0.8.0-1
-- update to https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.8.0
-- Resolves: RHEL-67315

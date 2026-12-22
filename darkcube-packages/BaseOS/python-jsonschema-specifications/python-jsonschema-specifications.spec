@@ -2,7 +2,6 @@
 %global pkg_name jsonschema_specifications
 %global with_tests 1
 
-# Some documentation reqs are not yet packaged for EPEL
 %if ! 0%{?rhel}
 %global with_doc 1
 %endif
@@ -28,7 +27,6 @@ BuildRequires: darkcube-release
 
 %description %{common_description}
 
-
 %package -n     python3-%{pypi_name}
 Summary:        %{summary}
 %description -n python3-%{pypi_name} %{common_description}
@@ -48,7 +46,6 @@ Tests for the JSON Schema specifications
 %if 0%{?with_doc}
 %package  -n    python3-%{pypi_name}-doc
 Summary:        Documentation for the JSON Schema specifications
-Group:          Documentation
 
 BuildRequires:  python3dist(sphinx)
 BuildRequires:  python3dist(sphinx-copybutton)
@@ -58,7 +55,6 @@ BuildRequires:  python3dist(sphinxcontrib-spelling)
 %description -n python3-%{pypi_name}-doc
 Documentation for the JSON Schema specifications
 %endif
-
 
 %prep
 %autosetup -n %{pkg_name}-%{version} -p1
@@ -81,10 +77,8 @@ sed -i "/^pygments-github-lexers/d" docs/requirements.in
 %pyproject_save_files %{pkg_name}
 
 %if 0%{?with_doc}
-# generate html docs
 export PYTHONPATH="%{buildroot}/%{python3_sitelib}"
 sphinx-build-3 -b html docs docs/build/html
-# remove the sphinx-build-3 leftovers
 rm -rf docs/build/html/.{doctrees,buildinfo}
 %endif
 
@@ -108,30 +102,3 @@ rm -rf docs/build/html/.{doctrees,buildinfo}
 %files -n python3-%{pypi_name}-doc
 %doc docs/build/html
 %endif
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2023.11.2-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Jun 26 2024 Ondřej Budai <obudai@redhat.com> - 2023.11.2-5
-- Drop unneeded build dependencies
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2023.11.2-4
-- Bump release for June 2024 mass rebuild
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2023.11.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2023.11.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Nov 30 2023 Joel Capitao <jcapitao@redhat.com> - 2023.11.2-1
-- Update to 2023.11.2 (rhbz#2252278)
-
-* Mon Nov 20 2023 Joel Capitao <jcapitao@redhat.com> - 2023.11.1-1
-- Update to 2023.11.1 (rhbz#2249692)
-
-* Mon Aug 07 2023 Joel Capitao <jcapitao@redhat.com> - 2023.7.1-1
-- Initial package.
-

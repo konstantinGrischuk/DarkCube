@@ -55,7 +55,6 @@ on saving storage space without considering runtime performance.
 This package includes erofsfuse to mount EROFS images.
 %endif
 
-
 %prep
 %autosetup -p1
 
@@ -78,7 +77,6 @@ autoreconf -fi
 %install
 %make_install
 
-
 %files
 %{_bindir}/dump.erofs
 %{_bindir}/fsck.erofs
@@ -96,30 +94,3 @@ autoreconf -fi
 %doc AUTHORS ChangeLog README
 %license LICENSES/Apache-2.0 LICENSES/GPL-2.0
 %endif
-
-
-%changelog
-* Mon Aug 11 2025 Abhi Das <adas@redhat.com> - 1.8.10-1
-- Update to the 1.8.10 release.
-  Resolves: RHEL-106459
-
-* Mon May 05 2025 Abhi Das <adas@redhat.com> - 1.8.4-3
-- erofs-utils: fix endianness issue
-  Resolves: RHEL-86463
-
-* Thu Jan 02 2025 Neal Gompa <ngompa@centosproject.org> - 1.8.4-2
-- Rebase to 1.8.4-2 for performance and compression fixes
-  Resolves: RHEL-72588
-
-* Wed Nov 20 2024 Abhi Das <adas@redhat.com> - 1.8.2-2
-- Rebase to 1.8.2-2 for zstd and multithreading support and
-  Remove erroneously added gating.yaml
-  Resolves: RHEL-68370
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.7.1-5
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Jul 17 2024 Abhi Das <adas@redhat.com> - 1.7.1-4
-- Import 1.7.1 to RHEL
-

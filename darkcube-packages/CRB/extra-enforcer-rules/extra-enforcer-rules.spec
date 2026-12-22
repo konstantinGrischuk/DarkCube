@@ -26,7 +26,6 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.mockito:mockito-core)
 %endif
 
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -43,7 +42,6 @@ Javadoc for %{name}.
 %prep
 %setup -q
 
-# Integration tests fetch upstream poms
 %pom_remove_plugin :maven-invoker-plugin
 
 %build
@@ -58,41 +56,3 @@ Javadoc for %{name}.
 
 %files javadoc -f .mfiles-javadoc
 %license LICENSE.txt
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.7.0-7
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 1.7.0-6
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.7.0-5
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Sep 01 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.7.0-2
-- Convert License tag to SPDX format
-
-* Thu Aug 17 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.7.0-1
-- Update to upstream version 1.7.0
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu May 05 2022 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.5.1-2
-- Implement bootstrap mode
-
-* Mon May 02 2022 Marian Koncek <mkoncek@redhat.com> - 1.5.1-1
-- Initial release

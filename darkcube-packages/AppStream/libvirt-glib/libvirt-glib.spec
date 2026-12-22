@@ -1,4 +1,3 @@
-# -*- rpm-spec -*-
 
 %global with_mingw 0
 %if 0%{?fedora}
@@ -121,7 +120,6 @@ MinGW Windows libvirt-gconfig virtualization library.
 %description -n mingw32-libvirt-gobject
 MinGW Windows libvirt-gobject virtualization library.
 
-
 %description -n mingw64-libvirt-glib
 MinGW Windows libvirt-glib virtualization library.
 
@@ -241,8 +239,6 @@ MinGW Windows libvirt-gobject virtualization library.
 %{mingw64_includedir}/libvirt-glib-1.0/libvirt-glib/libvirt-glib.h
 %{mingw64_includedir}/libvirt-glib-1.0/libvirt-glib/libvirt-glib-*.h
 
-
-
 %files -n mingw32-libvirt-gconfig
 %{mingw32_bindir}/libvirt-gconfig-1.0-0.dll
 
@@ -266,8 +262,6 @@ MinGW Windows libvirt-gobject virtualization library.
 %dir %{mingw64_includedir}/libvirt-gconfig-1.0/libvirt-gconfig
 %{mingw64_includedir}/libvirt-gconfig-1.0/libvirt-gconfig/libvirt-gconfig.h
 %{mingw64_includedir}/libvirt-gconfig-1.0/libvirt-gconfig/libvirt-gconfig-*.h
-
-
 
 %files -n mingw32-libvirt-gobject
 %{mingw32_bindir}/libvirt-gobject-1.0-0.dll
@@ -294,53 +288,3 @@ MinGW Windows libvirt-gobject virtualization library.
 %{mingw64_includedir}/libvirt-gobject-1.0/libvirt-gobject/libvirt-gobject-*.h
 
 %endif
-
-%changelog
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 5.0.0-4
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 5.0.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 5.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Nov 30 2023 Daniel P. Berrangé <berrange@redhat.com> - 5.0.0-1
-- Rebased to 5.0.0 release
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jan 24 2023 Daniel P. Berrangé <berrange@redhat.com> - 4.0.0-8
-- Fix pointer cast warning
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Aug  8 2022 Daniel P. Berrangé <berrange@redhat.com> - 4.0.0-6
-- Pull in mingw sub-packages
-- Remove obsolete ldconfig scripts
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Mon Aug 23 2021 Kalev Lember <klember@redhat.com> - 4.0.0-3
-- BR vala instead of vala-tools
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Feb 15 2021 Daniel P. Berrangé <berrange@redhat.com> - 4.0.0-1
-- Rebased to 4.0.0 release
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild

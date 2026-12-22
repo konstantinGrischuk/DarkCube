@@ -8,8 +8,6 @@
 %global gitrev 226e8310eed1ce10784f98f199e1aa4b12ca86b7
 %global gcc_version 15.2.1
 %global gcc_major 15
-# Note, gcc_release must be integer, if you want to add suffixes to
-# %%{release}, append them after %%{gcc_release} on Release: line.
 %global gcc_release 7
 %global nvptx_tools_gitrev 87ce9dc5999e5fca2e1d3478a30888d9864c9804
 %global newlib_cygwin_gitrev d35cc82b5ec15bb8a5fe0fe11e183d1887992e99
@@ -21,16 +19,12 @@
 %global _unpackaged_files_terminate_build 0
 %if 0%{?fedora:1}
 %global _performance_build 1
-# Hardening slows the compiler way too much.
 %undefine _hardened_build
 %endif
 %undefine _auto_set_build_flags
 %if 0%{?fedora} > 27 || 0%{?rhel} > 7
-# Until annobin is fixed (#1519165).
 %undefine _annotated_build
 %endif
-# Strip will fail on nvptx-none *.a archives and the brp-* scripts will
-# fail randomly depending on what is stripped last.
 %if 0%{?__brp_strip_static_archive:1}
 %global __brp_strip_static_archive %{__brp_strip_static_archive} || :
 %endif
@@ -162,80 +156,27 @@ Name: %{?scl_prefix}c++
 ExclusiveArch: x86_64 ppc64le s390x
 Version: %{gcc_version}
 Release: 1%{?dist}
-# License notes for some of the less obvious ones:
-#   gcc/doc/cppinternals.texi: Linux-man-pages-copyleft-2-para
-#   isl: MIT, BSD-2-Clause
-#   libcody: Apache-2.0
-#   libphobos/src/etc/c/curl.d: curl
-# All of the remaining license soup is in newlib.
-License: GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
-# The source for this package was pulled from upstream's vcs.
-# %%{gitrev} is some commit from the
-# https://gcc.gnu.org/git/?p=gcc.git;h=refs/vendors/redhat/heads/gcc-%%{gcc_major}-branch
-# branch.  Use the following command to generate the tarball:
-# ./update-gcc.sh %%{gitrev}
-# optionally if say /usr/src/gcc/.git/ is an existing gcc git clone
-# ./update-gcc.sh %%{gitrev} /usr/src/gcc/.git/
-# to speed up the clone operations.
-# Note, %%{gitrev} macro in
-# gcc.spec shouldn't be updated before running the script, the script
-# will update it, fill in some %%changelog details etc.
+License: GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
 Source0: gcc-%{version}-%{DATE}.tar.xz
 Source1: https://gcc.gnu.org/pub/gcc/infrastructure/isl-%{isl_version}.tar.bz2
-#Source2: http://www.multiprecision.org/mpc/download/mpc-%%{mpc_version}.tar.gz
-#Source3: ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%%{doxygen_version}.src.tar.gz
-# The source for nvptx-tools package was pulled from upstream's vcs. Use the
-# following commands to generate the tarball:
-# git clone --depth 1 https://github.com/MentorEmbedded/nvptx-tools.git nvptx-tools-dir.tmp
-# git --git-dir=nvptx-tools-dir.tmp/.git fetch --depth 1 origin %%{nvptx_tools_gitrev}
-# git --git-dir=nvptx-tools-dir.tmp/.git archive --prefix=nvptx-tools-%%{nvptx_tools_gitrev}/ %%{nvptx_tools_gitrev} | xz -9e > nvptx-tools-%%{nvptx_tools_gitrev}.tar.xz
-# rm -rf nvptx-tools-dir.tmp
 Source4: nvptx-tools-%{nvptx_tools_gitrev}.tar.xz
-# The source for nvptx-newlib package was pulled from upstream's vcs. Use the
-# following commands to generate the tarball:
-# git clone https://sourceware.org/git/newlib-cygwin.git newlib-cygwin-dir.tmp
-# git --git-dir=newlib-cygwin-dir.tmp/.git archive --prefix=newlib-cygwin-%%{newlib_cygwin_gitrev}/ %%{newlib_cygwin_gitrev} ":(exclude)newlib/libc/sys/linux/include/rpc/*.[hx]" | xz -9e > newlib-cygwin-%%{newlib_cygwin_gitrev}.tar.xz
-# rm -rf newlib-cygwin-dir.tmp
 Source5: newlib-cygwin-%{newlib_cygwin_gitrev}.tar.xz
-#Source7: http://gcc.gnu.org/pub/gcc/infrastructure/mpfr-%%{mpfr_version}.tar.bz2
-#Source8: http://gcc.gnu.org/pub/gcc/infrastructure/gmp-%%{gmp_version}.tar.bz2
 URL: http://gcc.gnu.org
-# Need binutils with -pie support >= 2.14.90.0.4-4
-# Need binutils which can omit dot symbols and overlap .opd on ppc64 >= 2.15.91.0.2-4
-# Need binutils which handle -msecure-plt on ppc >= 2.16.91.0.2-2
-# Need binutils which support .weakref >= 2.16.91.0.3-1
-# Need binutils which support --hash-style=gnu >= 2.17.50.0.2-7
-# Need binutils which support mffgpr and mftgpr >= 2.17.50.0.2-8
-# Need binutils which support --build-id >= 2.17.50.0.17-3
-# Need binutils which support %%gnu_unique_object >= 2.19.51.0.14
-# Need binutils which support .cfi_sections >= 2.19.51.0.14-33
-# Need binutils which support --no-add-needed >= 2.20.51.0.2-12
-# Need binutils which support -plugin
-# Need binutils which support .loc view >= 2.30
-# Need binutils which support --generate-missing-build-notes=yes >= 2.31
-# Need binutils which support .base64 >= 2.43
 BuildRequires: gcc-toolset-15-binutils >= 2.43
-# For VTA guality testing
 %if 0%{?rhel} >= 9
 BuildRequires: gdb >= 7.4.50
 %else
 BuildRequires: gcc-toolset-15-gdb >= 7.4.50
 %endif
-# While gcc doesn't include statically linked binaries, during testing
-# -static is used several times.
 BuildRequires: glibc-static
 BuildRequires: zlib-devel, gettext, dejagnu, bison, flex, sharutils
 BuildRequires: texinfo, texinfo-tex, /usr/bin/pod2man
 BuildRequires: gcc, gcc-c++, make
-# Make sure pthread.h doesn't contain __thread tokens
-# Make sure glibc supports stack protector
-# Make sure glibc supports DT_GNU_HASH
 BuildRequires: glibc-devel >= 2.4.90-13
 BuildRequires: elfutils-devel >= 0.147
 BuildRequires: elfutils-libelf-devel >= 0.147
 BuildRequires: libzstd-devel
 %ifarch ppc ppc64 ppc64le ppc64p7 s390 s390x sparc sparcv9 alpha
-# Make sure glibc supports TFmode long double
 BuildRequires: glibc >= 2.3.90-35
 %endif
 %ifarch %{multilib_64_archs}
@@ -247,25 +188,7 @@ BuildRequires: (glibc64 or glibc-devel(%{__isa_name}-64))
 %ifarch ia64
 BuildRequires: libunwind >= 0.98
 %endif
-# Need .eh_frame ld optimizations
-# Need proper visibility support
-# Need -pie support
-# Need --as-needed/--no-as-needed support
-# On ppc64, need omit dot symbols support and --non-overlapping-opd
-# Need binutils that owns /usr/bin/c++filt
-# Need binutils that support .weakref
-# Need binutils that supports --hash-style=gnu
-# Need binutils that support mffgpr/mftgpr
-# Need binutils that support --build-id
-# Need binutils that support %%gnu_unique_object
-# Need binutils that support .cfi_sections
-# Need binutils that support --no-add-needed
-# Need binutils that support -plugin
-# Need binutils that support .loc view >= 2.30
-# Need binutils which support --generate-missing-build-notes=yes >= 2.31
-# Need binutils that support .base64 >= 2.43
 %ifarch ppc ppc64 ppc64le ppc64p7 s390 s390x sparc sparcv9 alpha
-# Make sure glibc supports TFmode long double
 Requires: glibc >= 2.3.90-35
 %endif
 BuildRequires: gmp-devel >= 4.3.2
@@ -423,11 +346,8 @@ application binaries only.
 rm -f gcc/testsuite/go.test/test/fixedbugs/issue19182.go
 %endif
 %if 0%{?rhel} <= 8
-# Requires pthread_cond_clockwait, only present in glibc 2.30.
 rm -f gcc/testsuite/g++.dg/tsan/pthread_cond_clockwait.C
 %endif
-#rm -f libphobos/testsuite/libphobos.gc/forkgc2.d
-#rm -rf libphobos/testsuite/libphobos.gc
 
 %patch -P1000 -p0 -b .libstdc++-compat~
 %patch -P1001 -p0 -b .libgfortran-compat~
@@ -438,7 +358,6 @@ rm -f gcc/testsuite/g++.dg/tsan/pthread_cond_clockwait.C
 touch -r isl-0.24/m4/ax_prog_cxx_for_build.m4 isl-0.24/m4/ax_prog_cc_for_build.m4
 %endif
 
-# Apply DTS-specific testsuite patches.
 %patch -P3000 -p1 -b .dts-test-0~
 %patch -P3001 -p1 -b .dts-test-1~
 %patch -P3002 -p1 -b .dts-test-2~
@@ -462,7 +381,6 @@ find gcc/testsuite -name \*.pr96939~ | xargs rm -f
 echo 'Red Hat %{version}-%{gcc_release}' > gcc/DEV-PHASE
 
 %if 0%{?rhel} <= 8
-# Default to -gdwarf-4 rather than -gdwarf-5
 sed -i '/define DWARF_VERSION_DEFAULT/s/5/4/' gcc/defaults.h
 sed -i 's/\(version for most targets is \)5 /\14 /' gcc/doc/invoke.texi
 %endif
@@ -494,29 +412,23 @@ if [ -d libstdc++-v3/config/abi/post/sparc64-linux-gnu ]; then
 fi
 %endif
 
-# This test causes fork failures, because it spawns way too many threads
 rm -f gcc/testsuite/go.test/test/chan/goroutines.go
 
-# These tests get stuck and don't timeout.
 %ifarch ppc ppc64 ppc64le s390x
 rm -f libgomp/testsuite/libgomp.c/target-*.c
 rm -rf libgomp/testsuite/libgomp.oacc*
 rm -rf libgomp/testsuite/libgomp.graphite*
-# This uses a removed file (#2093997).
 rm -rf libgomp/testsuite/libgomp.fortran/pr90030.f90
 %endif
-# This test gets stuck.
 %ifarch %{ix86} ppc64 s390x
 rm -f libstdc++-v3/testsuite/30_threads/future/members/poll.cc
 %endif
 
-# Disable jQuery use (CVE-2020-11023).
 sed -i '/^SEARCHENGINE/s/YES/NO/' libstdc++-v3/doc/doxygen/user.cfg.in
 sed -i '/^GENERATE_TREEVIEW/s/YES/NO/' libstdc++-v3/doc/doxygen/user.cfg.in
 
 %build
 
-# Undo the broken autoconf change in recent Fedora versions
 export CONFIG_SITE=NONE
 
 CC=gcc
@@ -597,7 +509,6 @@ sed -i 's|libisl\([^-]\)|libgcc%{gcc_major}privateisl\1|g' \
 ../../isl-%{isl_version}/configure \
   CC=/usr/bin/gcc CXX=/usr/bin/g++ \
   CFLAGS="${CFLAGS:-%optflags} $ISL_FLAG_PIC" --prefix=`cd ..; pwd`/isl-install
-# Make sure we build with -g (#2155127).
 sed -i -e 's/CFLAGS =.*/& -g/' Makefile
 make %{?_smp_mflags} CFLAGS="${CFLAGS:-%optflags} $ISL_FLAG_PIC"
 make install
@@ -608,8 +519,6 @@ ln -sf libisl.so.23 libisl.so
 cd ../..
 %endif
 
-# Disabled on Intel because of:
-# https://bugzilla.redhat.com/show_bug.cgi?id=2091571#c1
 %if 0%{?rhel} == 8
 %ifnarch %{ix86} x86_64
 %{?scl:PATH=%{_bindir}${PATH:+:${PATH}}}
@@ -626,11 +535,6 @@ offloadtgts=nvptx-none
 offloadtgts=${offloadtgts:+${offloadtgts},}amdgcn-amdhsa
 %endif
 
-# We're going to use the old long double format (double double) until RHEL10.
-# Only -static-lib{stdc++,gfortran}/libgcc would work with IEEE double.
-# Upstream also uses the old long double format, but Fedora uses the new
-# format. To make things clearer, --with-long-double-format=ibm is used
-# explicitly.
 CONFIGURE_OPTS="\
 	--prefix=%{_prefix} --mandir=%{_mandir} --infodir=%{_infodir} \
 	--with-bugurl=http://bugzilla.redhat.com/bugzilla \
@@ -809,7 +713,6 @@ ln -sf compat-sap-c++-%{gcc_major}.so %{buildroot}%{_root_prefix}/%{_lib}/libstd
 %check
 cd obj-%{gcc_target_platform}
 
-# run the tests.
 LC_ALL=C make %{?_smp_mflags} -k check ALT_CC_UNDER_TEST=gcc ALT_CXX_UNDER_TEST=g++ \
 %if 0%{?fedora} >= 20 || 0%{?rhel} > 7
      RUNTESTFLAGS="--target_board=unix/'{,-fstack-protector-strong}'" || :
@@ -855,7 +758,3 @@ rm -rf testlogs-%{_target_platform}-%{version}-%{release}
 %{_root_prefix}/%{_lib}/compat-sap-c++-%{gcc_major}.so
 %{_root_prefix}/%{_lib}/README%{gcc_major}
 %{_root_prefix}/%{_lib}/libstdc++.so.6
-
-%changelog
-* Tue May 19 2026 Patrick Palka <ppalka@redhat.com> 15.2.1-1
-- New package.

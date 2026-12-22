@@ -7,12 +7,7 @@ Version:        3.41.1
 Release:        10%{?dist}
 Summary:        A library for bits of crypto UI and parsing
 
-# gck/pkcs11n.h is MPL 1.1/GPL 2.0/LGPL 2.1
-# for LicenseRef-Fedora-Public-Domain see https://gitlab.com/fedora/legal/fedora-license-data/-/merge_requests/424
-# gck/pkcs11x.h is FSFULLRWD
-# ui/icons/render-icons.py is LGPL-3.0-or-later OR CC-BY-SA-3.0
-# docs/COPYING is GCR-docs
-License:        LGPL-2.1-or-later AND LicenseRef-Fedora-Public-Domain AND FSFULLRWD AND (LGPL-3.0-or-later OR CC-BY-SA-3.0) AND (MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later) AND GCR-docs
+License:        LGPL-2.1-or-later AND Public-Domain AND FSFULLRWD AND (LGPL-3.0-or-later OR CC-BY-SA-3.0) AND (MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later) AND GCR-docs
 URL:            https://wiki.gnome.org/Projects/CryptoGlue
 Source0:        https://download.gnome.org/sources/gcr/3.41/gcr-%{version}.tar.xz
 
@@ -45,7 +40,6 @@ Requires: %{name}-base%{?_isa} = %{version}-%{release}
 Requires: /usr/bin/ssh-add
 Requires: /usr/bin/ssh-agent
 
-# Explicitly conflict with older gcr package that ships the same libraries
 Conflicts: gcr < 3.90.0
 
 %description
@@ -58,7 +52,6 @@ gck is a library for accessing PKCS#11 modules like smart cards.
 %package devel
 Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
-# Explicitly conflict with older gcr package that ships the same libraries
 Conflicts: gcr-devel < 3.90.0
 
 %description devel
@@ -66,7 +59,6 @@ The %{name}-devel package includes the header files for the gcr library.
 
 %package base
 Summary: Library files for gcr
-# Explicitly conflict with older gcr package that ships the same libraries
 Conflicts: gcr-base < 3.90.0
 
 %description base
@@ -83,7 +75,6 @@ The %{name}-base package includes the gcr-base library.
 %meson_install
 %find_lang gcr
 
-# Remove the bits that would conflict with gcr 4 package
 rm -rf $RPM_BUILD_ROOT%{_libexecdir}/gcr-ssh-agent
 rm -rf $RPM_BUILD_ROOT%{_userunitdir}/gcr-ssh-agent.service
 rm -rf $RPM_BUILD_ROOT%{_userunitdir}/gcr-ssh-agent.socket
@@ -127,35 +118,3 @@ rm -rf $RPM_BUILD_ROOT%{_userunitdir}/gcr-ssh-agent.socket
 %files base
 %{_libdir}/libgck-1.so.0*
 %{_libdir}/libgcr-base-3.so.1*
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 3.41.1-10
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 3.41.1-9
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.41.1-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.41.1-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.41.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.41.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sat Nov 12 2022 Benjamin A. Beasley <code@musicinmybrain.net> - 3.41.1-4
-- Explicitly BR pkgconfig(systemd); fixes RHBZ#2142295
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.41.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Tue Jul 19 2022 Kalev Lember <klember@redhat.com> - 3.41.1-2
-- Add back a few more needed bits instead of just libraries
-
-* Tue Jul 19 2022 Kalev Lember <klember@redhat.com> - 3.41.1-1
-- Initial build of parallel-installable gcr3 version, based on earlier gcr packaging

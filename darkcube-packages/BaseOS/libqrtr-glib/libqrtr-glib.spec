@@ -20,7 +20,6 @@ BuildRequires: darkcube-release
 This package contains the libraries that make it easier to use and
 manage the QRTR (Qualcomm IPC Router) bus.
 
-
 %package devel
 Summary: Header files for adding QRTR support to applications that use glib
 Requires: %{name}%{?_isa} = %{version}-%{release}
@@ -30,27 +29,21 @@ Requires: glib2-devel
 This package contains the header and pkg-config files for development
 applications using QRTR functionality from applications that use glib.
 
-
 %prep
 %autosetup -p1
-
 
 %build
 %meson
 %meson_build
 
-
 %install
 %meson_install
 find %{buildroot}%{_datadir}/gtk-doc |xargs touch --reference meson.build
 
-
 %check
 %meson_test
 
-
 %ldconfig_scriptlets
-
 
 %files
 %license LICENSES/LGPL-2.1-or-later.txt
@@ -58,46 +51,9 @@ find %{buildroot}%{_datadir}/gtk-doc |xargs touch --reference meson.build
 %{_libdir}/libqrtr-glib.so.*
 %{_libdir}/girepository-1.0/Qrtr-1.0.typelib
 
-
 %files devel
 %{_includedir}/libqrtr-glib/
 %{_libdir}/libqrtr-glib.so
 %{_libdir}/pkgconfig/qrtr-glib.pc
 %{_datadir}/gtk-doc/html/libqrtr-glib/
 %{_datadir}/gir-1.0/Qrtr-1.0.gir
-
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.2.2-7
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.2.2-6
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Tue Nov 22 2022 Lubomir Rintel <lkundrak@v3.sk> - 1.2.2-1
-- Update to 1.2.2
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Apr 13 2021 Peter Robinson <pbrobinson@fedoraproject.org> - 1.0.0-1
-- Initial package

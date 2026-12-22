@@ -67,13 +67,11 @@ for installation and usage instructions.
 %prep
 %setup -n %{majorname}-ver_%{version} -q
 
-
 %build
 
 make %{?_smp_mflags}
 cd doc
 make
-
 
 %install
 %make_install
@@ -98,8 +96,3 @@ make
 %doc doc/%{majorname}_jp.rst
 %doc doc/release.html
 %doc doc/release.rst
-
-%changelog
-* Mon Dec 01 2025 Lukas Javorsky <ljavorsk@redhat.com> - 1.5.2-1
-- Initial commit on c10s
-- Resolves: RHEL-128178

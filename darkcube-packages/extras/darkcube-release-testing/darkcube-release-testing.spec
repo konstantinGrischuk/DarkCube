@@ -9,8 +9,6 @@ Source0: darkcube-testing.repo
 Requires: darkcube-gpg-keys
 Provides: darkcube-release-testing = 10
 
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -27,10 +25,3 @@ sed -i '/^mirrorlist=/ s|$|?arch=x86_64_v2|g' %{buildroot}%{_sysconfdir}/yum.rep
 %files
 %defattr(-,root,root)
 %config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-testing.repo
-
-%changelog
-* Thu Apr 30 2026 Jonathan Wright <jonathan@almalinux.org> - 10-2
-- Update vault URL to dedicated subdomain
-
-* Thu May 22 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10-1
-- Initial version

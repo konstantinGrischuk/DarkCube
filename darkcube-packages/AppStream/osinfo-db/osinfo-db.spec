@@ -1,4 +1,3 @@
-# -*- rpm-spec -*-
 
 %global source_date_epoch $(date --utc --date %{version} +%s)
 
@@ -63,7 +62,6 @@ export SOURCE_DATE_EPOCH=%{source_date_epoch}
 export SOURCE_DATE_EPOCH=%{source_date_epoch}
 %make_install OSINFO_DB_TARGET="--dir %{_datadir}/osinfo"
 %if 0%{?rhel}
-# Remove the upstream virtio-win / spice-guest-tools drivers
 find %{buildroot}/%{_datadir}/osinfo/os/microsoft.com/ -name "win-*.d" -type d -exec rm -rf {} +
 %endif
 
@@ -109,131 +107,3 @@ make check
 %{mingw64_datadir}/osinfo/install-script
 %{mingw64_datadir}/osinfo/schema
 %endif
-
-%changelog
-* Fri Aug 14 2026 Pavel Hrdina <phrdina@redhat.com> - 20260812-1
-- Rebased to osinfo-db-20260812 (RHEL-238411)
-- The rebase also fixes the following bugs:
-    RHEL-215502
-
-* Mon Mar 09 2026 Pavel Hrdina <phrdina@redhat.com> - 20250606-2
-- Add rhel-10.2 and rhel-9.8 prerelease
-
-* Fri Jun 06 2025 Victor Toso <victortoso@redhat.com> - 20250606-1
-- Update to v20250606
-
-* Mon Jan 27 2025 Victor Toso <victortoso@redhat.com> - 20250124-1
-- Update to v20250124
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 20240701-4
-- Bump release for October 2024 mass rebuild:
-
-* Mon Oct 14 2024 Victor Toso <victortoso@redhat.com> - 20240701-3
-- Add rhel 10.0 and rhel-10-unknown
-
-* Mon Aug 05 2024 Tomas Pelka <tpelka@redhat.com> - 20240701-2
-- Add gating.yaml via API
-
-* Fri Aug 02 2024 Victor Toso <victortoso@redhat.com> - 20240701-1
-- Update to v20240701
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 20231215-4
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 20231215-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 20231215-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Dec 15 2023 Victor Toso <victortoso@redhat.com> - 20231215-1
-- Update to v20231215
-
-* Fri Oct 27 2023 Victor Toso <victortoso@redhat.com> - 20231027-1
-- Update to release v20231027
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 20230719-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Jul 19 2023 Victor Toso <victortoso@redhat.com> - 20230719-1
-- Update to v20230719
-
-* Thu May 18 2023 Victor Toso <victortoso@redhat.com> - 20230518-1
-- Update to release v20230518
-
-* Wed Mar 08 2023 Victor Toso <victortoso@redhat.com> - 20230308-1
-- Update to new release (v20230308)
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 20221130-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Nov 30 2022 Victor Toso <victortoso@redhat.com> - 20221130-1
-- Update to new release (v20221130)
-
-* Tue Oct 18 2022 Victor Toso <victortoso@redhat.com> - 20221018-1
-- Update to new release (v20221018)
-
-* Tue Aug 30 2022 Victor Toso <victortoso@redhat.com> - 20220830-1
-- Update to new release (v20220830)
-
-* Fri Aug 26 2022 Victor Toso <victortoso@redhat.com> - 20220727-3
-- Switch images/pxeboot in Fedora
-  https://bugzilla.redhat.com/show_bug.cgi?id=2103835
-
-* Tue Aug 23 2022 Daniel P. Berrangé <berrange@redhat.com> - 20220727-2
-- Pull in mingw sub-packages
-
-* Wed Jul 27 2022 Victor Toso <victortoso@redhat.com> - 20220727-1
-- Update to new release (v20220727)
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 20220516-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon May 16 2022 Victor Toso <victortoso@redhat.com> - 20220516-1
-- Update to new release (v20220516)
-
-* Mon Feb 14 2022 Victor Toso <victortoso@redhat.com> - 20220214-1
-- Update to new release (v20220214)
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 20211216-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Dec 16 2021 Victor Toso <victortoso@redhat.com> - 20211216-1
-- Update to new release (v20211216)
-
-* Wed Oct 13 2021 Victor Toso <victortoso@redhat.com> - 20211013-1
-- Update to new release (v20211013)
-
-* Fri Sep 03 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210903-1
-- Update to new release (v20210903)
-
-* Mon Aug 09 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210809-1
-- Update to new release (v20210806)
-
-* Fri Aug 06 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210806-1
-- Update to new release (v20210806)
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 20210621-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Jun 21 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210621-1
-- Update to new release (v20210621)
-
-* Mon May 31 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210531-1
-- Update to new release (v20210531)
-
-* Mon Apr 26 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210426-1
-- Update to new release (v20210426)
-
-* Fri Mar 12 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210312-1
-- Update to new release (v20210312)
-
-* Mon Feb 15 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210215-1
-- Don't distribute upstream virtio-win drivers on RHEL
-- Update to new release (v20210215)
-
-* Tue Feb 02 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210202-1
-- Update to new release (v20210202)
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 20201218-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild

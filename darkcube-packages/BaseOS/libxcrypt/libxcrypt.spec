@@ -1,37 +1,25 @@
-# Build with new api?
 %if 0%{?fedora} || 0%{?rhel} > 8
 %bcond_without new_api
 %else
 %bcond_with    new_api
 %endif
 
-
-# Build the compat package?
 %if 0%{?fedora} >= 999 || 0%{?rhel} >= 11 || %{without new_api}
 %bcond_with    compat_pkg
 %else
 %bcond_without compat_pkg
 %endif
 
-
-# Replace obsolete functions with a stub?
 %if %{with new_api} && %{with compat_pkg}
 %bcond_without enosys_stubs
 %else
 %bcond_with    enosys_stubs
 %endif
 
-
-# Build the static library?
 %bcond_without staticlib
 
-
-# When we are bootstrapping, we omit the
-# verification of the source tarball with GnuPG.
 %bcond_with    bootstrap
 
-
-# Shared object version of libcrypt.
 %if %{with new_api}
 %global soc  2
 %global sol  0
@@ -51,28 +39,16 @@
 %global csov %{csoc}.%{csol}.%{csof}
 %endif
 
-
-# First version of glibc built without libcrypt.
 %global glibc_minver     2.28
 
-
-# Minimum version of Perl needed for some build-scripts.
 %global perl_minver      5.14
 
-
-# The libxcrypt-devel package conflicts with out-dated manuals
-# shipped with the man-pages packages *before* this EVR.
 %global man_pages_minver 4.15-3
 
-
-# Need versioned requires on glibc and man-pages?
 %if !(0%{?fedora} || 0%{?rhel} > 9)
 %global trans_pkg        1
 %endif
 
-
-# Hash methods and API supported by libcrypt.
-# NEVER EVER touch this, if you do NOT know what you are doing!
 %global hash_methods   all
 
 %if %{with new_api}
@@ -86,16 +62,12 @@
 %global compat_api     glibc
 %endif
 
-
-# Do we replace the obsolete API functions with stubs?
 %if %{with enosys_stubs}
 %global enosys_stubs   yes
 %else
 %global enosys_stubs   no
 %endif
 
-
-# Needed for the distribution README file.
 %if 0%{?fedora}
 %global distname .fedora
 %else
@@ -106,12 +78,8 @@
 %endif
 %endif
 
-
-# Needed for out-of-tree builds.
 %global _configure "$(realpath ../configure)"
 
-
-# Common configure options.
 %global common_configure_options           \\\
   --disable-failure-tokens                 \\\
   --disable-silent-rules                   \\\
@@ -125,14 +93,8 @@
   --srcdir=$(realpath ..)                  \\\
   --with-pkgconfigdir=%{_libdir}/pkgconfig
 
-
-# Macros for shorthand.
 %global _fipsdir %{_libdir}/fipscheck
 
-
-# Add generation of HMAC checksums of the final stripped
-# binaries.  %%define with lazy globbing is used here
-# intentionally, because using %%global does not work.
 %define __spec_install_post                 \
 %{?__debug_package:%{__debug_install_post}} \
 %{__arch_install_post}                      \
@@ -160,32 +122,20 @@ if [[ %{with compat_pkg} == 1 ]]; then      \
 fi                                          \
 %{nil}
 
-
-# Fail linking if there are undefined symbols.
-# Required for proper ELF symbol versioning support.
 %global _ld_strict_symbol_defs 1
-
 
 Name:           libxcrypt
 Version:        4.4.36
 Release:        10%{?dist}
 Summary:        Extended crypt library for descrypt, md5crypt, bcrypt, and others
 
-# For explicit license breakdown, see the
-# LICENSING file in the source tarball.
-License:        LGPL-2.1-or-later AND BSD-3-Clause AND BSD-2-Clause AND BSD-2-Clause-FreeBSD AND 0BSD AND CC0-1.0 AND LicenseRef-Fedora-Public-Domain
+License:        LGPL-2.1-or-later AND BSD-3-Clause AND BSD-2-Clause AND BSD-2-Clause-FreeBSD AND 0BSD AND CC0-1.0 AND Public-Domain
 URL:            https://github.com/besser82/%{name}
 Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.xz
 Source1:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.xz.asc
 Source2:        %{url}/releases/download/v%{version}/%{name}-gpgkey.gpg
 Source3:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.xz.sha256sum
 Patch0: libxcrypt-configure-c99.patch
-
-# Patch 0000 - 2999: Backported patches from upstream.
-
-# Patch 3000 - 5999: Backported patches from pull requests.
-
-# Patch 6000 - 9999: Downstream patches.
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -219,25 +169,18 @@ BuildRequires:  perl-interpreter
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# We do not need to keep this forever.
 %if 0%{?trans_pkg}
-# Inherited from former libcrypt package.
 Obsoletes:      libcrypt-nss           < %{glibc_minver}
 Provides:       libcrypt-nss           = %{glibc_minver}
 Provides:       libcrypt-nss%{?_isa}   = %{glibc_minver}
 
-# Obsolete former libcrypt properly and provide a virtual libcrypt
-# package as it has been done by the former packages, which were
-# built by glibc before.
 Obsoletes:      libcrypt               < %{glibc_minver}
 Provides:       libcrypt               = %{glibc_minver}
 Provides:       libcrypt%{?_isa}       = %{glibc_minver}
 
-# Obsolete former libxcrypt-common properly.
 Obsoletes:      %{name}-common         < 4.3.3-4
 Provides:       %{name}-common         = %{version}-%{release}
 
-# We need a version of glibc, that doesn't build libcrypt anymore.
 Requires:       glibc%{?_isa}         >= %{glibc_minver}
 %endif
 
@@ -270,13 +213,11 @@ This version of the library does not provide the legacy API functions
 that have been provided by glibc's libcrypt.so.1.
 %endif
 
-
 %if %{with compat_pkg}
 %package        compat
 Summary:        Compatibility library providing legacy API functions
 
 %if %{without bootstrap}
-# For testing the glibc compatibility symbols.
 BuildRequires:  libxcrypt-compat
 %endif
 
@@ -294,7 +235,6 @@ All existing binary executables linked against glibc's libcrypt should
 work unmodified with the library supplied by this package.
 %endif
 
-
 %package        devel
 Summary:        Development files for %{name}
 
@@ -308,7 +248,6 @@ Requires:       glibc-devel%{?_isa}   >= %{glibc_minver}
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
-
 
 %if %{with staticlib}
 %package        static
@@ -328,10 +267,8 @@ You don't need this, unless you link statically, which is highly
 discouraged.
 %endif
 
-
 %prep
 %if %{without bootstrap}
-# Omitted during bootstrap.
 %{gpgverify} --keyring=%{SOURCE2} --signature=%{SOURCE1} --data=%{SOURCE0}
 %endif
 pushd %{_sourcedir}
@@ -340,7 +277,6 @@ popd
 
 %autosetup -p 1
 
-# Regen Autotools.
 autoreconf -fiv -Wall,error
 
 %if %{with new_api}
@@ -390,11 +326,9 @@ the object files provided in the static library libcrypt.a.
 EOF
 %endif
 
-
 %build
 mkdir -p %{_vpath_builddir}
 
-# Build the default system library.
 pushd %{_vpath_builddir}
 %configure                                       \
   %{common_configure_options}                    \
@@ -412,7 +346,6 @@ popd
 %if %{with compat_pkg}
 mkdir -p %{_vpath_builddir}-compat
 
-# Build the compatibility library.
 pushd %{_vpath_builddir}-compat
 %configure                                       \
   %{common_configure_options}                    \
@@ -426,12 +359,9 @@ popd
 
 mkdir -p %{_vpath_builddir}-all_possible_tests
 
-# The configure scripts want to use -Wl,--wrap to run some
-# special tests, which is not compatible with LTO.
 %global system_lto_cflags_bak %{_lto_cflags}
 %define _lto_cflags %{nil}
 
-# Reset compiler flags in env.
 unset CFLAGS
 unset CXXFLAGS
 unset FFLAGS
@@ -439,10 +369,7 @@ unset FCFLAGS
 unset LDFLAGS
 unset LT_SYS_LIBRARY_PATH
 
-# Build a library suitable for all possible tests.
 pushd %{_vpath_builddir}-all_possible_tests
-# Disable arc4random_buf on purpose, so we are able
-# to run test/getrandom-fallback from testsuite.
 %configure                                       \
 ac_cv_func_arc4random_buf=no                     \
 %if %{with compat_pkg}
@@ -465,30 +392,22 @@ ac_cv_func_arc4random_buf=no                     \
 %make_build test-programs
 popd
 
-
 %install
 %if %{with compat_pkg}
-# Install the compatibility library.
 %make_install -C %{_vpath_builddir}-compat
 
-# Cleanup everything we do not need from the compatibility library.
 find %{buildroot}                                               \
   -not -type d -not -name 'libcrypt.so.%{csoc}*' -delete -print
 %endif
 
-# Install the default system library.
 %make_install -C %{_vpath_builddir}
 
-# Get rid of libtool crap.
 find %{buildroot} -name '*.la' -delete -print
 
-# Install documentation to shared %%_pkgdocdir.
 install -Dpm 0644 -t %{buildroot}%{_pkgdocdir} \
   ChangeLog NEWS README* THANKS TODO
 
-# Drop README.md as it is identical to README.
 rm -f %{buildroot}%{_pkgdocdir}/README.md
-
 
 %check
 build_dirs="%{_vpath_builddir}"
@@ -507,12 +426,10 @@ for dir in ${build_dirs}; do
     }
 done
 
-
 %ldconfig_scriptlets
 %if %{with compat_pkg}
 %ldconfig_scriptlets compat
 %endif
-
 
 %files
 %dir %{_fipsdir}
@@ -533,7 +450,6 @@ done
 %{_libdir}/libcrypt.so.%{sov}
 %{_mandir}/man5/crypt.5*
 
-
 %if %{with compat_pkg}
 %files          compat
 %dir %{_fipsdir}
@@ -545,7 +461,6 @@ done
 %{_libdir}/libcrypt.so.%{csoc}
 %{_libdir}/libcrypt.so.%{csov}
 %endif
-
 
 %files          devel
 %doc %{_pkgdocdir}/ChangeLog
@@ -570,7 +485,6 @@ done
 %{_mandir}/man3/crypt_gensalt_rn.3*
 %{_mandir}/man3/crypt_preferred_method.3*
 
-
 %if %{with staticlib}
 %files          static
 %dir %{_fipsdir}
@@ -584,362 +498,3 @@ done
 %{_libdir}/libxcrypt.a
 %endif
 %endif
-
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 4.4.36-10
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Jul 04 2024 Stanislav Zidek <szidek@redhat.com> - 4.4.36-9
-+ libxcrypt-4.4.36-9
-- Added back -compat package for RHEL 10 (final)
-- CI and gating for RHEL 10
-
-* Thu Jul 04 2024 Stanislav Zidek <szidek@redhat.com> - 4.4.36-8
-- Bumped version not to clash with previous bad build.
-
-* Wed Jul 03 2024 Stanislav Zidek <szidek@redhat.com> - 4.4.36-7
-- Added back -compat package for RHEL 10 (bootstrap)
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 4.4.36-6
-- Bump release for June 2024 mass rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.36-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Dec 19 2023 Stanislav Zidek <szidek@redhat.com> - 4.4.36-4
-- Remove -compat package from Fedora ELN / RHEL 10
-
-* Tue Dec 19 2023 Florian Weimer <fweimer@redhat.com> - 4.4.36-3
-- Fix C compatibility issue in the configure script
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.36-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Jul 05 2023 Björn Esser <besser82@fedoraproject.org> - 4.4.36-1
-- New upstream release
-
-* Tue Jun 06 2023 Björn Esser <besser82@fedoraproject.org> - 4.4.35-1
-- New upstream release
-
-* Wed May 31 2023 Björn Esser <besser82@fedoraproject.org> - 4.4.34-1
-- New upstream release
-
-* Sat Jan 21 2023 Björn Esser <besser82@fedoraproject.org> - 4.4.33-7
-- Run autoreconf during %%prep
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.33-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Dec 19 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.33-5
-- Simplify transitional Requires and Obsoletes for legacy packages
-- Drop versioned BR on perl-interpreter
-- Fix README.posix file, as the fcrypt function is still available
-
-* Tue Dec 13 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.33-4
-- Add upstream patch to improve performance on SHA512 computation
-
-* Mon Nov 28 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.33-3
-- Convert License to SPDX expression
-- Add upstream patch to improve performance on some type-cast operations
-
-* Mon Nov 21 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.33-2
-- Do not BR the compat package during bootstrap
-- Use BR: coreutils instead of %%{_bindir}/sha256sum
-
-* Fri Nov 18 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.33-1
-- New upstream release
-
-* Fri Nov 18 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.32-1
-- New upstream release
-
-* Wed Nov 16 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.31-5
-- Add %%{perl_minver} macro and re-add BR on perl(:VERSION)
-
-* Wed Nov 16 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.31-4
-- Add BR for perl modules to run the skip-if-exec-format-error script
-- Move the BR for minimum Perl version to perl-interpreter
-
-* Tue Nov 15 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.31-3
-- Explicitly list all needed build-time Perl modules
-
-* Tue Nov 15 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.31-2
-- Narrow down BuildRequires for the minimum needed Perl modules
-
-* Sun Nov 13 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.31-1
-- New upstream release
-
-* Tue Nov 08 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.30-3
-- Backport another upstream patch for a conversion fix
-
-* Tue Nov 08 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.30-2
-- Backport some upstream patches for fixes and optimizations
-- Explicitly disable arc4random_buf in all_possible_tests configuration
-
-* Tue Nov 01 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.30-1
-- New upstream release
-
-* Mon Oct 31 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.29-1
-- New upstream release
-
-* Wed Aug 10 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.28-3
-- Rebuilt for arc4random_buf in glibc 2.36 (or later)
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.28-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Tue Feb 01 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.28-1
-- New upstream release
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.27-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Jan 04 2022 Björn Esser <besser82@fedoraproject.org> - 4.4.27-2
-- Update Obsoletes, Provides, and Requires to glibc 2.28 (or later),
-  as this was the first upstream version of glibc with an option to
-  be built without shipping libcrypt
-- Fix rhel version in conditional
-
-* Fri Dec 17 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.27-1
-- New upstream release
-
-* Tue Sep 21 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.26-4
-- Add some more recent distro releases to previous change
-
-* Tue Sep 21 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.26-3
-- Limit explicit versioned Requires on glibc to older distro releases
-
-* Sat Sep 18 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.26-2
-- Build from signed and verified distribution tarball
-
-* Fri Sep 17 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.26-1
-- New upstream release
-
-* Mon Aug 30 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.25-3
-- Rebuild (autoconf)
-
-* Mon Aug 16 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.25-2
-- Compile test-programs during %%build stage
-
-* Sun Aug 08 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.25-1
-- New upstream release
-
-* Wed Aug 04 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.24-1
-- New upstream release
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.23-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Sun Jun 20 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.23-1
-- New upstream release
-
-* Wed Jun 16 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.22-3
-- Add patches to fix issues with type conversion in the DES code
-
-* Sat Jun 05 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.22-2
-- Add a patch to fix o_size calculation for gensalt_yescrypt_rn
-
-* Thu May 27 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.22-1
-- New upstream release
-
-* Wed May 26 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.21-1
-- New upstream release
-
-* Wed May 19 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.20-3
-- Run test for glibc compatibility symbols
-- Run a build with all possible tests enabled
-
-* Sun May 02 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.20-2
-- Add upstream patch to fix a typo in the documentation
-
-* Sat May 01 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.20-1
-- New upstream release
-
-* Thu Apr 08 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.19-1
-- New upstream release
-
-* Sat Feb 20 2021 Björn Esser <besser82@fedoraproject.org> - 4.4.18-1
-- New upstream release
-- Add explicit BR: perl-core
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.17-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Sun Aug 23 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.17-1
-- New upstream release
-
-* Sat Aug 15 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.16-7
-- Add a patch to add support for LTO builds
-- Enable LTO
-- Add a patch to fix Wformat-overflow
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.16-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Tue Jun 30 2020 Jeff Law <law@redhat.com> - 4.4.16-5
-- Disable LTO
-
-* Fri Jun 19 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.16-4
-- Trim %%changelog starting with v4.4.0
-- Remove memcheck conditional
-
-* Sat Apr 25 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.16-3
-- Explicitly force linking with '-Wl,-z,defs'
-
-* Fri Apr 24 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.16-2
-- Move fipscheck hmac checksums to %%{_libdir}/fipscheck
-
-* Sat Apr 04 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.16-1
-- New upstream release
-
-* Thu Apr 02 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.15-2
-- Move library from %%_lib to %%_libdir
-
-* Wed Feb 26 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.15-1
-- New upstream release
-
-* Mon Feb 17 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.14-1
-- New upstream release
-
-* Sun Feb 16 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.13-1
-- New upstream release
-
-* Tue Feb 11 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.12-3
-- Add an upstream patch to fix a typo in the documentation
-
-* Wed Feb 05 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.12-2
-- Add two upstream patches to resolve minor bugs
-
-* Thu Jan 30 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.12-1
-- New upstream release
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.11-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Sat Jan 18 2020 Björn Esser <besser82@fedoraproject.org> - 4.4.11-1
-- New upstream release
-
-* Sun Dec 15 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.10-2
-- Add two upstream patches to fix build with upcoming GCC-10
-
-* Wed Sep 18 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.10-1
-- New upstream release
-
-* Sat Sep 07 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.9-1
-- New upstream release (#1750010)
-
-* Sun Sep 01 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.8-1
-- New upstream release
-
-* Sat Aug 24 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.7-1
-- New upstream release
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Mon Jun 24 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.6-2
-- Build all hash methods for the compat package
-- Add a patch to fix Wformat in crypt-kat.c
-
-* Sun May 05 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.6-1
-- New upstream release
-
-* Sat May 04 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.5-1
-- New upstream release (#1706419)
-- Add patch to remove an unneeded union keyword
-- Add patch to make unalignment test really unaligned
-
-* Fri Mar 15 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.4-2
-- Change Recommends: whois-mkpasswd to Fedora 30 and later (#1687870)
-
-* Mon Mar 04 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.4-1
-- New upstream release
-
-* Tue Feb 19 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-10
-- Fix versioned requirements on glibc
-
-* Tue Feb 19 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-9
-- Fix conditional in __spec_install_post
-
-* Tue Feb 19 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-8
-- Update Obsoletes, Provides, and Requires to glibc 2.27
-- Add Recommends: whois-mkpasswd for Fedora
-- Optimize installation of the documentation files
-- Fix %%description
-- Use an absolute path for the configure script and srcdir
-
-* Tue Feb 19 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-7
-- Add patch to fix the output formatting of a test
-
-* Wed Feb 06 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-6
-- Always build all supported hash methods
-- Drop distcheck at the end of %%check stage
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.3-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Wed Jan 30 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-4
-- Add a README.posix file with information about the stub functions
-- Add a README.static file with information about the static library
-
-* Wed Jan 30 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-3
-- Replace unsafe functions in libxcrypt-compat with stubs (#1670735)
-
-* Thu Jan 24 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-2
-- Fix and simplify the conditionals for the compat package
-- Add an option to replace unsafe functions in the compat lib with a stub
-- Add patch to fix another possible format-overflow
-
-* Thu Jan 24 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.3-1
-- New upstream release
-
-* Thu Jan 24 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.2-8
-- Optimize file removal for compatibility library
-
-* Mon Jan 21 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.2-7
-- Add two upstream patches to fix build with GCC 9
-
-* Mon Jan 21 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.2-6
-- Add upstream patch to add proper C++-guards in <xcrypt.h>
-
-* Mon Jan 14 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.2-5
-- Build the compat package with glibc hashing methods only
-- Add an option to disable the compat-package for future use
-
-* Mon Jan 14 2019 Björn Esser <besser82@fedoraproject.org> - 4.4.2-4
-- Bump SO-name for Fedora >= 30 and enable compat package (#1666033)
-- Add distribution README file
-- Update description of the compat package
-- Conditionally remove non-built hashing methods from description
-
-* Sun Dec 23 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.2-3
-- Remove architecture bits from Recommends
-
-* Sun Dec 23 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.2-2
-- Update summary
-
-* Sat Dec 22 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.2-1
-- New upstream release
-
-* Thu Dec 06 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.1-1
-- New upstream release
-
-* Tue Dec 04 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.0-5
-- Sync -fno-plt patch with upstream commit
-
-* Tue Dec 04 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.0-4
-- Backport upstream commit to fix a memory leak from a static pointer
-
-* Tue Dec 04 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.0-3
-- Backport upstream PR to build with -fno-plt optimization
-
-* Mon Nov 26 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.0-2
-- Backport upstream commit to use a safer strcpy for the NT method
-- Backport upstream generating base64 encoded output for NT gensalt
-- Backport upstream commit to require less rbytes for NT gensalt
-- Backport upstream commit to test incremental hmac-sha256 computation
-- Add Recommends: mkpasswd for Fedora >= 30
-
-* Tue Nov 20 2018 Björn Esser <besser82@fedoraproject.org> - 4.4.0-1
-- New upstream release

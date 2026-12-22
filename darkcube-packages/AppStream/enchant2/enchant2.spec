@@ -31,7 +31,6 @@ BuildRequires: mingw32-hunspell
 BuildRequires: mingw32-nuspell
 %endif
 
-
 BuildRequires: mingw64-filesystem >= 131
 BuildRequires: mingw64-gcc-c++
 BuildRequires: mingw64-glib2
@@ -44,10 +43,8 @@ BuildRequires: mingw64-nuspell
 Provides:      bundled(gnulib)
 Obsoletes:     enchant2-aspell < 2.5.0-2
 
-
 %description
 A library that wraps other spell checking backends.
-
 
 %if !0%{?rhel}
 %package nuspell
@@ -67,7 +64,6 @@ Supplements:   (enchant2 and langpacks-fi)
 %description voikko
 Libraries necessary to integrate applications using libenchant with voikko.
 
-
 %package devel
 Summary:       Development files for %{name}
 Requires:      enchant2%{?_isa} = %{version}-%{release}
@@ -77,7 +73,6 @@ Requires:      glib2-devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-
 %if %{with mingw}
 %package -n mingw32-%{name}
 Summary:       MinGW Windows %{name} library
@@ -85,7 +80,6 @@ BuildArch:     noarch
 
 %description -n mingw32-%{name}
 MinGW Windows %{pkgname} library.
-
 
 %package -n mingw64-%{name}
 Summary:       MinGW Windows %{name} library
@@ -95,19 +89,14 @@ BuildArch:     noarch
 MinGW Windows %{name} library.
 %endif
 
-
 %{?mingw_debug_package}
-
 
 %prep
 %autosetup -p1 -n enchant-%{version}
 
-# Needed for Patch0
 autoreconf -ifv
 
-
 %build
-# Native build
 mkdir build_native
 pushd build_native
 %define _configure ../configure
@@ -125,7 +114,6 @@ sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g;
 popd
 
 %if %{with mingw}
-# MinGW build
 MINGW32_CONFIGURE_ARGS="--with-hunspell-dir=%{mingw32_datadir}/hunspell" \
 MINGW64_CONFIGURE_ARGS="--with-hunspell-dir=%{mingw64_datadir}/hunspell" \
 %mingw_configure --disable-static --without-hspell --enable-relocatable
@@ -135,13 +123,10 @@ MINGW64_MAKE_ARGS="pkgdatadir=%{mingw64_datadir}/enchant-2" \
 %mingw_make_build
 %endif
 
-
 %install
-# Native build
 %make_install -C build_native pkgdatadir=%{_datadir}/enchant-2
 
 %if %{with mingw}
-# MinGW build
 MINGW32_MAKE_ARGS="pkgdatadir=%{mingw32_datadir}/enchant-2" \
 MINGW64_MAKE_ARGS="pkgdatadir=%{mingw64_datadir}/enchant-2" \
 %mingw_make_install
@@ -151,9 +136,7 @@ rm -rf %{buildroot}%{mingw64_datadir}/{doc,man}
 
 find %{buildroot} -name '*.la' -delete
 
-
 %{?mingw_debug_install_post}
-
 
 %files
 %doc AUTHORS NEWS README
@@ -182,7 +165,6 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/pkgconfig/enchant-2.pc
 %{_includedir}/enchant-2
 %{_mandir}/man5/enchant.5*
-
 
 %if %{with mingw}
 %files -n mingw32-%{name}
@@ -219,217 +201,3 @@ find %{buildroot} -name '*.la' -delete
 %{mingw64_libdir}/pkgconfig/enchant-2.pc
 %{mingw64_datadir}/enchant-2-2/
 %endif
-
-
-%changelog
-* Thu Mar 27 2025 Parag Nemade <pnemade AT redhat DOT com> - 2.6.9-1
-- Update to 2.6.9
-  Resolves: RHEL-32770
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.6.7-3
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2.6.7-2
-- Bump release for June 2024 mass rebuild
-
-* Mon Feb 12 2024 Sandro Mani <manisandro@gmail.com> - 2.6.7-1
-- Update to 2.6.7
-
-* Mon Feb 05 2024 Sandro Mani <manisandro@gmail.com> - 2.6.6-2
-- Rebuild (icu)
-
-* Mon Feb 05 2024 Sandro Mani <manisandro@gmail.com> - 2.6.6-1
-- Update to 2.6.6
-
-* Wed Jan 31 2024 Pete Walter <pwalter@fedoraproject.org> - 2.6.5-4
-- Rebuild for ICU 74
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.6.5-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.6.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Jan 09 2024 Sandro Mani <manisandro@gmail.com> - 2.6.5-1
-- Update to 2.6.5
-
-* Tue Dec 12 2023 Sandro Mani <manisandro@gmail.com> - 2.6.4-1
-- Update to 2.6.4
-
-* Sun Dec 03 2023 Sandro Mani <manisandro@gmail.com> - 2.6.3-1
-- Update to 2.6.3
-
-* Wed Nov 01 2023 Sandro Mani <manisandro@gmail.com> - 2.6.2-1
-- Update to 2.6.2
-
-* Mon Sep 25 2023 Sandro Mani <manisandro@gmail.com> - 2.6.1-1
-- Update to 2.6.1
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jul 18 2023 Sandro Mani <manisandro@gmail.com> - 2.5.0-4
-- Rebuild (mingw-icu)
-
-* Tue Jul 11 2023 František Zatloukal <fzatlouk@redhat.com> - 2.5.0-3
-- Rebuilt for ICU 73.2
-
-* Tue Jul 04 2023 Sandro Mani <manisandro@gmail.com> - 2.5.0-2
-- Drop aspell subpackage (#2218153)
-
-* Wed May 24 2023 Sandro Mani <manisandro@gmail.com> - 2.5.0-1
-- Update to 2.5.0
-
-* Tue May 23 2023 Sandro Mani <manisandro@gmail.com> - 2.4.0-1
-- Update to 2.4.0
-
-* Mon Apr 24 2023 Sandro Mani <manisandro@gmail.com> - 2.3.4-2
-- Disable mingw by default in RHEL builds
-
-* Mon Feb 20 2023 Sandro Mani <manisandro@gmail.com> - 2.3.4-1
-- Update to 2.3.4
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.3-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Jan 04 2023 Sandro Mani <manisandro@gmail.com> - 2.3.3-5
-- Rebuild (mingw-icu)
-
-* Tue Jan 03 2023 Sandro Mani <manisandro@gmail.com> - 2.3.3-4
-- Rebuild (mingw-icu)
-
-* Sat Dec 31 2022 Pete Walter <pwalter@fedoraproject.org> - 2.3.3-3
-- Rebuild for ICU 72
-
-* Sat Aug 06 2022 Sandro Mani <manisandro@gmail.com> - 2.3.3-2
-- Rebuild (mingw-icu)
-
-* Mon Aug 01 2022 Sandro Mani <manisandro@gmail.com> - 2.3.3-1
-- Update to 2.3.3
-
-* Mon Aug 01 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 2.3.2-8
-- Rebuilt for ICU 71.1
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.2-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Fri Mar 25 2022 Sandro Mani <manisandro@gmail.com> - 2.3.2-6
-- Rebuild with mingw-gcc-12
-
-* Thu Feb 24 2022 Sandro Mani <manisandro@gmail.com> - 2.3.2-5
-- Make mingw subpackages noarch
-
-* Thu Feb 24 2022 Sandro Mani <manisandro@gmail.com> - 2.3.2-4
-- Add mingw subpackages
-
-* Tue Jan 25 2022 Parag Nemade <pnemade AT redhat DOT com> - 2.3.2-3
-- Update hunspell-dir path
-  F36 Change https://fedoraproject.org/wiki/Changes/Hunspell_dictionary_dir_change
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Sun Dec 05 2021 Sandro Mani <manisandro@gmail.com> - 2.3.2-1
-- Update to 2.3.2
-
-* Wed Aug 11 2021 Sandro Mani <manisandro@gmail.com> - 2.3.1-1
-- Update to 2.3.1
-
-* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jun 15 2021 Sandro Mani <manisandro@gmail.com> - 2.3.0-1
-- Update to 2.3.0
-
-* Wed May 19 2021 Pete Walter <pwalter@fedoraproject.org> - 2.2.15-7
-- Rebuild for ICU 69
-
-* Wed May 19 2021 Pete Walter <pwalter@fedoraproject.org> - 2.2.15-6
-- Rebuild for ICU 69
-
-* Sat Mar 06 2021 Peter Oliver <rpm@mavit.org.uk> - 2.2.15-5
-- Recommend enchant2-aspell if enchant2 and aspell are both installed.
-
-* Mon Feb 08 2021 Kalev Lember <klember@redhat.com> - 2.2.15-4
-- Disable nuspell support for RHEL (#1925839)
-
-* Tue Feb  2 2021 Peter Oliver <rpm@mavit.org.uk> - 2.2.15-3
-- Include support for Nuspell.
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.15-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Dec 23 2020 Sandro Mani <manisandro@gmail.com> - 2.2.15-1
-- Update to 2.2.15
-
-* Mon Dec 14 2020 Sandro Mani <manisandro@gmail.com> - 2.2.14-1
-- Update to 2.2.14
-
-* Tue Nov 03 2020 Sandro Mani <manisandro@gmail.com> - 2.2.13-1
-- Update to 2.2.13
-
-* Sat Oct 17 2020 Sandro Mani <manisandro@gmail.com> - 2.2.12-1
-- Update to 2.2.12
-
-* Tue Sep 08 2020 Sandro Mani <manisandro@gmail.com> - 2.2.11-1
-- Update to 2.2.11
-
-* Wed Sep 02 2020 Sandro Mani <manisandro@gmail.com> - 2.2.10-1
-- Update to 2.2.10
-
-* Mon Aug 24 2020 Sandro Mani <manisandro@gmail.com> - 2.2.9-1
-- Update to 2.2.9
-
-* Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.8-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Mon Mar 02 2020 Sandro Mani <manisandro@gmail.com> - 2.2.8-1
-- Update to 2.2.8
-
-* Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Sun Sep 15 2019 Sandro Mani <manisandro@gmail.com> - 2.2.7-1
-- Update to 2.2.7
-
-* Wed Jul 24 2019 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Mon Jul 01 2019 Sandro Mani <manisandro@gmail.com> - 2.2.5-1
-- Update to 2.2.5
-
-* Fri Jun 28 2019 Sandro Mani <manisandro@gmail.com> - 2.2.4-2
-- Add patch to fix memory leaks (#1718084)
-- Pass --without-hspell
-
-* Tue Jun 18 2019 Sandro Mani <manisandro@gmail.com> - 2.2.4-1
-- Update to 2.2.4
-
-* Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.3-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Thu Jul 12 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.3-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Fri Jun 15 2018 Sandro Mani <manisandro@gmail.com> - 2.2.3-4
-- Add patch to avoid unnecessary linking of libenchant against libaspell (#1574893)
-
-* Wed May 16 2018 Parag Nemade <pnemade AT redhat DOT com> - 2.2.3-3
-- Make enchant2-voikko installed by langpacks-fi package (#1578352)
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Mon Feb 05 2018 Sandro Mani <manisandro@gmail.com> - 2.2.3-1
-- Update to 2.2.3
-
-* Wed Jan 03 2018 Sandro Mani <manisandro@gmail.com> - 2.2.1-1
-- Update to 2.2.1
-
-* Thu Dec 14 2017 Sandro Mani <manisandro@gmail.com> - 2.2.0-2
-- Add patch to fix FSF addresses
-- Kill rpath
-
-* Wed Dec 13 2017 Sandro Mani <manisandro@gmail.com> - 2.2.0-1
-- Initial package

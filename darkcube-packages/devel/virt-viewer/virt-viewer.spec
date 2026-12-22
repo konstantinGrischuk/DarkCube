@@ -1,10 +1,8 @@
-# -*- rpm-spec -*-
 
 %if 0%{?rhel} >= 9 && !0%{?darkcube}
 %global with_govirt 0
 %global with_spice 0
 %else
-# Disabled since it is still stuck on soup2
 %global with_govirt 0
 %global with_spice 1
 %endif
@@ -19,7 +17,6 @@ Source0: https://virt-manager.org/download/sources/%{name}/%{name}-%{version}.ta
 Patch: 0001-data-remove-bogus-param-for-meson-i18n.merge_file.patch
 Requires: openssh-clients
 
-# Our bash completion script uses virsh to list domains
 Requires: libvirt-client
 
 BuildRequires: gcc
@@ -44,7 +41,6 @@ BuildRequires: pkgconfig(rest-0.7)
 BuildRequires: pkgconfig(bash-completion)
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-
 
 %description
 Virtual Machine Viewer provides a graphical console client for connecting
@@ -89,70 +85,3 @@ the display, and libvirt for looking up VNC/SPICE server details.
 %{_mandir}/man1/virt-viewer.1*
 %{_mandir}/man1/remote-viewer.1*
 %{_datadir}/bash-completion/completions/virt-viewer
-
-%changelog
-* Tue Dec 10 2024 Eduard Abdullin <eabdullin@almalinux.org> - 11.0-10.alma.1
-- Enable SPICE on DarkCube
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 11.0-10
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 11.0-9
-- Bump release for June 2024 mass rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 11.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 11.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 11.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Aug 22 2022 Daniel P. Berrangé <berrange@redhat.com> - 11.0-5
-- Disable govirt since it is still stuck on soup2 (rhbz#2119727)
-
-* Tue Aug  2 2022 Daniel P. Berrangé <berrange@redhat.com> - 11.0-4
-- Fix meson parameter error (rhbz #2113755)
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 11.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 11.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Nov 30 2021 Daniel P. Berrangé <berrange@redhat.com> - 11.0-1
-- Rebase to 11.0 release
-- Fixes often disabled send-key menu (rhbz#2020872)
-
-* Thu Nov 25 2021 Daniel P. Berrangé <berrange@redhat.com> - 10.0-6
-- Add missing dep on libvirt-clients for bash completion
-- Refactor setting build-id opt
-
-* Tue Nov 16 2021 Tom Stellard <tstellar@redhat.com> - 10.0-5
-- Backport fix for uninitialized variable
-
-* Wed Aug 11 2021 Daniel P. Berrangé <berrange@redhat.com> - 10.0-4
-- Fix build with newer glib (rhbz#1988037)
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 10.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Apr 26 2021 Daniel P. Berrangé <berrange@redhat.com> - 10.0-2
-- Explicitly disable spice/ovirt
-
-* Tue Apr 20 2021 Daniel P. Berrangé <berrange@redhat.com> - 10.0-1
-- Update to 10.0 release
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 9.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 9.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Fri May  1 2020 Daniel P. Berrangé <berrange@redhat.com> - 9.0-1
-- Update to 9.0 release
-
-* Fri Jan 31 2020 Fedora Release Engineering <releng@fedoraproject.org> - 8.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild

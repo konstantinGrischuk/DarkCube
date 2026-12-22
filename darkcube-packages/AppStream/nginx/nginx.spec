@@ -1,20 +1,13 @@
 %global  _hardened_build     1
 %global  nginx_user          nginx
 
-# Disable strict symbol checks in the link editor.
-# See: https://src.fedoraproject.org/rpms/redhat-rpm-config/c/078af19
 %undefine _strict_symbol_defs_build
 
 %bcond_with geoip
 
-# nginx gperftools support should be disabled for RHEL >= 8
-# see: https://bugzilla.redhat.com/show_bug.cgi?id=1931402
 %if 0%{?rhel} >= 8
 %global with_gperftools 0
 %else
-# gperftools exists only on selected arches
-# gperftools *detection* is failing on ppc64*, possibly only configure
-# bug, but disable anyway.
 %ifnarch s390 s390x ppc64 ppc64le
 %global with_gperftools 1
 %endif
@@ -32,32 +25,26 @@
 %global with_mailcap_mimetypes 1
 %endif
 
-# kTLS requires OpenSSL 3.0 (default in F36+ and EL9+, available in EPEL8)
 %if 0%{?fedora} >= 36 || 0%{?rhel} >= 8
 %global with_ktls 1
 %endif
 
-# Build against OpenSSL 1.1 on EL7
 %if 0%{?rhel} == 7
 %global openssl_pkgversion 11
 %endif
 
-# Build against OpenSSL 3 on EL8
 %if 0%{?rhel} == 8
 %global openssl_pkgversion 3
 %endif
 
-# Cf. https://www.nginx.com/blog/creating-installable-packages-dynamic-modules/
 %global nginx_abiversion %{version}
 
 %global nginx_moduledir %{_libdir}/nginx/modules
 %global nginx_moduleconfdir %{_datadir}/nginx/modules
 %global nginx_srcdir %{_usrsrc}/%{name}-%{version}-%{release}
 
-# Do not generate provides/requires from nginx sources
 %global __provides_exclude_from ^%{nginx_srcdir}/.*$
 %global __requires_exclude_from ^%{nginx_srcdir}/.*$
-
 
 Name:              nginx
 Epoch:             2
@@ -70,7 +57,6 @@ URL:               https://nginx.org
 
 Source0:           https://nginx.org/download/nginx-%{version}.tar.gz
 Source1:           https://nginx.org/download/nginx-%{version}.tar.gz.asc
-# Keys are found here: https://nginx.org/en/pgp_keys.html
 Source2:           https://nginx.org/keys/maxim.key
 Source3:           https://nginx.org/keys/arut.key
 Source4:           https://nginx.org/keys/pluknet.key
@@ -92,91 +78,46 @@ Source200:         README.dynamic
 Source210:         UPGRADE-NOTES-1.6-to-1.10
 Source220:         instance.conf
 
-# removes -Werror in upstream build scripts.  -Werror conflicts with
-# -D_FORTIFY_SOURCE=2 causing warnings to turn into errors.
 Patch0:            0001-remove-Werror-in-upstream-build-scripts.patch
 
-# downstream patch - fix PIDFile race condition (rhbz#1869026)
-# rejected upstream: https://trac.nginx.org/nginx/ticket/1897
 Patch1:            0002-fix-PIDFile-handling.patch
 
-# downstream patch - Add ssl-pass-phrase-dialog helper script for
-# encrypted private keys with pass phrase decryption
 Patch2:            0003-Add-SSL-passphrase-dialog.patch
 
-# downstream patch - Disable ENGINE support by default for F41+
 Patch3:            0004-Disable-ENGINE-support.patch
 
-# downstream patch - Compile perl module with O2
 Patch4:            0005-Compile-perl-module-with-O2.patch
 
-# https://issues.redhat.com/browse/RHEL-113229
-# upstream patch - https://github.com/nginx/nginx/pull/1089
 Patch5:            0006-Clarify-binding-behavior-of-t-option.patch
 
-# https://issues.redhat.com/browse/RHEL-146516
-# upstream patch - https://github.com/nginx/nginx/commit/784fa05025cb8cd0c770f99bc79d2794b9f85b6e
 Patch6:            0007-Upstream-detect-premature-plain-text-response-from-S.patch
 
-# https://redhat.atlassian.net/browse/RHEL-159548
-# upstream patch - https://github.com/nginx/nginx/commit/a1d18284e0a17
-# whitespace were removed from the patch
 Patch7:            0008-Dav-destination-length-validation-for-COPY-and-MOVE.patch
 
-# https://redhat.atlassian.net/browse/RHEL-159527
-# upstream patch - https://github.com/nginx/nginx/commit/3568812cf98df
 Patch8:            0009-Mp4-fixed-possible-integer-overflow-on-32-bit-platfo.patch
 
-# https://redhat.atlassian.net/browse/RHEL-159435
-# upstream patch - https://github.com/nginx/nginx/commit/9bc13718fe8a59a45
 Patch9:            0010-Mail-fixed-clearing-s-passwd-in-auth-http-requests.patch
 
-# https://redhat.atlassian.net/browse/RHEL-157876
-# upstream patch - https://github.com/nginx/nginx/commit/7725c372c2f
 Patch10:           0011-Mp4-avoid-zero-size-buffers-in-output.patch
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2026-42945
-# upstream patch - https://github.com/nginx/nginx/commit/524977e7
 Patch11:           0012-Rewrite-fixed-escaping-and-possible-buffer-overrun.patch
 
-# https://redhat.atlassian.net/browse/RHEL-178669
-# upstream patch - https://github.com/nginx/nginx/commit/ca4f92a27464ae6c2082245e4f67048c633aa032
 Patch12:           0013-Rewrite-fix-buffer-overflow-with-overlapping-capture.patch
 
-# https://redhat.atlassian.net/browse/RHEL-182544
-# upstream patch - https://github.com/nginx/nginx/commit/365694160a85229a7cb006738de9260d49ff5fa2
 Patch13:           0014-Added-max_headers-directive.patch
 
-# https://redhat.atlassian.net/browse/RHEL-188418
-# upstream patch - https://github.com/nginx/nginx/commit/26d824ec3a2f819300edce0ab3b055751c9843ff.patch
 Patch14:           0015-Upstream-limit-header-length-for-HTTP-2-and-gRPC.patch
 
-# https://redhat.atlassian.net/browse/RHEL-219313
-# upstream patch - https://github.com/nginx/nginx/commit/ddde692db11ab8238e9ca661007f64c9f6d764d2.patch
 Patch15:           0016-Avoid-duplicate-subrequest-finalization.patch
 
-# https://redhat.atlassian.net/browse/RHEL-217956
-# upstream patch - https://github.com/nginx/nginx/commit/b99f804ad38a60ceb07bc429598d5b2c4e70e336.patch
 Patch16:           0017-Fixed-uninitialized-memory-read-caused-by-stale-rege.patch
 
-# https://redhat.atlassian.net/browse/RHEL-212455
-# upstream patches:
-# - https://github.com/nginx/nginx/commit/ea47fab
-# - https://github.com/nginx/nginx/commit/7ac6789
-# - https://github.com/nginx/nginx/commit/326b17b
-# - https://github.com/nginx/nginx/commit/97e40e5
-# - https://github.com/nginx/nginx/commit/78950bd
 Patch17:           0018-Script-access-log-buffer-overrun-protection-ABI-safe.patch
 
-# https://redhat.atlassian.net/browse/RHEL-285351
-# upstream patch - https://github.com/nginx/nginx/commit/6adfc05ece48f92446383ec1f145446848694698
 Patch18:           0019-Limited-the-number-of-pending-operations-per-request.patch
 
-# https://redhat.atlassian.net/browse/RHEL-284905
-# upstream patch - https://github.com/nginx/nginx/commit/f8a23425bd6840c4c36b4264edf576ba3646156f
 Patch19:           0020-Avoid-post-rewrite-URI-to-path-mapping-with-alias.patch
 
-# DarkCube Patch
 Patch1000: 1000-Script-save-and-restore-buffer-end-around-nested-script-runs.patch
 
 BuildRequires:     make
@@ -191,11 +132,7 @@ BuildRequires:     zlib-ng-compat-devel
 
 Requires:          nginx-filesystem = %{epoch}:%{version}-%{release}
 %if 0%{?el7}
-# centos-logos el7 does not provide 'system-indexhtml'
 Requires:          system-logos redhat-indexhtml
-# need to remove epel7 geoip sub-package, doesn't work anymore
-# https://bugzilla.redhat.com/show_bug.cgi?id=1576034
-# https://bugzilla.redhat.com/show_bug.cgi?id=1664957
 Obsoletes:         nginx-mod-http-geoip <= 1:1.16
 %else
 Requires:          system-logos-httpd
@@ -211,7 +148,6 @@ BuildRequires:     systemd
 BuildRequires:     systemd-rpm-macros
 %{?systemd_requires}
 
-# For external nginx modules
 Provides:          nginx(abi) = %{nginx_abiversion}
 
 %description
@@ -336,9 +272,7 @@ Requires:          zlib-devel
 %description mod-devel
 %{summary}.
 
-
 %prep
-# Combine all keys from upstream into one file
 cat %{S:2} %{S:3} %{S:4} %{S:5} %{S:6} > %{_builddir}/%{name}.gpg
 %{gpgverify} --keyring='%{_builddir}/%{name}.gpg' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1
@@ -356,25 +290,17 @@ sed \
   -i auto/lib/openssl/conf
 %endif
 
-# Prepare template config for instances
 sed -e '/^error_log /s|error\.log|@INSTANCE@_error.log|' \
     -e '/^pid /s|nginx\.pid|nginx-@INSTANCE@.pid|' \
     -e '/^ *access_log/s|access\.log|@INSTANCE@_access.log|' \
     nginx.conf >> instance.conf
 touch -r %{SOURCE12} instance.conf
 
-# Prepare sources for installation
 cp -a ../%{name}-%{version} ../%{name}-%{version}-%{release}-src
 mv ../%{name}-%{version}-%{release}-src .
 
-
 %build
-# nginx does not utilize a standard configure script.  It has its own
-# and the standard configure options cause the nginx configure script
-# to error out.  This is is also the reason for the DESTDIR environment
-# variable.
 export DESTDIR=%{buildroot}
-# So the perl module finds its symbols:
 nginx_ldopts="$RPM_LD_FLAGS -Wl,-E -O2"
 if ! ./configure \
     --prefix=%{_datadir}/nginx \
@@ -448,7 +374,6 @@ fi
 
 %make_build
 
-
 %install
 %make_install INSTALLDIRS=vendor
 
@@ -499,7 +424,6 @@ install -p -m 0644 %{SOURCE102} \
 ln -s nginx-logo.png %{buildroot}%{_datadir}/nginx/html/poweredby.png
 mkdir -p %{buildroot}%{_datadir}/nginx/html/icons
 
-# Symlink for the powered-by-$DISTRO image:
 ln -s ../../../pixmaps/poweredby.png \
       %{buildroot}%{_datadir}/nginx/html/icons/poweredby.png
 
@@ -538,29 +462,22 @@ echo 'load_module "%{nginx_moduledir}/ngx_mail_module.so";' \
 echo 'load_module "%{nginx_moduledir}/ngx_stream_module.so";' \
     > %{buildroot}%{nginx_moduleconfdir}/mod-stream.conf
 
-# Install files for supporting nginx module builds
-## Install source files
 mkdir -p %{buildroot}%{_usrsrc}
 mv %{name}-%{version}-%{release}-src %{buildroot}%{nginx_srcdir}
-## Install rpm macros
 mkdir -p %{buildroot}%{_rpmmacrodir}
 sed -e "s|@@NGINX_ABIVERSION@@|%{nginx_abiversion}|g" \
     -e "s|@@NGINX_MODDIR@@|%{nginx_moduledir}|g" \
     -e "s|@@NGINX_MODCONFDIR@@|%{nginx_moduleconfdir}|g" \
     -e "s|@@NGINX_SRCDIR@@|%{nginx_srcdir}|g" \
     %{SOURCE15} > %{buildroot}%{_rpmmacrodir}/macros.nginxmods
-## Install dependency generator
 install -Dpm0644 %{SOURCE16} %{buildroot}%{_fileattrsdir}/nginxmods.attr
 
-# install http-ssl-pass-dialog
 mkdir -p $RPM_BUILD_ROOT%{_libexecdir}
 install -m755 $RPM_SOURCE_DIR/nginx-ssl-pass-dialog \
         $RPM_BUILD_ROOT%{_libexecdir}/nginx-ssl-pass-dialog
 
-# install sysusers file
 install -p -D -m 0644 %{SOURCE19} %{buildroot}%{_sysusersdir}/nginx.conf
 
-# tmpfiles.d configuration
 mkdir -p %{buildroot}%{_tmpfilesdir}
 install -m 644 -p %{SOURCE20} %{buildroot}%{_tmpfilesdir}/nginx.conf
 
@@ -704,78 +621,3 @@ fi
 %{_rpmmacrodir}/macros.nginxmods
 %{_fileattrsdir}/nginxmods.attr
 %{nginx_srcdir}/
-
-
-%changelog
-* Wed Nov 11 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 2:1.26.3-16.1.alma.1
-- Fix "no buffer space in script copy" regression of CVE-2026-42533 fix
-
-* Fri Oct 30 2026 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-16.1
-- Resolves: RHEL-284905 - nginx: nginx: heap-based buffer overflow
-  in ngx_http_core_module via alias with rewrite referencing
-  $request_filename (CVE-2026-15176)
-- Resolves: RHEL-285351 - nginx: NGINX ngx_http_core_module
-  vulnerability (CVE-2026-97205)
-
-* Mon Aug 31 2026 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-14
-- Fixes CVE-2026-42533
-
-* Wed Aug 26 2026 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-13
-- Fixes CVE-2026-60005 and CVE-2026-56434
-
-* Mon Jul 20 2026 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-12
-- Fixes CVE-2026-9256, CVE-2026-42055 and HTTP/2: Remote Denial of Service
-  via compression bomb and Slowloris-style attack
-
-* Thu May 21 2026 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-11
-- Resolves: RHEL-176226 - nginx: NGINX: Arbitrary
-
-* Fri Apr 10 2026 pdancak <pdancak@redhat.com> - 2:1.26.3-10
-- RHEL-157876 CVE-2026-32647 nginx: NGINX: Denial of Service or Code
-  Execution via specially crafted MP4 files
-
-* Fri Apr 10 2026 pdancak <pdancak@redhat.com> - 2:1.26.3-9
-- RHEL-159435 - CVE-2026-27651 nginx: NGINX: Denial of Service via
-  undisclosed requests when ngx_mail_auth_http_module is enabled
-
-* Fri Apr 10 2026 pdancak <pdancak@redhat.com> - 2:1.26.3-8
-- RHEL-159527 - CVE-2026-27784 nginx: NGINX: Denial of Service due to
-  memory corruption via crafted MP4 file
-
-* Fri Apr 10 2026 pdancak <pdancak@redhat.com> - 2:1.26.3-7
-- RHEL-159548 - CVE-2026-27654 nginx: NGINX: Denial of Service or file
-  modification via buffer overflow in ngx_http_dav_module
-
-* Wed Feb 11 2026 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-6
-- CVE-2026-1642 nginx: NGINX: Data injection via man-in-the-middle attack
-  on TLS proxied connections
-
-* Thu Jan 29 2026 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-5
-- Clarify binding behavior of -t option.
-
-* Thu Nov 20 2025 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-4
-- Remove 50x.html from the nginx package
-
-* Thu Oct 23 2025 Branislav Náter <bnater@redhat.com> - 2:1.26.3-3
-- Run tests in centos-stream namespace
-
-* Tue Sep 16 2025 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-2
-- Add tmpfiles.d rules for /var directories (bootc compatibility)
-
-* Thu Feb 06 2025 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.3-1
-- New version 1.26.3
-
-* Wed Feb 05 2025 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.2-4
-- Use systemd-sysusers
-
-* Tue Feb 04 2025 Luboš Uhliarik <luhliari@redhat.com> - 2:1.26.2-3
-- Add zlib-ng patch to fix RHEL-77911
-
-* Tue Dec 17 2024 Joe Orton <jorton@redhat.com> - 2:1.26.2-2
-- Add systemd instantiated service nginx@.service, allowing e.g. "systemctl
-  start nginx@foobar.service" to start an instance of nginx using
-  /etc/nginx/foobar.conf as the configuration.
-
-* Tue Dec 17 2024 Felix Kaechele <felix@kaechele.ca> - 2:1.26.2-1
-- Update to 1.26.2
-- fixes CVE-2024-7347

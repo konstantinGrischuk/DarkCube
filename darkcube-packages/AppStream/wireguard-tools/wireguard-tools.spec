@@ -51,20 +51,3 @@ WITH_BASHCOMPLETION=yes WITH_WGQUICK=yes WITH_SYSTEMDUNITS=yes -C src
 %{_unitdir}/wg-quick.target
 %{_mandir}/man8/wg.8*
 %{_mandir}/man8/wg-quick.8*
-
-%changelog
-* Wed Sep 24 2025 Hangbin Liu <haliu@redhat.com> - 1.0.20250521-1
-- Bump to new release (RHEL-116973)
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.0.20210914-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.0.20210914-5
-- Bump release for June 2024 mass rebuild
-
-* Fri May 24 2024 Hangbin Liu <haliu@redhat.com> - 1.0.20210914-4
-- Add gating test
-
-* Fri Aug 11 2023 Hangbin Liu <haliu@redhat.com> - 1.0.20210914-3
-- Convert spec license tag to SPDX format (RHELMISC-1353)

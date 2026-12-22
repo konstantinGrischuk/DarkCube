@@ -1,49 +1,32 @@
-## START: Set by rpmautospec
-## (rpmautospec version 0.8.4)
-## RPMAUTOSPEC: autorelease, autochangelog
-%define autorelease(e:s:pb:n) %{?-p:0.}%{lua:
-    release_number = 19;
-    base_release_number = tonumber(rpm.expand("%{?-b*}%{!?-b:1}"));
-    print(release_number + base_release_number - 1);
-}%{?-e:.%{-e*}}%{?-s:.%{-s*}}%{!?-n:%{?dist}}
-## END: Set by rpmautospec
 
 %global _hardened_build 1
 
 %bcond gpm %[!(0%{?rhel} >= 10)]
 %bcond webkit %[!(0%{?rhel} >= 10)]
 
-# This file is encoded in UTF-8.  -*- coding: utf-8 -*-
 Summary:       GNU Emacs text editor
 Name:          emacs
 Epoch:         1
 Version:       29.4
-Release:       %autorelease
+Release:        19%{?dist}
 License:       GPL-3.0-or-later AND CC0-1.0
 URL:           http://www.gnu.org/software/emacs/
 Source0:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz
 Source1:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz.sig
-# Emacs 29+ sign key
 Source2:       https://keys.openpgp.org/vks/v1/by-fingerprint/CEA1DE21AB108493CC9C65742E82323B8F4353EE
 Source4:       dotemacs.el
 Source5:       site-start.el
 Source6:       default.el
-# Emacs Terminal Mode, #551949, #617355
 Source7:       emacs-terminal.desktop
 Source8:       emacs-terminal.sh
 Source9:       emacs-desktop.sh
-# rhbz#713600
 Patch1:        emacs-spellchecker.patch
 Patch2:        emacs-system-crypto-policies.patch
-# causes a dependency on pkgconfig(systemd)
-# => remove it if we stop using this patch
 Patch3:        emacs-libdir-vs-systemd.patch
-# Avoid using the pure GTK build on X11 where it is unsupported:
 Patch4:        emacs-desktop.patch
 Patch5:        0001-configure-Remove-obsolete-check-for-b-i486-linuxaout.patch
 Patch6:        emacs-pgtk-on-x-error-message.patch
 Patch7:        emacs-man-el-shell-injection-vulnerability.patch
-# Avoid trademark issues
 Patch8:        pong-and-tetris-are-excluded.patch
 Patch9:        fix-flymake-tests-with-gcc-14.patch
 Patch10:       emacs-CVE-2024-53920.patch
@@ -108,10 +91,8 @@ BuildRequires: webkit2gtk4.1-devel
 
 BuildRequires: gnupg2
 
-# For lucid
 BuildRequires: Xaw3d-devel
 
-# for Patch3
 BuildRequires: pkgconfig(systemd)
 
 %ifarch %{ix86}
@@ -121,7 +102,6 @@ BuildRequires: make
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# Emacs doesn't run without a font, rhbz#732422
 Requires:      google-noto-sans-mono-vf-fonts
 Requires(preun): /usr/sbin/alternatives
 Requires(posttrans): /usr/sbin/alternatives
@@ -188,8 +168,6 @@ support, for running on a terminal.
 
 %package common
 Summary:       Emacs common files
-# The entire source code is GPLv3+ except lib-src/etags.c which is
-# also BSD.  Manual (info) is GFDL.
 License:       GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND BSD-3-Clause
 Requires(preun): /usr/sbin/alternatives
 Requires(posttrans): /usr/sbin/alternatives
@@ -200,23 +178,15 @@ Recommends:    enchant2
 Recommends:    info
 Provides:      %{name}-el = %{epoch}:%{version}-%{release}
 Obsoletes:     emacs-el < 1:24.3-29
-# transient.el is provided by emacs in lisp/transient.el
 Provides:      emacs-transient = 0.3.7
-# the existing emacs-transient package is obsoleted by emacs 28+, last package
-# version as of the release of emacs 28.1 is obsoleted
 Obsoletes:     emacs-transient < 0.3.0-4
 
 Requires:      libtree-sitter >= 0.22.5
 
-# Ideally, we'd package all tree-sitter parsers as RPMs, but, in the
-# meantime, we need the following packages for
-# treesit-install-language-grammar to be able to build the parsers for
-# us at runtime:
 Recommends:    ((gcc and gcc-c++) or clang)
 Recommends:    git
 
 Recommends:    libtree-sitter-java
-
 
 %description common
 %desc
@@ -254,7 +224,6 @@ Development header files for Emacs.
 
 %autosetup -p1
 
-# Avoid trademark issues
 rm lisp/play/pong.el lisp/play/pong.elc \
    lisp/play/tetris.el lisp/play/tetris.elc
 
@@ -266,7 +235,6 @@ autoconf
 %define setarch %{nil}
 %endif
 
-# Avoid duplicating doc files in the common subpackage
 ln -s ../../%{name}/%{version}/etc/COPYING doc
 ln -s ../../%{name}/%{version}/etc/NEWS doc
 
@@ -274,7 +242,6 @@ ln -s ../../%{name}/%{version}/etc/NEWS doc
 export CFLAGS="-DMAIL_USE_LOCKF %{build_cflags}"
 %set_build_flags
 
-# Build Lucid binary
 mkdir build-lucid && cd build-lucid
 ln -s ../configure .
 
@@ -301,7 +268,6 @@ ln -s ../configure .
 %{setarch} %make_build
 cd ..
 
-# Build binary without X support
 mkdir build-nw && cd build-nw
 ln -s ../configure .
 
@@ -318,7 +284,6 @@ ln -s ../configure .
 %{setarch} %make_build
 cd ..
 
-# Build GTK/X11 binary
 mkdir build-gtk+x11 && cd build-gtk+x11
 ln -s ../configure .
 
@@ -345,7 +310,6 @@ ln -s ../configure .
 %{setarch} %make_build
 cd ..
 
-# Build pure GTK binary
 mkdir build-pgtk && cd build-pgtk
 ln -s ../configure .
 
@@ -371,10 +335,8 @@ ln -s ../configure .
 %{setarch} %make_build
 cd ..
 
-# Remove versioned file so that we end up with .1 suffix and only one DOC file
 rm build-{gtk+x11,lucid,nw,pgtk}/src/emacs-%{version}.*
 
-# Create pkgconfig file
 cat > emacs.pc << EOF
 sitepkglispdir=%{site_lisp}
 sitestartdir=%{site_start_d}
@@ -384,7 +346,6 @@ Description: GNU Emacs text editor
 Version: %{epoch}:%{version}
 EOF
 
-# Create macros.emacs RPM macro file
 cat > macros.emacs << EOF
 %%_emacs_version %{version}
 %%_emacs_ev %{?epoch:%{epoch}:}%{version}
@@ -399,34 +360,26 @@ cd build-pgtk
 %make_install
 cd ..
 
-# Let alternatives manage the symlink
 rm %{buildroot}%{_bindir}/emacs
 touch %{buildroot}%{_bindir}/emacs
 
-# Do not compress the files which implement compression itself (#484830)
 gunzip %{buildroot}%{_datadir}/emacs/%{version}/lisp/jka-compr.el.gz
 gunzip %{buildroot}%{_datadir}/emacs/%{version}/lisp/jka-cmpr-hook.el.gz
 
-# Install the emacs with GTK toolkit
 install -p -m 0755 build-gtk+x11/src/emacs %{buildroot}%{_bindir}/emacs-%{version}-gtk+x11
 
-# Install the emacs with Lucid toolkit
 install -p -m 0755 build-lucid/src/emacs %{buildroot}%{_bindir}/emacs-%{version}-lucid
 
-# Install the emacs without graphical display
 install -p -m 0755 build-nw/src/emacs %{buildroot}%{_bindir}/emacs-%{version}-nw
 ln -s emacs-%{version}-nw %{buildroot}%{_bindir}/emacs-%{version}-nox
 ln -s emacs-nw %{buildroot}%{_bindir}/emacs-nox
 
-# Make sure movemail isn't setgid
 chmod 755 %{buildroot}%{emacs_libexecdir}/movemail
 
 mkdir -p %{buildroot}%{site_lisp}
 install -p -m 0644 %SOURCE5 %{buildroot}%{site_lisp}/site-start.el
 install -p -m 0644 %SOURCE6 %{buildroot}%{site_lisp}
 
-# This solves bz#474958, "update-directory-autoloads" now finally
-# works the path is different each version, so we'll generate it here
 echo "(setq source-directory \"%{_datadir}/emacs/%{version}/\")" \
  >> %{buildroot}%{site_lisp}/site-start.el
 
@@ -434,47 +387,33 @@ mv %{buildroot}%{_bindir}/{etags,etags.emacs}
 mv %{buildroot}%{_mandir}/man1/{ctags.1.gz,gctags.1.gz}
 mv %{buildroot}%{_mandir}/man1/{etags.1.gz,etags.emacs.1.gz}
 mv %{buildroot}%{_bindir}/{ctags,gctags}
-# BZ 927996
 mv %{buildroot}%{_infodir}/{info.info.gz,info.gz}
 
 mkdir -p %{buildroot}%{site_lisp}/site-start.d
 
-# Default initialization file
 mkdir -p %{buildroot}%{_sysconfdir}/skel
 install -p -m 0644 %SOURCE4 %{buildroot}%{_sysconfdir}/skel/.emacs
 
-# Install pkgconfig file
 mkdir -p %{buildroot}/%{pkgconfig}
 install -p -m 0644 emacs.pc %{buildroot}/%{pkgconfig}
 
-# Install rpm macro definition file
 mkdir -p %{buildroot}%{_rpmconfigdir}/macros.d
 install -p -m 0644 macros.emacs %{buildroot}%{_rpmconfigdir}/macros.d/
 
-# Installing emacs-terminal binary
 install -p -m 755 %SOURCE8 %{buildroot}%{_bindir}/emacs-terminal
 
-# After everything is installed, remove info dir
 rm -f %{buildroot}%{_infodir}/dir
 
-# Install desktop files
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications \
                      %SOURCE7
 
-# Install a wrapper to avoid running the Wayland-only build on X11
 install -p -m 0755 %SOURCE9 %{buildroot}%{_bindir}/emacs-desktop
 
-# Remove duplicate desktop-related files
 rm %{buildroot}%{_datadir}/%{name}/%{version}/etc/%{name}.{desktop,service}
 
-# We don't ship the client variants yet
-# https://src.fedoraproject.org/rpms/emacs/pull-request/12
 rm %{buildroot}%{_datadir}/applications/emacsclient.desktop
 rm %{buildroot}%{_datadir}/applications/emacsclient-mail.desktop
 
-#
-# Create file lists
-#
 rm -f *-filelist {common,el}-*-files
 
 ( TOPDIR=${PWD}
@@ -485,23 +424,18 @@ rm -f *-filelist {common,el}-*-files
 
 )
 
-# Sorted list of info files
 %define info_files auth autotype bovine calc ccmode cl dbus dired-x ebrowse ede ediff edt efaq eglot eieio eintr elisp emacs-gnutls emacs-mime emacs epa erc ert eshell eudc eww flymake forms gnus htmlfontify idlwave ido mairix-el message mh-e modus-themes newsticker nxml-mode octave-mode org pcl-cvs pgg rcirc reftex remember sasl sc semantic ses sieve smtpmail speedbar srecode todo-mode tramp transient url use-package vhdl-mode vip viper vtable widget wisent woman
 
 for info_f in %info_files; do
     echo "%{_infodir}/${info_f}.info*" >> info-filelist
 done
-# info.gz is a rename of info.info.gz and thus needs special handling
 echo "%{_infodir}/info*" >> info-filelist
 
-# Put the lists together after filtering  ./usr to /usr
 sed -i -e "s|\.%{_prefix}|%{_prefix}|" *-files
 grep -vhE '%{site_lisp}(|/(default\.el|site-start\.d|site-start\.el))$' {common,el}-*-files > common-filelist
 
-# Remove old icon
 rm %{buildroot}%{_datadir}/icons/hicolor/scalable/mimetypes/emacs-document23.svg
 
-# Install all the pdmp with fingerprints
 pgtk_pdmp="emacs-$(./build-pgtk/src/emacs --fingerprint 2>&1 | sed 's/.* //').pdmp"
 install -p -m 0644 build-pgtk/src/emacs.pdmp %{buildroot}%{emacs_libexecdir}/${pgtk_pdmp}
 
@@ -627,106 +561,3 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/*.desktop
 
 %files devel
 %{_includedir}/emacs-module.h
-
-%changelog
-## START: Generated by rpmautospec
-* Fri Nov 27 2026 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-19
-- tramp: fix CVE-2026-108976 backport for emacs 29.4 (CVE-2026-108976)
-
-* Fri Nov 13 2026 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-18
-- tramp: strengthen user and host name validation (CVE-2026-108976)
-
-* Wed Nov 04 2026 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-17
-- flymake: generalize trusted-content-p check to all backends
-  (CVE-2026-96442)
-
-* Tue Oct 20 2026 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-16
-- Fix arbitrary code execution upon opening file (CVE-2026-96269)
-
-* Mon Oct 05 2026 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-15
-- tramp: restrict user name to prevent shell injection (CVE-2026-79992)
-
-* Mon Oct 05 2026 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-14
-- image: fix integer overflow in pbm_load (CVE-2026-77219)
-
-* Fri Mar 06 2026 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-13
-- Fix CVE-2024-53920 arbitrary code execution vulnerability
-
-* Tue Jun 17 2025 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-12
-- Fix flymake tests with GCC 14
-
-* Tue Jun 17 2025 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-11
-- Pong and Tetris are excluded
-
-* Mon Mar 10 2025 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-10
-- Fix man.el shell injection vulnerability
-
-* Thu Nov 14 2024 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-9
-- Add libtree-sitter as runtime dependency
-
-* Wed Nov 13 2024 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-8
-- Bump release
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1:29.4-7
-- Bump release for October 2024 mass rebuild:
-
-* Wed Sep 18 2024 Lukáš Zaoral <lzaoral@redhat.com> - 1:29.4-6
-- tests: fix filter to include missing gating tests
-
-* Wed Sep 18 2024 Lukáš Zaoral <lzaoral@redhat.com> - 1:29.4-5
-- tests: fix URL to internal tests repo
-
-* Thu Aug 22 2024 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-4
-- Unset custom linker flags
-
-* Thu Aug 22 2024 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-3
-- Improve the security of the generated code by hardening
-
-* Wed Aug 21 2024 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-2
-- Disable Native-Compilation feature
-
-* Wed Aug 07 2024 Jacek Migacz <jmigacz@redhat.com> - 1:29.4-1
-- Rebase to version 29.4
-
-* Tue Aug 06 2024 Frantisek Sumsal <fsumsal@redhat.com> - 1:29.2-7
-- Add gating configuration for C10S/RHEL10
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1:29.2-6
-- Bump release for June 2024 mass rebuild
-
-* Mon Apr 29 2024 Pavol Žáčik <pzacik@redhat.com> - 1:29.2-5
-- Remove liblockfile dependency
-
-* Tue Feb 06 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 1:29.2-4
-- Disable gpm on ELN
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:29.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Peter Oliver <git@mavit.org.uk> - 1:29.2-2
-- Remember to update sources.
-
-* Mon Jan 22 2024 Peter Oliver <git@mavit.org.uk> - 1:29.2-1
-- Update to version 29.2
-
-* Wed Jan 17 2024 Tim Landscheidt <tim@tim-landscheidt.de> - 1:29.1-16
-- Add -W option to %%_emacs_bytecompile
-
-* Fri Jan 05 2024 Lukáš Zaoral <lzaoral@redhat.com> - 1:29.1-15
-- use correct BuildRequires for SQLite support
-
-* Sun Nov 19 2023 Peter Oliver <git@mavit.org.uk> - 1:29.1-14
-- Recommend libtree-sitter-java.
-
-* Tue Nov 07 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 1:29.1-13
-- Fix alternatives dependencies
-
-* Sat Oct 21 2023 Peter Oliver <git@mavit.org.uk> - 1:29.1-12
-- Fix typo.
-
-* Sat Oct 21 2023 Peter Oliver <git@mavit.org.uk> - 1:29.1-11
-- Fix typo.
-
-* Sat Oct 21 2023 Peter Oliver <git@mavit.org.uk> - 1:29.1-10
-- RPMAUTOSPEC: unresolvable merge
-## END: Generated by rpmautospec

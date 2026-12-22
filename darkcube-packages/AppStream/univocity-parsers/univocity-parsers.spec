@@ -21,7 +21,6 @@ BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
 %endif
 
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -45,7 +44,6 @@ API documentation for %{name}.
 %pom_remove_plugin :maven-javadoc-plugin
 
 %build
-# Tests require univocity-output-tester, which is not packaged yet.
 %mvn_build -f -- -Dmaven.compiler.source=1.8 -Dmaven.compiler.target=1.8
 
 %install
@@ -57,118 +55,3 @@ API documentation for %{name}.
 
 %files javadoc -f .mfiles-javadoc
 %license LICENSE-2.0.html
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.9.1-14
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Aug 05 2024 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.9.1-13
-- Switch Java compiler source/target to 1.8
-- Resolves: RHEL-52705
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 2.9.1-13
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2.9.1-12
-- Bump release for June 2024 mass rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.1-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Sep 01 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.9.1-10
-- Convert License tag to SPDX format
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.1-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.1-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.1-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Sat Feb 05 2022 Jiri Vanek <jvanek@redhat.com> - 2.9.1-6
-- Rebuilt for java-17-openjdk as system jdk
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Nov 02 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.9.1-4
-- Fix build with OpenJDK 17
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon May 17 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.9.1-2
-- Bootstrap build
-- Non-bootstrap build
-
-* Sat Jan 30 2021 Fabio Valentini <decathorpe@gmail.com> - 2.9.1-1
-- Update to version 2.9.1.
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jan 26 2021 Marian Koncek <mkoncek@redhat.com> - 2.9.1-1
-- Update to upstream version 2.9.1
-
-* Fri Sep 11 2020 Marian Koncek <mkoncek@redhat.com> - 2.9.0-1
-- Update to upstream version 2.9.0
-
-* Fri Aug 28 2020 Fabio Valentini <decathorpe@gmail.com> - 2.9.0-1
-- Update to version 2.9.0.
-
-* Thu Aug 13 2020 Mat Booth <mat.booth@redhat.com> - 2.8.4-5
-- Make OSGi requirement on com.googlecode.openbeans optional
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.8.4-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jul 29 2020 Marian Koncek <mkoncek@redhat.com> - 2.8.4-1
-- Update to upstream version 2.8.4
-
-* Tue Jul 14 2020 Mat Booth <mat.booth@redhat.com> - 2.8.4-3
-- Allow building without tests
-
-* Sat Jul 11 2020 Jiri Vanek <jvanek@redhat.com> - 2.8.4-2
-- Rebuilt for JDK-11, see https://fedoraproject.org/wiki/Changes/Java11
-
-* Thu Feb 13 2020 Fabio Valentini <decathorpe@gmail.com> - 2.8.4-1
-- Update to version 2.8.4.
-
-* Fri Jan 31 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.8.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Tue Nov 05 2019 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.8.3-2
-- Mass rebuild for javapackages-tools 201902
-
-* Sun Oct 06 2019 Fabio Valentini <decathorpe@gmail.com> - 2.8.3-1
-- Update to version 2.8.3.
-
-* Tue Aug 13 2019 Marian Koncek <mkoncek@redhat.com> - 2.8.3-1
-- Update to upstream version 2.8.3
-
-* Sat Jul 27 2019 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.5-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Mon Jul 22 2019 Marian Koncek <mkoncek@redhat.com> - 2.8.2-1
-- Update to upstream version 2.8.2
-
-* Fri May 24 2019 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.5.5-6
-- Mass rebuild for javapackages-tools 201901
-
-* Sun Feb 03 2019 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.5-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Tue Aug 21 2018 Mat Booth <mat.booth@redhat.com> - 2.5.5-4
-- Remove unnecessary javadoc invocation
-
-* Sat Jul 14 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.5-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Thu Sep 14 2017 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.5.5-1
-- Initial packaging

@@ -1,7 +1,4 @@
-#global commit 7274cfad453d770f36b53ec5a2294ddd6d905703
-#global shortcommit %(c=%{commit}; echo ${c:0:7})
 
-#global pre beta.1
 
 Name:          tesseract-tessdata
 Version:       4.1.0
@@ -17,9 +14,6 @@ Source0:       https://github.com/tesseract-ocr/tessdata_fast/archive/%{commit}/
 Source0:       https://github.com/tesseract-ocr/tessdata_fast/archive/%{version}%{?pre:-%pre}/tessdata_fast-%{version}%{?pre:-%pre}.tar.gz
 %endif
 
-
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -28,13 +22,11 @@ Open Source OCR Engine.
 
 These models only work with the LSTM OCR engine of Tesseract 4.
 
-
 %package        doc
 Summary:        Documentation for %{name}
 
 %description    doc
 The %{name}-doc package contains the documentation for %{name}.
-
 
 %package -n tesseract-osd
 Summary:       Orientation & Script Detection Data for tesseract
@@ -45,7 +37,6 @@ Requires:      %{name}-doc = %{version}-%{release}
 %description -n tesseract-osd
 Orientation & Script Detection data for the Tesseract Open Source OCR Engine.
 
-
 %package -n tesseract-equ
 Summary:       Equation traineddata for tesseract
 BuildArch:     noarch
@@ -55,13 +46,6 @@ Requires:      %{name}-doc = %{version}-%{release}
 %description -n tesseract-equ
 Data for processing images of mathematics with the Tesseract Open Source OCR Engine.
 
-
-# define lang_subpkg macro
-# m: 3 letter macrolanguage code
-# l: langcode used in Provides and Supplements tags
-# n: language name
-# -m and -n is needed for subpackages, -l is optional
-#
 %define lang_subpkg(l:m:n:) \
 %define macrolang %{-m:%{-m*}}%{!-m:%{error:3 letter Language code not defined}} \
 %define langcode %{-l:%{-l*}}%{!-l:%{error:Language code not defined}} \
@@ -82,10 +66,6 @@ trained models for the Tesseract Open Source OCR Engine.\
 %files -n tesseract-langpack-%{macrolang}\
 %{_datadir}/tesseract/tessdata/%{macrolang}.*
 
-# define script_subpkg macro
-# s: script name
-# n: package name
-#
 %define script_subpkg(s:n:) \
 %define scriptname %{-s:%{-s*}}%{!-s:%{error:Script name defined}} \
 %define filename %{-n:%{-n*}}%{!-n:%{error:Package name not defined}} \
@@ -105,8 +85,6 @@ trained models for the Tesseract Open Source OCR Engine.\
 %dir %{_datadir}/tesseract/tessdata/script/\
 %{_datadir}/tesseract/tessdata/script/%{filename}.*
 
-# see https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
-# and https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes
 %lang_subpkg -m afr -l af -n Afrikaans
 %lang_subpkg -m amh -l an -n Amharic
 %lang_subpkg -m ara -l ar -n Arabic
@@ -269,7 +247,6 @@ trained models for the Tesseract Open Source OCR Engine.\
 %script_subpkg -n Tibetan -s Tibetan
 %script_subpkg -n Vietnamese -s Vietnamese
 
-
 %prep
 %if 0%{?commit:1}
 %autosetup -p1 -n tessdata_fast-%{commit}
@@ -277,24 +254,17 @@ trained models for the Tesseract Open Source OCR Engine.\
 %autosetup -p1 -n tessdata_fast-%{version}%{?pre:-%pre}
 %endif
 
-
 %build
-# Nothing to build
-
 
 %install
 mkdir -p %{buildroot}/%{_datadir}/tesseract/tessdata/
 cp -a * %{buildroot}/%{_datadir}/tesseract/tessdata/
 
-# Install these through %%license and %%doc
 rm -f %{buildroot}/%{_datadir}/tesseract/tessdata/LICENSE
 rm -f %{buildroot}/%{_datadir}/tesseract/tessdata/README.md
 
-# https://github.com/tesseract-ocr/tessdata_fast/issues/27
 rm -f %{buildroot}/%{_datadir}/tesseract/tessdata/configs
 rm -f %{buildroot}/%{_datadir}/tesseract/tessdata/pdf.ttf
-
-
 
 %files doc
 %license LICENSE
@@ -305,61 +275,3 @@ rm -f %{buildroot}/%{_datadir}/tesseract/tessdata/pdf.ttf
 
 %files -n tesseract-equ
 %{_datadir}/tesseract/tessdata/equ.traineddata
-
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 4.1.0-9
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 4.1.0-8
-- Bump release for June 2024 mass rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Wed Feb 17 2021 Sandro Mani <manisandro@gmail.com> - 4.1.0-1
-- Update to 4.1.0
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Sep 29 2020 Sandro Mani <manisandro@gmail.com> - 4.0.0-9
-- Fix supplements
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Fri Jan 31 2020 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Sat Jul 27 2019 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Wed Jul 17 2019 Sandro Mani <manisandro@gmail.com> - 4.0.0-5
-- Improve subpackage descriptions
-- Make script subpackages own the script directory
-- Bump release to -5
-
-* Wed Jul 17 2019 Sandro Mani <manisandro@gmail.com> - 4.0.0-2
-- Make all langpack / script subpackages require tesseract for tessdata dir ownership
-- Fix tesseract-osd requires
-- Fix typo cirilic -> cyrillic
-
-* Tue Jul 16 2019 Sandro Mani <manisandro@gmail.com> - 4.0.0-1
-- Initial package split from the tesseract package

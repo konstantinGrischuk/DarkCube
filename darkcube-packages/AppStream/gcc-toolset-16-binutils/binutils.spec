@@ -15,153 +15,69 @@
 
 Summary: A GNU collection of binary utilities
 Name: %{?scl_prefix}binutils
-# Note - a version number of X.XX is an offical upstream GNU Binutils release.
-# A version number of X.XX.50 is a snapshot of the upstream development sources.
-# A version number of X.XX.90 is a pre-release snapshot.
-# The variable %%{source} (see below) should be set to indicate which of these
-# origins is being used.
 Version: 2.46
 Release: 3%{?dist}
 License: GPL-3.0-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND BSD-3-Clause AND GFDL-1.3-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL: https://sourceware.org/binutils
 
-#---Start of Configure Options-----------------------------------------------
-
-# The binutils can be built with the following parameters to change
-#  the default behaviour:
-
-# --with    bootstrap    Build with minimal dependencies.
-# --with    clang        Force building with CLANG instead of GCC.
-# --with    crossbuilds  Build cross targeted versions of the binutils as well as natives.
-# --with    debug        Build without optimizations and without splitting the debuginfo into a separate file.
-# --without debuginfod   Disable support for debuginfod.
-# --without docs         Skip building documentation.  Default is with docs, except when building a cross binutils.
-# --without gold         Disable building of the GOLD linker.
-# --without gprofng      Do not build the GprofNG profiler.
-# --without systemzlib   Use the binutils version of zlib.  Default is to use the system version.
-# --without testsuite    Do not run the testsuite.  Default is to run it.
-# --without xxhash       Do not link against the xxhash library.
-# --without zstd         Do not link against the zstd library.
-
-# Other configuration options can be set by modifying the following defines.
-
-# Create shared libraries.
 %define enable_shared 1
 
-# Create deterministic archives (ie ones without timestamps).
-# Default is off because of BZ 1195883.
 %define enable_deterministic_archives 0
 
-# Generate a warning when linking creates an executable stack
 %define warn_for_executable_stacks 1
 
-# Generate a warning when linking creates a segment with read, write and execute permissions
 %define warn_for_rwx_segments 1
 
-# Turn the above warnings into errors.
-# Only effective if the warnings are enabled.
-# Disabled by default because this is now handled by a macro in redhat-rpm-config.
 %define error_for_executable_stacks 0
 %define error_for_rwx_segments 0
 
-# Enable support for GCC LTO compilation.
-# Disable if it is necessary to work around bugs in LTO.
 %define enable_lto 1
 
-# Enable support for generating new dtags in the linker
-# Disable if it is necessary to use RPATH instead.
-# Currently enabled for Fedora, disabled for system RHEL but enabled for GTS.
 %define enable_new_dtags 1
 
-# Enable the compression of debug sections as default behaviour of the
-# assembler and linker.  This option is disabled for now.  The assembler and
-# linker have command line options to override the default behaviour.
 %define default_compress_debug 0
 
-# Default to read-only-relocations (relro) in shared binaries.
-# This is enabled as a security feature.
 %define default_relro 1
 
-# Enable the default generation of GNU Build notes by the assembler.
-# This option is disabled as it has turned out to be problematic for the i686
-# architecture, although the exact reason has not been determined.  (See
-# BZ 1572485).  It also breaks building EFI binaries on AArch64, as these
-# cannot have relocations against absolute symbols.
 %define default_generate_notes 0
 
-# Enable thread support in the GOLD linker (if it is being built).  This is
-# particularly important if plugins to the linker intend to use threads
-# themselves.  See BZ 1636479 for more details.  This option is made
-# configurable in case there is ever a need to disable thread support.
 %define enable_threading 1
 
-# Enable the use of separate code and data segments.  Whilst potentially
-# useful from a security point of view, it is problematic from a file
-# size point of view.  So for now, only enable it for the i686, x86_64
-# and riscv64 architectures as these are the ones that have the most
-# potential vulnerability.
 %ifarch %{ix86} x86_64 riscv64
 %define enable_separate_code 1
 %else
 %define enable_separate_code 0
 %endif
 
-# Enable the creation of relocations against the contents of read-only
-# sections (such as .text).  This is a security vulnerability, so it is
-# disabled here by default.
-# Note - the upstream GNU Binutils sources enable the generation of this
-# kind of relocation by default, so this is a difference between Ferdora
-# and upstream.
 %define enable_textrel 0
 
-# Default: build with normal dependencies.
 %bcond_with bootstrap
-# Default: do not build with debugging enabled.
 %bcond_with debug
-# Default: support debuginfod.
 %bcond_without debuginfod
-# Default: build documentation.
 %bcond_without docs
-# Default: build binutils-gprofng package.
 %bcond_without gprofng
-# Default: use the system supplied version of the zlib compression library.
 %bcond_without systemzlib
-# Default: run the testsuites.
 %bcond_without testsuite
 %ifarch riscv64
 %undefine with_testsuite
 %endif
-# Default: use the xxhash-devel library.
 %bcond_without xxhash
-# Default: Use the libztsd-devel library.
 %bcond_without zstd
-# Default: do not create cross targeted versions of the binutils.
 %bcond_with crossbuilds
 
-# Note - in the future the gold linker will become deprecated.
 %ifnarch riscv64
 %bcond_without gold
 %else
-# RISC-V does not have ld.gold thus disable by default.
 %bcond_with gold
 %endif
 
-# Allow the user to override the compiler used to build the binutils.
-# The default build compiler is gcc if %%toolchain is not clang.
 %if "%toolchain" == "clang"
 %bcond_without clang
 %else
 %bcond_with clang
 %endif
 
-#----------------------------------------------------------------------------
-
-# Bootstrapping: Set this to 1 to build the binutils with the system gcc.
-# Then once GTS-gcc is built and in the buildroot, reset this variable
-# to 0, bump the NVR and rebuild GTS-binutils.
 %define bootstrapping 0
-
-#----End of Configure Options------------------------------------------------
 
 %if %{with clang}
 %global toolchain clang
@@ -186,57 +102,18 @@ URL: https://sourceware.org/binutils
 %define enable_shared 0
 %endif
 
-# GprofNG currenly only supports the x86 and AArch64 architectures.
 %ifnarch x86_64 aarch64
 %undefine with_gprofng
 %endif
 
-# The opcodes library needs a few functions defined in the bfd
-# library, but these symbols are not defined in the stub bfd .so
-# that is available at link time.  (They are present in the real
-# .so that is used at run time).
 %undefine _strict_symbol_defs_build
 
-# BZ 1924068.  Since applications that use the BFD library are
-# required to link against the static version, ensure that it retains
-# its debug informnation.
 %undefine __brp_strip_static_archive
 
-#----------------------------------------------------------------------------
-
-# Indicate where the sources come from.
-#
-# Official releases come from:  https://ftp.gnu.org/gnu/binutils
-# Pre releases come from:       https://sourceware.org/pub/binutils/snapshots/
-#   (Even numbered pre releases include gold)
-# Snapshots come from:          https://snapshots.sourceware.org/binutils/trunk/
-# Tarballs are made by hand following a process outlined in this document:
-#                               https://fedoraproject.org/wiki/BinutilsRawhideSync
-#
-# Note - the Linux Kernel binutils releases are too unstable and contain
-# too many controversial patches so we stick with the official GNU version
-# instead.
-#
-# Note - there is a confusing misnomer in the URL for the pre-release tarballs.
-# They are a "snapshot" of the about to be released branch sources, rather than
-# a snapshot of the mainline development sources.
-
 %define source official-release
-# %%define source even-pre-release
-# %%define source odd-pre-release
-# %%define source snapshot
-# %%define source tarball
-
-# For snapshots and tarballs an extension is used to indicate the commit ID.
-# We need to know that so that the source extraction process will work
-# correctly.  Note %%(echo) is used because you cannot directly set a
-# spec variable to a hexadecimal string value.
-
-# %%define commit_id %%(echo "ba5838a98fb")
 
 %if "%{source}" == "official-release"
 Source0: https://ftp.gnu.org/gnu/binutils/binutils-with-gold-%{version}.tar.xz
-# Source0: https://ftp.gnu.org/gnu/binutils/binutils-%%{version}.tar.xz
 %elif "%{source}" == "even-pre-release"
 Source0: binutils-with-gold-%{version}.tar.xz
 %elif "%{source}" == "odd-pre-release"
@@ -249,148 +126,67 @@ Source0: binutils-%{version}-%{commit_id}.tar.xz
 
 Source1: binutils-2.19.50.0.1-output-format.sed
 
-#----------------------------------------------------------------------------
-
-# Purpose:  Use /lib64 and /usr/lib64 instead of /lib and /usr/lib in the
-#           default library search path of 64-bit targets.
-# Lifetime: Permanent, but it should not be.  This is a bug in the libtool
-#           sources used in both binutils and gcc, (specifically the
-#           libtool.m4 file).  These are based on a version released in 2009
-#           (2.2.6?) rather than the latest version.  (Definitely fixed in
-#           libtool version 2.4.6).
 Patch01: binutils-libtool-lib64.patch
 
-# Purpose:  Appends a RHEL or Fedora release string to the generic binutils
-#           version string.
-# Lifetime: Permanent.  This is a RHEL/Fedora specific patch.
 Patch02: binutils-version.patch
 
-# Purpose:  Exports the demangle.h header file (associated with the libiberty
-#           sources) with the binutils-devel rpm.
-# Lifetime: Permanent.  This is a RHEL/Fedora specific patch.
 Patch03: binutils-export-demangle.h.patch
 
-# Purpose:  Disables the check in the BFD library's bfd.h header file that
-#           config.h has been included before the bfd.h header.  See BZ
-#           #845084 for more details.
-# Lifetime: Permanent - but it should not be.  The bfd.h header defines
-#           various types that are dependent upon configuration options, so
-#           the order of inclusion is important.
-# FIXME:    It would be better if the packages using the bfd.h header were
-#           fixed so that they do include the header files in the correct
-#           order.
 Patch04: binutils-no-config-h-check.patch
 
-# Purpose:  Disable an x86/x86_64 optimization that moves functions from the
-#           PLT into the GOTPLT for faster access.  This optimization is
-#           problematic for tools that want to intercept PLT entries, such
-#           as ltrace and LD_AUDIT.  See BZs 1452111 and 1333481.
-# Lifetime: Permanent.  But it should not be.
-# FIXME:    Replace with a configure time option.
 Patch05: binutils-revert-PLT-elision.patch
 
-# Purpose:  Do not create PLT entries for AARCH64 IFUNC symbols referenced in
-#           debug sections.
-# Lifetime: Permanent.
-# FIXME:    Find related bug.  Decide on permanency.
 Patch06: binutils-2.27-aarch64-ifunc.patch
 
-# Purpose:  Stop the binutils from statically linking with libstdc++.
-# Lifetime: Permanent.
 Patch07: binutils-do-not-link-with-static-libstdc++.patch
 
-# Purpose:  Allow the binutils to be configured with any (recent) version of
-#            autoconf.
-# Lifetime: Fixed in 2.46 (maybe ?)
 Patch08: binutils-autoconf-version.patch
 
-# Purpose:  Stop libtool from inserting useless runpaths into binaries.
-# Lifetime: Who knows.
 Patch09: binutils-libtool-no-rpath.patch
 
-# Purpose:  Fix binutils testsuite failures.
-# Lifetime: Permanent, but varies with each rebase.
 Patch10: binutils-testsuite-fixes.patch
 
-# Purpose:  Fix binutils testsuite failures for the RISCV-64 target.
-# Lifetime: Permanent, but varies with each rebase.
 Patch11: binutils-riscv-testsuite-fixes.patch
 
-# Purpose:  Fix the ar test of non-deterministic archives.
-# Lifetime: Fixed in 2.46
 Patch12: binutils-fix-ar-test.patch
 
-# Purpose:  Fix a seg fault in the AArch64 linker when building u-boot.
-# Lifetime: Fixed in 2.46
 Patch13: binutils-aarch64-small-plt0.patch
 
 %if %{with gold}
 
-# Purpose:  Make the GOLD linker ignore the "-z pack-relative-relocs" command line option.
-# Lifetime: Fixed in 2.46 (maybe)
 Patch14: binutils-gold-pack-relative-relocs.patch
 
-# Purpose:  Let the gold linker ignore --error-execstack and --error-rwx-segments.
-# Lifetime: Fixed in 2.46 (maybe)
 Patch15: binutils-gold-ignore-execstack-error.patch
 
-# Purpose:  Stop gold from aborting when input sections with the same name
-#            have different flags.
-# Lifetime: Fixed in 2.43 (maybe)
 Patch16: binutils-gold-mismatched-section-flags.patch
 
-# Purpose:  Change the gold configuration script to only warn about
-#            unsupported targets.  This allows the binutils to be built with
-#            BPF support enabled.
-# Lifetime: Permanent.
 Patch17: binutils-gold-warn-unsupported.patch
 
-# Purpose:  Enable the creation of .note.gnu.property sections by the GOLD
-#            linker for x86 binaries.
-# Lifetime: Permanent.
 Patch18: binutils-gold-i386-gnu-property-notes.patch
 
-# Purpose:  Stop an abort when using dwp to process a file with no dwo links.
-# Lifetime: Fixed in 2.46 (maybe)
 Patch19: binutils-gold-empty-dwp.patch
 %endif
 
-# Purpose:  Fix ld testsuite failures when enable_textrel is set.
-# Lifetime: Permanent.
 Patch20: binutils-ld-default-z-text.patch
 
-#----------------------------------------------------------------------------
-
-# Purpose:  Remove the Build protected-func-2 without PIE linker tests
-#            as these are currently failing.
-# Lifetime: TEMPORARY - should be fixed by the 2.46 release.
 Patch98: binutils-remove-ld-protected-func-2-test.patch
 
-# Purpose:  Suppress the x86 linker's p_align-1 tests due to kernel bug on CentOS-10.
-# Lifetime: TEMPORARY
 Patch99: binutils-suppress-ld-align-tests.patch
-
-#----------------------------------------------------------------------------
 
 Provides: bundled(libiberty)
 
 %if %{with debug}
-# Define this if you want to skip the strip step and preserve debug info.
-# Useful for testing.
 %define __debug_install_post : > %{_builddir}/%{?buildsubdir}/debugfiles.list
 %define debug_package %{nil}
 %endif
 
-# Perl, sed and touch are all used in the %%prep section of this spec file.
 BuildRequires: autoconf, automake, perl, sed, coreutils, make
 
-# Bison is used to generate gold/yyscript.c and ld/ldgram.c.
 BuildRequires: bison
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
 %if ! %{bootstrapping}
-# Libatomic is automatically added to the link command line by GTS-gcc.
 BuildRequires: %{?scl_prefix}libatomic-devel
 %endif
 
@@ -409,9 +205,6 @@ BuildRequires: clang compiler-rt
 %else
 %if %{bootstrapping}
 
-# Note - during GTS bootstrap these have to use the system compiler.
-# Note - during GTS bootstrap it may be necessary to build the binutils without
-# annobin annotations.
 %undefine _annotated_build
 
 %define gcc_package gcc
@@ -421,10 +214,6 @@ BuildRequires: clang compiler-rt
 %define gxx_for_binutils /usr/bin/g++
 
 %else
-
-# Use the GTS version of gcc to build the binutils so that the built static libraries
-# (libfd.a, libopcodes.a libiberty.a libsframe.a) use the same LTO version as the one
-# that will be used by consumers of GTS binutils.
 
 %define gcc_package %{?scl_prefix}gcc
 %define gxx_package %{?scl_prefix}gcc-c++
@@ -445,10 +234,7 @@ BuildRequires: %{gxx_package}
 
 %endif
 
-#----------------------------------------------------------------------------
-
 %if %{with gold}
-# Gold needs bison in order to build gold/yyscript.c.  The GOLD testsuite needs a static libc++
 BuildRequires: m4, libstdc++-static
 
 %if ! %{with clang}
@@ -462,8 +248,6 @@ BuildRequires: %{?scl_prefix}gcc-c++
 %endif
 %endif
 
-#----------------------------------------------------------------------------
-
 %if %{without bootstrap}
 
 BuildRequires: gettext, flex, jansson-devel
@@ -474,12 +258,9 @@ BuildRequires: zlib-devel
 
 %endif
 
-#----------------------------------------------------------------------------
-
 %if %{with docs}
 
 BuildRequires: texinfo >= 4.0
-# BZ 920545: We need pod2man in order to build the manual pages.
 BuildRequires: /usr/bin/pod2man
 
 %else
@@ -488,14 +269,8 @@ BuildRequires: findutils
 
 %endif
 
-#----------------------------------------------------------------------------
-
 %if %{with testsuite}
 
-# Required for: ld-bootstrap/bootstrap.exp bootstrap with --static
-# It should not be required for: ld-elf/elf.exp static {preinit,init,fini} array
-# relro_test.sh uses dc which is part of the bc rpm, hence its inclusion here.
-# sharutils is needed so that we can uuencode the testsuite results.
 BuildRequires: dejagnu, glibc-static, sharutils, bc, libstdc++
 
 %if %{with systemzlib}
@@ -504,25 +279,17 @@ BuildRequires: zlib-devel
 
 %endif
 
-#----------------------------------------------------------------------------
-
 %if %{with debuginfod}
 BuildRequires: elfutils-debuginfod-client-devel
 %endif
-
-#----------------------------------------------------------------------------
 
 %if %{with xxhash}
 BuildRequires: xxhash-devel
 %endif
 
-#----------------------------------------------------------------------------
-
 %if %{with zstd}
 BuildRequires: libzstd-devel
 %endif
-
-#----------------------------------------------------------------------------
 
 %if %have_scl_utils
 %{?scl:Requires:%scl_runtime}
@@ -541,16 +308,11 @@ Requires:  (%{?scl_prefix}runtime >= %{gts_ver} with %{?scl_prefix}runtime < %{g
 Requires(post):  %{alternatives_cmd}
 Requires(preun): %{alternatives_cmd}
 
-# We also need rm.
 Requires(post): coreutils
 
-# On ARM EABI systems, we do want -gnueabi to be part of the
-# target triple.
 %ifnarch %{arm}
 %define _gnu %{nil}
 %endif
-
-#----------------------------------------------------------------------------
 
 %description
 Binutils is a collection of binary utilities, including ar (for
@@ -565,8 +327,6 @@ of an object or archive file), strings (for listing printable strings
 from files), strip (for discarding symbols), and addr2line (for
 converting addresses to file and line).
 
-#----------------------------------------------------------------------------
-
 %package devel
 Summary: BFD and opcodes static and dynamic libraries and header files
 Provides: %{?scl_prefix}binutils-static = %{version}-%{release}
@@ -574,7 +334,6 @@ Provides: %{?scl_prefix}binutils-static = %{version}-%{release}
 Requires: zlib-devel
 %endif
 Requires: %{?scl_prefix}binutils = %{version}-%{release}
-# BZ 1215242: We need touch...
 Requires: coreutils
 
 %description devel
@@ -591,22 +350,12 @@ dynamic libraries.
 Developers starting new projects are strongly encouraged to consider
 using libelf instead of BFD.
 
-# BZ 1924068.  Since applications that use the BFD library are
-# required to link against the static version, ensure that it retains
-# its debug informnation.
-# FIXME: Yes - this is being done twice.  I have no idea why this
-# second invocation is necessary but if both are not present the
-# static archives will be stripped.
 %undefine __brp_strip_static_archive
-
-#----------------------------------------------------------------------------
 
 %if %{with gold}
 
 %package gold
 Summary: The GOLD linker, a faster alternative to the BFD linker
-# The GOLD linker is now deprecated as it is not being developed upstream.
-# For more details see: https://fedoraproject.org/wiki/Changes/DeprecateGoldLinker
 Provides: deprecated()
 Requires: %{?scl_prefix}binutils >= %{version}
 
@@ -617,14 +366,11 @@ BFD linker, and it supports features such as Identical Code Folding and
 Incremental linking.  Unfortunately it is not as well maintained as the BFD
 linker, and it may become deprecated in the future.
 
-# The higher of these two numbers determines the default linker.
 %{!?ld_gold_priority:%global ld_gold_priority   30}
 
 %endif
 
 %{!?ld_bfd_priority: %global ld_bfd_priority    50}
-
-#----------------------------------------------------------------------------
 
 %if %{with gprofng}
 
@@ -639,15 +385,8 @@ of Linux applications.
 
 %endif
 
-#----------------------------------------------------------------------------
-
 %if %{with crossbuilds}
 
-# Uncomment this when testing changes to the spec file, especially the cross building support.
-# Remember to comment it out again once the testing is complete.
-# %%undefine with_testsuite
-
-# The list of cross targets to build.
 %global system         redhat-linux
 %global cross_targets  aarch64-%{system} ppc64le-%{system} s390x-%{system} x86_64-%{system}
 
@@ -669,7 +408,6 @@ ExcludeArch: aarch64-linux-gnu aarch64-redhat-linux
 This package contains an AArch64 cross targeted version of the binutils for
 use by developers.  It is NOT INTENDED FOR PRODUCTION use.
 
-
 %package -n cross-binutils-ppc64le
 Summary: Cross targeted PPC64LE binutils for developer use.  Not intended for production.
 Provides: cross-binutils-ppc64le = %{version}-%{release}
@@ -688,7 +426,6 @@ ExcludeArch: ppc64le-linux-gnu ppc64le-redhat-linux
 This package contains a PPC64LE cross targeted version of the binutils for
 use by developers.  It is NOT INTENDED FOR PRODUCTION use.
 
-
 %package -n cross-binutils-s390x
 Summary: Cross targeted S390X binutils for developer use.  Not intended for production.
 Provides: cross-binutils-s390x = %{version}-%{release}
@@ -706,7 +443,6 @@ ExcludeArch: s390x-linux-gnu s390x-redhat-linux
 %description -n cross-binutils-s390x
 This package contains a S390X cross targeted version of the binutils for
 use by developers.  It is NOT INTENDED FOR PRODUCTION use.
-
 
 %package -n cross-binutils-x86_64
 Summary: Cross targeted X86_64 binutils for developer use.  Not intended for production.
@@ -728,11 +464,7 @@ use by developers.  It is NOT INTENDED FOR PRODUCTION use.
 
 %endif
 
-#----------------------------------------------------------------------------
-
 %prep
-# NB/ Do not add {?scl_prefix} to the -n option below.  The binutils sources
-# uppack into a directory called binutils-VERSION not gcc-toolset-15-binutils-VERSION.
 
 %if 0%{?rhel} < 9
 %setup -q -n binutils-with-gold-%{version}
@@ -745,7 +477,6 @@ use by developers.  It is NOT INTENDED FOR PRODUCTION use.
 %autosetup -p1 -n binutils-%{version}
 %endif
 
-# On ppc64 and aarch64, we might use 64KiB pages
 sed -i -e '/#define.*ELF_COMMONPAGESIZE/s/0x1000$/0x10000/' bfd/elf*ppc.c
 sed -i -e '/#define.*ELF_COMMONPAGESIZE/s/0x1000$/0x10000/' bfd/elf*aarch64.c
 %if %{with gold}
@@ -753,35 +484,26 @@ sed -i -e '/common_pagesize/s/4 /64 /' gold/powerpc.cc
 sed -i -e '/pagesize/s/0x1000,/0x10000,/' gold/aarch64.cc
 %endif
 
-# LTP sucks
 perl -pi -e 's/i\[3-7\]86/i[34567]86/g' */conf*
 sed -i -e 's/%''{release}/%{release}/g' bfd/Makefile{.am,.in}
 sed -i -e '/^libopcodes_la_\(DEPENDENCIES\|LIBADD\)/s,$, ../bfd/libbfd.la,' opcodes/Makefile.{am,in}
 
-# Build libbfd.so and libopcodes.so with -Bsymbolic-functions if possible.
 if gcc %{optflags} -v --help 2>&1 | grep -q -- -Bsymbolic-functions; then
 sed -i -e 's/^libbfd_la_LDFLAGS = /&-Wl,-Bsymbolic-functions /' bfd/Makefile.{am,in}
 sed -i -e 's/^libopcodes_la_LDFLAGS = /&-Wl,-Bsymbolic-functions /' opcodes/Makefile.{am,in}
 fi
 
-# $PACKAGE is used for the gettext catalog name.
 sed -i -e 's/^ PACKAGE=/ PACKAGE=%{?cross}/' */configure
 
-# Undo the name change to run the testsuite.
 for tool in binutils gas ld
 do
   sed -i -e "2aDEJATOOL = $tool" $tool/Makefile.am
   sed -i -e "s/^DEJATOOL = .*/DEJATOOL = $tool/" $tool/Makefile.in
 done
 
-# Touch the .info files so that they are newer then the .texi files and
-# hence do not need to be rebuilt.  This eliminates the need for makeinfo.
-# The -print is there just to confirm that the command is working.
 %if %{without docs}
   find . -name *.info -print -exec touch {} \;
 %else
-# If we are creating the docs, touch the texi files so that the info and
-# man pages will be rebuilt.
   find . -name *.texi -print -exec touch {} \;
 %endif
 
@@ -789,16 +511,8 @@ done
 %define _target_platform %{_arch}-%{_vendor}-%{_host_os}
 %endif
 
-#----------------------------------------------------------------------------
-
 %build
 
-# Building is now handled by functions which allow for both native and cross
-# builds.  Builds are created in their own sub-directory of the sources, which
-# allows for both native and cross builds to be created at the same time.
-
-# compute_global_configuration()
-#   Build the CARGS variable which contains the global configuration arguments.
 compute_global_configuration()
 {
     CARGS="--quiet \
@@ -912,23 +626,10 @@ compute_global_configuration()
 %endif
 
 %if "%{source}" != "official-release"
-# Since non official release tarballs are created directly from development
-# sources they will have "development=true" set in the bfd/development.sh file.
-# This enables -Werror by default, which is a problem because there is a
-# known issue with the libiberty library:
-#   libiberty/cp-demangle.c: In function 'd_demangle_callback.constprop':
-#   libiberty/cp-demangle.c:6794:1: error: stack usage might be unbounded [-Werror=stack-usage=]
-# So we explicitly disable werror for builds from these tarballs.
     CARGS="$CARGS --enable-werror=no"
 %endif
 }
 
-# run_target_configuration()
-#    Create and configure the build tree.
-#        $1 is the target architecture
-#        $2 is 1 if this is a native build
-#        $3 is 1 if shared libraries should be built
-#
 run_target_configuration()
 {
     local target="$1"
@@ -936,7 +637,6 @@ run_target_configuration()
     local shared="$3"
     local builddir=build-$target
 
-    # Create a build directory
     rm -rf $builddir
     mkdir $builddir
     pushd $builddir
@@ -945,10 +645,6 @@ run_target_configuration()
 
     %set_build_flags
 
-    # RHEL-121799: Builders may want to restrict the number of CPUs used by
-    # the LTO compiler.  The normal way to do this is to set RPM_BUILD_NCPUS.
-    # But this only affects the -j option passed to make.  By adding -flto=N
-    # we can also restrict the number of threads used by the LTO compiler.
     export CFLAGS="$RPM_OPT_FLAGS -flto=$RPM_BUILD_NCPUS"
 
 %ifarch %{power64}
@@ -962,32 +658,17 @@ run_target_configuration()
 
     export CXXFLAGS="$CXXFLAGS $CFLAGS"
 
-    # Some GNU extensions to the C11 standard are used.
-    # Note set here as -std=gnu11 is not a valid G++ command line option.
     export CFLAGS="$CFLAGS -std=gnu11"
 
-    # BZ 1541027 - include the linker flags from redhat-rpm-config as well.
     export LDFLAGS=$RPM_LD_FLAGS
 
 %if %{enable_new_dtags}
-    # Build the tools with new dtags, as well as supporting their generation by the linker.
     export LDFLAGS="$LDFLAGS -Wl,--enable-new-dtags"
 %endif
 
     if test x$native == x1 ; then
-        # Extra targets to build along with the native one.
-        #
-        # BZ 1920373: Enable PEP support for all targets as the PERF package's
-        # testsuite expects to be able to read PE format files regardless of
-        # the host's architecture.
-        #
-        # Also enable the BPF target so that strip will work on BPF files.
         case $target in
         s390*)
-            # Note - The s390-linux target is there so that the GOLD linker will
-            # build.  By default, if configured for just s390x-linux, the GOLD
-            # configure system will only include support for 64-bit targets, but
-            # the s390x gold backend uses both 32-bit and 64-bit templates.
             TARGS="--enable-targets=s390-linux,s390x-linux,x86_64-pep,bpf-unknown-none"
             ;;
         ia64*)
@@ -1004,7 +685,6 @@ run_target_configuration()
             ;;
         esac
 
-        # Set up the sysroot and paths.
         SARGS="--with-sysroot=/ \
                --prefix=%{_prefix} \
                --libdir=%{_libdir} \
@@ -1017,12 +697,8 @@ run_target_configuration()
 
     else # Cross builds
 
-        # No extra targets are supported.
         TARGS=""
 
-        # Disable the GOLD linker for cross builds because although it does
-        # support sysroots specified on the command line, it does not support
-        # them in linker scripts via the =/$SYSROOT prefix.
         SARGS="--with-sysroot=yes \
                --program-prefix=$target- \
                --prefix=%{_prefix}/$target \
@@ -1043,9 +719,6 @@ run_target_configuration()
     popd
 }
 
-# build_target ()
-#   Builds a configured set of sources.
-#        $1 is the target architecture
 build_target()
 {
     local target="$1"
@@ -1056,9 +729,6 @@ build_target()
     mkdir -p gas/doc
     
 %if %{with docs}
-    # Because of parallel building, info has to be made after all.
-    # %%make_build %%{_smp_mflags} tooldir=%%{_prefix} all 
-    # %%make_build %%{_smp_mflags} tooldir=%%{_prefix} info
     %make_build -j1 tooldir=%{_prefix} CC=%gcc_for_binutils CXX=%gxx_for_binutils all 
     %make_build -j1 tooldir=%{_prefix} CC=%gcc_for_binutils CXX=%gxx_for_binutils info
 %else
@@ -1068,11 +738,6 @@ build_target()
     popd
 }
 
-# run_tests()
-#       Test a built (but not installed) binutils.
-#        $1 is the target architecture
-#        $2 is 1 if this is a native build
-#
 run_tests()
 {
     local target="$1"
@@ -1080,8 +745,6 @@ run_tests()
 
     echo "TESTING the binutils FOR TARGET $target (native ? $native)"
 
-    # Do not use %%check as it is run after %%install where libbfd.so is rebuilt
-    # with -fvisibility=hidden no longer being usable in its shared form.
 %if %{without testsuite}
     echo ================ $target == TESTSUITE DISABLED ====================
     return
@@ -1089,24 +752,16 @@ run_tests()
 
     pushd build-$target
 
-    # FIXME:  I have not been able to find a way to capture a "failed" return
-    # value from "make check" without having it also stop the build.  So in
-    # order to obtain the logs from the test runs if a check fails I have to
-    # run the tests twice.  Once to generate the logs and then a second time
-    # to generate the correct exit code.
     
     echo ================ $target == TEST RUN 1 =============================
 
-    # Run the tests and accumulate the logs - but ignore failures...
     
     if test x$native == x1 ; then
         make -k CC=%gcc_for_binutils CXX=%gxx_for_binutils check-gas check-binutils check-ld < /dev/null || :
 %if %{with gold}
-        # The GOLD testsuite always returns an error code, even if no tests fail.
         make -k CC=%gcc_for_binutils CXX=%gxx_for_binutils check-gold < /dev/null || :
 %endif
     else
-        # Do not try running linking tests for the cross-binutils.
         make -k CC=%gcc_for_binutils CXX=%gxx_for_binutils check-gas check-binutils < /dev/null || :
     fi
     
@@ -1147,24 +802,15 @@ run_tests()
 
     echo ================ $target == TEST RUN 2 =============================
 
-    # Run the tests and this time fail if there are any errors.
-
     if test x$native == x1 ; then
         make -k CC=%gcc_for_binutils CXX=%gxx_for_binutils check-gas check-binutils check-ld < /dev/null
-        # Ignore the gold tests - they always fail
     else
-        # Do not try running linking tests for the cross-binutils.
         make -k CC=%gcc_for_binutils CXX=%gxx_for_binutils check-gas check-binutils < /dev/null
     fi
 
     popd
 }
 
-#----------------------------------------------------------------------------
-
-# There is a problem with the clang+libtool+lto combination.
-# The LDFLAGS containing -flto are not being passed when linking the
-# libbfd.so, so the build fails.  Solution: disable LTO.
 %if %{with clang}
 %define enable_lto 0
 %endif
@@ -1173,8 +819,6 @@ run_tests()
 %define _with_cc_clang 1
 %endif
 
-# Disable LTO on Arm due to:
-# https://bugzilla.redhat.com/show_bug.cgi?id=1918924
 %ifarch %{arm}
 %define enable_lto 0
 %endif
@@ -1185,20 +829,15 @@ run_tests()
 
 compute_global_configuration
 
-# Build the native configuration.
 run_target_configuration  %{_target_platform} 1 %{enable_shared}
 build_target              %{_target_platform}
 run_tests                 %{_target_platform} 1 
 
 %if %{with crossbuilds}
 
-# Build the cross configurations.
 for f in %{cross_targets}; do
 
-    # Skip the native build.
     if test x$f != x%{_target_platform}; then
-        # We could improve the cross build's size by enabling shared libraries but
-        # the produced binaries may be less convenient in the embedded environment.
         run_target_configuration  $f 0 0
         build_target              $f 
         run_tests                 $f 0
@@ -1207,16 +846,8 @@ done
 
 %endif
 
-#----------------------------------------------------------------------------
-
 %install
 
-# install_binutils()
-#       Install the binutils.
-#        $1 is the target architecture
-#        $2 is 1 if this is a native build
-#        $3 is 1 if shared libraries should be built
-#
 install_binutils()
 {
     local target="$1"
@@ -1249,19 +880,10 @@ install_binutils()
         %make_install CC=%gcc_for_binutils CXX=%gxx_for_binutils DESTDIR=%{buildroot} MAKEINFO=true
 %endif
 
-	# Rebuild the static libraries with -fPIC.
-        # It would be nice to build the static libraries with -fno-lto so that
-        # they can be used by programs that are built with a different version
-        # of GCC from the one used to build the libraries, but this will trigger
-        # warnings from annocheck.
-
-        # Future: Remove libiberty together with its header file, projects should bundle it.
         %make_build -s -C libiberty CC=%gcc_for_binutils CXX=%gxx_for_binutils clean
         %set_build_flags
         %make_build -s CFLAGS="-g -fPIC $RPM_OPT_FLAGS" -C libiberty CC=%gcc_for_binutils CXX=%gxx_for_binutils
 
-        # Without the hidden visibility the 3rd party shared libraries would export
-        # the bfd non-stable ABI.
         %make_build -s -C bfd clean
         %set_build_flags
         %make_build -s CFLAGS="-g -fPIC $RPM_OPT_FLAGS -fvisibility=hidden" -C bfd CC=%gcc_for_binutils CXX=%gxx_for_binutils
@@ -1280,7 +902,6 @@ install_binutils()
         install -m 644 opcodes/.libs/libopcodes.a   $local_libdir
         install -m 644 libsframe/.libs/libsframe.a  $local_libdir
 
-        # Remove Windows/Novell only man pages
         rm -f $local_mandir/{dlltool,nlmconv,windres,windmc}*
 %if %{without docs}
 	rm -f $local_mandir/{addr2line,ar,as,c++filt,elfedit,gp,ld,nm,objcopy,objdump,ranlib,readelf,size,strings,strip}*
@@ -1294,35 +915,22 @@ install_binutils()
         chmod +x $local_libdir/lib*.so*
 %endif
 
-        # Prevent programs from linking against libbfd and libopcodes
-        # dynamically, as they are changed far too often.
         rm -f $local_libdir/lib{bfd,opcodes}.so
 
-        # Remove libtool files, which reference the .so libs
         rm -f %local_libdir/lib{bfd,opcodes}.la
 
-        # Sanity check --enable-64-bit-bfd really works.
         grep '^#define BFD_ARCH_SIZE 64$' $local_incdir/bfd.h
-        # Fix multilib conflicts of generated values by __WORDSIZE-based expressions.
 %ifarch %{ix86} x86_64 ppc %{power64} s390 s390x sh3 sh4 sparc sparc64 arm
         sed -i -e '/^#include "ansidecl.h"/{p;s~^.*$~#include <bits/wordsize.h>~;}' \
             -e 's/^#define BFD_DEFAULT_TARGET_SIZE \(32\|64\) *$/#define BFD_DEFAULT_TARGET_SIZE __WORDSIZE/' \
             -e 's/^#define BFD_HOST_64BIT_LONG [01] *$/#define BFD_HOST_64BIT_LONG (__WORDSIZE == 64)/' \
             -e 's/^#define BFD_HOST_64_BIT \(long \)\?long *$/#if __WORDSIZE == 32\
-#define BFD_HOST_64_BIT long long\
-#else\
-#define BFD_HOST_64_BIT long\
-#endif/' \
             -e 's/^#define BFD_HOST_U_64_BIT unsigned \(long \)\?long *$/#define BFD_HOST_U_64_BIT unsigned BFD_HOST_64_BIT/' \
             $local_incdir/bfd.h
 %endif
 
         touch -r ../bfd/bfd-in2.h $local_incdir/bfd.h
 
-        # Generate .so linker scripts for dependencies; imported from glibc/Makerules:
-
-        # This fragment of linker script gives the OUTPUT_FORMAT statement
-        # for the configuration we are building.
         OUTPUT_FORMAT="\
 /* Ensure this .so library will not be used by a link for a different format
    on a multi-architecture system.  */
@@ -1355,7 +963,6 @@ EOH
         %make_install DESTDIR=%{buildroot} MAKEINFO=true CC=%gcc_for_binutils CXX=%gxx_for_binutils
     fi
 
-    # This one comes from gcc
     rm -f $local_infodir/dir
 
     %find_lang binutils
@@ -1381,8 +988,6 @@ EOH
     popd
 }
 
-#----------------------------------------------------------------------------
-
 install_binutils %{_target_platform} 1 %{enable_shared}
 
 %if %{with crossbuilds}
@@ -1395,7 +1000,6 @@ done
 
 %endif
 
-# Stop check-rpaths from complaining about standard runpaths.
 export QA_RPATHS=0x0003
 
 %if %have_scl_utils == 0
@@ -1404,31 +1008,20 @@ mkdir -p %{buildroot}%{_scl_root}/etc/alternatives %{buildroot}%{_scl_root}/var/
 %endif
 %endif
 
-#----------------------------------------------------------------------------
-
 %post
 
-# Remove the /usr/bin/ld file so that the alternatives program
-# can replace it with a symbolic link.
 %__rm -f %{_bindir}/ld
 
 %{alternatives_cmdline} --install %{_bindir}/ld ld \
   %{_bindir}/ld.bfd %{ld_bfd_priority}
 
-# Do not run "alternatives --auto ld" here.  Leave the setting to
-# however the user previously had it set.  See BZ 1592069 for more details.
-
 %ldconfig_post
 
-# BZ 2232410: We cannot be sure that the GTS runtime rpm has restored the SE context.
 restorecon -R %{_scl_root}/usr/share/locale
 
-# RHEL-22818: Restore the SELinux context of the bfd-plugins.
 restorecon -R %{_libdir}
 
 exit 0
-
-#------------------
 
 %if %{with gold}
 %post gold
@@ -1438,28 +1031,16 @@ exit 0
 exit 0
 %endif
 
-#------------------
-
 %post devel
-# RHEL-22818: Restore the SELinux context of the libraries.
 restorecon -R %{_libdir}
 exit 0
-
-#------------------
 
 %if %{with gprofng}
 %post gprofng
-# RHEL-22818: Restire the SELinux context of the gprofng libraries.
 restorecon -R %{_libdir}
-# And the rc file.
 restorecon %{_scl_root}/etc/gprofng.rc
 exit 0
 %endif
-
-#----------------------------------------------------------------------------
-
-# Note: $1 == 0 means that there is an uninstall in progress.
-# $1 == 1 means that there is an upgrade in progress.
 
 %if %{with gold}
 %preun gold
@@ -1475,18 +1056,12 @@ if [ $1 = 0 ]; then
   %{alternatives_cmdline} --remove ld %{_bindir}/ld.bfd
 fi
 
-# Restore the /usr/bin/ld file so that the automatic file
-# removal part of the uninstall process will work.
 touch %{_bindir}/ld
 
 exit 0
 
-#----------------------------------------------------------------------------
-
 %postun
 %ldconfig_postun
-
-#----------------------------------------------------------------------------
 
 %files -f build-%{_target_platform}/binutils.lang
 
@@ -1515,9 +1090,7 @@ exit 0
 %license COPYING COPYING3 COPYING3.LIB COPYING.LIB
 %doc README
 %{_bindir}/[!l]*
-# %%verify(symlink) does not work for some reason, so using "owner" instead.
 %verify(owner) %{_bindir}/ld
-# %%verify(mtime) does not work, probably because of the alternatives command in the %%post stage, so using "owner" instead.  (#2277349)
 %verify(owner) %{_bindir}/ld.bfd
 
 %if %{with gprofng}
@@ -1572,8 +1145,6 @@ exit 0
 %endif
 %endif
 
-#------------------------------------
-
 %files devel
 %{_prefix}/include/*
 %{_libdir}/lib*.a
@@ -1589,14 +1160,10 @@ exit 0
 %{_libdir}/bfd-plugins/libdep.a
 %endif
 
-#------------------------------------
-
 %if %{with gold}
 %files gold
 %{_bindir}/%{?cross}ld.gold
 %endif
-
-#------------------------------------
 
 %if %{with gprofng}
 %files gprofng
@@ -1623,8 +1190,6 @@ exit 0
 %endif
 
 %endif
-
-#------------------------------------
 
 %if %{with crossbuilds}
 
@@ -1653,18 +1218,3 @@ exit 0
 %endif
 
 %endif
-
-#----------------------------------------------------------------------------
-%changelog
-* Tue Aug 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 2.46-3.alma.1
-- Disable testsuite for RISC-V
-
-* Thu Aug 06 2026 Nick Clifton  <nickc@redhat.com> - 2.46-3
-- Disable bootstrapping mode.  Add build requirement for libatomic-devel.  (RHEL-208907)
-
-* Mon Jul 06 2026 Siddhesh Poyarekar  <siddhesh@redhat.com> - 2.46-2
-- Fix alternatives path when bootstrapping (RHEL-191862)
-
-* Mon Jun 08 2026 Nick Clifton  <nickc@redhat.com> - 2.46-1
-- Initial commit on c10s.  (RHELMISC-34705)
--    Resolves: RHELMISC-34705

@@ -24,7 +24,7 @@ install() {
     "$systemdsystemunitdir"/unbound.service \
     /etc/unbound/conf.d/remote-control.conf \
     /etc/unbound/openssl-sha1.conf \
-    /usr/share/unbound/fedora-defaults.conf \
+    /usr/share/unbound/darkcube-defaults.conf \
     /usr/share/unbound/conf.d/*.conf \
     /etc/unbound/local.d/*.conf \
     /etc/unbound/keys.d/*.key \

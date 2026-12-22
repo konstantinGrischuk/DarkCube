@@ -1,6 +1,4 @@
-# Pass --without tests to skip building composer-cli-tests
 %bcond_without tests
-# Pass --without signed to skip gpg signed tar.gz (DO NOT DO THAT IN PRODUCTION)
 %bcond_without signed
 
 %global goipath         github.com/osbuild/weldr-client/v2
@@ -8,7 +6,6 @@
 Name:      weldr-client
 Version:   35.11
 Release:   4%{?dist}
-# Upstream license specification: Apache-2.0
 License:   Apache-2.0
 Summary:   Command line utility to control osbuild-composer
 
@@ -29,7 +26,6 @@ BuildRequires:  %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
 %if 0%{?fedora}
 BuildRequires:  golang(github.com/BurntSushi/toml)
 BuildRequires:  golang(github.com/spf13/cobra)
-# Required for tests and %check
 BuildRequires:  golang(github.com/stretchr/testify/assert)
 BuildRequires:  golang(github.com/stretchr/testify/require)
 %endif
@@ -39,7 +35,6 @@ BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-
 
 %description
 Command line utility to control osbuild-composer
@@ -72,19 +67,9 @@ export GO111MODULE=off
 %endif
 %gobuild -o composer-cli %{goipath}/cmd/composer-cli
 
-
-## TODO
-##make man
-
 %if %{with tests} || 0%{?rhel}
 export BUILDTAGS="integration"
 
-# Build test binaries with `go test -c`, so that they can take advantage of
-# golang's testing package. The RHEL golang rpm macros don't support building them
-# directly. Thus, do it manually, taking care to also include a build id.
-#
-# On Fedora go modules have already been turned off, and the path set to the one into which
-# the golang-* packages install source code.
 export LDFLAGS="${LDFLAGS:-} -linkmode=external -compressdwarf=false -B 0x$(od -N 20 -An -tx1 -w100 /dev/urandom | tr -d ' ')"
 go test -c -tags=integration -buildmode pie -compiler gc -ldflags="${LDFLAGS}" -o composer-cli-tests %{goipath}/weldr
 %endif
@@ -102,10 +87,8 @@ export GOPATH="%{gobuilddir}:${GOPATH:+${GOPATH}:}%{?gopath}"
 export GO111MODULE=off
 %endif
 
-# Run the unit tests
 export LDFLAGS="-X %{goipath}/cmd/composer-cli/root.Version=%{version} "
 make test
-
 
 %files
 %license LICENSE
@@ -129,24 +112,3 @@ composer-cli package.
 %license LICENSE
 %{_libexecdir}/tests/composer-cli/
 %endif
-
-
-%changelog
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 35.11-4
-- Bump release for June 2024 mass rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 35.11-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 35.11-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jun 08 2023 Brian C. Lane <bcl@redhat.com> - 35.11-1
-- New release: 35.11 (bcl)
-- build(deps): bump github.com/BurntSushi/toml from 1.3.0 to 1.3.1 (49699333+dependabot[bot])
-- build(deps): bump github.com/stretchr/testify from 1.8.3 to 1.8.4 (49699333+dependabot[bot])
-- CI: Update terraform hash (bcl)
-- build(deps): bump github.com/BurntSushi/toml from 1.2.1 to 1.3.0 (49699333+dependabot[bot])
-- build(deps): bump github.com/stretchr/testify from 1.8.2 to 1.8.3 (49699333+dependabot[bot])
-- docs: fix typo/formatting in HACKING.md (idiez)
-- Add release creation documentation (bcl)

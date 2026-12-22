@@ -20,15 +20,6 @@ Release: 3%{?dist}
 Summary: UCX is a communication library implementing high-performance messaging
 
 License: BSD-3-Clause AND MIT AND CC-PDDC AND (BSD-3-Clause OR Apache-2.0)
-# CC-PDDC
-# src/ucm/ptmalloc286/malloc-2.8.6.h
-# src/ucm/ptmalloc286/malloc.c
-# MIT
-# src/ucs/datastruct/khash.h
-# BSD-3-Clause or Apache-2.0
-# src/ucs/arch/aarch64/memcpy_thunderx2.S
-# BSD-3-Clause
-# All other files
 
 URL: http://www.openucx.org
 Source: https://github.com/openucx/%{name}/releases/download/v%{version}/ucx-%{version}.tar.gz
@@ -37,7 +28,6 @@ Patch0: Fix-annocheck-failure.patch
 BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 Prefix: %{_prefix}
 
-# UCX currently supports only the following architectures
 ExclusiveArch: aarch64 ppc64le x86_64 riscv64
 
 %if %{defined extra_deps}
@@ -95,7 +85,6 @@ either main memory (RAM) or GPU memory (through CUDA and ROCm libraries). In
 addition, UCX provides efficient intra-node communication, by leveraging the
 following shared memory mechanisms: posix, sysv, cma, knem, and xpmem.
 The acronym UCX stands for "Unified Communication X".
-
 
 %if "%{_vendor}" == "suse"
 %debug_package
@@ -168,7 +157,6 @@ rm -f %{buildroot}%{_libdir}/ucx/lib*.a
 %dir %{_libdir}/cmake/ucx
 %{_libdir}/cmake/ucx/*.cmake
 %{_datadir}/ucx/examples
-
 
 %if %{with cma}
 %package cma
@@ -339,7 +327,6 @@ status, and more.
 Requires: %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: ucx-ib = %{epoch}:%{version}-%{release}
 Summary: UCX IB MLX5 RDMA provider support
-Group: System Environment/Libraries
 
 %description ib-mlx5
 Provides support for DevX, Direct Verbs and DC transports for Infiniband
@@ -353,7 +340,6 @@ devices.
 %package ib-efa
 Requires: %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Summary: UCX EFA device RDMA support
-Group: System Environment/Libraries
 
 %description ib-efa
 Provides support for EFA device as an IBTA transport for UCX.
@@ -366,7 +352,6 @@ Provides support for EFA device as an IBTA transport for UCX.
 %package mad
 Requires: %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Summary: UCX Infiniband MAD support
-Group: System Environment/Libraries
 
 %description mad
 Provide Infiniband MAD support for UCX. Enables running perftest using
@@ -375,161 +360,3 @@ Infiniband datagrams for out-of-band communications.
 %files mad
 %{_libdir}/ucx/libucx_perftest_mad.so.*
 %endif
-
-%changelog
-* Wed Oct 07 2026 Kamal Heib <kheib@redhat.com> - 1:1.19.1-3
-- Bump release for rebuild
-- Resolves: RHEL-275731
-
-* Sat Oct 03 2026 Kamal Heib <kheib@redhat.com> - 1:1.19.1-2
-- Add Epoch: 1 to the ucx spec file
-- Resolves: RHEL-275731
-
-* Wed Feb 04 2026 Kamal Heib <kheib@redhat.com> - 1.19.1-1
-- Update to upstream release 1.19.1
-- Resolves: RHEL-98259
-
-* Thu Jun 19 2025 Kamal Heib <kheib@redhat.com> - 1.18.1-1
-- Update to upstream release 1.18.1
-- Resolves: RHEL-94486
-
-* Fri Mar 14 2025 David Abdurachmanov <davidlt@rivosinc.com> - 1.17.0-3
-- Enable riscv64
-
-* Fri Nov 22 2024 Kamal Heib <kheib@redhat.com> - 1.17.0-2
-- Fix Unhandled patch file issue
-  Resolves: RHEL-24811
-
-* Wed Nov 13 2024 Kamal Heib <kheib@redhat.com> - 1.17.0-1
-- Update to upstream release 1.17.0
-  Resolves: RHEL-24811
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.15.0-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.15.0-3
-- Bump release for June 2024 mass rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.15.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Dec 24 2023 Benson Muite <benson_muite@emailplus.org> - 1.15.0-1
-- Upgrade to new release
-
-* Sun Dec 24 2023 Benson Muite <benson_muite@emailplus.org> - 1.14.1-5
-- Add patch to separate C and C++ flags from yselkowitz
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.14.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jun 22 2023 Benson Muite <benson_muite@emailplus.org> - 1.14.1-3
-- Apply fix to enable building with GCC13
-
-* Fri Jun 02 2023 Benson Muite <benson_muite@emailplus.org> - 1.14.1-2
-- Remove changes in patches that have been applied
-
-* Fri Jun 02 2023 Kamal Heib <kheib@redhat.com> - 1.14.1-1
-- Update to upstream release 1.14.1
-
-* Sun Feb 19 2023 Benson Muite <benson_muite@emailplus.org> - 1.13.1-4
-- List additional licenses used
-- Remove unneeded ldconfig calls
-
-* Sat Feb 18 2023 Benson Muite <benson_muite@emailplus.org> - 1.13.1-3
-- Fix type declaration error
-- Fix to enable use of GCC 13
-- Use SPDX license identifier
-- Fix build requires #RBZ2166925
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.13.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sat Dec 24 2022 Benson Muite <benson_muite@emailplus.org> - 1.13.1-1
-- Update to upstream release 1.13.0
-
-* Wed Aug 03 2022 Michal Schmidt <mschmidt@redhat.com> - 1.13.0-3
-- Update to upstream release 1.13.0
-- Drop autogen.sh call. Upstream tarball does not have it anymore.
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Mon Dec 13 2021 Honggang Li <honli@redhat.com> - 1.12.0-1
-- Bump version to 1.12.0
-
-* Mon Nov 01 2021 Honggang Li <honli@redhat.com> - 1.11.2-1
-- Bump version to 1.11.2
-
-* Mon Aug 09 2021 Yurii Shestakov <yuriis@nvidia.com> 1.11.0-1
-- Bump version to 1.11.0
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.10.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Thu May 27 2021 Yurii Shestakov <yuriis@nvidia.com> 1.10.1-2
-- Bump version to 1.10.1
-
-* Mon Apr 26 2021 Yurii Shestakov <yuriis@nvidia.com> 1.10.1-rc1
-- Bump version to 1.10.1-rc1
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Nov 11 2020 Yossi Itigin <yosefe@mellanox.com> 1.10.0-1
-- Make the RPM relocatable
-
-* Mon Nov  2 2020 Orion Poplawski <orion@nwra.com> - 1.9.0-1
-- Update to 1.9.0
-
-* Fri Oct 30 2020 Jeff Law <law@redhat.com> 1.8.1-5
-- Adjust workaround for gcc-11 diagnostic to narrow its scope
-
-* Thu Oct 29 2020 Jeff Law <law@redhat.com> 1.8.1-4
-- Disable -Warray-bounds diagnostics for gcc-11
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Mon Jul 20 2020 Jeff Law <law@redhat.com> 1.8.1-2
-- Fix broken configure files compromised by LTO
-
-* Wed Jul 1 2020 Yossi Itigin <yosefe@mellanox.com> 1.8.1-1
-- Bump version to 1.8.1
-
-* Sun Sep 22 2019 Yossi Itigin <yosefe@mellanox.com> 1.8.0-1
-- Bump version to 1.8.0
-
-* Sun Mar 24 2019 Yossi Itigin <yosefe@mellanox.com> 1.7.0-1
-- Bump version to 1.7.0
-
-* Thu Jan 24 2019 Yossi Itigin <yosefe@mellanox.com> 1.6.0-1
-- Add cma, knem, and xpmem sub-packages
-
-* Tue Nov 20 2018 Yossi Itigin <yosefe@mellanox.com> 1.6.0-1
-- Bump version to 1.6.0
-
-* Tue Nov 6 2018 Andrey Maslennikov <andreyma@mellanox.com> 1.5.0-1
-- Bump version to 1.5.0
-- See NEWS for details
-
-* Tue Oct 30 2018 Andrey Maslennikov <andreyma@mellanox.com> 1.4.0-1
-- See NEWS for details
-
-* Mon Aug 20 2018 Andrey Maslennikov <andreyma@mellanox.com> 1.3.1-1
-- See NEWS for details
-
-* Thu Aug 16 2018 Andrey Maslennikov <andreyma@mellanox.com> 1.3.0-1
-- Explicitly set gcc-c++ as requirements
-
-* Wed Mar 7 2018 Andrey Maslennikov <andreyma@mellanox.com> 1.3.0-1
-- See NEWS for details
-
-* Mon Aug 21 2017 Andrey Maslennikov <andreyma@mellanox.com> 1.2.1-1
-- Spec file now complies with Fedora guidelines
-
-* Mon Jul 3 2017 Andrey Maslennikov <andreyma@mellanox.com> 1.2.0-1
-- Fedora package created

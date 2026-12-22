@@ -28,7 +28,6 @@ Name:           %{fontname}-fonts
 Version:        4.1.0
 Release:        1%{?dist}
 Summary:        Red Hat Typeface fonts
-# Only the metainfo files are CC-BY-SA
 License:        OFL-1.1-RFN AND CC-BY-SA-4.0
 URL:            https://github.com/RedHatOfficial/%{projname}
 
@@ -47,7 +46,6 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
 %description %{desc}
-
 
 %package -n %{fontname}-display-fonts
 Summary:        Red Hat Display fonts
@@ -103,30 +101,20 @@ This package provides the variable font version of the Monospace fonts variant.
 %prep
 %autosetup -n %{projname}-%{version} -p1
 
-
 %build
-# Nothing to build
 
 %install
 
-# Install fonts
 install -m 0755 -d %{buildroot}%{_fontdir}
 install -m 0755 -d %{buildroot}%{_fontdir}-vf
-## Mono
 install -m 0644 -p fonts/Mono/otf/*.otf %{buildroot}%{_fontdir}
-## Mono VF
 install -m 0644 -p fonts/Mono/variable/*.ttf %{buildroot}%{_fontdir}-vf
-## Display/Text
 install -m 0644 -p fonts/Proportional/*/otf/*.otf %{buildroot}%{_fontdir}
-## Display/Text VF
 install -m 0644 -p fonts/Proportional/*/variable/*.ttf %{buildroot}%{_fontdir}-vf
 
-# Drop duplicate
 rm -f %{buildroot}%{_fontdir}-vf/*VF*.ttf
-# workaround to address crash issue/unexpected italic rendering with variable fonts
 rm -f %{buildroot}%{_fontdir}-vf/*-Italic*.ttf
 
-# Install fontconfig data
 install -m 0755 -d %{buildroot}%{_fontconfig_templatedir} \
                    %{buildroot}%{_fontconfig_confdir}
 
@@ -149,7 +137,6 @@ for fconf in %{fontconf}-display %{fontconf}-text %{fontconf}-mono; do
   ln -s %{_fontconfig_templatedir}/${fconf}-vf.conf %{buildroot}%{_fontconfig_confdir}/${fconf}-vf.conf
 done
 
-# Install AppStream metadata
 install -m 0755 -d %{buildroot}%{_datadir}/metainfo
 for f in metainfo/*.metainfo.xml; do
     sed -e 's/\(com\.redhat\..*\)</\1-vf</' $f > ${f/.metainfo.xml/-vf.metainfo.xml}
@@ -158,9 +145,7 @@ done
 install -m 0644 -p metainfo/*.metainfo.xml %{buildroot}%{_datadir}/metainfo
 
 %check
-# Validate AppStream metadata
 appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainfo.xml
-
 
 %_font_pkg -n display -f %{fontconf}-display.conf RedHatDisplay*.otf
 %license LICENSE metainfo/LICENSE-METAINFO
@@ -193,90 +178,3 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 %license LICENSE metainfo/LICENSE-METAINFO
 %doc README.md CHANGELOG.md *.png
 %{_datadir}/metainfo/%{asfontname}-mono-vf.metainfo.xml
-
-
-%changelog
-* Thu Mar 27 2025 Akira TAGOH  <tagoh@redhat.com> - 4.1.0-1
-- New upstream release.
-  Resolves: RHEL-64904
-
-* Fri Dec  6 2024 Akira TAGOH <tagoh@redhat.com> - 4.0.3-14
-- Remove Italic variable fonts to workaround a crash issue
-  and unexpected italic rendering.
-  Resolves: RHEL-69430
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 4.0.3-13
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 4.0.3-12
-- Bump release for June 2024 mass rebuild
-
-* Tue Jun  4 2024 Akira TAGOH <tagoh@redhat.com> - 4.0.3-11
-- Add a provide line of font(redhatdisplayvf), font(redhattextvf),
-  and font(redhatmonovf) to each sub-packages for backward compatibility.
-- Fix invalid License field.
-
-* Mon May 27 2024 Akira TAGOH <tagoh@redhat.com> - 4.0.3-9
-- Fix wrong comment in conf.
-
-* Tue May 14 2024 Akira TAGOH <tagoh@redhat.com> - 4.0.3-8
-- Use no VF in family name version of ttf for -vf packages.
-- Adjust properties in VF to avoid confusion.
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.3-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.3-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Nov 01 2023 Akira TAGOH <tagoh@redhat.com> - 4.0.3-5
-- Split packages for variable fonts.
-- Drop unnecessary/duplicate fonts from packages.
-- Worked around broken family name in variable fonts.
-
-* Wed Aug 09 2023 Parag Nemade <pnemade AT redhat DOT com> - 4.0.3-4
-- Use SPDX license expression
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.3-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Aug 03 2022 Neal Gompa <ngompa@fedoraproject.org> - 4.0.3-1
-- Update to 4.0.3 (RH#1955487)
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Fri Apr 23 2021 Neal Gompa <ngompa13@gmail.com> - 4.0.1-1
-- Rebase to 4.0.1 (RH#1917996)
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Thu Jan 30 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Mon Jul 29 2019 Neal Gompa <ngompa13@gmail.com> - 2.3.2-1
-- Update to 2.3.2
-- Fix typos in the changelog
-
-* Fri Jul 26 2019 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Tue May 14 2019 Ben Cotton <bcotton@fedoraproject.org> - 2.2.0-2
-- Add TrueType font files (RHBZ #1709922)
-
-* Sun May  5 2019 Neal Gompa <ngompa13@gmail.com> - 2.2.0-1
-- Initial packaging

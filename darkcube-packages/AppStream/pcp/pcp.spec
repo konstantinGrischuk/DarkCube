@@ -10,78 +10,48 @@ Source0: https://github.com/performancecopilot/pcp/archive/%{version}/pcp-%{vers
 ExcludeArch: %{ix86}
 %endif
 
-# https://github.com/performancecopilot/pcp/commit/ec81e2b35c7dc19a69406d2712d1b9904ac22112
-# https://github.com/performancecopilot/pcp/commit/b72da5135df7fb08ca432db1e2db24478f43aea2
-# https://github.com/performancecopilot/pcp/commit/edfd909edac8ad4762aa150e330f92211df98c1c
 Patch0: pcp-7.1.5-CVE-2026-16530.patch
 
-# https://issues.redhat.com/browse/RHEL-213756
-# https://github.com/performancecopilot/pcp/commit/dd6ed05f143f97e00198cb4b0180c6375d758cbe
 Patch1: pcp-7.1.5-CVE-2026-16531.patch
 
-# https://issues.redhat.com/browse/RHEL-213726
-# https://github.com/performancecopilot/pcp/commit/ef848fb978d26335f9676933f541c73b58f130a6
 Patch2: pcp-7.1.5-CVE-2026-16529.patch
 
-# https://issues.redhat.com/browse/RHEL-213717
-# https://github.com/performancecopilot/pcp/commit/d96ba5a716eeff7840138eb08fbab0d11a57f641
 Patch3: pcp-7.1.5-CVE-2026-16527.patch
 
-# https://issues.redhat.com/browse/RHEL-213692
-# https://github.com/performancecopilot/pcp/commit/7e27614006ff6fc4925991edbedaf1eab6b14731
 Patch4: pcp-7.1.5-CVE-2026-16526.patch
 
-# https://issues.redhat.com/browse/RHEL-213661
-# https://github.com/performancecopilot/pcp/commit/c5cbeceb7d3c2af357c04065cdd911efdc270de0
 Patch5: pcp-7.1.5-CVE-2026-16524.patch
 
-# https://github.com/performancecopilot/pcp/commit/dc73ec0f579028620e408114427d27ad0afd24a8
 Patch6: pcp-7.1.5-pmlogmv-command-injection.patch
 
-# https://github.com/performancecopilot/pcp/commit/cdc9676ab60176476a23f323c145d8d0fc71e165
 Patch7: pcp-7.1.5-pmieconf-command-injection.patch
 
-# https://github.com/performancecopilot/pcp/commit/ccd1bb167934b5e4a60d39bacf25e12e0a2decb4
 Patch8: pcp-7.1.5-OOB-pmLogLoadLabelSet.patch
 
-# https://github.com/performancecopilot/pcp/commit/7f42013d33a6717a45e8f9ac9e7dfcf76ee6384f
 Patch9: pcp-7.1.5-OOB-pmDiscoverDecodeMetaInDom.patch
 
-# https://github.com/performancecopilot/pcp/commit/e512482e7d33aa6c46fbe569d0de7951c0fcec75
 Patch10: pcp-7.1.5-OOB-pmDecodeLabel.patch
 
-# https://github.com/performancecopilot/pcp/commit/5366a546d66c0a085958dd84b08b3e1ca165f7ab
 Patch11: pcp-7.1.5-OOB-pmDecodeLogStatus.patch
 
-# https://github.com/performancecopilot/pcp/commit/b743fc58795bd3667b78e3b0759251fef27a983b
 Patch12: pcp-7.1.5-OOB-pmDecodeInstance.patch
 
-# https://github.com/performancecopilot/pcp/commit/7465d7cbdb2025ea8666b621a03b958f7e15f0dc
 Patch13: pcp-7.1.5-pducrash-oob-tests.patch
 
-# https://github.com/performancecopilot/pcp/commit/f86c0f4cdac8df0b6fb05f60872f6f29bbc96429
 Patch14: pcp-7.1.5-timezone-zoneinfo-validation.patch
 
-# https://github.com/performancecopilot/pcp/commit/2a4bd9f81a3a59fcba4cf726cc615fd51d107054
 Patch15: pcp-7.1.5-pmdaroot-peer-credentials.patch
 
-# https://github.com/performancecopilot/pcp/commit/81a9efe96db6f7764a1a1646b64eb85de5cdaf77
 Patch16: pcp-7.1.5-pmproxy-rest-certreqd.patch
 
-# https://github.com/performancecopilot/pcp/commit/4121ae06f54ab2089adf7270197c774d60dd03c8
 Patch17: pcp-7.1.5-pmproxy-logger-auth.patch
 
-# https://github.com/performancecopilot/pcp/commit/bf898b50ef2c51ac730252a6e0ef112964083aa9
 Patch18: pcp-7.1.5-pmproxy-logger-meta-network.patch
 
-# https://github.com/performancecopilot/pcp/commit/be9ade995083a2732741789199209e2eb01b9fbd
 Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 
-# The additional linker flags break out-of-tree PMDAs.
-# https://bugzilla.redhat.com/show_bug.cgi?id=2043092
 %undefine _package_note_flags
 
-# UsrMerge was completed in EL 7, however the latest 'hostname' package in EL 7 contains "Provides: /bin/hostname".  Likewise for /bin/ps from procps[-ng] packages.
 %if 0%{?rhel} >= 8 || 0%{?fedora} >= 17
 %global _hostname_executable /usr/bin/hostname
 %global _ps_executable /usr/bin/ps
@@ -100,7 +70,6 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 
 %global disable_snmp 0
 
-# No libpfm devel packages for s390, armv7hl nor for some rhels, disable
 %ifarch s390 s390x armv7hl
 %global disable_perfevent 1
 %else
@@ -111,31 +80,26 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %endif
 %endif
 
-# Resource Control kernel feature is on recent Intel/AMD processors only
 %ifarch x86_64
 %global disable_resctrl 0
 %else
 %global disable_resctrl 1
 %endif
 
-# libchan, libhdr_histogram and pmdastatsd
 %if 0%{?fedora} >= 29 || 0%{?rhel} > 7
 %global disable_statsd 0
 %else
 %global disable_statsd 1
 %endif
 
-# GFS2 filesystem no longer supported here
 %if 0%{?rhel} >= 10
 %global disable_gfs2 1
 %else
 %global disable_gfs2 0
 %endif
 
-# No python3 development environment before el8
 %if 0%{?rhel} == 0 || 0%{?rhel} > 7
 %global disable_python3 0
-# Do we wish to mandate python3 use in pcp?  (f22+ and el8+)
 %if 0%{?fedora} >= 22 || 0%{?rhel} > 7
 %global default_python 3
 %endif
@@ -149,7 +113,6 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %global perl_interpreter perl
 %endif
 
-# pmdabpf, check bcc.spec for supported architectures of libbpf-tools
 %if 0%{?fedora} >= 37 || 0%{?rhel} > 8
 %ifarch x86_64 %{power64} aarch64 s390x riscv64
 %global disable_bpf 0
@@ -160,7 +123,6 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %global disable_bpf 1
 %endif
 
-# pmdabpftrace, check bpftrace.spec for supported architectures of bpftrace
 %if 0%{?fedora} >= 30 || 0%{?rhel} > 7
 %ifarch x86_64 %{power64} aarch64 s390x riscv64
 %global disable_bpftrace 0
@@ -171,14 +133,12 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %global disable_bpftrace 1
 %endif
 
-# support for pmdamongodb
 %if !%{disable_python3}
 %global disable_mongodb 0
 %else
 %global disable_mongodb 1
 %endif
 
-# No mssql ODBC driver on non-x86 platforms
 %ifarch x86_64
 %if !%{disable_python3}
 %global disable_mssql 0
@@ -189,7 +149,6 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %global disable_mssql 1
 %endif
 
-# No mysql support on 32-bit x86 platforms from el9 and later
 %ifarch %{ix86}
 %if 0%{?rhel} >= 9
 %global disable_mysql 1
@@ -200,14 +159,12 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %global disable_mysql 0
 %endif
 
-# support for pmdanutcracker (perl deps missing on rhel)
 %if 0%{?rhel} == 0
 %global disable_nutcracker 0
 %else
 %global disable_nutcracker 1
 %endif
 
-# Qt development and runtime environment missing components before el6
 %if 0%{?rhel} == 0 || 0%{?rhel} > 5
 %global disable_qt 0
 %if 0%{?fedora} != 0 || 0%{?rhel} > 9
@@ -217,14 +174,12 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %global disable_qt 1
 %endif
 
-# systemd services and pmdasystemd
 %if 0%{?fedora} >= 19 || 0%{?rhel} >= 7
 %global disable_systemd 0
 %else
 %global disable_systemd 1
 %endif
 
-# libuv async event library
 %if 0%{?fedora} >= 28 || 0%{?rhel} > 7
 %global disable_libuv 0
 %else
@@ -233,14 +188,12 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 
 %global disable_openssl 0
 
-# rpm producing "noarch" packages
 %if 0%{?rhel} == 0 || 0%{?rhel} > 5
 %global disable_noarch 0
 %else
 %global disable_noarch 1
 %endif
 
-# build pcp2arrow (no python3-arrow on RHEL or 32-bit Fedora)
 %if 0%{?fedora} >= 40
 %global disable_arrow 0
 %else
@@ -259,27 +212,21 @@ Patch19: pcp-7.1.5-scanmeta-LogLoadInDom-caller.patch
 %global disable_amdgpu 1
 %endif
 
-# prevent conflicting binary and man page install for pcp(1)
 Conflicts: librapi < 0.16
 
-# KVM PMDA moved into pcp (no longer using Perl, default on)
 Obsoletes: pcp-pmda-kvm < 4.1.1
 Provides: pcp-pmda-kvm = %{version}-%{release}
 
-# RPM PMDA retired completely
 Obsoletes: pcp-pmda-rpm < 5.3.2
 Obsoletes: pcp-pmda-rpm-debuginfo < 5.3.2
 
-# PCP REST APIs are now provided by pmproxy
 Obsoletes: pcp-webapi-debuginfo < 5.0.0
 Obsoletes: pcp-webapi < 5.0.0
 Provides: pcp-webapi = %{version}-%{release}
 
-# PCP discovery service now provided by pmfind
 Obsoletes: pcp-manager-debuginfo < 5.2.0
 Obsoletes: pcp-manager < 5.2.0
 
-# Some older releases did not update or replace pcp-gui-debuginfo properly
 %if 0%{?fedora} < 27 && 0%{?rhel} <= 7 && "%{_vendor}" == "redhat"
 Obsoletes: pcp-gui-debuginfo < 4.1.1
 %endif
@@ -289,7 +236,6 @@ Obsoletes: pcp-monitor < 4.2.0
 Obsoletes: pcp-collector < 4.2.0
 Obsoletes: pcp-pmda-nvidia < 3.10.5
 
-# https://fedoraproject.org/wiki/Packaging "C and C++"
 BuildRequires: make
 BuildRequires: gcc gcc-c++
 BuildRequires: procps autoconf bison flex
@@ -303,7 +249,6 @@ BuildRequires: ncurses-devel
 BuildRequires: readline-devel
 BuildRequires: cyrus-sasl-devel
 %if !%{disable_statsd}
-# ragel unavailable on RHEL8
 %if 0%{?rhel} == 0
 BuildRequires: ragel
 %endif
@@ -341,16 +286,12 @@ BuildRequires: qt5-qtsvg-devel
 %endif
 %endif
 
-# Utilities used indirectly e.g. by scripts we install
 Requires: bash xz zstd gawk sed grep coreutils diffutils findutils
 Requires: which %{_hostname_executable} %{_ps_executable}
 Requires: pcp-libs = %{version}-%{release}
 
 %if !%{disable_selinux}
-# rpm boolean dependencies are supported since RHEL 8
 %if 0%{?fedora} >= 35 || 0%{?rhel} >= 8
-# This ensures that the pcp-selinux package and all its dependencies are
-# not pulled into containers and other systems that do not use SELinux
 Requires: (pcp-selinux = %{version}-%{release} if selinux-policy-targeted)
 %else
 Requires: pcp-selinux = %{version}-%{release}
@@ -388,11 +329,9 @@ Requires: pcp-selinux = %{version}-%{release}
 %global _with_initd --with-rcdir=%{_initddir}
 %endif
 
-# we never want Infiniband on s390 and armv7hl platforms
 %ifarch s390 s390x armv7hl
 %global disable_infiniband 1
 %else
-# we never want Infiniband on RHEL5 or earlier
 %if 0%{?rhel} != 0 && 0%{?rhel} < 6
 %global disable_infiniband 1
 %else
@@ -496,53 +435,38 @@ The PCP open source release provides a unifying abstraction for all of
 the interesting performance data in a system, and allows client
 applications to easily retrieve and process any subset of that data.
 
-#
-# pcp-conf
-#
 %package conf
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot run-time configuration
 URL: https://pcp.io
 
-# http://fedoraproject.org/wiki/Packaging:Conflicts "Splitting Packages"
 Conflicts: pcp-libs < 3.9
 
 %description conf
 Performance Co-Pilot (PCP) run-time configuration
 
-#
-# pcp-libs
-#
 %package libs
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot run-time libraries
 URL: https://pcp.io
 Requires: pcp-conf = %{version}-%{release}
 
-# prevent conflicting library (libpcp.so.N) installation
 Conflicts: postgresql-pgpool-II
 
 %description libs
 Performance Co-Pilot (PCP) run-time libraries
 
-#
-# pcp-libs-devel
-#
 %package libs-devel
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 Summary: Performance Co-Pilot (PCP) development headers
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 
-# prevent conflicting library (libpcp.so) installation
 Conflicts: postgresql-pgpool-II-devel
 
 %description libs-devel
 Performance Co-Pilot (PCP) headers for development.
 
-#
-# pcp-devel
-#
 %package devel
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 Summary: Performance Co-Pilot (PCP) development tools and documentation
@@ -554,9 +478,6 @@ Requires: pcp-libs-devel = %{version}-%{release}
 %description devel
 Performance Co-Pilot (PCP) documentation and tools for development.
 
-#
-# pcp-testsuite
-#
 %package testsuite
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) test suite
@@ -575,11 +496,7 @@ Requires: setools
 
 %description testsuite
 Quality assurance test suite for Performance Co-Pilot (PCP).
-# end testsuite
 
-#
-# perl-PCP-PMDA. This is the PCP agent perl binding.
-#
 %package -n perl-PCP-PMDA
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) Perl bindings and documentation
@@ -594,9 +511,6 @@ Each PMDA exports performance data for one specific domain, for
 example the operating system kernel, Cisco routers, a database,
 an application, etc.
 
-#
-# perl-PCP-MMV
-#
 %package -n perl-PCP-MMV
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) Perl bindings for PCP Memory Mapped Values
@@ -612,9 +526,6 @@ This mechanism allows arbitrary values to be exported from an
 instrumented script into the PCP infrastructure for monitoring
 and analysis with pmchart, pmie, pmlogger and other PCP tools.
 
-#
-# perl-PCP-LogImport
-#
 %package -n perl-PCP-LogImport
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) Perl bindings for importing external data into PCP archives
@@ -627,9 +538,6 @@ The PCP::LogImport module contains the Perl language bindings for
 importing data in various 3rd party formats into PCP archives so
 they can be replayed with standard PCP monitoring tools.
 
-#
-# perl-PCP-LogSummary
-#
 %package -n perl-PCP-LogSummary
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) Perl bindings for post-processing output of pmlogsummary
@@ -645,9 +553,6 @@ minima, maxima, and other calculations based on the performance
 data stored in a PCP archive.  The Perl interface is ideal for
 exporting this data into third-party tools (e.g. spreadsheets).
 
-#
-# pcp-import-sar2pcp
-#
 %package import-sar2pcp
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot tools for importing sar data into PCP archive logs
@@ -660,9 +565,6 @@ Requires: perl(XML::TokeParser)
 Performance Co-Pilot (PCP) front-end tools for importing sar data
 into standard PCP archive logs for replay with any PCP monitoring tool.
 
-#
-# pcp-import-iostat2pcp
-#
 %package import-iostat2pcp
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot tools for importing iostat data into PCP archive logs
@@ -674,9 +576,6 @@ Requires: perl-PCP-LogImport = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for importing iostat data
 into standard PCP archive logs for replay with any PCP monitoring tool.
 
-#
-# pcp-import-mrtg2pcp
-#
 %package import-mrtg2pcp
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot tools for importing MTRG data into PCP archive logs
@@ -688,9 +587,6 @@ Requires: perl-PCP-LogImport = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for importing MTRG data
 into standard PCP archive logs for replay with any PCP monitoring tool.
 
-#
-# pcp-import-ganglia2pcp
-#
 %package import-ganglia2pcp
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot tools for importing ganglia data into PCP archive logs
@@ -705,9 +601,6 @@ BuildRequires: darkcube-release
 Performance Co-Pilot (PCP) front-end tools for importing ganglia data
 into standard PCP archive logs for replay with any PCP monitoring tool.
 
-#
-# pcp-import-collectl2pcp
-#
 %package import-collectl2pcp
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot tools for importing collectl log files into PCP archive logs
@@ -718,9 +611,6 @@ Requires: pcp-libs = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for importing collectl data
 into standard PCP archive logs for replay with any PCP monitoring tool.
 
-#
-# pcp-export-zabbix-agent
-#
 %package export-zabbix-agent
 License: GPL-2.0-or-later
 Summary: Module for exporting PCP metrics to Zabbix agent
@@ -732,9 +622,6 @@ Performance Co-Pilot (PCP) module for exporting metrics from PCP to
 Zabbix via the Zabbix agent - see zbxpcp(3) for further details.
 
 %if !%{disable_python3}
-#
-# pcp-import-benchmarks
-#
 %package import-benchmarks
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot tools importing benchmark results into PCP archive logs
@@ -748,9 +635,6 @@ Provides: pcp-import-guidellm2pcp = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for importing JSON benchmark
 results files into PCP archives for replay with PCP analysis tools.
 
-#
-# pcp-import-pmseries
-#
 %package import-pmseries
 License: LGPL-2.1-or-later
 Summary: Performance Co-Pilot tools importing PCP archives for pmseries queries
@@ -762,9 +646,6 @@ Requires: python3-pcp = %{version}-%{release}
 Performance Co-Pilot (PCP) tools for importing PCP archives into Valkey
 or Redis for fast, scalable time series access via pmseries(1) queries.
 
-#
-# pcp-geolocate
-#
 %package geolocate
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot geographical location metric labels
@@ -777,9 +658,6 @@ Performance Co-Pilot (PCP) tools that automatically apply metric labels
 containing latitude and longitude, based on IP-address-based lookups.
 Used with live maps to show metric values from different locations.
 
-#
-# pcp-export-pcp2elasticsearch
-#
 %package export-pcp2elasticsearch
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics to ElasticSearch
@@ -794,9 +672,6 @@ Performance Co-Pilot (PCP) front-end tools for exporting metric values
 to Elasticsearch - a distributed, RESTful search and analytics engine.
 See https://www.elastic.co/community for further details.
 
-#
-# pcp-export-pcp2graphite
-#
 %package export-pcp2graphite
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics to Graphite
@@ -808,8 +683,6 @@ Requires: python3-pcp = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for exporting metric values
 to graphite (http://graphite.readthedocs.org).
 
-# pcp-export-pcp2influxdb
-#
 %package export-pcp2influxdb
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics to InfluxDB
@@ -822,9 +695,6 @@ Requires: python3-requests
 Performance Co-Pilot (PCP) front-end tools for exporting metric values
 to InfluxDB (https://influxdata.com/time-series-platform/influxdb).
 
-#
-# pcp-export-pcp2json
-#
 %package export-pcp2json
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics in JSON format
@@ -836,9 +706,6 @@ Requires: python3-pcp = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for exporting metric values
 in JSON format.
 
-#
-# pcp-export-pcp2openmetrics
-#
 %package export-pcp2openmetrics
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics in OpenMetrics format
@@ -850,9 +717,6 @@ Requires: python3-pcp = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for exporting metric values
 in OpenMetrics (https://openmetrics.io/) format.
 
-#
-# pcp-export-pcp2opentelemetry
-#
 %package export-pcp2opentelemetry
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics in OpenTelemetry format
@@ -865,9 +729,6 @@ Requires: python3-pcp = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for exporting metric values
 in OpenTelemetry (https://opentelemetry.io/) format.
 
-#
-# pcp-export-pcp2spark
-#
 %package export-pcp2spark
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics to Apache Spark
@@ -880,9 +741,6 @@ Performance Co-Pilot (PCP) front-end tools for exporting metric values
 in JSON format to Apache Spark. See https://spark.apache.org/ for
 further details on Apache Spark.
 
-#
-# pcp-export-pcp2arrow
-#
 %if !%{disable_arrow}
 %package export-pcp2arrow
 License: GPL-2.0-or-later
@@ -898,9 +756,6 @@ Performance Co-Pilot (PCP) front-end tool for exporting metric values
 to Apache Arrow, which supports the columnar parquet data format.
 %endif
 
-#
-# pcp-export-pcp2xlsx
-#
 %if !%{disable_xlsx}
 %package export-pcp2xlsx
 License: GPL-2.0-or-later
@@ -916,9 +771,6 @@ Performance Co-Pilot (PCP) front-end tools for exporting metric values
 in Excel spreadsheet format.
 %endif
 
-#
-# pcp-export-pcp2xml
-#
 %package export-pcp2xml
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics in XML format
@@ -930,9 +782,6 @@ Requires: python3-pcp = %{version}-%{release}
 Performance Co-Pilot (PCP) front-end tools for exporting metric values
 in XML format.
 
-#
-# pcp-export-pcp2zabbix
-#
 %package export-pcp2zabbix
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot tools for exporting PCP metrics to Zabbix
@@ -945,9 +794,6 @@ Performance Co-Pilot (PCP) front-end tools for exporting metric values
 to the Zabbix (https://www.zabbix.org/) monitoring software.
 %endif
 
-#
-# pcp-pmda-podman
-#
 %package pmda-podman
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for podman containers
@@ -959,9 +805,6 @@ This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting podman container and pod statistics via the podman REST API.
 
 %if !%{disable_statsd}
-#
-# pcp-pmda-statsd
-#
 %package pmda-statsd
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from statsd
@@ -975,9 +818,6 @@ collecting statistics from the statsd daemon.
 %endif
 
 %if !%{disable_perfevent}
-#
-# pcp-pmda-perfevent
-#
 %package pmda-perfevent
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for hardware counters
@@ -994,9 +834,6 @@ collecting hardware counters statistics through libpfm.
 %endif
 
 %if !%{disable_infiniband}
-#
-# pcp-pmda-infiniband
-#
 %package pmda-infiniband
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Infiniband HCAs and switches
@@ -1011,9 +848,6 @@ collecting Infiniband statistics.  By default, it monitors the local HCAs
 but can also be configured to monitor remote GUIDs such as IB switches.
 %endif
 
-#
-# pcp-pmda-activemq
-#
 %package pmda-activemq
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for ActiveMQ
@@ -1025,11 +859,7 @@ Requires: perl(LWP::UserAgent)
 %description pmda-activemq
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the ActiveMQ message broker.
-#end pcp-pmda-activemq
 
-#
-# pcp-pmda-bind2
-#
 %package pmda-bind2
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for BIND servers
@@ -1045,11 +875,7 @@ Requires: perl-Time-HiRes
 %description pmda-bind2
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from BIND (Berkeley Internet Name Domain).
-#end pcp-pmda-bind2
 
-#
-# pcp-pmda-redis
-#
 %package pmda-redis
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Redis
@@ -1063,12 +889,8 @@ Requires: perl-Data-Dumper
 %description pmda-redis
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from Redis servers (redis.io).
-#end pcp-pmda-redis
 
 %if !%{disable_nutcracker}
-#
-# pcp-pmda-nutcracker
-#
 %package pmda-nutcracker
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for NutCracker (TwemCache)
@@ -1081,12 +903,8 @@ Requires: perl(JSON)
 %description pmda-nutcracker
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from NutCracker (TwemCache).
-#end pcp-pmda-nutcracker
 %endif
 
-#
-# pcp-pmda-bonding
-#
 %package pmda-bonding
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Bonded network interfaces
@@ -1097,11 +915,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-bonding
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about bonded network interfaces.
-#end pcp-pmda-bonding
 
-#
-# pcp-pmda-dbping
-#
 %package pmda-dbping
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Database response times and Availablility
@@ -1113,11 +927,7 @@ Requires: perl-DBI
 %description pmda-dbping
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Database response times and Availablility.
-#end pcp-pmda-dbping
 
-#
-# pcp-pmda-ds389
-#
 %package pmda-ds389
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for 389 Directory Servers
@@ -1131,11 +941,7 @@ Requires: perl-LDAP
 %description pmda-ds389
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about a 389 Directory Server.
-#end pcp-pmda-ds389
 
-#
-# pcp-pmda-ds389log
-#
 %package pmda-ds389log
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for 389 Directory Server Loggers
@@ -1147,12 +953,7 @@ Requires: perl-Date-Manip
 %description pmda-ds389log
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from a 389 Directory Server log.
-#end pcp-pmda-ds389log
 
-
-#
-# pcp-pmda-gpfs
-#
 %package pmda-gpfs
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for GPFS Filesystem
@@ -1163,11 +964,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-gpfs
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the GPFS filesystem.
-#end pcp-pmda-gpfs
 
-#
-# pcp-pmda-gpsd
-#
 %package pmda-gpsd
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for a GPS Daemon
@@ -1180,11 +977,7 @@ Requires: perl-JSON
 %description pmda-gpsd
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about a GPS Daemon.
-#end pcp-pmda-gpsd
 
-#
-# pcp-pmda-denki
-#
 %package pmda-denki
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics dealing with electrical power
@@ -1194,11 +987,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics related to the electrical power consumed by and inside
 the system.
-# end pcp-pmda-denki
 
-#
-# pcp-pmda-docker
-#
 %package pmda-docker
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from the Docker daemon
@@ -1208,11 +997,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-docker
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics using the Docker daemon REST API.
-#end pcp-pmda-docker
 
-#
-# pcp-pmda-lustre
-#
 %package pmda-lustre
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Lustre Filesytem
@@ -1223,11 +1008,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-lustre
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Lustre Filesystem.
-#end pcp-pmda-lustre
 
-#
-# pcp-pmda-lustrecomm
-#
 %package pmda-lustrecomm
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Lustre Filesytem Comms
@@ -1237,11 +1018,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-lustrecomm
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Lustre Filesystem Comms.
-#end pcp-pmda-lustrecomm
 
-#
-# pcp-pmda-memcache
-#
 %package pmda-memcache
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Memcached
@@ -1252,12 +1029,8 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-memcache
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Memcached.
-#end pcp-pmda-memcache
 
 %if !%{disable_mysql}
-#
-# pcp-pmda-mysql
-#
 %package pmda-mysql
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for MySQL
@@ -1270,12 +1043,8 @@ BuildRequires: perl(DBI) perl(DBD::mysql)
 %description pmda-mysql
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the MySQL database.
-#end pcp-pmda-mysql
 %endif
 
-#
-# pcp-pmda-named
-#
 %package pmda-named
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Named
@@ -1286,10 +1055,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-named
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Named nameserver.
-#end pcp-pmda-named
 
-# pcp-pmda-netfilter
-#
 %package pmda-netfilter
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Netfilter framework
@@ -1300,11 +1066,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-netfilter
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Netfilter packet filtering framework.
-#end pcp-pmda-netfilter
 
-#
-# pcp-pmda-news
-#
 %package pmda-news
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Usenet News
@@ -1315,11 +1077,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-news
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Usenet News.
-#end pcp-pmda-news
 
-#
-# pcp-pmda-nginx
-#
 %package pmda-nginx
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Nginx Webserver
@@ -1332,11 +1090,7 @@ BuildRequires: perl(LWP::UserAgent)
 %description pmda-nginx
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Nginx Webserver.
-#end pcp-pmda-nginx
 
-#
-# pcp-pmda-oracle
-#
 %package pmda-oracle
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Oracle database
@@ -1349,11 +1103,7 @@ BuildRequires: perl(DBI)
 %description pmda-oracle
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Oracle database.
-#end pcp-pmda-oracle
 
-#
-# pcp-pmda-pdns
-#
 %package pmda-pdns
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for PowerDNS
@@ -1365,11 +1115,7 @@ Requires: perl-Time-HiRes
 %description pmda-pdns
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the PowerDNS.
-#end pcp-pmda-pdns
 
-#
-# pcp-pmda-postfix
-#
 %package pmda-postfix
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Postfix (MTA)
@@ -1393,11 +1139,7 @@ BuildRequires: postfix-doc
 %description pmda-postfix
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Postfix (MTA).
-#end pcp-pmda-postfix
 
-#
-# pcp-pmda-rsyslog
-#
 %package pmda-rsyslog
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Rsyslog
@@ -1408,11 +1150,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-rsyslog
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Rsyslog.
-#end pcp-pmda-rsyslog
 
-#
-# pcp-pmda-samba
-#
 %package pmda-samba
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Samba
@@ -1423,11 +1161,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-samba
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Samba.
-#end pcp-pmda-samba
 
-#
-# pcp-pmda-slurm
-#
 %package pmda-slurm
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the SLURM Workload Manager
@@ -1438,19 +1172,14 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-slurm
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from the SLURM Workload Manager.
-#end pcp-pmda-slurm
 
 %if !%{disable_snmp}
-#
-# pcp-pmda-snmp
-#
 %package pmda-snmp
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Simple Network Management Protocol
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
-# There are no perl-Net-SNMP packages in rhel, disable unless non-rhel or epel5
 %if 0%{?rhel} == 0 || 0%{?rhel} < 6
 Requires: perl(Net::SNMP)
 %endif
@@ -1458,12 +1187,8 @@ Requires: perl(Net::SNMP)
 %description pmda-snmp
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about SNMP.
-#end pcp-pmda-snmp
 %endif
 
-#
-# pcp-pmda-zimbra
-#
 %package pmda-zimbra
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Zimbra
@@ -1474,11 +1199,7 @@ Requires: perl-PCP-PMDA = %{version}-%{release}
 %description pmda-zimbra
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Zimbra.
-#end pcp-pmda-zimbra
 
-#
-# pcp-pmda-dm
-#
 %package pmda-dm
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Device Mapper Cache and Thin Client
@@ -1488,13 +1209,8 @@ BuildRequires: device-mapper-devel
 %description pmda-dm
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Device Mapper Cache and Thin Client.
-# end pcp-pmda-dm
-
 
 %if !%{disable_bpf}
-#
-# pcp-pmda-bpf
-#
 %package pmda-bpf
 License: Apache-2.0 AND GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from eBPF ELF modules
@@ -1506,13 +1222,9 @@ BuildRequires: libbpf-devel clang llvm
 %description pmda-bpf
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting performance metrics from eBPF ELF modules.
-# end pcp-pmda-bpf
 %endif
 
 %if !%{disable_bpftrace}
-#
-# pcp-pmda-bpftrace
-#
 %package pmda-bpftrace
 License: Apache-2.0 AND GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from bpftrace scripts
@@ -1524,13 +1236,9 @@ Requires: python3 >= 3.6
 %description pmda-bpftrace
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting performance metrics from bpftrace scripts.
-# end pcp-pmda-bpftrace
 %endif
 
 %if !%{disable_python3}
-#
-# pcp-pmda-hdb
-#
 %package pmda-hdb
 License: GPL-3.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for SAP HANA databases
@@ -1543,11 +1251,7 @@ Requires: python3-packaging
 %description pmda-hdb
 This package provides a PMDA to export metric values about a SAP HANA
 database (https://www.sap.com/products/data-cloud/hana.html).
-#end pcp-pmda-hdb
 
-#
-# pcp-pmda-gluster
-#
 %package pmda-gluster
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Gluster filesystem
@@ -1557,11 +1261,7 @@ Requires: python3-pcp
 %description pmda-gluster
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the gluster filesystem.
-# end pcp-pmda-gluster
 
-#
-# pcp-pmda-nfsclient
-#
 %package pmda-nfsclient
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for NFS Clients
@@ -1571,11 +1271,7 @@ Requires: python3-pcp
 %description pmda-nfsclient
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics for NFS Clients.
-#end pcp-pmda-nfsclient
 
-#
-# pcp-pmda-postgresql
-#
 %package pmda-postgresql
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for PostgreSQL
@@ -1587,11 +1283,7 @@ BuildRequires: python3-psycopg2
 %description pmda-postgresql
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the PostgreSQL database.
-#end pcp-pmda-postgresql
 
-#
-# pcp-pmda-zswap
-#
 %package pmda-zswap
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for compressed swap
@@ -1601,11 +1293,7 @@ Requires: python3-pcp
 %description pmda-zswap
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about compressed swap.
-# end pcp-pmda-zswap
 
-#
-# pcp-pmda-unbound
-#
 %package pmda-unbound
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Unbound DNS Resolver
@@ -1615,11 +1303,7 @@ Requires: python3-pcp
 %description pmda-unbound
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Unbound DNS Resolver.
-# end pcp-pmda-unbound
 
-#
-# pcp-pmda-mic
-#
 %package pmda-mic
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Intel MIC cards
@@ -1629,11 +1313,7 @@ Requires: python3-pcp
 %description pmda-mic
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Intel MIC cards.
-# end pcp-pmda-mic
 
-#
-# pcp-pmda-haproxy
-#
 %package pmda-haproxy
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for HAProxy
@@ -1643,11 +1323,7 @@ Requires: python3-pcp
 %description pmda-haproxy
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting performance metrics from HAProxy over the HAProxy stats socket.
-# end pcp-pmda-haproxy
 
-#
-# pcp-pmda-libvirt
-#
 %package pmda-libvirt
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from virtual machines
@@ -1660,11 +1336,7 @@ BuildRequires: libvirt-python3 python3-lxml
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting virtualisation statistics from libvirt about behaviour of guest
 and hypervisor machines.
-# end pcp-pmda-libvirt
 
-#
-# pcp-pmda-elasticsearch
-#
 %package pmda-elasticsearch
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Elasticsearch
@@ -1674,11 +1346,7 @@ Requires: python3-pcp
 %description pmda-elasticsearch
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Elasticsearch.
-#end pcp-pmda-elasticsearch
 
-#
-# pcp-pmda-openvswitch
-#
 %package pmda-openvswitch
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Open vSwitch
@@ -1688,11 +1356,7 @@ Requires: python3-pcp
 %description pmda-openvswitch
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from Open vSwitch.
-#end pcp-pmda-openvswitch
 
-#
-# pcp-pmda-rabbitmq
-#
 %package pmda-rabbitmq
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for RabbitMQ queues
@@ -1702,11 +1366,7 @@ Requires: python3-pcp
 %description pmda-rabbitmq
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about RabbitMQ message queues.
-#end pcp-pmda-rabbitmq
 
-#
-# pcp-pmda-uwsgi
-#
 %package pmda-uwsgi
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from uWSGI servers
@@ -1716,11 +1376,7 @@ Requires: python3-pcp
 %description pmda-uwsgi
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from uWSGI servers.
-#end pcp-pmda-uwsgi
 
-#
-# pcp-pmda-lio
-#
 %package pmda-lio
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the LIO subsystem
@@ -1735,11 +1391,7 @@ iSCSI target interface (LIO). The metrics are stored by LIO within the Linux
 kernels configfs filesystem. The PMDA provides per LUN level stats, and a
 summary instance per iSCSI target, which aggregates all LUN metrics within the
 target.
-#end pcp-pmda-lio
 
-#
-# pcp-pmda-openmetrics
-#
 %package pmda-openmetrics
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from OpenMetrics endpoints
@@ -1751,11 +1403,7 @@ BuildRequires: python3-requests
 %description pmda-openmetrics
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting metrics from OpenMetrics (https://openmetrics.io/) endpoints.
-#end pcp-pmda-openmetrics
 
-#
-# pcp-pmda-opentelemetry
-#
 %package pmda-opentelemetry
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from OpenTelemetry endpoints
@@ -1768,11 +1416,7 @@ Obsoletes: pcp-pmda-json <= 7.0.0
 %description pmda-opentelemetry
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting metrics from OpenTelemetry (https://opentelemetry.io/) endpoints.
-#end pcp-pmda-opentelemetry
 
-#
-# pcp-pmda-lmsensors
-#
 %package pmda-lmsensors
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for hardware sensors
@@ -1780,16 +1424,11 @@ URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: lm_sensors
 Requires: python3-pcp
-# rewritten in python, so there is no longer a debuginfo package
 Obsoletes: pcp-pmda-lmsensors-debuginfo < 4.2.0
 %description pmda-lmsensors
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Linux hardware monitoring sensors.
-# end pcp-pmda-lmsensors
 
-#
-# pcp-pmda-netcheck
-#
 %package pmda-netcheck
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for simple network checks
@@ -1799,11 +1438,7 @@ Requires: python3-pcp
 %description pmda-netcheck
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from simple network checks.
-# end pcp-pmda-netcheck
 
-#
-# pcp-pmda-rocestat
-#
 %package pmda-rocestat
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for nVidia RoCE devices
@@ -1813,12 +1448,8 @@ Requires: python3-pcp
 %description pmda-rocestat
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting statistics for nVidia RDMA over Converged Ethernet (RoCE) devices.
-# end pcp-pmda-rocestat
 %endif
 
-#
-# pcp-pmda-rds
-#
 %package pmda-rds
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Reliable Datagram Sockets (RDS) protocol
@@ -1828,13 +1459,9 @@ Requires: python3-pcp
 %description pmda-rds
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting statistics for RDS connections.
-# end pcp-pmda-rds
 %endif
 
 %if !%{disable_mongodb}
-#
-# pcp-pmda-mongodb
-#
 %package pmda-mongodb
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for MongoDB
@@ -1848,13 +1475,9 @@ BuildRequires: python3-pymongo
 %description pmda-mongodb
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from MongoDB.
-# end pcp-pmda-mongodb
 %endif
 
 %if !%{disable_mssql}
-#
-# pcp-pmda-mssql
-#
 %package pmda-mssql
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Microsoft SQL Server
@@ -1868,13 +1491,8 @@ BuildRequires: python3-pyodbc
 %description pmda-mssql
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from Microsoft SQL Server.
-# end pcp-pmda-mssql
 %endif
 
-#
-# C pmdas
-# pcp-pmda-apache
-#
 %package pmda-apache
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Apache webserver
@@ -1883,11 +1501,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-apache
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Apache webserver.
-# end pcp-pmda-apache
 
-#
-# pcp-pmda-bash
-#
 %package pmda-bash
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Bash shell
@@ -1896,11 +1510,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-bash
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Bash shell.
-# end pcp-pmda-bash
 
-#
-# pcp-pmda-cifs
-#
 %package pmda-cifs
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the CIFS protocol
@@ -1909,11 +1519,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-cifs
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Common Internet Filesytem.
-# end pcp-pmda-cifs
 
-#
-# pcp-pmda-cisco
-#
 %package pmda-cisco
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Cisco routers
@@ -1922,11 +1528,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-cisco
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Cisco routers.
-# end pcp-pmda-cisco
 
-#
-# pcp-pmda-farm
-#
 %package pmda-farm
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Seagate FARM Log metrics
@@ -1938,12 +1540,8 @@ This package contains the PCP Performance Metric Domain Agent (PMDA) for
 collecting metrics from Seagate Hard Drive vendor specific Field Accessible
 Reliability Metrics (FARM) Log making use of data from the smartmontools 
 package.
-#end pcp-pmda-farm
 
 %if !%{disable_gfs2}
-#
-# pcp-pmda-gfs2
-#
 %package pmda-gfs2
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the GFS2 filesystem
@@ -1952,12 +1550,8 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-gfs2
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Global Filesystem v2.
-# end pcp-pmda-gfs2
 %endif
 
-#
-# pcp-pmda-hacluster
-#
 %package pmda-hacluster
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for High Availability Clusters
@@ -1966,11 +1560,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-hacluster
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about linux High Availability (HA) Clusters.
-# end pcp-pmda-hacluster
 
-#
-# pcp-pmda-logger
-#
 %package pmda-logger
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from arbitrary log files
@@ -1980,11 +1570,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from a specified set of log files (or pipes).  The PMDA
 supports both sampled and event-style metrics.
-# end pcp-pmda-logger
 
-#
-# pcp-pmda-mailq
-#
 %package pmda-mailq
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the sendmail queue
@@ -1993,11 +1579,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-mailq
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about email queues managed by sendmail.
-# end pcp-pmda-mailq
 
-#
-# pcp-pmda-mounts
-#
 %package pmda-mounts
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for filesystem mounts
@@ -2006,11 +1588,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-mounts
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about filesystem mounts.
-# end pcp-pmda-mounts
 
-#
-# pcp-pmda-nvidia-gpu
-#
 %package pmda-nvidia-gpu
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the Nvidia GPU
@@ -2019,12 +1597,8 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-nvidia-gpu
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Nvidia GPUs.
-# end pcp-pmda-nvidia-gpu
 
 %if !%{disable_resctrl}
-#
-# pcp-pmda-resctrl
-#
 %package pmda-resctrl
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from Linux resource control
@@ -2033,12 +1607,8 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-resctrl
 This package contains the PCP Performance Metric Domain Agent (PMDA) for
 collecting metrics from the Linux kernel resource control functionality.
-#end pcp-pmda-resctrl
 %endif
 
-#
-# pcp-pmda-roomtemp
-#
 %package pmda-roomtemp
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for the room temperature
@@ -2047,11 +1617,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-roomtemp
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the room temperature.
-# end pcp-pmda-roomtemp
 
-#
-# pcp-pmda-sendmail
-#
 %package pmda-sendmail
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for Sendmail
@@ -2060,11 +1626,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-sendmail
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about Sendmail traffic.
-# end pcp-pmda-sendmail
 
-#
-# pcp-pmda-shping
-#
 %package pmda-shping
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for shell command responses
@@ -2074,11 +1636,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about quality of service and response time measurements of
 arbitrary shell commands.
-# end pcp-pmda-shping
 
-#
-# pcp-pmda-smart
-#
 %package pmda-smart
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for S.M.A.R.T values
@@ -2089,11 +1647,7 @@ Requires: smartmontools
 This package contains the PCP Performance Metric Domain Agent (PMDA) for
 collecting metrics of disk S.M.A.R.T values making use of data from the
 smartmontools package.
-#end pcp-pmda-smart
 
-#
-# pcp-pmda-sockets
-#
 %package pmda-sockets
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) per-socket metrics
@@ -2103,11 +1657,7 @@ Requires: iproute
 %description pmda-sockets
 This package contains the PCP Performance Metric Domain Agent (PMDA) for
 collecting per-socket statistics, making use of utilities such as 'ss'.
-#end pcp-pmda-sockets
 
-#
-# pcp-pmda-summary
-#
 %package pmda-summary
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) summary metrics from pmie
@@ -2116,12 +1666,8 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-summary
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about other installed PMDAs.
-# end pcp-pmda-summary
 
 %if !%{disable_systemd}
-#
-# pcp-pmda-systemd
-#
 %package pmda-systemd
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from the Systemd journal
@@ -2130,12 +1676,8 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-systemd
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from the Systemd journal.
-# end pcp-pmda-systemd
 %endif
 
-#
-# pcp-pmda-trace
-#
 %package pmda-trace
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics for application tracing
@@ -2144,11 +1686,7 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-trace
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about trace performance data in applications.
-# end pcp-pmda-trace
 
-#
-# pcp-pmda-weblog
-#
 %package pmda-weblog
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from web server logs
@@ -2157,13 +1695,8 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %description pmda-weblog
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about web server logs.
-# end pcp-pmda-weblog
-# end C pmdas
 
 %if !%{disable_amdgpu}
-#
-# pcp-pmda-amdgpu
-#
 %package pmda-amdgpu
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from AMD GPU devices
@@ -2174,7 +1707,6 @@ BuildRequires: libdrm-devel
 %description pmda-amdgpu
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting performance metrics from AMDGPU devices.
-# end pcp-pmda-amdgpu
 %endif
 
 %package zeroconf
@@ -2199,9 +1731,6 @@ gathering frequency, several extended pmlogger configurations, as well as
 automated pmie diagnosis, alerting and self-healing for the localhost.
 
 %if !%{disable_python3}
-#
-# python3-pcp. This is the PCP library bindings for python3.
-#
 %package -n python3-pcp
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) Python3 bindings and documentation
@@ -2215,9 +1744,6 @@ Performance Metric API (PMAPI) monitor tools and Performance
 Metric Domain Agent (PMDA) collector tools written in Python3.
 %endif
 
-#
-# pcp-system-tools
-#
 %package system-tools
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) System and Monitoring Tools
@@ -2226,7 +1752,6 @@ Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 %if !%{disable_python3}
 Requires: python3-pcp = %{version}-%{release}
 %if !%{disable_dstat}
-# https://fedoraproject.org/wiki/Packaging:Guidelines "Renaming/Replacing Existing Packages"
 Provides: dstat = %{version}-%{release}
 Provides: /usr/bin/dstat
 Obsoletes: dstat <= 0.8
@@ -2238,9 +1763,6 @@ This PCP module contains additional system monitoring tools written
 in the Python language.
 
 %if !%{disable_qt}
-#
-# pcp-gui package for Qt tools
-#
 %package gui
 License: GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH Qwt-exception-1.0
 Summary: Visualization tools for the Performance Co-Pilot toolkit
@@ -2256,9 +1778,6 @@ monitoring systems using live and archived Performance Co-Pilot
 (PCP) sources.
 %endif
 
-#
-# pcp-doc package
-#
 %package doc
 License: GPL-2.0-or-later AND CC-BY-3.0
 %if !%{disable_noarch}
@@ -2266,8 +1785,6 @@ BuildArch: noarch
 %endif
 Summary: Documentation and tutorial for the Performance Co-Pilot
 URL: https://pcp.io
-# http://fedoraproject.org/wiki/Packaging:Conflicts "Splitting Packages"
-# (all man pages migrated to pcp-doc during great package split of '15)
 Conflicts: pcp-pmda-infiniband < 3.10.5
 
 %description doc
@@ -2281,9 +1798,6 @@ level performance management.  It includes tutorials, HOWTOs,
 and other detailed documentation about the internals of core
 PCP utilities and daemons, and the PCP graphical tools.
 
-#
-# pcp-selinux package
-#
 %if !%{disable_selinux}
 %package selinux
 License: GPL-2.0-or-later AND CC-BY-3.0
@@ -2304,15 +1818,12 @@ interface rules, type enforcement and file context adjustments for an
 updated policy package.
 %endif
 
-
 %prep
 %autosetup -p1
 
 %build
-# the buildsubdir macro gets defined in %%setup and is apparently only available in the next step (i.e. the %%build step)
 %global __strip %{_builddir}/%{?buildsubdir}/build/rpm/custom-strip
 
-# fix up build version
 _build=`echo %{release} | sed -e 's/\..*$//'`
 sed -i "/PACKAGE_BUILD/s/=[0-9]*/=$_build/" VERSION.pcp
 
@@ -2330,24 +1841,18 @@ export NO_CHOWN DIST_ROOT DIST_MANIFEST DIST_TMPFILES
 rm -f $DIST_MANIFEST $DIST_TMPFILES
 make install_pcp
 
-### TODO: remove these by incorporating into the actual build
-
-# Fix stuff we do/don't want to ship
 rm -f $RPM_BUILD_ROOT/%{_libdir}/*.a
 sed -i -e '/\.a$/d' $DIST_MANIFEST
 
-# remove sheet2pcp until BZ 830923 and BZ 754678 are resolved.
 rm -f $RPM_BUILD_ROOT/%{_bindir}/sheet2pcp $RPM_BUILD_ROOT/%{_mandir}/man1/sheet2pcp.1*
 sed -i -e '/sheet2pcp/d' $DIST_MANIFEST
 
-# remove {config,platform}sz.h as these are not multilib friendly.
 rm -f $RPM_BUILD_ROOT/%{_includedir}/pcp/configsz.h
 sed -i -e '/configsz.h/d' $DIST_MANIFEST
 rm -f $RPM_BUILD_ROOT/%{_includedir}/pcp/platformsz.h
 sed -i -e '/platformsz.h/d' $DIST_MANIFEST
 
 %if %{disable_mssql}
-# remove pmdamssql on platforms lacking MSODBC driver packages.
 rm -fr $RPM_BUILD_ROOT/%{_confdir}/mssql
 rm -fr $RPM_BUILD_ROOT/%{_confdir}/pmieconf/mssql
 rm -fr $RPM_BUILD_ROOT/%{_ieconfdir}/mssql
@@ -2359,13 +1864,10 @@ rm -fr $RPM_BUILD_ROOT/%{_pmdasexecdir}/mssql
 desktop-file-validate $RPM_BUILD_ROOT/%{_datadir}/applications/pmchart.desktop
 %endif
 
-# default chkconfig off (all RPM platforms)
 for f in $RPM_BUILD_ROOT/%{_initddir}/{pcp,pmcd,pmlogger,pmie,pmproxy}; do
     test -f "$f" || continue
     sed -i -e '/^# chkconfig/s/:.*$/: - 95 05/' -e '/^# Default-Start:/s/:.*$/:/' $f
 done
-
-### end TODO
 
 PCP_GUI='pmchart|pmconfirm|pmdumptext|pmmessage|pmquery|pmsnap|pmtime'
 
@@ -2383,14 +1885,10 @@ do
     case "$f"
     in
 	*-dev.*)
-		# skip libpcp<foo>-dev.{install,dirs} ones, they'll
-		# be collected in $DEVFILELIST
 		;;
 	*)
 		if [ -f "$f" ]
 		then
-		    # fix Debian Multiarch pathname
-		    # usr/lib/*/libpcp... => usr/lib/libpcp...
 		    fix_f=`basename "$f"`.fixed
 		    sed -e 's@usr/lib/[*]/@usr/lib/@' <"$f" >"$fix_f"
 		    LIBFILELIST="$LIBFILELIST $fix_f"
@@ -2403,17 +1901,12 @@ for f in `echo $BACKDIR/debian/lib*-dev.{install,dirs}`
 do
     if [ -f "$f" ]
     then
-	# fix Debian Multiarch pathname
-	# usr/lib/*/libpcp... => usr/lib/libpcp...
 	fix_f=`basename "$f"`.fixed
 	sed -e 's@usr/lib/[*]/@usr/lib/@' <"$f" >"$fix_f"
 	DEVFILELIST="$DEVFILELIST $fix_f"
     fi
 done
 
-# Package split: pcp{-conf,-libs,-libs-devel,-testsuite,-import-*,-export-*}...
-# The above list is ordered by file selection; files for each package are
-# removed from a global set, then the base package catches all remaining.
 sed -e 's/^/\//' $CFGFILELIST >pcp-conf-files
 sed -e 's/^/\//' $LIBFILELIST >pcp-libs-files
 sed -e 's/^/\//' $DEVFILELIST >pcp-devel-files
@@ -2442,13 +1935,9 @@ sed -i -e 's/usr\/lib\//usr\/lib64\//' pcp-libs-devel-files
 %endif
 %endif
 
-# some special cases for devel
 awk '{print $NF}' $DIST_MANIFEST |\
 grep -E 'pcp/(examples|demos)|(etc/pcp|pcp/pmdas)/(sample|simple|trivial|txmon)|bin/(pmdbg|pmclient|pmerr|genpmda)' | grep -E -v tutorials >>pcp-devel-files
 
-# Patterns for files to be marked %%config(noreplace).
-# Note: /etc/pcp.{conf,env,sh} are %%config but not noreplace
-# and are treated specially below.
 cat >confpath.list <<EOF
 etc/zabbix/zabbix_agentd.d/
 etc/sysconfig/
@@ -2457,8 +1946,6 @@ etc/sasl2/
 etc/pcp/
 EOF
 
-# functions to manipulate the manifest of files - keeping
-# or culling given (or common) patterns from the stream.
 keep() {
     grep -E $@ || return 0
 }
@@ -2472,11 +1959,6 @@ basic_manifest() {
     total_manifest | cull '/pcp-doc/|/testsuite/|/man/|pcp/examples/'
 }
 
-#
-# Files for the various subpackages.  We use these subpackages
-# to isolate the (somewhat exotic) dependencies for these tools.
-# Likewise, for the pcp-pmda and pcp-testsuite subpackages.
-#
 total_manifest | keep 'tutorials|/html/|pcp-doc|man.*\.[1-9].*' | cull 'out' >pcp-doc-files
 total_manifest | keep 'testsuite|pcpqa|etc/systemd/system|libpcp_fault|pcp/fault.h|pmcheck/pmda-sample' >pcp-testsuite-files
 
@@ -2727,8 +2209,6 @@ BEGIN {
 }'
 
 %if %{disable_mssql}
-# TODO: integrate better into the PCP build (via autoconf)
-# so that this and other mssql artifacts are not generated.
 rm -f pcp-pmda-mssql.conf
 %endif
 
@@ -2765,7 +2245,6 @@ semodule -r pcpqa >/dev/null 2>&1 || true
 %selinux_relabel_post -s targeted
 %endif
 chown -R pcpqa:pcpqa %{_testsdir} 2>/dev/null
-# auto-install important PMDAs for testing (if not present already)
 needinstall='sample simple'
 for PMDA in $needinstall ; do
     if ! grep -q "$PMDA/pmda$PMDA" "$PCP_PMCDCONF_PATH"
@@ -3074,7 +2553,6 @@ exit 0
 %preun
 if [ "$1" -eq 0 ]
 then
-    # stop daemons before erasing the package
     %if !%{disable_systemd}
        %systemd_preun pmlogger_check.timer pmlogger_daily.timer pmlogger_farm_check.timer pmlogger_farm_check.service pmlogger_farm.service pmlogger.service pmie_check.timer pmie_daily.timer pmie_farm_check.timer pmie_farm_check.service pmie_farm.service pmie.service pmproxy.service pmfind.service pmcd.service pcp-reboot-init.service
 
@@ -3091,7 +2569,6 @@ then
        /sbin/chkconfig --del pmie >/dev/null 2>&1
        /sbin/chkconfig --del pmproxy >/dev/null 2>&1
     %endif
-    # cleanup namespace state/flag, may still exist
     PCP_PMNS_DIR=%{_pmnsdir}
     rm -f "$PCP_PMNS_DIR/.NeedRebuild" >/dev/null 2>&1
 fi
@@ -3100,7 +2577,6 @@ fi
 PCP_PMDAS_DIR=%{_pmdasdir}
 PCP_SYSCONFIG_DIR=%{_sysconfdir}/sysconfig
 PCP_PMCDCONF_PATH=%{_confdir}/pmcd/pmcd.conf
-# auto-install important PMDAs for RH Support (if not present already)
 needinstall='dm'
 %if !%{disable_python3}
 needinstall="$needinstall nfsclient openmetrics opentelemetry"
@@ -3111,13 +2587,11 @@ for PMDA in $needinstall ; do
         %{install_file "$PCP_PMDAS_DIR/$PMDA" .NeedInstall}
     fi
 done
-# managed via /usr/lib/systemd/system-preset/90-default.preset nowadays:
 %if 0%{?fedora} > 40 || 0%{?rhel} > 9
     for s in pmcd pmlogger pmie; do
         systemctl --quiet is-enabled $s && systemctl --quiet restart $s || true
     done
 %else
-# old-school methods follow
 %if !%{disable_systemd}
     systemctl restart pmcd pmlogger pmie >/dev/null 2>&1
     systemctl enable pmcd pmlogger pmie >/dev/null 2>&1
@@ -3137,7 +2611,6 @@ PCP_LOG_DIR=%{_logsdir}
 %{install_file "$PCP_PMNS_DIR" .NeedRebuild}
 %{install_file "$PCP_LOG_DIR/pmlogger" .NeedRewrite}
 %if !%{disable_systemd}
-    # clean up any stale symlinks for deprecated pm*-poll services
     rm -f %{_sysconfdir}/systemd/system/pm*.requires/pm*-poll.* >/dev/null 2>&1 || true
     systemctl restart pcp-reboot-init >/dev/null 2>&1
     systemctl enable pcp-reboot-init >/dev/null 2>&1
@@ -3463,9 +2936,6 @@ fi
 
 %files import-iostat2pcp -f pcp-import-iostat2pcp-files.rpm
 
-#TODO:
-#%%files import-sheet2pcp -f pcp-import-sheet2pcp-files.rpm
-
 %files import-mrtg2pcp -f pcp-import-mrtg2pcp-files.rpm
 
 %files import-ganglia2pcp -f pcp-import-ganglia2pcp-files.rpm
@@ -3490,105 +2960,3 @@ fi
 %files system-tools -f pcp-system-tools-files.rpm
 
 %files zeroconf -f pcp-zeroconf-files.rpm
-
-%changelog
-* Wed Aug 12 2026 Jan Kuřík <jkurik@redhat.com> - 7.1.5-6
-- Backport remaining PCP security hardening fixes from private-pcp
-- pmieconf and pmlogmv command injection hardening (CWE-78)
-- libpcp PDU decode OOB read and overflow guards (CWE-125/190/195)
-- timezone and zoneinfo string validation
-- pmdaroot peer credential verification (CWE-403)
-- pmproxy REST CERT_REQD enforcement and logger servlet authentication
-
-* Wed Aug 12 2026 Jan Kuřík <jkurik@redhat.com> - 7.1.5-5
-- Fix CVE-2026-16524: linux_sockets PMDA command injection (RHEL-213661)
-- Fix CVE-2026-16526: FD_CLOEXEC privilege escalation via pmdaroot (RHEL-213692)
-- Fix CVE-2026-16527: pmproxy unauthenticated /store access (RHEL-213717)
-- Fix CVE-2026-16529: __pmGetPDU signed integer overflow DoS (RHEL-213726)
-
-* Thu Jul 30 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 7.1.5-4
-- Fix CVE-2026-16531: path traversal via hostname in pmproxy (RHEL-213756)
-
-* Thu Jul 30 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 7.1.5-3
-- Fix arbitrary pointer deref in __pmLogLoadInDom (CVE-2026-16530) (RHEL-213746)
-
-* Wed Jun 17 2026 William Cohen <wcohen@redhat.com> - 7.1.5-2
-- Remove pcp-pmda-bpftrace from pcp zeroconfig requires (RHEL-180384)
-
-* Fri Jun 5 2026 William Cohen <wcohen@redhat.com> - 7.1.5-1
-- Latest upstream release
-
-* Thu Feb 19 2026 William Cohen <wcohen@redhat.com> - 7.0.3-3
-- Update selinux polices for rocestat and nvidia pmdas (RHEL-132402, RHEL-134388, RHEL-133519)
-
-* Wed Feb 4 2026 Lauren Chilton <lchilton@redhat.com> - 7.0.3-2
-- Fix pcp2openmetrics archive metric querying (RHEL-114006)
-
-* Wed Nov 12 2025 William Cohen <wcohen@redhat.com> - 7.0.3-1
-- Update to latest stable version of PCP (RHEL-124897)
-
-* Fri Jun 27 2025 Nathan Scott <nathans@redhat.com> - 6.3.7-5
-- Make pcp-zeroconf start enabled services once again (RHEL-93182)
-- Fix python PMDA wrapper handling of list objects
-- Improve tmpfiles.d handling of empty directories
-- Backport some more fixes to the OpenMetrics PMDA
-- Fix a multilib regression in PCP header files
-
-* Wed Apr 30 2025 Lauren Chilton <lchilton@redhat.com> - 6.3.7-4
-- Backport metric removal for pmdaopenmetrics
-
-* Tue Apr 22 2025 William Cohen <wcohen@redhat.com> - 6.3.7-3
-- Backport the webapi filtering fix to allow the use of exact matching. (RHEL-88201)
-
-* Tue Apr 15 2025 Nathan Scott <nathans@redhat.com> - 6.3.7-2
-- Add selinux policy for new proc_psi_t-induced failure
-
-* Mon Mar 31 2025 Nathan Scott <nathans@redhat.com> - 6.3.7-1
-- Update to latest stable version of PCP (RHEL-83468)
-
-* Fri Jan 31 2025 Nathan Scott <nathans@redhat.com> - 6.3.2-5
-- Fix writing of v3 archive timestamps on s390x (RHEL-69722)
-
-* Thu Jan 23 2025 Zdenek Pytela <zpytela@redhat.com> - 6.3.2-4
-- Rebuild with selinux-policy-40.13.23-1
-
-* Thu Jan 9 2025 Sam Feifer <sfeifer@redhat.com> - 6.3.2-3
-- Fix selinux denials caused by pmie and pmlogger trying to access /dev/dm-*
-
-* Thu Nov 14 2024 Nathan Scott <nathans@redhat.com> - 6.3.2-2
-- Back-port upstream bug fixes for pcp-xsos(1).
-
-* Wed Nov 06 2024 Nathan Scott <nathans@redhat.com> - 6.3.2-1
-- Align start of PCP services with systemd presets (RHEL-22723)
-- Improved pcp-xsos command line error diagnostics (RHEL-56836)
-- Fix buffer sizing checks in pmstore PDU handling (RHEL-57795)
-- Guard against symlink attacks in pmpost program (RHEL-57797)
-- Update to latest stable version of PCP (RHEL-62801)
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 6.3.0-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Tue Aug 13 2024 Nathan Scott <nathans@redhat.com> - 6.3.0-3
-- Remove the pcp-pmda-gfs2 metrics package (RHEL-52316)
-
-* Thu Aug 08 2024 Troy Dawson <tdawson@redhat.com> - 6.3.0-2
-- Bump release for Aug 2024 java mass rebuild
-
-* Thu Aug 01 2024 Nathan Scott <nathans@redhat.com> - 6.3.0-1
-- Update to latest stable version of PCP (RHEL-43429)
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 6.2.2-5
-- Bump release for June 2024 mass rebuild
-
-* Wed Jun 19 2024 Nathan Scott <nathans@redhat.com> - 6.2.2-4
-- Update to latest stable version of PCP (RHEL-43429)
-
-* Wed Apr 10 2024 Nathan Scott <nathans@redhat.com> - 6.2.1-1
-- Rebase to latest stable version of PCP (RHEL-30198)
-
-* Wed Mar 20 2024 Nathan Scott <nathans@redhat.com> - 6.2.0-2
-- Fix python sub-package year day range issue (RHEL-25543)
-
-* Mon Feb 12 2024 Nathan Scott <nathans@redhat.com> - 6.2.0-1
-- Rebase to latest stable version of PCP (RHEL-2317)

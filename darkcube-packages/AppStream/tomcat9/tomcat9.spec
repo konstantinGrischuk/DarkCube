@@ -1,32 +1,3 @@
-# Copyright (c) 2000-2008, JPackage Project
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions
-# are met:
-#
-# 1. Redistributions of source code must retain the above copyright
-#    notice, this list of conditions and the following disclaimer.
-# 2. Redistributions in binary form must reproduce the above copyright
-#    notice, this list of conditions and the following disclaimer in the
-#    documentation and/or other materials provided with the
-#    distribution.
-# 3. Neither the name of the JPackage Project nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-# A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-# OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-# LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-# DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-# THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-#
 
 %global jspspec 2.3
 %global major_version 9
@@ -37,7 +8,6 @@
 %global elspec 3.0
 %global tcuid 53
 
-# FHS 2.3 compliant tree structure - http://www.pathname.com/fhs/2.3/
 %global basedir %{_var}/lib/tomcat
 %global appdir %{basedir}/webapps
 %global homedir %{_datadir}/tomcat
@@ -204,7 +174,6 @@ The ROOT web application for Apache Tomcat.
 
 %prep
 %setup -q -n %{packdname}
-# remove pre-built binaries and windows files
 find . -type f \( -name "*.bat" -o -name "*.class" -o -name Thumbs.db -o -name "*.gz" -o \
    -name "*.jar" -o -name "*.war" -o -name "*.zip" \) -delete
 
@@ -215,10 +184,8 @@ find . -type f \( -name "*.bat" -o -name "*.class" -o -name Thumbs.db -o -name "
 %patch -P6 -p0
 %patch -P7 -p0
 
-# Remove webservices naming resources as it's generally unused
 %{__rm} -rf java/org/apache/naming/factory/webservices
 
-# Configure maven files
 %mvn_package ":tomcat-el-api" tomcat-el-api
 %mvn_alias "org.apache.tomcat:tomcat-el-api" "org.eclipse.jetty.orbit:javax.el"
 %mvn_package ":tomcat-jsp-api" tomcat-jsp-api
@@ -228,19 +195,13 @@ find . -type f \( -name "*.bat" -o -name "*.class" -o -name Thumbs.db -o -name "
 %pom_remove_dep org.apache.tomcat:tomcat-tribes res/maven/tomcat-storeconfig.pom
 %pom_remove_dep org.apache.tomcat:tomcat-catalina-ha res/maven/tomcat-storeconfig.pom
 
-
 %build
 export OPT_JAR_LIST="xalan-j2-serializer"
-# we don't care about the tarballs and we're going to replace
-# tomcat-dbcp.jar with apache-commons-{collections,dbcp,pool}-tomcat5.jar
-# so just create a dummy file for later removal
 touch HACK
 
-# Adding JAVA_HOME to always compile with java-25 instead of autodetecting
 export JAVA_HOME=%{_jvmdir}/java-25-openjdk
 export PATH=$JAVA_HOME/bin:$PATH
 
-# who needs a build.properties file anyway
 ant -Dbase.path="." \
   -Dbuild.compiler="modern" \
   -Dcommons-daemon.jar="HACK" \
@@ -258,18 +219,12 @@ ant -Dbase.path="." \
   -Dversion.build="%{micro_version}" \
   deploy
 
-# remove some jars that we'll replace with symlinks later
 %{__rm} output/build/lib/ecj.jar
-# Cleanup commons-daemon.jar that somehow appeared since last build, but is unnecessary
 %{__rm} -rf output/build/bin/commons-daemon.jar
 
-# Remove the example webapps per Apache Tomcat Security Considerations
-# see https://tomcat.apache.org/tomcat-9.0-doc/security-howto.html
 %{__rm} -rf output/build/webapps/examples
 
-
 %install
-# build initial path structure
 %{__install} -d -m 0755 ${RPM_BUILD_ROOT}%{_bindir}
 %{__install} -d -m 0755 ${RPM_BUILD_ROOT}%{_sbindir}
 %{__install} -d -m 0755 ${RPM_BUILD_ROOT}%{_systemddir}
@@ -290,8 +245,6 @@ ant -Dbase.path="." \
 %{__install} -d -m 0755 ${RPM_BUILD_ROOT}%{_unitdir}
 %{__install} -d -m 0755 ${RPM_BUILD_ROOT}%{_libexecdir}/tomcat
 
-# move things into place
-# First copy supporting libs to tomcat lib
 pushd output/build
     %{__cp} -a bin/*.{jar,xml} ${RPM_BUILD_ROOT}%{bindir}
     %{__cp} -a conf/*.{policy,properties,xml,xsd} ${RPM_BUILD_ROOT}%{confdir}
@@ -299,7 +252,6 @@ pushd output/build
     %{__cp} -a webapps/* ${RPM_BUILD_ROOT}%{appdir}
 popd
 
-# Clustering is unsupported in RHEL
 rm -f ${RPM_BUILD_ROOT}%{libdir}/catalina-ha.jar
 rm -f ${RPM_BUILD_ROOT}%{libdir}/catalina-tribes.jar
 
@@ -337,14 +289,12 @@ rm -f ${RPM_BUILD_ROOT}%{libdir}/catalina-tribes.jar
 
 %{__install} -m 0644 %{SOURCE33} ${RPM_BUILD_ROOT}%{confdir}/conf.d/
 
-# Substitute libnames in catalina-tasks.xml
 sed -i \
    "s,el-api.jar,tomcat-el-%{elspec}-api.jar,;
     s,servlet-api.jar,tomcat-servlet-%{servletspec}-api.jar,;
     s,jsp-api.jar,tomcat-jsp-%{jspspec}-api.jar,;" \
     ${RPM_BUILD_ROOT}%{bindir}/catalina-tasks.xml
 
-# create jsp and servlet API symlinks
 pushd ${RPM_BUILD_ROOT}%{_javadir}
    %{__mv} tomcat/jsp-api.jar tomcat-jsp-%{jspspec}-api.jar
    %{__ln_s} tomcat-jsp-%{jspspec}-api.jar tomcat-jsp-api.jar
@@ -359,7 +309,6 @@ pushd output/build
 popd
 
 pushd ${RPM_BUILD_ROOT}%{libdir}
-    # symlink JSP and servlet API jars
     %{__ln_s} ../../java/tomcat-jsp-%{jspspec}-api.jar .
     %{__ln_s} ../../java/tomcat-servlet-%{servletspec}-api.jar .
     %{__ln_s} ../../java/tomcat-el-%{elspec}-api.jar .
@@ -367,7 +316,6 @@ pushd ${RPM_BUILD_ROOT}%{libdir}
     %{__cp} -a ../../tomcat/bin/tomcat-juli.jar .
 popd
 
-# symlink to the FHS locations where we've installed things
 pushd ${RPM_BUILD_ROOT}%{homedir}
     %{__ln_s} %{appdir} webapps
     %{__ln_s} %{confdir} conf
@@ -377,16 +325,12 @@ pushd ${RPM_BUILD_ROOT}%{homedir}
     %{__ln_s} %{workdir} work
 popd
 
-# Install the maven metadata for the spec impl artifacts as other projects use them
-#%{__install} -d -m 0755 ${RPM_BUILD_ROOT}%{_mavenpomdir}
 pushd res/maven
     for pom in *.pom; do
-        # fix-up version in all pom files
         sed -i 's/@MAVEN.DEPLOY.VERSION@/%{version}/g' $pom
     done
 popd
 
-# Configure and install maven artifacts
 %mvn_file org.apache.tomcat:tomcat-el-api tomcat/tomcat-el-api
 %mvn_artifact res/maven/tomcat-el-api.pom output/build/lib/el-api.jar
 
@@ -486,18 +430,15 @@ popd
 %mvn_install
 
 %pre
-# add the tomcat user and group
 getent group tomcat >/dev/null || %{_sbindir}/groupadd -f -g %{tcuid} -r tomcat
 if ! getent passwd tomcat >/dev/null ; then
     if ! getent passwd %{tcuid} >/dev/null ; then
         %{_sbindir}/useradd -r -u %{tcuid} -g tomcat -d %{homedir} -s /sbin/nologin -c "Apache Tomcat" tomcat
-        # Tomcat uses a reserved ID, so there should never be an else
     fi
 fi
 exit 0
 
 %post
-# install but don't activate
 %systemd_post tomcat.service
 
 %post jsp-%{jspspec}-api
@@ -513,7 +454,6 @@ exit 0
    %{_javadir}/tomcat-el-%{elspec}-api.jar 20300
 
 %preun
-# clean tempdir and workdir on removal or upgrade
 %{__rm} -rf %{workdir}/* %{tempdir}/*
 %systemd_preun tomcat.service
 
@@ -635,118 +575,3 @@ fi
 %files webapps
 %defattr(0644,tomcat,tomcat,0755)
 %{appdir}/ROOT
-
-%changelog
-* Wed Nov 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 1:9.0.120-2.alma.1
-- Exclude i686 architecture from build
-
-* Wed Sep 30 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.120-2
-- Resolves: RHEL-273856
-  Remove erroneous CVEs changelog entries
-
-* Mon Aug 3 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.120-1
-- Resolves: RHEL-192813
-  tomcat: HTTP/2 request headers not validated (CVE-2026-41293)
-- Resolves: RHEL-192651
-  tomcat: Improper Input Validation vulnerability due to incomplete fix (CVE-2026-32990)
-- Resolves: RHEL-219557
-  tomcat: Security constraint bypass via improper URL encoding in rewrite valve (CVE-2026-59083)
-- Resolves: RHEL-219575
-  tomcat: Insufficient documentation for EncryptInterceptor may lead to insecure configurations (CVE-2026-59084)
-- Resolves: RHEL-238196
-  tomcat: Information disclosure due to HTTP Authentication Header exposure during WebSocket authentication (CVE-2026-42498)
-- Resolves: RHEL-238216
-  tomcat: Improper Handling of Case Sensitivity in LockOutRealm (CVE-2026-43513)
-- Resolves: RHEL-238254
-  tomcat: Improper Authorization allows security bypass (CVE-2026-43515)
-- Resolves: RHEL-238289
-  tomcat: Authentication bypass via digest authentication (CVE-2026-43512)
-
-* Wed Jun 17 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.117-2
-- Resolves: RHEL-185571 Remove tomcat clustering JAR from RPM builds
-
-* Thu May 29 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.117-1
-- Resolves: RHEL-150720
-  Tomcat: Certificate revocation bypass due to improper OCSP response validation (CVE-2026-24734)
-- Resolves:
-  Tomcat: OCSP checks sometimes soft-fail with FFM even when soft-fail is disabled (CVE-2026-34500)
-- Resolves:
-  Tomcat: Cloud membership for clustering component exposed the Kubernetes bearer token (CVE-2026-34487)
-- Resolves:
-  Tomcat: The fix for CVE-2026-29146 allowed the bypass of the EncryptInterceptor (CVE-2026-34486)
-- Resolves:
-  Tomcat: Incomplete escaping of JSON access logs (CVE-2026-34483)
-- Resolves:
-  Tomcat: The fix for CVE-2025-66614 was incomplete (CVE-2026-32990)
-- Resolves:
-  Tomcat: EncryptInterceptor vulnerable to padding oracle attack by default (CVE-2026-29146)
-- Resolves:
-  Tomcat: OCSP checks sometimes soft-fail even when soft-fail is disabled (CVE-2026-29145)
-- Resolves:
-  Tomcat: Configured TLS cipher preference order not preserved (CVE-2026-29129)
-- Resolves:
-  Tomcat: Occasionally open redirect (CVE-2026-25854)
-- Resolves:
-  Tomcat: Request smuggling via invalid chunk extension (CVE-2026-24880)
-- Resolves:
-  Tomcat: Incomplete OCSP verification checks (CVE-2026-24734)
-- Resolves:
-  Tomcat: Security constraint bypass (CVE-2026-24733)
-- Resolves:
-  Tomcat: Client certificate verification bypass due to virtual host mapping (CVE-2025-66614)
-
-* Tue Apr 14 2026 Coty Sutherland <csutherl@redhat.com> - 1:9.0.110-3
-- Resolves: RHEL-168243 Fix copy/paste error in AJP connector that caused DELETE requests to be processed as OPTIONS requests (BZ#69848)
-
-* Mon Mar 23 2026 Coty Sutherland <csutherl@redhat.com> - 1:9.0.110-2
-- Resolves: RHEL-158962 NPE in tomcat9 when used with TLS enabled custom connector
-
-* Wed Feb 11 2026 Coty Sutherland <csutherl@redhat.com> - 1:9.0.110-1
-- Resolves: RHEL-148687
-  Update to 9.0.110 and compile with Java 25 to enable FFM features for PQC support
-
-* Fri Jan 23 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.87-9
-- Resolves: RHEL-124496
-  tomcat: Directory traversal via rewrite with possible RCE (CVE-2025-55752)
-- Resolves: RHEL-132559
-  tomcat: Bypass of rules in Rewrite Valve (CVE-2025-31651)
-
-* Mon Aug 18 2025 Adam Krajcik <akrajcik@redhat.com> - 1:9.0.87-8
-- Resolves: RHEL-102186
-  tomcat: http/2 "MadeYouReset" DoS attack through HTTP/2 control frames (CVE-2025-48989)
-
-* Wed Aug 13 2025 Adam Krajcik <akrajcik@redhat.com> - 1:9.0.87-7
-- Resolves: RHEL-108485
-  tomcat: Apache Commons FileUpload DOS via part headers (CVE-2025-48976)
-- Resolves: RHEL-108493
-  tomcat: Dos in multipart upload (CVE-2025-48988)
-- Resolves: RHEL-108501
-  tomcat: Security constraint bypass for pre/post-resources (CVE-2025-49125)
-- Resolves: RHEL-108509
-  tomcat: Denial of service (CVE-2025-52434)
-- Resolves: RHEL-108522
-  tomcat: Denial of service (CVE-2025-52520)
-- Resolves: RHEL-108517
-  tomcat: Denial of service (CVE-2025-53506)
-
-* Mon May 26 2025 Adam Krajcik <akrajcik@redhat.com> - 1:9.0.87-5.el10_0.1
-- Resolves: RHEL-91750
-  tomcat: DoS via malformed HTTP/2 PRIORITY_UPDATE frame (CVE-2025-31650)
-- Resolves: RHEL-94960
-  tomcat: Incomplete fix for CVE-2024-50379 - RCE due to TOCTOU issue in JSP compilation (CVE-2024-56337)
-
-* Mon Apr 14 2025 Adam Krajcik <akrajcik@redhat.com> - 1:9.0.87-5
-- Resolves: RHEL-82927
-  tomcat: Potential RCE and/or information disclosure and/or information corruption with partial PUT (CVE-2025-24813)
-
-* Thu Feb 13 2025 Joe Orton <jorton@redhat.com> - 1:9.0.87-4
-- add Obsoletes to aid upgrade path from tomcat-9.x
-  Resolves: RHEL-79313
-
-* Mon Feb 03 2025 Adam Krajcik <akrajcik@redhat.com> - 1:9.0.87-3
-- Resolves: RHEL-77325 Missing conflicts in spec file
-
-* Fri Jan 24 2025 Adam Krajcik <akrajcik@redhat.com> - 1:9.0.87-2
-- Initial commit on c10s
-  Resolves: RHEL-69841
-- tomcat: RCE due to TOCTOU issue in JSP compilation (CVE-2024-50379)

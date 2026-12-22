@@ -27,7 +27,6 @@ No newly written code should ever use this library.
 If your existing code depends on gdk-pixbuf2-xlib, then you're strongly
 encouraged to port away from it.
 
-
 %package        devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
@@ -36,19 +35,15 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-
 %prep
 %autosetup -p1 -n gdk-pixbuf-xlib-%{version}
-
 
 %build
 %meson -Dgtk_doc=true
 %meson_build
 
-
 %install
 %meson_install
-
 
 %files
 %license COPYING
@@ -60,39 +55,3 @@ developing applications that use %{name}.
 %{_libdir}/libgdk_pixbuf_xlib-2.0.so
 %{_libdir}/pkgconfig/gdk-pixbuf-xlib-2.0.pc
 %{_datadir}/gtk-doc/
-
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.40.2-11
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2.40.2-10
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.40.2-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.40.2-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.40.2-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.40.2-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.40.2-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.40.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.40.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Wed Feb 17 2021 Kalev Lember <klember@redhat.com> - 2.40.2-2
-- Use actual gdk-pixbuf2 package names in package description and summary
-
-* Wed Feb 17 2021 Kalev Lember <klember@redhat.com> - 2.40.2-1
-- Initial Fedora packaging, package split off from gdk-pixbuf2

@@ -70,7 +70,6 @@ This packages provides JIT support for pgvector
 %install
 %make_install
 
-#Remove header files, we don't need them right now:
 %{__rm} -r %{buildroot}/%{_includedir}/pgsql/server/extension/%{pname}/
 
 %files -n %{pkgname}
@@ -84,32 +83,3 @@ This packages provides JIT support for pgvector
 %{_libdir}/pgsql/bitcode/%{pname}*.bc
 %{_libdir}/pgsql/bitcode/%{pname}/src/*.bc
 %endif
-
-%changelog
-* Tue Oct 13 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.8.7-1
-- CVE-2026-103484 postgresql16-pgvector: pgvector: Arbitrary code execution via out-of-bounds write during IVFFlat index build
-  execution via out-of-bounds write during IVFFlat index build
-- Resolves: RHEL-282041
-
-* Thu Mar 27 2025 Michal Srb <michal@redhat.com> - 0.6.2-6
-- Rebuild for Konflux (Resolves: RHEL-84822)
-
-* Mon Feb 17 2025 Tomas Kopecek <tkopecek@redhat.com> - 0.6.2-5
-- Rebuild for Konflux
-- Related: RHEL-79677
-
-* Wed Jan 22 2025 Lukas Javorsky <ljavorsk@redhat.com> - 0.6.2-4
-- Release bump
-- Related: RHEL-73444
-
-* Mon Jan 20 2025 Filip Janus <fjanus@redhat.com> - 0.6.2-3
-- Enable Portable build
-- Resolves: RHEL-73444
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.6.2-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Mar 25 2024 Filip Janus <fjanus@redhat.com> - 0.6.2-1
-- Initial packaging
-

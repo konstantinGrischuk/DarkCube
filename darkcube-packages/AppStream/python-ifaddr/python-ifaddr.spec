@@ -42,20 +42,3 @@ Python 3 version.
 %doc README.rst
 %{python3_sitelib}/%{srcname}/
 %{python3_sitelib}/%{srcname}-*.egg-info/
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.2.0-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Sep 23 2024 Rafael Jeffman <rjeffman@redhat.com> - 0.2.0-3
-- Bump version for re-tagging due to beta release.
-  Resolves: RHEL-39531
-
-* Tue Sep 19 2024 Rafael Jeffman <rjeffman@redhat.com> - 0.2.0-2
-- Bump version for release rebuild.
-  Resolves: RHEL-39531
-
-* Mon Aug 26 2024 Rafael Jeffman <rjeffman@redhat.com> - 0.2.0-1
-- Inital RHEL import
-  Resolves: RHEL-39531

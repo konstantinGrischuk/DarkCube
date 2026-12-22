@@ -2,7 +2,6 @@ Summary:        C library for reading MaxMind DB files
 Name:           libmaxminddb
 Version:        1.9.1
 Release:        4%{?dist}
-# BSD-3-Clause (src/maxminddb-compat-util.h) and Apache-2.0 (the rest)
 License:        Apache-2.0 AND BSD-3-Clause
 URL:            https://maxmind.github.io/libmaxminddb/
 Source0:        https://github.com/maxmind/libmaxminddb/releases/download/%{version}/%{name}-%{version}.tar.gz
@@ -12,7 +11,6 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  gcc
 BuildRequires:  make
-# Testsuite in %%check
 BuildRequires:  gcc-c++
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(File::Temp)
@@ -53,15 +51,12 @@ autoreconf --force --install
 %install
 %make_install
 
-# Don't install any libtool .la files
 rm -f $RPM_BUILD_ROOT%{_libdir}/%{name}.la
 
-# Avoid file conflicts in multilib installations of -devel subpackage
 mv -f $RPM_BUILD_ROOT%{_includedir}/maxminddb_config{,-%{__isa_bits}}.h
 install -p -m 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_includedir}/maxminddb_config.h
 
 %check
-# Tests are linked dynamically, preload the library as RPATH is removed
 LD_PRELOAD=$RPM_BUILD_ROOT%{_libdir}/%{name}.so make check
 
 %files
@@ -79,121 +74,3 @@ LD_PRELOAD=$RPM_BUILD_ROOT%{_libdir}/%{name}.so make check
 %{_includedir}/maxminddb_config-%{__isa_bits}.h
 %{_mandir}/man3/%{name}.3*
 %{_mandir}/man3/MMDB_*.3*
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.9.1-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.9.1-3
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Robert Scheck <robert@fedoraproject.org> 1.9.1-1
-- Upgrade to 1.9.1 (#2257602)
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Nov 15 2023 Robert Scheck <robert@fedoraproject.org> 1.8.0-1
-- Upgrade to 1.8.0 (#2248696)
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sun Oct 02 2022 Robert Scheck <robert@fedoraproject.org> 1.7.1-1
-- Upgrade to 1.7.1 (#2131161 #c1)
-
-* Sat Oct 01 2022 Robert Scheck <robert@fedoraproject.org> 1.7.0-1
-- Upgrade to 1.7.0 (#2131161)
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> 1.6.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> 1.6.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Sun Nov 28 2021 Igor Raits <ignatenkobrain@fedoraproject.org> 1.6.0-1
-- Update to 1.6.0
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Mar 15 2021 Michal Ruprich <mruprich@redhat.com> - 1.5.2-1
-- Update to 1.5.2
-
-* Tue Jan 26 2021 Michal Ruprich <mruprich@redhat.com> - 1.5.0-1
-- Update to 1.5.0
-
-* Thu Dec 10 2020 Michal Ruprich <mruprich@redhat.com> - 1.4.3-1
-- Update to 1.4.3
-- Resolves: #1758843 - libmaxminddb-devel i686 can't be installed in parallel to x86_64
-- Fix for CVE-2020-28241
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Tue Jun 02 2020 Michal Ruprich <michalruprich@gmail.com> - 1.4.2-2
-- Move manpage for mmdblookup from -devel to the main package
-
-* Tue May 12 2020 Igor Raits <ignatenkobrain@fedoraproject.org> - 1.4.2-1
-- Update to 1.4.2
-
-* Mon Mar 30 2020 Michal Ruprich <mruprich@redhat.com> - 1.3.2-3
-- Move mmdblookup binary from -devel to the main package
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Mon Oct 21 2019 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 1.3.2-1
-- Update to 1.3.2
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Thu Aug 03 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Sun Mar 27 2016 Jan Vcelak <jvcelak@fedoraproject.org> 1.2.0-1
-- rebase to new version
-
-* Mon Mar 21 2016 Jan Vcelak <jvcelak@fedoraproject.org> 1.1.5-1
-- rebase to new version
-
-* Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Tue Sep 15 2015 Jan Vcelak <jvcelak@fedoraproject.org> 1.1.1-5
-- add pkg-config file from the upcoming upstream version
-
-* Mon Sep 14 2015 Jan Vcelak <jvcelak@fedoraproject.org> 1.1.1-4
-- remove utils subpackage and place mmdblookup into devel subpackage
-- remove Group from the spec file
-- move NOTICE and Changes.md to devel subpackage
-
-* Thu Sep 03 2015 Jan Vcelak <jvcelak@fedoraproject.org> 1.1.1-3
-- updated package licence
-- added --as-needed linker flag
-
-* Tue Sep 01 2015 Jan Vcelak <jvcelak@fedoraproject.org> 1.1.1-1
-- initial version of the package

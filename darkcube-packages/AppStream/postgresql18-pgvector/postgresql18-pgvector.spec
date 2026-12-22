@@ -70,7 +70,6 @@ This packages provides JIT support for pgvector
 %install
 %make_install
 
-#Remove header file, we don't need it right now:
 %{__rm} %{buildroot}/%{_includedir}/pgsql/server/extension/%{pname}/%{pname}.h
 %{__rm} %{buildroot}/%{_includedir}/pgsql/server/extension/%{pname}/halfvec.h
 %{__rm} %{buildroot}/%{_includedir}/pgsql/server/extension/%{pname}/sparsevec.h
@@ -86,14 +85,3 @@ This packages provides JIT support for pgvector
 %{_libdir}/pgsql/bitcode/%{pname}*.bc
 %{_libdir}/pgsql/bitcode/%{pname}/src/*.bc
 %endif
-
-%changelog
-* Tue Oct 13 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.8.7-0.1
-- CVE-2026-103484 postgresql18-pgvector: pgvector: Arbitrary code execution via out-of-bounds write during IVFFlat index build
-  execution via out-of-bounds write during IVFFlat index build
-- Resolves: RHEL-282040
-
-* Mon Dec 01 2025 Lukas Javorsky <ljavorsk@redhat.com> - 0.8.0-1
-- Initial commit on c10s
-- Resolves: RHEL-128172
-

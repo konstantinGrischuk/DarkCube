@@ -1,6 +1,5 @@
 
 Name: qt6
-# This version MUST remain in sync with Qt6 versions!
 Version: 6.10.1
 Release: 1%{?dist}
 Summary: Qt6 meta package
@@ -41,9 +40,6 @@ Requires: qt6-qtvirtualkeyboard
 Requires: qt6-qtwayland
 Requires: qt6-qtwebchannel
 Requires: qt6-qtwebsockets
-
-
-
 
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -108,7 +104,6 @@ Summary: Filesystem for Qt6 packages
 Filesystem for Qt 6 packages.
 
 %install
-# See macros.qt6 where the directories are specified
 mkdir -p %{buildroot}%{_prefix}/lib/qt6
 mkdir -p %{buildroot}%{_prefix}/lib/qt6/bin
 mkdir -p %{buildroot}%{_prefix}/lib/qt6/cmake
@@ -138,7 +133,6 @@ mkdir -p %{buildroot}%{_docdir}/qt6
 mkdir -p %{buildroot}%{_includedir}/qt6
 mkdir -p %{buildroot}%{_datadir}/qt6/translations
 
-
 install -Dpm644 %{SOURCE0} %{buildroot}%{_rpmmacrodir}/macros.qt6
 install -Dpm644 %{SOURCE1} %{buildroot}%{_rpmmacrodir}/macros.qt6-srpm
 install -Dpm755 %{SOURCE2} %{buildroot}%{_bindir}/qmake-qt6.sh
@@ -148,10 +142,6 @@ mkdir -p %{buildroot}%{_datadir}/qt6/wrappers
 ln -s %{_bindir}/qmake-qt6.sh %{buildroot}%{_datadir}/qt6/wrappers/qmake-qt6
 ln -s %{_bindir}/qmake-qt6.sh %{buildroot}%{_datadir}/qt6/wrappers/qmake
 
-# substitute custom flags, and the path to binaries: binaries referenced from
-# macros should not change if an application is built with a different prefix.
-# %_libdir is left as /usr/%{_lib} (e.g.) so that the resulting macros are
-# architecture independent, and don't hardcode /usr/lib or /usr/lib64.
 sed -i \
   -e "s|@@QT6_CFLAGS@@|%{?qt6_cflags}|g" \
   -e "s|@@QT6_CXXFLAGS@@|%{?qt6_cxxflags}|g" \
@@ -213,193 +203,3 @@ echo "- Qt6 devel meta package" > %{buildroot}%{_docdir}/qt6-devel/README
 %dir %{_docdir}/qt6
 %dir %{_includedir}/qt6
 %dir %{_datadir}/qt6/translations
-
-%changelog
-* Mon Nov 24 2025 Jan Grulich <jgrulich@redhat.com> - 6.10.1-1
-- 6.10.1
-  Resolves: RHEL-109197
-
-* Wed May 14 2025 Jan Grulich <jgrulich@redhat.com> - 6.9.1-1
-- 6.9.1
-  Resolves: RHEL-78528
-
-* Tue Mar 04 2025 Jan Grulich <jgrulich@redhat.com> - 6.8.1-4
-- Add pcc64le support to qt6_qtwebengine_arches macro
-  Resolves: RHEL-79886
-
-* Tue Dec 10 2024 Jan Grulich <jgrulich@redhat.com> - 6.8.1-3
-- Create lib64 directories only on 64bit architectures
-  Resolves: RHEL-53982
-
-* Thu Dec 05 2024 Jan Grulich <jgrulich@redhat.com> - 6.8.1-2
-- Add qt6_metatypesdir and qt6_descriptionsdir macros
-  Resolves: RHEL-53982
-
-* Mon Dec 02 2024 Jan Grulich <jgrulich@redhat.com> - 6.8.1-1
-- 6.8.1
-  Resolves: RHEL-53982
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-5
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jul 22 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-4
-- Introduce qt6-filesystem package
-  Resolves: RHEL-50034
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-3
-- Bump release for June 2024 mass rebuild
-
-* Thu Jun 06 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-2
-- %qt6_install_tests: also install source files
-  Resolves: RHEL-35968
-
-* Fri May 31 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-1
-- 6.7.1
-  Resolves: RHEL-36430
-
-* Wed Apr 17 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-1
-- 6.7.0
-  Resolves: RHEL-32950
-  Resolves: RHEL-27845
-
-* Wed Apr 10 2024 Jan Grulich <jgrulich@redhat.com> - 6.6.1-8
-- Adjust qt6_fix_tests macro to handle more cases
-  Resolves: RHEL-28239
-
-* Tue Apr 09 2024 Jan Grulich <jgrulich@redhat.com> - 6.6.1-7
-- Replace patchelf with chrpath
-  Resolves: RHEL-28239
-
-* Wed Mar 27 2024 Jan Grulich <jgrulich@redhat.com> - 6.6.1-6
-- Add macros to build and fix Qt unit tests
-  Resolves: RHEL-28239
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Jan 03 2024 Alessandro Astone <ales.astone@gmail.com> - 6.6.1-3
-- Make qml dependency generator script executable
-
-* Tue Dec 05 2023 Yaakov Selkowitz <yselkowitz@fedoraproject.org> - 6.6.1-2
-- Auto-generate qt6qml() virtual provides
-
-* Mon Nov 27 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.1-1
-- 6.6.1
-
-* Tue Oct 10 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.0-1
-- 6.6.0
-
-* Sun Oct 01 2023 Justin Zobel <justin.zobel@gmail.com> - 6.5.3-1
-- Update to 6.5.3
-
-* Tue Sep 05 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 6.5.2-3
-- Fix %%qt6_qtwebengine_arches
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.5.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Fri Jul 21 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.2-1
-- 6.5.2
-
-* Mon May 22 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-1
-- 6.5.1
-
-* Mon Apr 03 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.0-1
-- 6.5.0
-
-* Thu Mar 23 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.2-4
-- 6.4.3
-
-* Tue Jan 31 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.2-3
-- migrated to SPDX license
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Jan 16 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.2-1
-- 6.4.2
-
-* Wed Nov 23 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.1-1
-- 6.4.1
-
-* Mon Oct 31 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.0-1
-- 6.4.0
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Wed Jul 13 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.1-1
-- 6.3.1
-
-* Wed Apr 13 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.0-1
-- 6.3.0
-
-* Mon Jan 31 2022 Jan Grulich <jgrulich@redhat.com> - 6.2.3-1
-- 6.2.3
-
-* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Dec 14 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.2-1
-- 6.2.2
-
-* Fri Oct 29 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.1-1
-- 6.2.1
-
-* Fri Oct 29 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0-2
-- 6.2.1
-
-* Thu Sep 30 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0-1
-- 6.2.0
-
-* Mon Sep 27 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc2-1
-- 6.2.0 - rc2
-
-* Tue Sep 21 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc-2
-- Drop qt6-qtquickcontrols2 from required packages
-
-* Sat Sep 18 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc-1
-- 6.2.0 - rc
-
-* Mon Sep 13 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~beta4-3
-- Drop qt6_exclude_arch macro
-
-* Mon Sep 13 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~beta4-2
-- Add qt6_exclude_arch macro
-
-* Fri Sep 10 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~beta4-1
-- 6.2.0 - beta4
-
-* Mon Aug 30 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~beta3-1
-- 6.2.0 - beta3
-
-* Thu Aug 12 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.2-1
-- 6.1.2
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 6.1.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Jun 07 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.1-1
-- 6.1.1
-
-* Mon May 24 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.0-2
-- Fix path to libexecdir
-
-* Thu May 06 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.0-1
-- 6.1.0
-
-* Mon Apr 05 2021 Jan Grulich <jgrulich@redhat.com> - 6.0.3-1
-- 6.0.3
-
-* Thu Feb 04 2021 Jan Grulich <jgrulich@redhat.com> - 6.0.1-1
-- 6.0.1
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 6.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Jan 06 2021 Jan Grulich <jgrulich@redhat.com> - 6.0.0-1
-- 6.0.0

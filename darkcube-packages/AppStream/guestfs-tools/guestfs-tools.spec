@@ -1,16 +1,9 @@
-# Architectures that we run the test suite on.
-#
-# As the test suite takes a very long time to run and is somewhat
-# unreliable on !x86 architectures, only run it on x86-64.
 %global test_arches x86_64
 
-# Verify tarball signature with GPGv2.
 %global verify_tarball_signature 1
 
-# The source directory.
 %global source_directory 1.56-stable
 
-# Filter perl provides.
 %{?perl_default_filter}
 
 Summary:       Tools to access and modify virtual machine disk images
@@ -19,38 +12,28 @@ Version:       1.56.0
 Release:       1%{?dist}
 License:       GPL-2.0-or-later AND LGPL-2.0-or-later
 
-# Build only for architectures that have a kernel
 ExclusiveArch: %{kernel_arches}
 %if 0%{?rhel}
 %if 0%{?darkcube} < 10
-# No qemu-kvm on POWER (RHBZ#1946532).
 ExcludeArch: %{power64}
 %endif
 %endif
 
-# Source and patches.
 URL:           http://libguestfs.org/
 Source0:       http://download.libguestfs.org/guestfs-tools/%{source_directory}/%{name}-%{version}.tar.gz
 %if 0%{verify_tarball_signature}
 Source1:       http://download.libguestfs.org/guestfs-tools/%{source_directory}/%{name}-%{version}.tar.gz.sig
 %endif
 
-# Keyring used to verify tarball signature.
 %if 0%{verify_tarball_signature}
 Source2:       libguestfs.keyring
 %endif
 
-# Maintainer script which helps with handling patches.
 Source3:       copy-patches.sh
 
-# Patches are maintained in the following repository:
-# https://github.com/libguestfs/guestfs-tools/commits/rhel-10.3
-
-# Patches.
 Patch0001:     0001-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
 Patch0002:     0002-RHEL-builder-Disable-opensuse-repository.patch
 
-# Basic build requirements.
 BuildRequires: autoconf, automake, libtool, gettext-devel
 BuildRequires: gcc, gcc-c++
 BuildRequires: make
@@ -103,31 +86,23 @@ BuildRequires: darkcube-release
 BuildRequires: gnupg2
 %endif
 
-# Ensure a minimum version of libguestfs is installed.
 Requires:      libguestfs%{?_isa} >= 1:1.59.7-1
 
-# For virt-builder:
 Requires:      curl
 Requires:      gnupg2
 Requires:      /usr/bin/qemu-img
 Requires:      xz
 
-# For virt-builder-repository:
 Suggests:      osinfo-db
 
-# For virt-drivers:
 Recommends:    hwdata
 
-# For virt-inspector, since Fedora and RHEL >= 7 use XFS:
 Recommends:    libguestfs-xfs
 
-# For virt-edit and virt-customize:
 Suggests:      perl
 
-# This replaces the libguestfs-tools-c package.
 Provides:      libguestfs-tools-c = 1:%{version}-%{release}
 Obsoletes:     libguestfs-tools-c <= 1:1.45.2-1
-
 
 %description
 guestfs-tools is a set of tools that can be used to make batch
@@ -194,21 +169,17 @@ preparation for cloning them.
 
 Virt-tail follows (tails) a log file within a guest, like 'tail -f'.
 
-
 %package -n virt-win-reg
 Summary:       Access and modify the Windows Registry of a Windows VM
 License:       GPL-2.0-or-later
 BuildArch:     noarch
 
-# This replaces the libguestfs-tools package.
 Provides:      libguestfs-tools = 1:%{version}-%{release}
 Obsoletes:     libguestfs-tools <= 1:1.45.2-1
-
 
 %description -n virt-win-reg
 Virt-win-reg lets you look at and modify the Windows Registry of
 Windows virtual machines.
-
 
 %package bash-completion
 Summary:       Bash tab-completion scripts for %{name}
@@ -216,11 +187,9 @@ BuildArch:     noarch
 Requires:      bash-completion >= 2.0
 Requires:      %{name} = %{version}-%{release}
 
-
 %description bash-completion
 Install this package if you want intelligent bash tab-completion
 for the virt-* tools.
-
 
 %package man-pages-ja
 Summary:       Japanese (ja) man pages for %{name}
@@ -231,7 +200,6 @@ Requires:      %{name} = %{version}-%{release}
 %{name}-man-pages-ja contains Japanese (ja) man pages
 for %{name}.
 
-
 %package man-pages-uk
 Summary:       Ukrainian (uk) man pages for %{name}
 BuildArch:     noarch
@@ -240,7 +208,6 @@ Requires:      %{name} = %{version}-%{release}
 %description man-pages-uk
 %{name}-man-pages-uk contains Ukrainian (uk) man pages
 for %{name}.
-
 
 %prep
 %if 0%{verify_tarball_signature}
@@ -252,45 +219,29 @@ for %{name}.
 %build
 autoreconf -fiv
 
-# Preserve timestamps when copying files. Otherwise, the time of the
-# build ends up in the header added by gzip when it compresses files.
 %{configure} INSTALL='/usr/bin/install -p'
 
-# Building index-parse.c by hand works around a race condition in the
-# autotools cruft, where two or more copies of yacc race with each
-# other, resulting in a corrupted file.
 make -j1 -C builder index-parse.c
 
 make V=1 %{?_smp_mflags}
 
-
 %check
 %ifarch %{test_arches}
-# Only run the tests with non-debug (ie. non-Rawhide) kernels.
-# XXX This tests for any debug kernel installed.
 if grep CONFIG_DEBUG_MUTEXES=y /lib/modules/*/config ; then
     echo "Skipping tests because debug kernel is installed"
     exit 0
 fi
 
-# Enable debugging.
 export LIBGUESTFS_DEBUG=1
 export LIBGUESTFS_TRACE=1
 
-# This test is currently broken and needs further investigation.
 export SKIP_TEST_MACHINE_READABLE_SH=1
 
-# This test fails for me in local mock and Koji, but not when running
-# in an unrestricted environment.
 export SKIP_TEST_VIRT_FORMAT_SH=1
 
-# This test takes too long to run under Koji and times out.  It runs
-# fine with KVM enabled.
 export SKIP_TEST_VIRT_RESIZE_PL=1
 
 if ! make check -k ; then
-    # Dump out the log files of any failing tests to make
-    # debugging test failures easier.
     for f in `find -name test-suite.log | xargs grep -l ^FAIL:`; do
         echo '*****' $f '*****'
         cat $f
@@ -300,33 +251,22 @@ if ! make check -k ; then
 fi
 %endif
 
-
 %install
 make DESTDIR=$RPM_BUILD_ROOT install
 
-# Delete libtool files.
 find $RPM_BUILD_ROOT -name '*.la' -delete
 
-# Move installed documentation back to the source directory so
-# we can install it using a %%doc rule.
 mv $RPM_BUILD_ROOT%{_docdir}/%{name} installed-docs
 gzip --best installed-docs/*.xml
 
-# Find locale files.
 %find_lang %{name}
 
-
-# Fix upgrades from old libguestfs-tools-c package
-# which had /etc/virt-builder -> xdg/virt-builder.
-# https://docs.fedoraproject.org/en-US/packaging-guidelines/Directory_Replacement/
-# This can be removed in Fedora > 36.
 %pretrans -p <lua>
 path = "/etc/virt-builder"
 st = posix.stat(path)
 if st and st.type == "link" then
   os.remove(path)
 end
-
 
 %files -f %{name}.lang
 %license COPYING
@@ -379,253 +319,19 @@ end
 %{_mandir}/man1/virt-sysprep.1*
 %{_mandir}/man1/virt-tail.1*
 
-
 %files -n virt-win-reg
 %license COPYING
 %doc README
 %{_bindir}/virt-win-reg
 %{_mandir}/man1/virt-win-reg.1*
 
-
 %files bash-completion
 %license COPYING
 %dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/virt-*
 
-
 %files man-pages-ja
 %lang(ja) %{_mandir}/ja/man1/*.1*
 
-
 %files man-pages-uk
 %lang(uk) %{_mandir}/uk/man1/*.1*
-
-
-%changelog
-* Wed Jul 15 2026 Eduard Abdullin <eabdullin@almalinux.org> - 1.56.0-1.alma.1
-- Enable building for ppc64le
-
-* Tue Jul 14 2026 Richard W.M. Jones <rjones@redhat.com> - 1.56.0-1
-- Rebase to guestfs-tools 1.56.0
-  Synchronize spec file with Fedora
-  resolves: RHEL-153360
-- Fix binary LUKS keys
-  resolves: RHEL-171896
-- Windows firstboot: Add exit code 250 to skip reboots
-  Rework documentation for firstboot feature
-  resolves: RHEL-170706, RHEL-170708
-
-* Thu Feb 05 2026 Richard W.M. Jones <rjones@redhat.com> - 1.54.0-9
-- Synchronize spec file with Fedora
-- Fix pnputils after virt-customize --inject-virtio-win
-  resolves: RHEL-116537
-- Unify spec files between Fedora and RHEL.
-- Ensure a minimum version of libguestfs is installed at build and run time.
-  resolves: RHEL-116716
-- Remove virt-customize subscription-manager options
-  resolves: RHEL-122307
-- Add AV and GPOs to virt-inspector output
-  resolves: RHEL-125955
-- Expose XFS version in virt-filesystems
-  resolves: RHEL-144074
-
-* Wed Aug 13 2025 Richard W.M. Jones <rjones@redhat.com> - 1.54.0-3
-- Rebase to guestfs-tools 1.54.0
-  resolves: RHEL-81734
-- virt-builder, virt-v2v & other tools with -v and --install causes dnf5 error
-  resolves: RHEL-83201
-- virt-drivers fails on opensuse guest if kernel-source is installed
-  resolves: RHEL-92604
-- builder: Update link to templates to use https
-  resolves: RHEL-94873
-- Fix SELinux relabelling in Linux split-/usr
-  resolves: RHEL-109129
-
-* Wed Oct 30 2024 Richard W.M. Jones <rjones@redhat.com> - 1.52.2-2
-- Rebase to guestfs-tools 1.52.2
-  resolves: RHEL-56812
-- Replace Jansson with json-c
-  resolves: RHEL-65295
-
-* Tue Aug 27 2024 Richard W.M. Jones <rjones@redhat.com> - 1.52.1-1
-- New stable version 1.52.1
-- Rebase on top of patches from RHEL 9.5
-- Reboot Windows between each firstboot script to improve reliability
-  resolves: RHEL-56319
-- customize: Implement --inject-blnsvr operation
-  resolves: RHEL-56330
-- Add support for nbd+unix:// URIs
-  resolves: RHEL-56332
-
-* Tue Jun 25 2024 Troy Dawson <tdawson@redhat.com> - 1.52.0-6
-- Bump release for June 2024 mass rebuild
-
-* Wed Jun 19 2024 Richard W.M. Jones <rjones@redhat.com> - 1.52.0-5
-- OCaml 5.2.0 ppc64le fix
-
-* Fri May 31 2024 Richard W.M. Jones <rjones@redhat.com> - 1.52.0-4
-- Rebuild for OCaml 5.2
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.52.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Richard W.M. Jones <rjones@redhat.com> - 1.52.0-2
-- Fix virt-customize --chown invalid format error
-- New upstream github repository.
-
-* Thu Jan  4 2024 Richard W.M. Jones <rjones@redhat.com> - 1.52.0-1
-- New stable version 1.52.0
-
-* Tue Dec 19 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.7-1
-- New development version 1.51.7
-
-* Mon Dec 18 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.6-5
-- OCaml 5.1.1 + s390x code gen fix for Fedora 40
-
-* Tue Dec 12 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.6-4
-- Bump release and rebuild
-
-* Tue Dec 12 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.6-3
-- OCaml 5.1.1 rebuild for Fedora 40
-
-* Sat Dec  9 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.6-2
-- New development version 1.51.6
-
-* Mon Nov 27 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.5-2
-- Fix build for libxml2 2.12.1
-
-* Thu Nov 02 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.5-1
-- New development version 1.51.5
-
-* Thu Oct 05 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.4-2
-- OCaml 5.1 rebuild for Fedora 40
-
-* Thu Jul 20 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.4-1
-- New development version 1.51.4
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.51.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Fri Jul 14 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.3-1
-- New development version 1.51.3
-
-* Mon Jun 05 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.2-2
-- Migrated to SPDX license
-
-* Thu Apr 06 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.2-1
-- New development version 1.51.2
-
-* Tue Feb 21 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.1-2
-- Fix BR hwdata-devel for PCI IDs data
-
-* Mon Feb 20 2023 Richard W.M. Jones <rjones@redhat.com> - 1.51.1-1
-- New development version 1.51.1
-- virt-drivers: Add BuildRequires and runtime Recommends on hwdata.
-
-* Tue Feb 14 2023 Richard W.M. Jones <rjones@redhat.com> - 1.50.0-2
-- Remove virt-dib (RHBZ#2169550)
-
-* Tue Feb 07 2023 Richard W.M. Jones <rjones@redhat.com> - 1.50.0-1
-- New upstream stable version 1.50.0
-
-* Thu Jan 26 2023 Richard W.M. Jones <rjones@redhat.com> - 1.49.10-1
-- New upstream development version 1.49.10
-
-* Thu Jan 19 2023 Richard W.M. Jones <rjones@redhat.com> - 1.49.9-1
-- New upstream development version 1.49.9
-- New tool: virt-drivers
-- Add BR glibc-static for tests on x86_64.
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.49.8-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Tue Jan 17 2023 Richard W.M. Jones <rjones@redhat.com> - 1.49.8-2
-- New upstream development version 1.49.8
-- +BR libosinfo-devel
-
-* Sat Dec 10 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.7-2
-- New upstream development version 1.49.7
-
-* Fri Nov 25 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.6-1
-- New upstream development version 1.49.6
-- Enable opensuse repository again
-
-* Mon Nov 21 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.5-2
-- Disable opensuse repository
-
-* Wed Oct 12 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.5-1
-- New upstream development version 1.49.5
-
-* Mon Aug 01 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.4-1
-- New upstream development version 1.49.4
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.49.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Fri Jul 01 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.3-1
-- New upstream development version 1.49.3
-
-* Thu May 26 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.2-1
-- New upstream development version 1.49.2
-
-* Thu May 12 2022 Richard W.M. Jones <rjones@redhat.com> - 1.49.1-1
-- New upstream development version 1.49.1
-
-* Mon Mar 14 2022 Richard W.M. Jones <rjones@redhat.com> - 1.48.0-1
-- New upstream stable branch version 1.48.0
-
-* Tue Mar 08 2022 Richard W.M. Jones <rjones@redhat.com> - 1.47.5-1
-- New upstream development version 1.47.8
-- Add new guestfs-tools-release-notes-1.48(1) man page.
-
-* Tue Mar 01 2022 Richard W.M. Jones <rjones@redhat.com> - 1.47.4-1
-- New upstream development version 1.47.4
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.47.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Sat Dec 04 2021 Richard W.M. Jones <rjones@redhat.com> - 1.47.3-1
-- New upstream development version 1.47.3
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.47.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Wed Jun 16 2021 Richard W.M. Jones <rjones@redhat.com> - 1.47.2-1
-- New upstream development version 1.47.2
-
-* Wed Jun  2 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.1-3
-- Add gating tests (for RHEL 9)
-
-* Thu May 13 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.1-2
-- BR perl-generators so deps of virt-win-reg subpackage are correct.
-
-* Sat May 08 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.1-1
-- New stable branch version 1.46.1.
-
-* Tue Apr 27 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.0-1
-- New stable branch version 1.46.0.
-
-* Wed Apr 07 2021 Richard W.M. Jones <rjones@redhat.com> - 1.45.3-4
-- Use Epoch 1 for virt-dib subpackage (only).
-
-* Wed Mar 31 2021 Richard W.M. Jones <rjones@redhat.com> - 1.45.3-3
-- Add BR xorriso, needed to run the tests.
-
-* Mon Mar 29 2021 Richard W.M. Jones <rjones@redhat.com> - 1.45.3-1
-- New upstream version 1.45.3.
-- Fix symlink replacement of virt-builder directory (RHBZ#1943838).
-
-* Fri Mar 26 2021 Richard W.M. Jones <rjones@redhat.com> - 1.45.2-5
-- Skip test-virt-resize.pl that takes too long to run.
-
-* Thu Mar 25 2021 Richard W.M. Jones <rjones@redhat.com> - 1.45.2-4
-- Add perl(Test::More) dependency for the Perl test suite.
-- Add perl(Module::Build) dependency for the Perl bindings.
-- Fix ounit2 dependency again.
-
-* Wed Mar 24 2021 Richard W.M. Jones <rjones@redhat.com> - 1.45.2-2
-- Add perl(Locale::TextDomain) dependency for virt-win-reg.
-- Fix ounit2 dependency upstream.
-
-* Tue Mar 23 2021 Richard W.M. Jones <rjones@redhat.com> - 1.45.2-1
-- New guestfs-tools package, split off from libguestfs.

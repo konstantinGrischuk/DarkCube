@@ -68,13 +68,11 @@ for installation and usage instructions.
 %prep
 %setup -n %{majorname}-ver_%{version} -q
 
-
 %build
 
 make %{?_smp_mflags}
 cd doc
 make
-
 
 %install
 %make_install
@@ -99,81 +97,3 @@ make
 %doc doc/%{majorname}_jp.rst
 %doc doc/release.html
 %doc doc/release.rst
-
-
-%changelog
-* Tue Nov 26 2024 Filip Janus <fjanus@redhat.com> - 1.5.1-1
-- Update to v1.5.1
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.4.8-11
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Sep 16 2024 Filip Janus <fjanus@redhat.com> - 1.4.8-10
-- Add provide postgresqlVERSION-pg_repack
-
-* Mon Aug 26 2024 Filip Janus <fjanus@redhat.com> - 1.4.8-9
-- enable zstd support
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.4.8-8
-- Bump release for June 2024 mass rebuild
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.8-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.8-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Dec 06 2023 Filip Janus <fjanus@redhat.com> - 1.4.8-5
-- Add postgresql_default macro to be able to decide which version of extension
-  is the default one in the repository
-
-* Mon Apr 24 2023 Filip Januš <fjanus@redhat.com> - 1.4.8-4
-- Build without modules
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.8-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Nov 16 2022 Ondřej Sloup <osloup@redhat.com> - 1.4.8-2
-- Rebuild for new PostgreSQL 15
-
-* Tue Oct 25 2022 Ondrej Sloup <osloup@redhat.com> - 1.4.8-1
--  Rebase to the latest upstream version
--  PostgreSQL 15 support
-
-* Wed Aug 3 2022 Filip Janus <fjanus@redhat.com> - 1.4.7-3
-- add lz4-devel
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Wed Mar 16 2022 Filip Janus <fjanus@redhat.com> - 1.4.7-1
-- Update to 1.4.7
-
-* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.6-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jan 06 2022 Filip Januš <fjanus@redhat.com> - 1.4.6-5
-- Rebuild for Postgresql 14
-
-* Fri Jul 30 2021 Filip Januš <fjanus@redhat.com> - 1.4.6-4
-- Remove requirements after postgresql architecture
-  change(usage of private libpq)
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Thu Apr 22 2021 Honza Horak <hhorak@redhat.com> - 1.4.6-2
-- Build jit based on what postgresql server does
-
-* Thu Jan 28 2021 Patrik Novotný <panovotn@redhat.com> - 1.4.6-1
-- Rebase to upstream release 1.4.6
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.5-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Aug 21 2019 Filip Januš <fjanus@redhat.com> 1.4.5-1
-- Initial packaging

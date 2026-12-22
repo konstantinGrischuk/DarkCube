@@ -8,8 +8,6 @@ Source0: darkcube-devel.repo
 
 Provides: darkcube-release-devel = 10
 
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -27,7 +25,3 @@ sed -i '/^mirrorlist=/ s|$|?arch=x86_64_v2|g' %{buildroot}%{_sysconfdir}/yum.rep
 %files
 %defattr(-,root,root)
 %config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-devel.repo
-
-%changelog
-* Thu May 22 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10-1
-- Initial version

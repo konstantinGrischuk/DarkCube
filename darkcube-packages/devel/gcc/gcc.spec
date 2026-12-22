@@ -2,24 +2,18 @@
 %global gitrev 9b7c3d461b3ec3ad6b529b2fa7b081b1ef1eb133
 %global gcc_version 14.4.1
 %global gcc_major 14
-# Note, gcc_release must be integer, if you want to add suffixes to
-# %%{release}, append them after %%{gcc_release} on Release: line.
 %global gcc_release 3
 %global nvptx_tools_gitrev 87ce9dc5999e5fca2e1d3478a30888d9864c9804
 %global newlib_cygwin_gitrev d45261f62a15f8abd94a1031020b9a9f455e4eed
 %global _unpackaged_files_terminate_build 0
 %if 0%{?fedora:1}
 %global _performance_build 1
-# Hardening slows the compiler way too much.
 %undefine _hardened_build
 %endif
 %undefine _auto_set_build_flags
 %if 0%{?fedora} > 27 || 0%{?rhel} > 7
-# Until annobin is fixed (#1519165).
 %undefine _annotated_build
 %endif
-# Strip will fail on nvptx-none *.a archives and the brp-* scripts will
-# fail randomly depending on what is stripped last.
 %if 0%{?__brp_strip_static_archive:1}
 %global __brp_strip_static_archive %{__brp_strip_static_archive} || :
 %endif
@@ -142,8 +136,6 @@
 %endif
 %if 0%{?rhel} == 10
 %ifarch x86_64
-# DarkCube: кросс-компиляторы требуют sysroot-*-el10-glibc
-# (aarch64/ppc64le/s390x), которых нет (glibc собирается только x86_64).
 %global build_cross 0
 %else
 %global build_cross 0
@@ -153,76 +145,28 @@
 %global build_cross 0
 %endif
 %global cross_targets aarch64-redhat-linux ppc64le-redhat-linux s390x-redhat-linux
-# sysroot package support (taken from that for glibc).  These contain
-# arch-specific packages, so turn off the rpmbuild check.
 %global _binaries_in_noarch_packages_terminate_build 0
-# Variant of %%dist that contains just the distribution release, no affixes.
 %{?fedora:%global sysroot_dist fc%{fedora}}
 %{?rhel:%global sysroot_dist el%{rhel}}
 %{?!sysroot_dist:%global sysroot_dist root}
-# The name of the sysroot package (suffixed with a library name).
 %global sysroot_package_arch sysroot-%{_arch}-%{sysroot_dist}
-# Installed path for the sysroot tree.  Must contain /sys-root/, which
-# triggers filtering.
 %global sysroot_prefix /usr/%{_arch}-redhat-linux/sys-root/%{sysroot_dist}
 Summary: Various compilers (C, C++, Objective-C, ...)
 Name: gcc
 Version: %{gcc_version}
 Release: %{gcc_release}%{?dist}
-# License notes for some of the less obvious ones:
-#   gcc/doc/cppinternals.texi: Linux-man-pages-copyleft-2-para
-#   isl: MIT, BSD-2-Clause
-#   libcody: Apache-2.0
-#   libphobos/src/etc/c/curl.d: curl
-# All of the remaining license soup is in newlib.
-License: GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
-# The source for this package was pulled from upstream's vcs.
-# %%{gitrev} is some commit from the
-# https://gcc.gnu.org/git/?p=gcc.git;h=refs/vendors/redhat/heads/gcc-%%{gcc_major}-branch
-# branch.  Use the following command to generate the tarball:
-# ./update-gcc.sh %%{gitrev}
-# optionally if say /usr/src/gcc/.git/ is an existing gcc git clone
-# ./update-gcc.sh %%{gitrev} /usr/src/gcc/.git/
-# to speed up the clone operations.  Note, %%{gitrev} macro in
-# gcc.spec shouldn't be updated before running the script, the script
-# will update it, fill in some %%changelog details etc.
+License: GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
 Source0: gcc-%{version}-%{DATE}.tar.xz
-# The source for nvptx-tools package was pulled from upstream's vcs.  Use the
-# following commands to generate the tarball:
-# git clone --depth 1 https://github.com/MentorEmbedded/nvptx-tools.git nvptx-tools-dir.tmp
-# git --git-dir=nvptx-tools-dir.tmp/.git fetch --depth 1 origin %%{nvptx_tools_gitrev}
-# git --git-dir=nvptx-tools-dir.tmp/.git archive --prefix=nvptx-tools-%%{nvptx_tools_gitrev}/ %%{nvptx_tools_gitrev} | xz -9e > nvptx-tools-%%{nvptx_tools_gitrev}.tar.xz
-# rm -rf nvptx-tools-dir.tmp
 Source1: nvptx-tools-%{nvptx_tools_gitrev}.tar.xz
-# The source for nvptx-newlib package was pulled from upstream's vcs.  Use the
-# following commands to generate the tarball:
-# git clone https://sourceware.org/git/newlib-cygwin.git newlib-cygwin-dir.tmp
-# git --git-dir=newlib-cygwin-dir.tmp/.git archive --prefix=newlib-cygwin-%%{newlib_cygwin_gitrev}/ %%{newlib_cygwin_gitrev} ":(exclude)newlib/libc/sys/linux/include/rpc/*.[hx]" | xz -9e > newlib-cygwin-%%{newlib_cygwin_gitrev}.tar.xz
-# rm -rf newlib-cygwin-dir.tmp
 Source2: newlib-cygwin-%{newlib_cygwin_gitrev}.tar.xz
 %global isl_version 0.24
 Source3: https://gcc.gnu.org/pub/gcc/infrastructure/isl-%{isl_version}.tar.bz2
 URL: http://gcc.gnu.org
-# Need binutils with -pie support >= 2.14.90.0.4-4
-# Need binutils which can omit dot symbols and overlap .opd on ppc64 >= 2.15.91.0.2-4
-# Need binutils which handle -msecure-plt on ppc >= 2.16.91.0.2-2
-# Need binutils which support .weakref >= 2.16.91.0.3-1
-# Need binutils which support --hash-style=gnu >= 2.17.50.0.2-7
-# Need binutils which support mffgpr and mftgpr >= 2.17.50.0.2-8
-# Need binutils which support --build-id >= 2.17.50.0.17-3
-# Need binutils which support %%gnu_unique_object >= 2.19.51.0.14
-# Need binutils which support .cfi_sections >= 2.19.51.0.14-33
-# Need binutils which support --no-add-needed >= 2.20.51.0.2-12
-# Need binutils which support -plugin
-# Need binutils which support .loc view >= 2.30
-# Need binutils which support --generate-missing-build-notes=yes >= 2.31
 %if 0%{?fedora} >= 29 || 0%{?rhel} > 7
 BuildRequires: binutils >= 2.31
 %else
 BuildRequires: binutils >= 2.24
 %endif
-# While gcc doesn't include statically linked binaries, during testing
-# -static is used several times.
 BuildRequires: glibc-static
 BuildRequires: zlib-devel, gettext, dejagnu, bison, flex, sharutils
 BuildRequires: texinfo, texinfo-tex, /usr/bin/pod2man
@@ -233,17 +177,12 @@ BuildRequires: gcc, gcc-c++, make
 %if %{build_go}
 BuildRequires: hostname, procps
 %endif
-# For VTA guality testing
 BuildRequires: gdb
-# Make sure pthread.h doesn't contain __thread tokens
-# Make sure glibc supports stack protector
-# Make sure glibc supports DT_GNU_HASH
 BuildRequires: glibc-devel >= 2.4.90-13
 BuildRequires: elfutils-devel >= 0.147
 BuildRequires: elfutils-libelf-devel >= 0.147
 BuildRequires: libzstd-devel
 %ifarch ppc ppc64 ppc64le ppc64p7 s390 s390x sparc sparcv9 alpha
-# Make sure glibc supports TFmode long double
 BuildRequires: glibc >= 2.3.90-35
 %endif
 %ifarch %{multilib_64_archs}
@@ -253,11 +192,9 @@ BuildRequires: (glibc32 or glibc-devel(%{__isa_name}-32))
 BuildRequires: (glibc64 or glibc-devel(%{__isa_name}-64))
 %endif
 %if %{build_ada}
-# Ada requires Ada to build
 BuildRequires: gcc-gnat >= 3.1, libgnat >= 3.1
 %endif
 %if %{build_d}
-# D requires D to build
 BuildRequires: gcc-gdc >= 11.0.0, libgphobos-static >= 11.0.0
 %endif
 %ifarch ia64
@@ -271,32 +208,14 @@ BuildRequires: graphviz, dblatex, texlive-collection-latex, docbook5-style-xsl
 BuildRequires: llvm >= 15, lld >= 15
 %endif
 Requires: cpp = %{version}-%{release}
-# Need .eh_frame ld optimizations
-# Need proper visibility support
-# Need -pie support
-# Need --as-needed/--no-as-needed support
-# On ppc64, need omit dot symbols support and --non-overlapping-opd
-# Need binutils that owns /usr/bin/c++filt
-# Need binutils that support .weakref
-# Need binutils that supports --hash-style=gnu
-# Need binutils that support mffgpr/mftgpr
-# Need binutils that support --build-id
-# Need binutils that support %%gnu_unique_object
-# Need binutils that support .cfi_sections
-# Need binutils that support --no-add-needed
-# Need binutils that support -plugin
-# Need binutils that support .loc view >= 2.30
-# Need binutils which support --generate-missing-build-notes=yes >= 2.31
 %if 0%{?fedora} >= 29 || 0%{?rhel} > 7
 Requires: binutils >= 2.31
 %else
 Requires: binutils >= 2.24
 %endif
-# Make sure gdb will understand DW_FORM_strp
 Conflicts: gdb < 5.1-2
 Requires: glibc-devel >= 2.2.90-12
 %ifarch ppc ppc64 ppc64le ppc64p7 s390 s390x sparc sparcv9 alpha
-# Make sure glibc supports TFmode long double
 Requires: glibc >= 2.3.90-35
 %endif
 %if 0%{?fedora} >= 18 || 0%{?rhel} >= 7
@@ -306,7 +225,6 @@ Requires: glibc >= 2.16
 %endif
 Requires: libgcc >= %{version}-%{release}
 Requires: libgomp = %{version}-%{release}
-# lto-wrapper invokes make
 Requires: make
 %if !%{build_ada}
 Obsoletes: gcc-gnat < %{version}-%{release}
@@ -335,16 +253,13 @@ Patch50: isl-rh2155127.patch
 
 Patch100: gcc14-fortran-fdec-duplicates.patch
 
-# Pretty printer updates for GTS
 Patch1000: gcc14-libstdc++-prettyprinter-update-15.patch
 Patch1001: gcc14-libstdc++-prettyprinter-update-15-tests.patch
 Patch1002: gcc14-libstdc++-prettyprinter-update-16.patch
 Patch1003: gcc14-libstdc++-prettyprinter-update-16-tests.patch
 
-# Backports
 Patch2000: gcc14-gcov-function-summaries.patch
 
-# Improvements for installed / cross testing and results comparison
 Patch3000: gcc14-tests-dg-regexp.patch
 Patch3001: gcc14-tests-installed-site-exp.patch
 Patch3002: gcc14-tests-installed-target.patch
@@ -358,8 +273,6 @@ Patch3009: gcc14-tests-tree-prof-native.patch
 Patch3010: gcc14-tests-color.patch
 Patch3011: gcc14-tests-env-native.patch
 
-# On ARM EABI systems, we do want -gnueabi to be part of the
-# target triple.
 %ifnarch %{arm}
 %global _gnu %{nil}
 %else
@@ -376,7 +289,6 @@ Patch3011: gcc14-tests-env-native.patch
 %endif
 
 %if %{build_go}
-# Avoid stripping these libraries and binaries.
 %global __os_install_post \
 chmod 644 %{buildroot}%{_prefix}/%{_lib}/libgo.so.23.* \
 chmod 644 %{buildroot}%{_prefix}/bin/go.gcc \
@@ -944,7 +856,6 @@ Requires: cross-binutils-aarch64 >= 2.41
 BuildRequires: sysroot-aarch64-el10-glibc >= 2.39
 BuildRequires: cross-binutils-aarch64 >= 2.41
 %endif
-# Don't provide e.g. liblto_plugin.so()(64bit).
 AutoReqProv: no
 
 %description -n cross-gcc-aarch64
@@ -963,8 +874,6 @@ Requires: cross-gcc-aarch64 = %{version}-%{release}
 BuildRequires: sysroot-aarch64-el10-glibc >= 2.39
 BuildRequires: cross-binutils-aarch64 >= 2.41
 %endif
-# ??? Otherwise this subpackage couldn't be installed, depends on libm.so
-# and libgcc_s.so
 AutoReqProv: no
 
 %description -n cross-gcc-c++-aarch64
@@ -997,7 +906,6 @@ Requires: cross-binutils-ppc64le >= 2.41
 BuildRequires: sysroot-ppc64le-el10-glibc >= 2.39
 BuildRequires: cross-binutils-ppc64le >= 2.41
 %endif
-# Don't provide e.g. liblto_plugin.so()(64bit).
 AutoReqProv: no
 
 %description -n cross-gcc-ppc64le
@@ -1016,8 +924,6 @@ Requires: cross-gcc-ppc64le = %{version}-%{release}
 BuildRequires: sysroot-ppc64le-el10-glibc >= 2.39
 BuildRequires: cross-binutils-ppc64le >= 2.41
 %endif
-# ??? Otherwise this subpackage couldn't be installed, depends on libm.so
-# and libgcc_s.so
 AutoReqProv: no
 
 %description -n cross-gcc-c++-ppc64le
@@ -1050,7 +956,6 @@ Requires: cross-binutils-s390x >= 2.41
 BuildRequires: sysroot-s390x-el10-glibc >= 2.39
 BuildRequires: cross-binutils-s390x >= 2.41
 %endif
-# Don't provide e.g. liblto_plugin.so()(64bit).
 AutoReqProv: no
 
 %description -n cross-gcc-s390x
@@ -1069,8 +974,6 @@ Requires: cross-gcc-s390x = %{version}-%{release}
 BuildRequires: sysroot-s390x-el10-glibc >= 2.39
 BuildRequires: cross-binutils-s390x >= 2.41
 %endif
-# ??? Otherwise this subpackage couldn't be installed, depends on libm.so
-# and libgcc_s.so
 AutoReqProv: no
 
 %description -n cross-gcc-c++-s390x
@@ -1099,8 +1002,6 @@ plugins for use with the non-production S/390 cross compiler.
 Summary: Sysroot package for libgcc, %{_arch} architecture
 BuildArch: noarch
 Provides: sysroot-%{_arch}-libgcc
-# The files are not usable for execution, so do not provide nor
-# require anything.
 AutoReqProv: no
 
 %description -n %{sysroot_package_arch}-libgcc
@@ -1111,8 +1012,6 @@ that can be installed across architectures.
 Summary: Sysroot package for libgomp, %{_arch} architecture
 BuildArch: noarch
 Provides: sysroot-%{_arch}-libgomp
-# The files are not usable for execution, so do not provide nor
-# require anything.
 AutoReqProv: no
 
 %description -n %{sysroot_package_arch}-libgomp
@@ -1123,8 +1022,6 @@ that can be installed across architectures.
 Summary: Sysroot package for libstdc++, %{_arch} architecture
 BuildArch: noarch
 Provides: sysroot-%{_arch}-libstdc++
-# The files are not usable for execution, so do not provide nor
-# require anything.
 AutoReqProv: no
 
 %description -n %{sysroot_package_arch}-libstdc++
@@ -1135,8 +1032,6 @@ that can be installed across architectures.
 Summary: Sysroot package for libatomic, %{_arch} architecture
 BuildArch: noarch
 Provides: sysroot-%{_arch}-libatomic
-# The files are not usable for execution, so do not provide nor
-# require anything.
 AutoReqProv: no
 
 %description -n %{sysroot_package_arch}-libatomic
@@ -1147,8 +1042,6 @@ that can be installed across architectures.
 Summary: Sysroot package for libitm, %{_arch} architecture
 BuildArch: noarch
 Provides: sysroot-%{_arch}-libitm
-# The files are not usable for execution, so do not provide nor
-# require anything.
 AutoReqProv: no
 
 %description -n %{sysroot_package_arch}-libitm
@@ -1159,8 +1052,6 @@ that can be installed across architectures.
 Summary: Sysroot package for sanitizer libraries, %{_arch} architecture
 BuildArch: noarch
 Provides: sysroot-%{_arch}-libsanitizer
-# The files are not usable for execution, so do not provide nor
-# require anything.
 AutoReqProv: no
 
 %description -n %{sysroot_package_arch}-libsanitizer
@@ -1171,8 +1062,6 @@ that can be installed across architectures.
 Summary: GCC testsuite support files, %{_arch} architecture
 BuildArch: noarch
 Provides: sysroot-%{_arch}-test-support
-# The files are not usable for execution, so do not provide nor
-# require anything.
 AutoReqProv: no
 
 %description -n %{sysroot_package_arch}-test-support
@@ -1231,7 +1120,6 @@ touch -r isl-0.24/m4/ax_prog_cxx_for_build.m4 isl-0.24/m4/ax_prog_cc_for_build.m
 rm -f gcc/testsuite/go.test/test/fixedbugs/issue19182.go
 %endif
 rm -f libphobos/testsuite/libphobos.gc/forkgc2.d
-#rm -rf libphobos/testsuite/libphobos.gc
 
 echo 'Red Hat %{version}-%{gcc_release}' > gcc/DEV-PHASE.native
 echo 'Red Hat %{version}-%{gcc_release} cross from %{_arch}' > gcc/DEV-PHASE.cross
@@ -1263,12 +1151,10 @@ if [ -d libstdc++-v3/config/abi/post/sparc64-linux-gnu ]; then
 fi
 %endif
 
-# This test causes fork failures, because it spawns way too many threads
 rm -f gcc/testsuite/go.test/test/chan/goroutines.go
 
 %build
 
-# Undo the broken autoconf change in recent Fedora versions
 export CONFIG_SITE=NONE
 
 CC=gcc
@@ -1382,7 +1268,6 @@ ISL_FLAG_PIC=-fpic
 cd isl-build
 
 %ifarch riscv64
-# Update config.{sub,guess} scripts for riscv64 (the original ones are too old)
 cp -f -v /usr/lib/rpm/%{_vendor}/config.guess ../../isl-%{isl_version}/config.guess
 cp -f -v /usr/lib/rpm/%{_vendor}/config.sub ../../isl-%{isl_version}/config.sub
 %endif
@@ -1427,19 +1312,6 @@ offloadtgts=nvptx-none
 %if %{build_offload_amdgcn}
 offloadtgts=${offloadtgts:+${offloadtgts},}amdgcn-amdhsa
 %endif
-# CONFIGURE_OPTS_BASE are the configure options common to the native and cross
-# builds.  E.g., --prefix.  This cannot include arch-specific configure options.
-# CONFIGURE_OPTS_NATIVE are the configure options used for the native build
-# (that is, the regular non-cross build) and libgccjit.  This includes arch-specific
-# configure options (default -march and such).
-# CONFIGURE_OPTS = CONFIGURE_OPTS_BASE + CONFIGURE_OPTS_NATIVE
-# CONFIGURE_OPTS_CROSS are the configure options common to all the cross
-# builds.  E.g., only build C/C++.  This shall not be used for the native build.
-# Each cross compiler's configure options will be:
-# CONFIGURE_OPTS_BASE + CONFIGURE_OPTS_CROSS + --target= + --with-sysroot= + <arch-specific-opts>
-# It it very important that the arch-specific configure options used in
-# CONFIGURE_OPTS_NATIVE are in lockstep with the <arch-specific-opts>
-# used in the cross builds.
 CONFIGURE_OPTS_BASE="\
 	--prefix=%{_prefix} --mandir=%{_mandir} --infodir=%{_infodir} \
 	--with-bugurl=http://bugs.darkcube.org/ \
@@ -1458,8 +1330,6 @@ CONFIGURE_OPTS_BASE="\
 %endif
 	"
 
-# NB: When updating CONFIGURE_OPTS_NATIVE, make sure to update the cross
-# compiler options as well (look for CONFIGURE_OPTS_FOR_ARCH).
 CONFIGURE_OPTS_NATIVE="\
 %ifarch ppc64le
 	--enable-targets=powerpcle-linux \
@@ -1641,8 +1511,6 @@ make %{?_smp_mflags} BOOT_CFLAGS="$OPT_FLAGS" LDFLAGS_FOR_TARGET=-Wl,-z,relro,-z
 CC="`%{gcc_target_platform}/libstdc++-v3/scripts/testsuite_flags --build-cc`"
 CXX="`%{gcc_target_platform}/libstdc++-v3/scripts/testsuite_flags --build-cxx` `%{gcc_target_platform}/libstdc++-v3/scripts/testsuite_flags --build-includes`"
 
-# Build libgccjit separately, so that normal compiler binaries aren't -fpic
-# unnecessarily.
 mkdir objlibgccjit
 cd objlibgccjit
 CC="$CC" CXX="$CXX" CFLAGS="$OPT_FLAGS" \
@@ -1663,10 +1531,8 @@ make jit.sphinx.html
 make jit.sphinx.install-html jit_htmldir=`pwd`/../../rpm.doc/libgccjit-devel/html
 cd ..
 
-# Build cross compilers here.
 %if %{build_cross}
 echo ==================== BUILD CROSS =========================
-# Get out of obj-%{gcc_target_platform}.
 pushd ..
 for crossarch in %{cross_targets}; do
   mkdir obj-$crossarch
@@ -1688,7 +1554,6 @@ for crossarch in %{cross_targets}; do
       ;;
   esac
 
-  # Temporarily replace DEV-PHASE.
   cp -p ../gcc/DEV-PHASE{.cross,}
 
   CC="$CC" CXX="$CXX" CFLAGS="$OPT_FLAGS" \
@@ -1702,12 +1567,9 @@ for crossarch in %{cross_targets}; do
 	  $CONFIGURE_OPTS_FOR_ARCH
   make %{?_smp_mflags} LDFLAGS_FOR_TARGET=-Wl,-z,relro,-z,now
 
-  # Restore DEV-PHASE.
   cp -p ../gcc/DEV-PHASE{.native,}
-  # Out of obj-$crossarch.
   cd ..
 done
-# Go back to obj-%{gcc_target_platform}.
 popd
 echo ==================== BUILD CROSS END =========================
 %endif
@@ -1716,7 +1578,6 @@ echo ==================== BUILD CROSS END =========================
 cp -a isl-install/lib/libisl.so.23 gcc/
 %endif
 
-# Make generated man pages even if Pod::Man is not new enough
 perl -pi -e 's/head3/head2/' ../contrib/texi2pod.pl
 for i in ../gcc/doc/*.texi; do
   cp -a $i $i.orig; sed 's/ftable/table/' $i.orig > $i
@@ -1724,7 +1585,6 @@ done
 make -C gcc generated-manpages
 for i in ../gcc/doc/*.texi; do mv -f $i.orig $i; done
 
-# Make generated doxygen pages.
 %if %{build_libstdcxx_docs}
 cd %{gcc_target_platform}/libstdc++-v3
 make doc-html-doxygen
@@ -1732,7 +1592,6 @@ make doc-man-doxygen
 cd ../..
 %endif
 
-# Copy various doc files here and there
 cd ..
 mkdir -p rpm.doc/{gfortran,objc,gdc,libphobos,gm2,libgm2}
 mkdir -p rpm.doc/go rpm.doc/libgo rpm.doc/libquadmath rpm.doc/libitm
@@ -1817,9 +1676,6 @@ cd ../..
 rm -rf %{buildroot}
 mkdir -p %{buildroot}
 
-# RISC-V ABI wants to install everything in /lib64/lp64d or /usr/lib64/lp64d.
-# Make these be symlinks to /lib64 or /usr/lib64 respectively. See:
-# https://lists.fedoraproject.org/archives/list/devel@lists.fedoraproject.org/thread/DRHT5YTPK4WWVGL3GIN5BF2IKX2ODHZ3/
 %ifarch riscv64
 for d in %{buildroot}%{_libdir} %{buildroot}/%{_lib} \
 	  %{buildroot}%{_datadir}/gdb/auto-load/%{_prefix}/%{_lib} \
@@ -1900,7 +1756,6 @@ cd obj-%{gcc_target_platform}
 
 TARGET_PLATFORM=%{gcc_target_platform}
 
-# There are some MP bugs in libstdc++ Makefiles
 make -C %{gcc_target_platform}/libstdc++-v3
 
 make prefix=%{buildroot}%{_prefix} mandir=%{buildroot}%{_mandir} \
@@ -1911,18 +1766,14 @@ chmod 644 %{buildroot}%{_infodir}/gnat*
 
 %if %{build_cross}
 echo ==================== INSTALL CROSS =========================
-# Out of obj-%{gcc_target_platform}.
 pushd ..
 for crossarch in %{cross_targets}; do
   cd obj-$crossarch
 
   CROSS_LIBPATH=%{buildroot}%{_prefix}/lib/gcc/$crossarch/%{gcc_major}/
 
-  # Temporarily replace DEV-PHASE.
   cp -p ../gcc/DEV-PHASE{.cross,}
 
-  # --with-gxx-include-dir= doesn't prefix its argument with $(DESTDIR)
-  # and you can't install things into /usr unless you're root.
   mkdir scratch
   scratchdir=`pwd`/scratch
   pushd $crossarch/libstdc++-v3
@@ -1933,34 +1784,18 @@ for crossarch in %{cross_targets}; do
   done
   popd
 
-  # Use -j1, because build-many-glibcs says:
-  # Parallel "make install" for GCC has race conditions that can
-  # cause it to fail; see
-  # <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=42980>.  Such
-  # problems are not known for binutils, but doing the
-  # installation in parallel within a particular toolchain build
-  # (as opposed to installation of one toolchain from
-  # build-many-glibcs.py running in parallel to the installation
-  # of other toolchains being built) is not known to be
-  # significantly beneficial, so it is simplest just to disable
-  # parallel install for cross tools here.
   make -j1 prefix=%{buildroot}%{_prefix} mandir=%{buildroot}%{_mandir} \
     infodir=%{buildroot}%{_infodir} install
 
-  # Restore DEV-PHASE.
   cp -p ../gcc/DEV-PHASE{.native,}
 
-  # Restore Makefiles with the old gxx_include_dir.
   pushd $crossarch/libstdc++-v3
   for i in `find . -name Makefile`; do
     mv -f $i.save $i
   done
   popd
-  # We're not shipping C++ headers; nuke 'em.
   rm -rf $scratchdir
 
-  # We do not ship therse and GDB fails with:
-  # *** ERROR:: GDB exited with exit status 1 during index generation
   rm -rf %{buildroot}%{_prefix}/$crossarch/lib64/libssp.so.*
   rm -rf %{buildroot}%{_prefix}/$crossarch/lib64/libitm.so.*
   rm -rf %{buildroot}%{_prefix}/$crossarch/lib64/libgomp.so.*
@@ -1973,22 +1808,13 @@ for crossarch in %{cross_targets}; do
   rm -rf %{buildroot}%{_prefix}/$crossarch/lib64/liblsan.so.*
   rm -rf %{buildroot}%{_prefix}/$crossarch/lib64/libubsan.so.*
 
-  # Move libgomp.spec to where it belongs for %files.
   mv $crossarch/libgomp/libgomp.spec $CROSS_LIBPATH
-  # Likewise for libitm.spec
   %if %{build_libitm}
   mv $crossarch/libitm/libitm.spec $CROSS_LIBPATH
   %endif
-  # Likewise for libsanitizer.spec
   mv $crossarch/libsanitizer/libsanitizer.spec $CROSS_LIBPATH
 
   cd ..
-
-  # No longer present.
-  #pushd $CROSS_LIBPATH
-  #mv include-fixed/syslimits.h include/syslimits.h
-  #mv include-fixed/limits.h include/limits.h
-  #popd
 
   case $crossarch in
     aarch64*)
@@ -2006,9 +1832,6 @@ for crossarch in %{cross_targets}; do
       ;;
   esac
 
-  # The sysroot package cretion should copy the same files as
-  # referenced in these linker scripts to the sysroot package
-  # location.
   echo "/* GNU ld script
    Use the shared library, but some functions are only in
    the static library.  */
@@ -2120,16 +1943,9 @@ INPUT ( =%{_prefix}/lib64/libubsan.so.1 )" > $CROSS_LIBPATH/libubsan.so
    Use the static library from sysroot.  */
 INPUT( =%{_prefix}/lib/gcc/$crossarch/%{gcc_major}/libubsan.a )" > $CROSS_LIBPATH/libubsan.a
 
-  # Help plugins find out nvra.
   echo gcc-%{version}-%{release}.%{_arch} > $CROSS_LIBPATH/rpmver
 
-  # TODO
-  # Add symlink to lto plugin in the binutils plugin directory.
-  #%{__mkdir_p} %{buildroot}%{_libdir}/bfd-plugins/
-  #ln -s ../../libexec/gcc/$crossarch/%{gcc_major}/liblto_plugin.so \
-  #   %{buildroot}%{_libdir}/$crossarch/bfd-plugins/
 done
-# Back to obj-%{gcc_target_platform}.
 popd
 echo ==================== INSTALL CROSS END =========================
 %endif
@@ -2140,7 +1956,6 @@ FULLEPATH=%{buildroot}%{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}
 cp -a isl-install/lib/libisl.so.23 $FULLPATH/
 %endif
 
-# fix some things
 ln -sf gcc %{buildroot}%{_prefix}/bin/cc
 rm -f %{buildroot}%{_prefix}/lib/cpp
 ln -sf ../bin/cpp %{buildroot}/%{_prefix}/lib/cpp
@@ -2187,17 +2002,9 @@ for f in `find %{buildroot}%{_prefix}/include/c++/%{gcc_major}/%{gcc_target_plat
   for i in 1 2 4 8; do
     sed -i -e 's/#define _GLIBCXX_ATOMIC_BUILTINS_'$i' 1/#ifdef __GCC_HAVE_SYNC_COMPARE_AND_SWAP_'$i'\
 &\
-#endif/' $f
   done
 done
 
-# Nuke bits/*.h.gch dirs
-# 1) sometimes it is hard to match the exact options used for building
-#    libstdc++-v3 or they aren't desirable
-# 2) there are multilib issues, conflicts etc. with this
-# 3) it is huge
-# People can always precompile on their own whatever they want, but
-# shipping this for everybody is unnecessary.
 rm -rf %{buildroot}%{_prefix}/include/c++/%{gcc_major}/%{gcc_target_platform}/bits/*.h.gch
 
 %if %{build_libstdcxx_docs}
@@ -2766,8 +2573,6 @@ ln -sf ../../../%{multilib_32_arch}-%{_vendor}-%{_target_os}/%{gcc_major}/adalib
 %endif
 %endif
 
-# If we are building a debug package then copy all of the static archives
-# into the debug directory to keep them as unstripped copies.
 %if 0%{?_enable_debug_packages}
 for d in . $FULLLSUBDIR; do
   mkdir -p $RPM_BUILD_ROOT%{_prefix}/lib/debug%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/$d
@@ -2789,7 +2594,6 @@ for d in . $FULLLSUBDIR; do
 done
 %endif
 
-# Strip debug info from Fortran/ObjC/Java static libraries
 strip -g `find . \( -name libgfortran.a -o -name libobjc.a -o -name libgomp.a \
 		    -o -name libgcc.a -o -name libgcov.a -o -name libquadmath.a \
 		    -o -name libgdruntime.a -o -name libgphobos.a -o -name libm2\*.a \
@@ -2835,7 +2639,6 @@ chmod 755 %{buildroot}%{_prefix}/%{_lib}/libhwasan.so.0.*
 chmod 755 %{buildroot}%{_prefix}/%{_lib}/liblsan.so.0.*
 %endif
 %if %{build_go}
-# Avoid stripping these libraries and binaries.
 chmod 644 %{buildroot}%{_prefix}/%{_lib}/libgo.so.23.*
 chmod 644 %{buildroot}%{_prefix}/bin/go.gcc
 chmod 644 %{buildroot}%{_prefix}/bin/gofmt.gcc
@@ -2862,7 +2665,6 @@ for h in `find $FULLPATH/include -name \*.h`; do
 done
 
 cat > %{buildroot}%{_prefix}/bin/c89 <<"EOF"
-#!/bin/sh
 fl="-std=c89"
 for opt; do
   case "$opt" in
@@ -2874,7 +2676,6 @@ done
 exec gcc $fl ${1+"$@"}
 EOF
 cat > %{buildroot}%{_prefix}/bin/c99 <<"EOF"
-#!/bin/sh
 fl="-std=c99"
 for opt; do
   case "$opt" in
@@ -2891,8 +2692,6 @@ cd ..
 %find_lang %{name}
 %find_lang cpplib
 
-# Remove binaries we will not be including, so that they don't end up in
-# gcc-debuginfo
 rm -f %{buildroot}%{_prefix}/%{_lib}/{libffi*,libiberty.a} || :
 rm -f $FULLEPATH/install-tools/{mkheaders,fixincl}
 rm -f %{buildroot}%{_prefix}/lib/{32,64}/libiberty.a
@@ -2908,7 +2707,6 @@ rm -f %{buildroot}%{_prefix}/bin/%{_target_platform}-gdc || :
 rm -f %{buildroot}%{_prefix}/bin/%{_target_platform}-gm2 || :
 
 %ifarch %{multilib_64_archs}
-# Remove libraries for the other arch on multilib arches
 rm -f %{buildroot}%{_prefix}/lib/lib*.so*
 rm -f %{buildroot}%{_prefix}/lib/lib*.a
 rm -f %{buildroot}/lib/libgcc_s*.so*
@@ -2931,10 +2729,8 @@ rm -rf %{buildroot}%{_prefix}/lib64/go/%{gcc_major}/%{gcc_target_platform}
 
 rm -f %{buildroot}%{mandir}/man3/ffi*
 
-# Help plugins find out nvra.
 echo gcc-%{version}-%{release}.%{_arch} > $FULLPATH/rpmver
 
-# Add symlink to lto plugin in the binutils plugin directory.
 %{__mkdir_p} %{buildroot}%{_libdir}/bfd-plugins/
 ln -s ../../libexec/gcc/%{gcc_target_platform}/%{gcc_major}/liblto_plugin.so \
   %{buildroot}%{_libdir}/bfd-plugins/
@@ -2948,16 +2744,11 @@ ln -sf gcc-annobin.so.0.0.0 $FULLPATH/plugin/gcc-annobin.so.0
 ln -sf gcc-annobin.so.0.0.0 $FULLPATH/plugin/gcc-annobin.so
 %endif
 
-###############################################################################
-# Sysroot package creation.
-###############################################################################
 mkdir -p %{buildroot}/%{sysroot_prefix}
 pushd %{buildroot}/%{sysroot_prefix}
 mkdir -p usr/lib usr/lib64
 ln -s usr/lib lib
 ln -s usr/lib64 lib64
-# These match the files referenced in linker scripts generated for cross
-# compilers.
 hwasan_sysroot_libs=
 %if %{build_libhwasan}
 hwasan_sysroot_libs="%{_prefix}/lib64/libhwasan.so.0 \
@@ -2997,14 +2788,12 @@ done
 mkdir -p usr/include
 cp -a %{buildroot}%{_prefix}/include/c++ usr/include/c++
 popd
-# For cross testing.
 mkdir %{buildroot}/%{sysroot_prefix}/test-support
 cp obj-%{gcc_target_platform}/gcc/auto-host.h %{buildroot}/%{sysroot_prefix}/test-support/
 
 %check
 cd obj-%{gcc_target_platform}
 
-# run the tests.
 LC_ALL=C make %{?_smp_mflags} -k check ALT_CC_UNDER_TEST=gcc ALT_CXX_UNDER_TEST=g++ \
 %if 0%{?fedora} >= 20 || 0%{?rhel} > 7
      RUNTESTFLAGS="--target_board=unix/'{,-fstack-protector-strong}'" || :
@@ -3013,7 +2802,6 @@ LC_ALL=C make %{?_smp_mflags} -k check ALT_CC_UNDER_TEST=gcc ALT_CXX_UNDER_TEST=
 %endif
 %if !%{build_annobin_plugin}
 if [ -f %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/plugin/annobin.so ]; then
-  # Test whether current annobin plugin won't fail miserably with the newly built gcc.
   echo -e '#include <stdio.h>\nint main () { printf ("Hello, world!\\n"); return 0; }' > annobin-test.c
   echo -e '#include <iostream>\nint main () { std::cout << "Hello, world!" << std::endl; return 0; }' > annobin-test.C
   `%{gcc_target_platform}/libstdc++-v3/scripts/testsuite_flags --build-cc` \
@@ -3554,7 +3342,6 @@ end
 %dir %{_datadir}/gdb/auto-load
 %dir %{_datadir}/gdb/auto-load/%{_prefix}
 %dir %{_datadir}/gdb/auto-load/%{_prefix}/%{_lib}/
-# Package symlink to keep compatibility
 %ifarch riscv64
 %{_datadir}/gdb/auto-load/%{_prefix}/%{_lib}/lp64d
 %endif
@@ -3967,8 +3754,6 @@ end
 %dir %{_prefix}/lib/gcc/%{gcc_target_platform}
 %dir %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}
 %dir %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include
-#%%{_prefix}/lib/gcc/%%{gcc_target_platform}/%%{gcc_major}/include/itm.h
-#%%{_prefix}/lib/gcc/%%{gcc_target_platform}/%%{gcc_major}/include/itm_weak.h
 %ifnarch sparcv9 sparc64 ppc ppc64 ppc64p7
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libitm.so
 %endif
@@ -4318,7 +4103,6 @@ end
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/include/*.h
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/include/sanitizer/*.h
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/rpmver
-# These are here for ld(1) purposes only.
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/libgcc_s.so
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/libgomp.so
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/libgomp.spec
@@ -4352,7 +4136,6 @@ end
 %{_prefix}/bin/aarch64-redhat-linux-g++
 %{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/cc1plus
 %{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/g++-mapper-server
-# For ld(1) purposes only.
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/libstdc++.so
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/libstdc++.a
 %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}/libstdc++fs.a
@@ -4397,7 +4180,6 @@ end
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/include/*.h
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/include/sanitizer/*.h
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/rpmver
-# These are here for ld(1) purposes only.
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/libgcc_s.so
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/libgomp.so
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/libgomp.spec
@@ -4428,7 +4210,6 @@ end
 %{_prefix}/bin/ppc64le-redhat-linux-g++
 %{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/cc1plus
 %{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/g++-mapper-server
-# For ld(1) purposes only.
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/libstdc++.so
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/libstdc++.a
 %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}/libstdc++fs.a
@@ -4473,7 +4254,6 @@ end
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/include/*.h
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/include/sanitizer/*.h
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/rpmver
-# These are here for ld(1) purposes only.
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/libgcc_s.so
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/libgomp.so
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/libgomp.spec
@@ -4504,7 +4284,6 @@ end
 %{_prefix}/bin/s390x-redhat-linux-g++
 %{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/cc1plus
 %{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/g++-mapper-server
-# For ld(1) purposes only.
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/libstdc++.so
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/libstdc++.a
 %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}/libstdc++fs.a
@@ -4527,7 +4306,6 @@ end
 %endif
 
 %files -n %{sysroot_package_arch}-libgcc
-# Package the symlinks into usr/ here.
 %{sysroot_prefix}/lib
 %{sysroot_prefix}/lib64
 %{sysroot_prefix}%{_prefix}/%{_lib}/libgcc_s.so.1
@@ -4574,830 +4352,5 @@ end
 %{sysroot_prefix}%{_prefix}/%{_lib}/libubsan.so.1
 
 %files -n %{sysroot_package_arch}-test-support
-# Package the symlinks into usr/ here.
 %{sysroot_prefix}/test-support
 %{sysroot_prefix}/test-support/auto-host.h
-
-%changelog
-* Tue Aug 25 2026 Eduard Abdullin <eabdullin@almalinux.org> - 14.4.1-3.alma.2
-- Change to darkcube bugtracker
-- Set --with-arch_64=x86-64-v2 on v2 arch
-- Fix sysroot packages for i686 architecture
-
-* Tue Aug 18 2026 Siddhesh Poyarekar <siddhesh@redhat.com> - 14.4.1-3
-- Update libstdc++ pretty printers from GCC 16 GTS (RHEL-169096)
-- Regenerate GCC 15 GTS pretty printer patches for current base
-
-* Fri Jul 24 2026 David Malcolm <dmalcolm@redhat.com> - 14.4.1-2
-- update from releases/gcc-14 branch
-  - PRs c++/125674, c++/126057, fortran/97592, fortran/103367, fortran/125172,
-	fortran/125998, middle-end/126084, rtl-optimization/125173,
-	target/67459, target/105116, target/106895, target/116597,
-	target/119210, target/122948, target/124908, target/125818,
-	target/125972, target/126049, tree-optimization/120201,
-	tree-optimization/126257, tree-optimization/126262
-
-* Mon Jun 29 2026 Joseph Myers <josmyers@redhat.com> - 14.4.1-1
-- update from releases/gcc-14 branch (RHEL-174638)
-  - GCC 14.4 release
-  - PRs ada/107475, ada/123060, ada/123138, ada/123289, ada/123867,
-	ada/124226, ada/124285, ada/124607, ada/124836, ada/125044,
-	ada/125695, c/101312, c/105555, c/123018, c/123156, c/123365,
-	c/123882, c/124830, c++/65271, c++/91388, c++/97740, c++/98930,
-	c++/101670, c++/120224, c++/120685, c++/120876, c++/121445,
-	c++/121822, c++/122070, c++/122318, c++/122494, c++/122550,
-	c++/122658, c++/122772, c++/122834, c++/123346, c++/123529,
-	c++/123578, c++/123597, c++/123667, c++/123676, c++/123684,
-	c++/123814, c++/123818, c++/123845, c++/123889, c++/124489,
-	c++/124632, c++/124850, c++/125315, c++/125376, d/119799, d/120096,
-	d/121477, d/123046, d/123264, d/123349, d/123407, d/123419, d/123422,
-	d/123798, d/124026, d/125089, debug/121964, debug/123886,
-	fortran/79524, fortran/82721, fortran/84245, fortran/85352,
-	fortran/93715, fortran/93814, fortran/93832, fortran/94978,
-	fortran/95338, fortran/95879, fortran/96087, fortran/96986,
-	fortran/98203, fortran/100155, fortran/100194, fortran/102430,
-	fortran/102459, fortran/102596, fortran/102619, fortran/105168,
-	fortran/106546, fortran/106946, fortran/107425, fortran/107968,
-	fortran/109788, fortran/115260, fortran/116829, fortran/119273,
-	fortran/120286, fortran/120723, fortran/121616, fortran/122046,
-	fortran/122206, fortran/124161, fortran/124450, fortran/124482,
-	fortran/124751, ipa/106260, ipa/111036, ipa/114790, ipa/116296,
-	ipa/122856, ipa/123416, ipa/125699, libstdc++/90192, libstdc++/102259,
-	libstdc++/105580, libstdc++/105857, libstdc++/109965,
-	libstdc++/114153, libstdc++/114865, libstdc++/118088,
-	libstdc++/118681, libstdc++/120029, libstdc++/120293,
-	libstdc++/120390, libstdc++/120789, libstdc++/121771,
-	libstdc++/122062, libstdc++/122567, libstdc++/122661,
-	libstdc++/122726, libstdc++/122821, libstdc++/122842,
-	libstdc++/123100, libstdc++/123147, libstdc++/123875,
-	libstdc++/123991, libstdc++/124024, libstdc++/124124,
-	libstdc++/124363, libstdc++/124568, libstdc++/125369, lto/121588,
-	lto/122515, lto/122620, middle-end/111817, middle-end/116772,
-	middle-end/120052, middle-end/120564, middle-end/121581,
-	middle-end/122624, middle-end/122689, middle-end/123175,
-	middle-end/123386, middle-end/123573, middle-end/123575,
-	middle-end/123703, middle-end/123775, middle-end/123876,
-	middle-end/123887, middle-end/123978, middle-end/124056,
-	middle-end/124250, middle-end/124491, middle-end/125146,
-	middle-end/125621, pch/14940, preprocessor/105412,
-	preprocessor/123273, rtl-optimization/106859, rtl-optimization/116053,
-	rtl-optimization/116600, rtl-optimization/120182,
-	rtl-optimization/121773, rtl-optimization/122215,
-	rtl-optimization/123121, rtl-optimization/123294,
-	rtl-optimization/124454, target/99930, target/105192, target/112400,
-	target/117575, target/117771, target/119079, target/119130,
-	target/120250, target/120645, target/122000, target/122097,
-	target/122223, target/122323, target/122446, target/122516,
-	target/122527, target/122695, target/122867, target/123102,
-	target/123155, target/123217, target/123271, target/123285,
-	target/123457, target/123460, target/123484, target/123521,
-	target/123548, target/123607, target/123624, target/123742,
-	target/123766, target/123779, target/123807, target/124126,
-	target/124133, target/124138, target/124236, target/124315,
-	target/124316, target/124335, target/124365, target/124366,
-	target/124705, target/124712, target/124933, target/125049,
-	target/125351, target/125409, target/125611, target/125670,
-	target/125751, target/125752, target/125795, target/125992,
-	testsuite/123004, testsuite/123353, testsuite/124682,
-	tree-optimization/107997, tree-optimization/109410,
-	tree-optimization/110043, tree-optimization/117217,
-	tree-optimization/119532, tree-optimization/119568,
-	tree-optimization/120341, tree-optimization/120560,
-	tree-optimization/120987, tree-optimization/121104,
-	tree-optimization/121776, tree-optimization/121844,
-	tree-optimization/122126, tree-optimization/122394,
-	tree-optimization/122408, tree-optimization/122793,
-	tree-optimization/122943, tree-optimization/122976,
-	tree-optimization/123061, tree-optimization/123300,
-	tree-optimization/123351, tree-optimization/123431,
-	tree-optimization/123513, tree-optimization/123537,
-	tree-optimization/123596, tree-optimization/123602,
-	tree-optimization/123636, tree-optimization/123645,
-	tree-optimization/123729, tree-optimization/123736,
-	tree-optimization/123741, tree-optimization/123864,
-	tree-optimization/124130, tree-optimization/124132,
-	tree-optimization/124135, tree-optimization/124151,
-	tree-optimization/124288, tree-optimization/124358,
-	tree-optimization/124555, tree-optimization/124627,
-	tree-optimization/124677, tree-optimization/124826,
-	tree-optimization/124868, tree-optimization/125019,
-	tree-optimization/125025, tree-optimization/125039,
-	tree-optimization/125079, tree-optimization/125431,
-	tree-optimization/125501, tree-optimization/125774
-
-* Tue Feb 17 2026 Joseph Myers <josmyers@redhat.com> - 14.3.1-4.4
-- fixes for testing non-production cross compilers (RHEL-114521)
-  - include libsanitizer.spec and static sanitizer libraries in packages
-  - enable tests involving target environment variables in cross testing
-  - disable color for more sanitizer tests
-
-* Mon Jan 26 2026 Joseph Myers <josmyers@redhat.com> - 14.3.1-4.3
-- fixes for testing non-production cross compilers (RHEL-114521)
-  - enable guality tests in cross testing
-  - enable simulate-thread tests in cross testing
-  - enable gcov tests in cross testing
-  - enable some miscellaneous tests in cross testing
-  - fix some tree-prof tests for cross testing
-
-* Tue Jan  6 2026 Joseph Myers <josmyers@redhat.com> - 14.3.1-4.2
-- fixes for testing non-production cross compilers (RHEL-114521)
-  - enable stack-protector tests in cross testing
-
-* Mon Dec 15 2025 Joseph Myers <josmyers@redhat.com> - 14.3.1-4.1
-- fixes for testing non-production cross compilers (RHEL-114521)
-  - include libstdc++fs.a and libstdc++exp.a in sysroot packages
-  - add libsanitizer sysroot packages
-  - save testsuite .sum files in build logs
-  - add packages with files from build tree used in testsuite
-  - escape \r in dg-regexp test names to avoid truncation in build-tree testing
-  - fix iconv linking for installed testing
-  - enable compat testing for installed testing
-  - distinguish canonical and noncanonical target for installed testing
-  - add plugin headers packages for cross compilers
-  - install text-art/*.h plugin headers
-  - support plugin tests for installed testing
-
-* Tue Oct 28 2025 Siddhesh Poyarekar <siddhesh@redhat.com> - 14.3.1-4
-- update from releases/gcc-14 branch
-  - PRs ada/107536, ada/113536, analyzer/118300, c/122188, c++/120620,
-	c++/120757, c++/121801, c++/121977, c++/121981, fortran/89092,
-	fortran/120784, fortran/121145, fortran/121263, go/104290,
-	libstdc++/110853, libstdc++/117276, libstdc++/120698,
-	libstdc++/121097, libstdc++/121374, libstdc++/121496,
-	libstdc++/121745, libstdc++/121827, libstdc++/122168,
-	libstdc++/122322, middle-end/121453, middle-end/121828, other/118919,
-	rtl-optimization/121253, target/49857, target/81540, target/118280,
-	target/120442, target/120476, target/120691, target/121118,
-	target/121208, target/121294, target/121414, target/121449,
-	target/121542, target/121599, target/121608, target/121749,
-	target/122177, target/122187, target/122210, target/122220,
-	target/122222, testsuite/118567, tree-optimization/117423,
-	tree-optimization/119085, tree-optimization/120357,
-	tree-optimization/120358, tree-optimization/120654,
-	tree-optimization/120817, tree-optimization/120944,
-	tree-optimization/121059, tree-optimization/121256,
-	tree-optimization/121370, tree-optimization/121772,
-	tree-optimization/121870, tree-optimization/122104
-
-* Wed Oct 22 2025 Joseph Myers <josmyers@redhat.com> - 14.3.1-2.4
-- add sysroot packages for use by non-production cross compilers (RHEL-118680)
-
-* Thu Oct 16 2025 Marek Polacek <polacek@redhat.com> 14.3.1-2.3
-- add cross compilers for aarch64, ppc64le and s390x for non-production uses
-  (RHEL-114519)
-
-* Mon Sep 22 2025 Siddhesh Poyarekar <siddhesh@redhat.com> - 14.3.1-2.2
-- Add branch, conditions, and calls to gcov function summaries (RHEL-105464)
-
-* Mon Jun 23 2025 Siddhesh Poyarekar <siddhesh@redhat.com> - 14.3.1-2.1
-- Update to latest pretty printers from GTS (RHEL-81976)
-
-* Thu Jun 19 2025 Joseph Myers <josmyers@redhat.com> - 14.3.1-2
-- update from releases/gcc-14 branch (RHEL-83953)
-  - GCC 14.3 release
-  - PRs ada/112958, ada/118712, ada/119265, c/100420, c/112556,
-	c/113688, c/114014, c/114713, c/114870, c/116284, c/117145,
-	c/117245, c/117391, c/117724, c/117806, c/119000, c/119183,
-	c/119582, c++/79786, c++/86769, c++/98533, c++/98935,
-	c++/99214, c++/99546, c++/100476, c++/101180, c++/102051,
-	c++/105104, c++/105475, c++/106973, c++/106976, c++/107522,
-	c++/109464, c++/109682, c++/109961, c++/110635, c++/110871,
-	c++/110872, c++/111075, c++/111728, c++/112341, c++/113457,
-	c++/113773, c++/113835, c++/113925, c++/114292, c++/114525,
-	c++/114630, c++/114772, c++/114970, c++/114992, c++/115434,
-	c++/115580, c++/115586, c++/115905, c++/115906, c++/116379,
-	c++/116482, c++/116502, c++/116506, c++/116681, c++/116731,
-	c++/116793, c++/116880, c++/116954, c++/116960, c++/117153,
-	c++/117336, c++/117501, c++/117504, c++/117512, c++/117530,
-	c++/117775, c++/117778, c++/117827, c++/117849, c++/117855,
-	c++/118047, c++/118049, c++/118053, c++/118104, c++/118147,
-	c++/118245, c++/118255, c++/118285, c++/118355, c++/118509,
-	c++/118590, c++/118629, c++/118655, c++/118661, c++/118673,
-	c++/118763, c++/118775, c++/118822, c++/118849, c++/119038,
-	c++/119045, c++/119123, c++/119134, c++/119150, c++/119175,
-	c++/119194, c++/119233, c++/119303, c++/119316, c++/119344,
-	c++/119345, c++/119378, c++/119383, c++/119387, c++/119574,
-	c++/119652, c++/119687, c++/119807, c++/119981, c++/120123,
-	c++/120125, c++/120161, d/114434, d/115249, d/116373,
-	d/116961, d/117002, d/117115, d/117621, d/118309, d/118477,
-	d/119112, d/119139, d/119817, d/119826, debug/101533,
-	driver/117739, driver/119727, fortran/59252, fortran/81978,
-	fortran/85750, fortran/98454, fortran/103391, fortran/106692,
-	fortran/106948, fortran/108434, fortran/108454,
-	fortran/109066, fortran/110993, fortran/116706,
-	fortran/117434, fortran/118080, fortran/118640,
-	fortran/118683, fortran/118750, fortran/119054,
-	fortran/119380, fortran/119656, fortran/119986,
-	fortran/120191, gcov-profile/116743, ipa/111245, ipa/113197,
-	ipa/116572, ipa/117432, ipa/118243, ipa/118318, ipa/118400,
-	ipa/119067, ipa/119852, jit/118780, libfortran/118571,
-	libfortran/120196, libgcc/101075, libgcc/119151,
-	libgcc/119796, libstdc++/21334, libstdc++/90389,
-	libstdc++/99832, libstdc++/100249, libstdc++/101527,
-	libstdc++/101587, libstdc++/104395, libstdc++/105258,
-	libstdc++/105609, libstdc++/106612, libstdc++/108487,
-	libstdc++/108760, libstdc++/108846, libstdc++/110498,
-	libstdc++/112490, libstdc++/112803, libstdc++/114758,
-	libstdc++/114945, libstdc++/115046, libstdc++/115285,
-	libstdc++/115939, libstdc++/116212, libstdc++/116440,
-	libstdc++/116471, libstdc++/117121, libstdc++/117921,
-	libstdc++/117983, libstdc++/118083, libstdc++/118158,
-	libstdc++/118160, libstdc++/118185, libstdc++/118413,
-	libstdc++/118699, libstdc++/118811, libstdc++/119121,
-	libstdc++/119135, libstdc++/119429, libstdc++/119469,
-	libstdc++/119593, libstdc++/119671, libstdc++/120198,
-	libstdc++/120548, lto/91299, lto/113207, lto/114501,
-	lto/119625, lto/119792, middle-end/66279, middle-end/101478,
-	middle-end/111285, middle-end/113546, middle-end/114877,
-	middle-end/115871, middle-end/115913, middle-end/117498,
-	middle-end/117811, middle-end/118140, middle-end/118411,
-	middle-end/118819, middle-end/118950, middle-end/119119,
-	middle-end/119204, middle-end/119219, middle-end/119706,
-	middle-end/119808, middle-end/120547, modula2/115032,
-	modula2/115112, modula2/118703, modula2/118761,
-	preprocessor/108900, preprocessor/116047, preprocessor/120061,
-	rtl-optimization/115568, rtl-optimization/116564,
-	rtl-optimization/117186, rtl-optimization/117239,
-	rtl-optimization/117506, rtl-optimization/118320,
-	rtl-optimization/118638, rtl-optimization/118662,
-	rtl-optimization/118739, rtl-optimization/119071,
-	rtl-optimization/119291, rtl-optimization/119689,
-	rtl-optimization/119785, target/86772, target/106544,
-	target/110901, target/113257, target/115258, target/115485,
-	target/116036, target/116086, target/116111, target/116149,
-	target/116240, target/116256, target/116305, target/116308,
-	target/116550, target/116591, target/116592, target/116593,
-	target/116693, target/116720, target/116809, target/116827,
-	target/116927, target/117286, target/117383, target/117483,
-	target/117544, target/117682, target/117878, target/118067,
-	target/118137, target/118154, target/118182, target/118184,
-	target/118329, target/118357, target/118501, target/118531,
-	target/118561, target/118601, target/118623, target/118685,
-	target/118776, target/118813, target/118815, target/118825,
-	target/118835, target/118843, target/118844, target/118892,
-	target/118942, target/119084, target/119133, target/119172,
-	target/119235, target/119327, target/119340, target/119383,
-	target/119386, target/119408, target/119450, target/119533,
-	target/119547, target/119549, target/119572, target/119610,
-	target/119784, target/119834, target/120441, target/120480,
-	testsuite/52641, testsuite/116448, testsuite/118127,
-	testsuite/118597, tree-optimization/117358,
-	tree-optimization/120638 tree-optimization/87984,
-	tree-optimization/98845, tree-optimization/111873,
-	tree-optimization/112859, tree-optimization/113197,
-	tree-optimization/114052, tree-optimization/115347,
-	tree-optimization/115494, tree-optimization/116098,
-	tree-optimization/116125, tree-optimization/116412,
-	tree-optimization/116749, tree-optimization/116906,
-	tree-optimization/116922, tree-optimization/117113,
-	tree-optimization/117119, tree-optimization/117243,
-	tree-optimization/117424, tree-optimization/117919,
-	tree-optimization/117979, tree-optimization/118476,
-	tree-optimization/118522, tree-optimization/118605,
-	tree-optimization/118653, tree-optimization/118689,
-	tree-optimization/118717, tree-optimization/118915,
-	tree-optimization/118922, tree-optimization/118924,
-	tree-optimization/118953, tree-optimization/118976,
-	tree-optimization/119057, tree-optimization/119096,
-	tree-optimization/119145, tree-optimization/119351,
-	tree-optimization/119399, tree-optimization/119417,
-	tree-optimization/119534, tree-optimization/119706,
-	tree-optimization/119707, tree-optimization/119722,
-	tree-optimization/119778, tree-optimization/120048,
-	tree-optimization/120156
-
-* Mon May 26 2025 Siddhesh Poyarekar <siddhesh@redhat.com> 14.2.1-8
-- Tune for z16 on s390x by default on RHEL10 and later (RHEL-86679)
-
-* Tue Jan 21 2025 Marek Polacek <polacek@redhat.com> 14.2.1-7
-- update from releases/gcc-14 branch (RHEL-65532)
-  - PRs ada/113036, ada/113868, ada/115917, ada/117328, ada/117996,
-	analyzer/115724, c/117641, c/117745, c/117802, c++/100358, c++/101463,
-	c++/102594, c++/109859, c++/113108, c++/114854, c++/115008,
-	c++/115430, c++/115657, c++/116108, c++/116634, c++/117158,
-	c++/117317, c++/117614, c++/117615, c++/117792, c++/117825,
-	c++/117845, c++/117880, c++/117925, c++/117985, c++/118060,
-	c++/118069, driver/117942, fortran/84674, fortran/84869,
-	fortran/105054, fortran/109105, fortran/109345, fortran/115070,
-	fortran/115348, fortran/116388, fortran/117730, fortran/117763,
-	fortran/117774, fortran/117791, fortran/117797, fortran/117819,
-	fortran/117820, fortran/117843, fortran/117897, libgomp/117851,
-	libstdc++/89624, libstdc++/106212, libstdc++/106676, libstdc++/108236,
-	libstdc++/109517, libstdc++/109976, libstdc++/112349,
-	libstdc++/112641, libstdc++/117520, libstdc++/117560,
-	libstdc++/117822, libstdc++/117962, libstdc++/117966,
-	libstdc++/118035, libstdc++/118093, middle-end/43374,
-	middle-end/102674, middle-end/116997, middle-end/117433,
-	middle-end/117458, middle-end/117459, middle-end/117847,
-	middle-end/118024, modula2/114529, modula2/115003, modula2/115057,
-	modula2/115164, modula2/115276, modula2/115328, modula2/115536,
-	modula2/115540, modula2/115804, modula2/115823, modula2/115957,
-	modula2/116048, modula2/116181, modula2/116378, modula2/116557,
-	modula2/116918, modula2/117120, modula2/117371, modula2/117555,
-	modula2/117660, modula2/117904, modula2/117948, other/116603,
-	preprocessor/117118, rtl-optimization/113994, rtl-optimization/116799,
-	rtl-optimization/117095, sanitizer/117960, target/64242,
-	target/114801, target/114942, target/116371, target/116629,
-	target/116999, target/117045, target/117105, target/117304,
-	target/117357, target/117408, target/117418, target/117443,
-	target/117500, target/117525, target/117562, target/117564,
-	target/117642, target/117659, target/117675, target/117744,
-	target/117926, testsuite/103298, testsuite/109360,
-	tree-optimization/94589, tree-optimization/112376,
-	tree-optimization/116463, tree-optimization/117142,
-	tree-optimization/117254, tree-optimization/117307,
-	tree-optimization/117333, tree-optimization/117398,
-	tree-optimization/117417, tree-optimization/117439,
-	tree-optimization/117574, tree-optimization/117594,
-	tree-optimization/117612, tree-optimization/117912
-- fix up -freport-bug default (#2330362, RHEL-73475)
-- revert -mearly-ldp-fusion and -mlate-ldp-fusion default to enabled on
-  aarch64 to match upstream (RHEL-73585)
-- consider TARGET_EXPR invariant like SAVE_EXPR (PR c++/118509)
-
-* Wed Nov  6 2024 Joseph Myers <josmyers@redhat.com> - 14.2.1-6
-- update from releases/gcc-14 branch
-  - PRs ada/114593, ada/114636, ada/114640, ada/115535, ada/116190,
-	ada/116430, ada/116551, c/116726, c/117230, c++/88313, c++/96097,
-	c++/112288, c++/115296, c++/115361, c++/115656, c++/115987,
-	c++/116071, c++/116219, c++/116223, c++/116276, c++/116320,
-	c++/116327, c++/116369, c++/116384, c++/116418, c++/116424,
-	c++/116449, c++/116476, c++/116492, c++/116534, c++/116567,
-	c++/116606, c++/116636, c++/116676, c++/116678, c++/116929,
-	c++/117054, c++/117107, c++/117259, c++/117274, fortran/79685,
-	fortran/84868, fortran/100273, fortran/108889, fortran/116530,
-	ipa/109985, ipa/115815, ipa/116410, jit/117275, libstdc++/37475,
-	libstdc++/108619, libstdc++/113663, libstdc++/116038,
-	libstdc++/116159, libstdc++/116381, libstdc++/116529,
-	libstdc++/116549, libstdc++/116641, libstdc++/116754,
-	libstdc++/116755, libstdc++/116777, libstdc++/116857,
-	libstdc++/117085, libstdc++/117094, libstdc++/117135,
-	libstdc++/117321, libstdc++/117406, lto/116361, lto/116614,
-	middle-end/115110, middle-end/115426, middle-end/115641,
-	middle-end/116258, middle-end/116259, middle-end/116454,
-	middle-end/116891, middle-end/116898, middle-end/116899,
-	middle-end/117086, middle-end/117249, middle-end/117354,
-	rtl-optimization/116783, rtl-optimization/117327, sanitizer/117209,
-	target/85624, target/112108, target/113384, target/115464,
-	target/115860, target/116007, target/116033, target/116043,
-	target/116174, target/116189, target/116237, target/116287,
-	target/116295, target/116390, target/116407, target/116415,
-	target/116512, target/116617, target/116627, target/116738,
-	target/116839, target/116883, target/116921, target/116953,
-	target/116962, target/117116, target/117159, target/117240,
-	target/117296, target/117318, testsuite/70150, testsuite/116238,
-	tree-optimization/107467, tree-optimization/113281,
-	tree-optimization/116156, tree-optimization/116166,
-	tree-optimization/116224, tree-optimization/116258,
-	tree-optimization/116274, tree-optimization/116290,
-	tree-optimization/116380, tree-optimization/116460,
-	tree-optimization/116481, tree-optimization/116501,
-	tree-optimization/116585, tree-optimization/116610,
-	tree-optimization/116768, tree-optimization/116850,
-	tree-optimization/116879, tree-optimization/116907,
-	tree-optimization/116982, tree-optimization/116990,
-	tree-optimization/117041, tree-optimization/117104,
-	tree-optimization/117287
-  - add hint #34 to aarch64 sanitizer asm stubs if -mbranch-protection=standard
-    (#2306353)
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 14.2.1-2.1
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Sep 25 2024 Siddhesh Poyarekar <siddhesh@redhat.com> 14.2.1-2
-- Default tuning to power 10 for RHEL10 and later (RHEL-56476).
-
-* Thu Aug  1 2024 Jakub Jelinek <jakub@redhat.com> 14.2.1-1
-- update from releases/gcc-14 branch
-  - GCC 14.2 release
-  - PRs analyzer/114899, c++/99241, c++/99242, c++/104981, c++/106760,
-	c++/111890, c++/115165, c++/115476, c++/115550, c++/115561,
-	c++/115583, c++/115623, c++/115754, c++/115783, c++/115865,
-	c++/115897, c++/115900, c++/115986, fortran/59104, fortran/84006,
-	fortran/93635, fortran/98534, fortran/99798, fortran/100027,
-	fortran/103115, fortran/103312, fortran/113363, fortran/115700,
-	ipa/111613, ipa/113291, ipa/113787, ipa/114207, ipa/115033,
-	ipa/115277, ipa/116055, libstdc++/113376, libstdc++/114387,
-	libstdc++/115399, libstdc++/115482, libstdc++/115522,
-	libstdc++/115585, libstdc++/115807, libstdc++/115854,
-	libstdc++/116070, middle-end/115527, middle-end/115836,
-	middle-end/115887, pch/115312, rtl-optimization/115049,
-	rtl-optimization/115565, target/87376, target/88236, target/97367,
-	target/98762, target/105090, target/113715, target/114759,
-	target/114890, target/114936, target/114988, target/115068,
-	target/115153, target/115188, target/115351, target/115389,
-	target/115456, target/115457, target/115459, target/115475,
-	target/115526, target/115554, target/115562, target/115591,
-	target/115611, target/115691, target/115725, target/115726,
-	target/115752, target/115763, target/115840, target/115872,
-	target/115978, target/115981, target/115988, target/116035,
-	testsuite/115826, testsuite/116061, tree-optimization/113673,
-	tree-optimization/115382, tree-optimization/115646,
-	tree-optimization/115669, tree-optimization/115694,
-	tree-optimization/115701, tree-optimization/115723,
-	tree-optimization/115841, tree-optimization/115843,
-	tree-optimization/115867, tree-optimization/115868,
-	tree-optimization/116034, tree-optimization/116057
-
-* Mon Jul  1 2024 Jakub Jelinek <jakub@redhat.com> 14.1.1-7
-- update from releases/gcc-14 branch
-  - PRs c/114930, c/115502, c/115587, c++/115198, c++/115358, c++/115504,
-	c++/115624, fortran/114019, fortran/115390, libstdc++/115454,
-	libstdc++/115575, libstdc++/115668, target/106069, target/114846,
-	target/115342, target/115355, target/115608, tree-optimization/115278,
-	tree-optimization/115508
-- revert the August 2016 workaround for python bytecode compilation (#2294381)
-
-* Thu Jun 20 2024 Jakub Jelinek <jakub@redhat.com> 14.1.1-6
-- update from releases/gcc-14 branch
-  - PRs ada/114398, ada/114708, c/115290, c++/99678, c++/115239, c++/115283,
-	c++/115378, c++/115511, driver/115440, fortran/83865, jit/115442,
-	libstdc++/114958, libstdc++/115247, libstdc++/115308,
-	rtl-optimization/115281, target/109549, target/111343, target/115253,
-	target/115353, target/115360, tree-optimization/115544
-  - fix s390x ICEs with vector permutations from memory (#2293207, #2292501)
-
-* Fri Jun  7 2024 Jakub Jelinek <jakub@redhat.com> 14.1.1-5
-- update from releases/gcc-14 branch
-  - PRs ada/115270, c/114493, c++/105320, c++/114275, c++/114868, c++/114983,
-	c++/115187, fortran/86100, fortran/115150, libstdc++/109849,
-	libstdc++/111641, libstdc++/114940, libstdc++/115099,
-	libstdc++/115269, libstdc++/115335, middle-end/108789,
-	middle-end/115352, modula2/114886, rtl-optimization/114902,
-	rtl-optimization/115038, rtl-optimization/115092, target/113719,
-	target/115169, target/115297, target/115317, target/115324,
-	tree-optimization/115149, tree-optimization/115192,
-	tree-optimization/115197, tree-optimization/115232,
-	tree-optimization/115307, tree-optimization/115337
-
-* Wed May 22 2024 Jakub Jelinek <jakub@redhat.com> 14.1.1-4
-- update from releases/gcc-14 branch
-  - PRs c++/114901, c++/114903, c++/114974, c++/114994, c++/115114,
-	c++/115139, driver/114980, fortran/114827, fortran/114874,
-	fortran/115039, libstdc++/107800, libstdc++/114866, libstdc++/114891,
-	libstdc++/115015, libstdc++/115063, libstdc++/115119,
-	middle-end/114931, sanitizer/115172, target/69374, target/112959,
-	target/114968, target/114975, target/114981, target/115065,
-	target/115069, tree-optimization/114998, tree-optimization/115143,
-	tree-optimization/115152, tree-optimization/115154
-
-* Tue May 21 2024 Siddhesh Poyarekar <siddhesh@redhat.com> 14.1.1-3
-- update new SPDX identifiers from all outstanding issues
-
-* Thu May 16 2024 Marek Polacek <polacek@redhat.com> 14.1.1-2
-- fix a combinatorial explosion in combine (PR rtl-optimization/101523)
-
-* Wed May  8 2024 Jakub Jelinek <jakub@redhat.com> 14.1.1-1
-- update from releases/gcc-14 branch
-  - GCC 14.1.0 release
-  - PRs analyzer/111475, c++/89224, c++/114856, c++/114889, c++/114935,
-	ipa/92606, middle-end/114734, middle-end/114907, modula2/113768,
-	modula2/114133, modula2/114929, rtl-optimization/114924,
-	sanitizer/114956, tree-optimization/114876,
-	tree-optimization/114921, tree-optimization/114965
-
-* Fri May  3 2024 Marek Polacek <polacek@redhat.com>
-- enable hardening and configure with --enable-host-pie --enable-host-bind-now
-  on RHEL
-- don't require rocm-runtime on RHEL
-
-* Tue Apr 30 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.16
-- update from trunk and releases/gcc-14 branch
-  - GCC 14.1.0-rc1
-  - PRs c++/93595, c++/99426, c++/106820, c++/107457, c++/109966, c++/111284,
-	c++/113141, c++/114078, c++/114393, c++/114426, c++/114600,
-	c++/114634, c++/114691, c++/114706, c++/114709, c++/114784,
-	c++/114795, c++/114888, c/92880, c/114780, d/111650, fortran/89462,
-	fortran/93678, fortran/102597, fortran/103471, fortran/103496,
-	fortran/113793, fortran/114739, fortran/114825, fortran/114959,
-	gcov-profile/114715, gcov-profile/114720, libgcc/114689,
-	libgcc/114755, libgcc/114762, libstdc++/93672, libstdc++/113386,
-	libstdc++/114750, libstdc++/114770, libstdc++/114803,
-	libstdc++/114863, lto/113208, lto/114574, middle-end/112938,
-	middle-end/114753, modula2/112893, modula2/114745, modula2/114807,
-	modula2/114811, modula2/114836, other/114738, preprocessor/114748,
-	rtl-optimization/114768, sanitizer/114687, sanitizer/114743,
-	target/110621, target/112431, target/112432, target/114416,
-	target/114668, target/114676, target/114696, target/114714,
-	target/114741, target/114752, target/114783, target/114794,
-	target/114810, target/114837, target/114861, target/114885,
-	testsuite/113706, testsuite/114744, testsuite/114768,
-	tree-optimization/114403, tree-optimization/114666,
-	tree-optimization/114733, tree-optimization/114736,
-	tree-optimization/114749, tree-optimization/114769,
-	tree-optimization/114787, tree-optimization/114792,
-	tree-optimization/114799, tree-optimization/114832,
-	tree-optimization/114883
-- switch to --with-arch_64=x86-64-v3 for latest RHEL
-- remove obsolete reason for not shipping *.gch* files
-
-* Thu Apr 11 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.15
-- update from trunk
-  - PRs analyzer/114472, c++/114303, c++/114409, debug/112878,
-	fortran/106500, middle-end/110027, middle-end/114681, target/114639,
-	tree-optimization/109596, tree-optimization/114672
-  - fix symbol version of std::__basic_file<char>::native_handle() const
-    (PR libstdc++/114692)
-  - emit -Whardened warning even for -fhardened -fcf-protection=none
-    (#2273610, PR target/114606)
-
-* Wed Apr 10 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.14
-- update from trunk
-  - PRs analyzer/114588, bootstrap/106472, c++/91079, c++/99377, c++/100667,
-	c++/103825, c++/104040, c++/111132, c++/114377, c++/114462,
-	c++/114479, c++/114537, c++/114561, c++/114562, c++/114572,
-	c++/114580, c/114361, debug/114608, fortran/36337, fortran/50410,
-	fortran/106999, fortran/110987, fortran/112407, fortran/113885,
-	fortran/113956, fortran/114474, fortran/114535, gcov-profile/113765,
-	gcov-profile/114115, gcov-profile/114601, ipa/111571, ipa/113359,
-	ipa/113907, ipa/113964, libquadmath/114533, libquadmath/114623,
-	libstdc++/104606, libstdc++/114519, libstdc++/114633, lto/114655,
-	middle-end/114552, middle-end/114599, middle-end/114604,
-	middle-end/114627, middle-end/114628, modula2/114517,
-	modula2/114520, modula2/114548, modula2/114565, modula2/114617,
-	modula2/114648, rtl-optimization/112560, rtl-optimization/114415,
-	target/88309, target/101865, target/112919, target/113233,
-	target/113986, target/114577, target/114587, target/114590,
-	target/114603, target/114607, testsuite/114034, testsuite/114036,
-	testsuite/114307, testsuite/114614, testsuite/114642,
-	testsuite/114662, tree-optimization/112303,
-	tree-optimization/114115, tree-optimization/114480,
-	tree-optimization/114485, tree-optimization/114551,
-	tree-optimization/114555, tree-optimization/114557,
-	tree-optimization/114566, tree-optimization/114624
-  - don't emit VEX encoded AES-NI instructions when just -maes and not -mavx
-    is enabled (#2272758, PR target/114576)
-  - fix s390* peephole2 to check mode of constant pool entries and for
-    64-bit extraction from 128-bit constant pool entry extract the correct
-    half of the value (#2273618, PR target/114605)
-
-* Thu Mar 28 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.13
-- update from trunk
-  - PRs analyzer/109251, analyzer/110902, analyzer/110928, analyzer/111305,
-	analyzer/111441, analyzer/112974, analyzer/112975, analyzer/113505,
-	analyzer/113619, analyzer/114286, analyzer/114408, analyzer/114473,
-	bootstrap/114369, c++/59465, c++/100557, c++/110323, c++/111918,
-	c++/112631, c++/112724, c++/114349, c++/114439, c/109619, c/114364,
-	fortran/30802, fortran/55978, fortran/101135, fortran/103715,
-	fortran/107426, fortran/111781, fortran/114475, ipa/108802,
-	ipa/114254, libfortran/107031, libgcc/111731, libgcc/114397,
-	libstdc++/101228, libstdc++/113841, libstdc++/114316,
-	libstdc++/114359, libstdc++/114367, libstdc++/114394,
-	libstdc++/114400, libstdc++/114401, middle-end/111151,
-	middle-end/111632, middle-end/111683, middle-end/113396,
-	middle-end/114347, middle-end/114348, middle-end/114480,
-	modula2/113836, modula2/114296, modula2/114380, modula2/114418,
-	modula2/114422, modula2/114443, modula2/114444, modula2/114478,
-	rtl-optimization/101523, rtl-optimization/112415, sanitizer/111736,
-	target/99829, target/111822, target/112651, target/114049,
-	target/114150, target/114175, target/114194, target/114272,
-	target/114323, target/114334, target/114352, target/114407,
-	target/114431, testsuite/114320, testsuite/114486,
-	tree-optimization/96147, tree-optimization/109925,
-	tree-optimization/111736, tree-optimization/113727,
-	tree-optimization/114057, tree-optimization/114151,
-	tree-optimization/114322, tree-optimization/114329,
-	tree-optimization/114365, tree-optimization/114375,
-	tree-optimization/114396, tree-optimization/114405,
-	tree-optimization/114425, tree-optimization/114433,
-	tree-optimization/114464, tree-optimization/114469,
-	tree-optimization/114471
-
-* Sat Mar 16 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.12
-- update from trunk
-  - PRs ada/113979, analyzer/114159, c++/92687, c++/98356, c++/98645,
-	c++/98688, c++/98881, c++/103994, c++/104919, c++/105512,
-	c++/106009, c++/110025, c++/110031, c++/110347, c++/110730,
-	c++/111224, c++/111710, c++/113629, c++/113802, c++/113976,
-	c++/113987, c++/114005, c++/114114, c++/114138, c++/114170,
-	c++/114229, d/112285, d/112290, d/114171, debug/113519,
-	debug/113777, debug/113918, debug/114015, debug/114186,
-	driver/114314, fortran/82943, fortran/86148, fortran/86268,
-	fortran/87477, fortran/89645, fortran/99065, fortran/103707,
-	fortran/104819, fortran/106987, fortran/110826, fortran/114001,
-	fortran/114141, fortran/114280, fortran/114283, ipa/113757,
-	libbacktrace/114201, libcc1/113977, libfortran/105437,
-	libfortran/114304, libgcc/114327, libgomp/114216, libstdc++/66146,
-	libstdc++/113960, libstdc++/114103, libstdc++/114147,
-	libstdc++/114152, libstdc++/114240, libstdc++/114244,
-	libstdc++/114279, libstdc++/114325, middle-end/95351,
-	middle-end/105533, middle-end/113907, middle-end/114108,
-	middle-end/114136, middle-end/114156, middle-end/114157,
-	middle-end/114196, middle-end/114209, middle-end/114299,
-	middle-end/114313, middle-end/114319, middle-end/114332,
-	modula2/102344, modula2/109969, modula2/114227, modula2/114294,
-	modula2/114295, modula2/114333, preprocessor/80755,
-	preprocessor/110558, rtl-optimization/110079,
-	rtl-optimization/113010, rtl-optimization/114190,
-	rtl-optimization/114211, sanitizer/97696, sanitizer/112709,
-	target/92729, target/101737, target/102250, target/108174,
-	target/111362, target/112337, target/112817, target/112871,
-	target/113001, target/113453, target/113510, target/113542,
-	target/113618, target/113720, target/113790, target/113915,
-	target/113950, target/114100, target/114116, target/114130,
-	target/114132, target/114184, target/114187, target/114200,
-	target/114202, target/114232, target/114233, target/114264,
-	target/114284, target/114288, target/114310, target/114339,
-	testsuite/96109, testsuite/108355, testsuite/113418,
-	testsuite/113428, tree-optimization/98238, tree-optimization/110199,
-	tree-optimization/113466, tree-optimization/113557,
-	tree-optimization/114009, tree-optimization/114071,
-	tree-optimization/114121, tree-optimization/114164,
-	tree-optimization/114192, tree-optimization/114197,
-	tree-optimization/114203, tree-optimization/114231,
-	tree-optimization/114239, tree-optimization/114246,
-	tree-optimization/114249, tree-optimization/114269,
-	tree-optimization/114278, tree-optimization/114293,
-	tree-optimization/114297
-
-* Thu Mar  7 2024 Siddhesh Poyarekar <siddhesh@redhat.com>
-- update License identifier in the spec file
-
-* Mon Mar  4 2024 Jakub Jelinek <jakub@redhat.com>
-- add --without-clang-plugin --without-llvm-plugin to annobin configure
-  options
-
-* Thu Feb 29 2024 David Abdurachmanov <davidlt@rivosinc.com>
-- enable support for riscv64
-
-* Wed Feb 28 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.8
-- update from trunk
-  - PRs ada/113893, analyzer/110483, analyzer/110520, analyzer/111289,
-	analyzer/111802, analyzer/111881, analyzer/113983, analyzer/113998,
-	analyzer/113999, c++/113083, c++/113966, c++/113970, c/114007,
-	c/114042, fortran/105658, fortran/107071, fortran/114012,
-	fortran/114024, ipa/61159, ipa/70582, ipa/111960, ipa/113476,
-	libfortran/105456, libfortran/105473, middle-end/112344,
-	middle-end/114070, middle-end/114073, middle-end/114084,
-	modula2/113749, modula2/113889, modula2/114026, modula2/114055,
-	other/109668, other/113957, rtl-optimization/54052,
-	rtl-optimization/114044, rtl-optimization/114054, target/90785,
-	target/108120, target/109987, target/112103, target/112375,
-	target/112397, target/113220, target/113295, target/113613,
-	target/113696, target/113805, target/113912, target/113971,
-	target/113995, target/114017, target/114028, target/114094,
-	target/114097, target/114098, testsuite/111462,
-	tree-optimization/91567, tree-optimization/109804,
-	tree-optimization/113205, tree-optimization/113967,
-	tree-optimization/113988, tree-optimization/113993,
-	tree-optimization/114027, tree-optimization/114038,
-	tree-optimization/114040, tree-optimization/114041,
-	tree-optimization/114048, tree-optimization/114068,
-	tree-optimization/114074, tree-optimization/114081,
-	tree-optimization/114090, tree-optimization/114099
-  - fix up handling of C++ inline var specializations
-    (#2264986, PR c++/114013)
-  - punt on vectorization of +- with non-integral emulated vectors
-    (#2265489, PR tree-optimization/114075)
-  - fix up handling of references of comdat local symbols forced into
-    memory (#2260416, PR rtl-optimization/113617)
-
-* Sat Feb 17 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.7
-- update from trunk
-  - PRs analyzer/111266, c++/97202, c++/97990, c++/98388, c++/99573,
-	c++/107126, c++/111682, c++/112436, c++/112580, c++/113158,
-	c++/113332, c++/113545, c++/113612, c++/113649, c++/113658,
-	c++/113674, c++/113706, c++/113708, c++/113760, c++/113789,
-	c++/113834, c++/113853, c++/113908, c++/113929, d/104739, d/113125,
-	d/113667, d/113758, d/113772, fortran/99210, fortran/105847,
-	fortran/113799, fortran/113866, fortran/113883, fortran/113911,
-	ipa/98237, libfortran/107068, libgcc/113850, libgomp/113843,
-	libstdc++/87744, libstdc++/99117, libstdc++/100147,
-	libstdc++/113294, libstdc++/113806, libstdc++/113807,
-	libstdc++/113811, libstdc++/113931, libstdc++/113961,
-	middle-end/107385, middle-end/110754, middle-end/113415,
-	middle-end/113508, middle-end/113576, middle-end/113904,
-	middle-end/113921, modula2/113848, modula2/113888, other/113336,
-	sanitizer/113785, target/106543, target/109349, target/113742,
-	target/113780, target/113855, target/113871, target/113876,
-	target/113909, target/113927, testsuite/113278, testsuite/113448,
-	testsuite/113861, testsuite/113899, tree-optimization/108355,
-	tree-optimization/111054, tree-optimization/111156,
-	tree-optimization/113567, tree-optimization/113734,
-	tree-optimization/113774, tree-optimization/113783,
-	tree-optimization/113818, tree-optimization/113831,
-	tree-optimization/113849, tree-optimization/113863,
-	tree-optimization/113895, tree-optimization/113896,
-	tree-optimization/113898, tree-optimization/113902,
-	tree-optimization/113910
-  - fix bugs in Fortran allocatable character component assignments
-    (#2261826, PR fortran/113503)
-
-* Thu Feb  8 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.6
-- update from trunk
-  - PRs c++/113814, c/113776, target/113711, target/113733, target/113824,
-	testsuite/113710, tree-optimization/113735, tree-optimization/113808
-
-* Wed Feb  7 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.5
-- update from trunk
-  - PRs analyzer/113253, analyzer/113509, analyzer/113654, c++/94231,
-	c++/107291, c++/107594, c++/109359, c++/110006, c++/110084,
-	c++/110358, c++/111286, c++/112437, c++/112439, c++/112737,
-	c++/112769, c++/112846, c++/113451, c++/113531, c++/113544,
-	c++/113638, c++/113640, c++/113644, c++/113788, c/111059, c/111911,
-	c/112571, c/113438, c/113740, debug/103047, debug/113394,
-	debug/113637, fortran/104908, libfortran/111022, libgcc/113337,
-	libgcc/113402, libgcc/113403, libgcc/113604, libstdc++/109203,
-	libstdc++/113309, libstdc++/113335, libstdc++/90276,
-	middle-end/101195, middle-end/110176, middle-end/112917,
-	middle-end/113100, middle-end/113607, middle-end/113622,
-	middle-end/113699, middle-end/113705, middle-end/113722,
-	modula2/111627, modula2/112506, modula2/113730,
-	rtl-optimization/113656, sanitizer/110676, sanitizer/112644,
-	target/38534, target/59778, target/103503, target/105576,
-	target/108933, target/111677, target/112577, target/112861,
-	target/112862, target/112863, target/112864, target/112950,
-	target/113059, target/113249, target/113255, target/113312,
-	target/113560, target/113615, target/113616, target/113623,
-	target/113636, target/113655, target/113657, target/113689,
-	target/113690, target/113697, target/113700, target/113701,
-	target/113763, target/113766, testsuite/113502,
-	tree-optimization/110603, tree-optimization/111268,
-	tree-optimization/111444, tree-optimization/113467,
-	tree-optimization/113568, tree-optimization/113588,
-	tree-optimization/113603, tree-optimization/113614,
-	tree-optimization/113630, tree-optimization/113639,
-	tree-optimization/113659, tree-optimization/113670,
-	tree-optimization/113691, tree-optimization/113692,
-	tree-optimization/113693, tree-optimization/113707,
-	tree-optimization/113731, tree-optimization/113736,
-	tree-optimization/113737, tree-optimization/113750,
-	tree-optimization/113753, tree-optimization/113756,
-	tree-optimization/113759, tree-optimization/113796
-  - fix PCH writing assertion (#2259912)
-
-* Sat Jan 27 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.4
-- update from trunk
-  - PRs analyzer/112969, c++/109227, c++/112899, c++/113580, c++/113598,
-	c++/113599, middle-end/112971, other/113575, preprocessor/105608,
-	target/100204, target/100212, target/112987, target/113469,
-	target/113526, target/113538, target/113601, testsuite/113558,
-	tree-optimization/113602
-- temporarily disable -mearly-ldp-fusion -mlate-ldp-fusion on aarch64 again
-  (#2260449, #2260560, #2260562)
-- use gcc_major macro in the spec some more
-- require llvm >= 15 and lld >= 15 for the amdgcn offloading
-  where they are used as assembler and linker
-
-* Thu Jan 25 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.3
-- update from trunk
-  - PRs analyzer/111361, analyzer/112705, analyzer/112811, analyzer/112927,
-	analyzer/112977, bootstrap/113554, c++/67898, c++/90463, c++/90464,
-	c++/100707, c++/102607, c++/104594, c++/109640, c++/109642,
-	c++/111357, c++/111410, c++/111607, c++/112594, c++/112632,
-	c++/112820, c++/113256, c++/113347, c++/113405, c++/113498,
-	c++/113529, c/102998, c/107942, c/109708, c/110029, c/113492,
-	c/113518, debug/107058, debug/112718, debug/113382, debug/113488,
-	fortran/48776, fortran/111291, fortran/113377, fortran/113471,
-	ipa/108007, ipa/108470, ipa/110705, ipa/112616, ipa/113490,
-	libstdc++/113500, libstdc++/113512, middle-end/88345,
-	middle-end/112684, middle-end/113574, modula2/113559, other/111966,
-	rtl-optimization/111267, rtl-optimization/113255, target/82420,
-	target/100942, target/108521, target/108640, target/109092,
-	target/109636, target/110934, target/111279, target/112989,
-	target/113030, target/113070, target/113089, target/113095,
-	target/113114, target/113356, target/113420, target/113485,
-	target/113486, target/113495, target/113550, target/113556,
-	target/113572, testsuite/113437, testsuite/113548,
-	tree-optimization/69807, tree-optimization/113364,
-	tree-optimization/113373, tree-optimization/113459,
-	tree-optimization/113462, tree-optimization/113463,
-	tree-optimization/113464, tree-optimization/113491,
-	tree-optimization/113494, tree-optimization/113552,
-	tree-optimization/113576
-- add offloading support for AMD GCN ROCm capable devices
-
-* Thu Jan 18 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.2
-- update from trunk
-  - PRs ada/113397, analyzer/106229, analyzer/113150, analyzer/113333,
-	bootstrap/113445, c++/99493, c++/104634, c++/109899, c++/110065,
-	c++/112588, c++/113242, c++/113292, c++/113307, c++/113340,
-	c++/113389, c/111693, fortran/67277, fortran/113305, libstdc++/108822,
-	libstdc++/108827, libstdc++/109536, libstdc++/111327,
-	libstdc++/113318, libstdc++/113450, middle-end/90348,
-	middle-end/110115, middle-end/110847, middle-end/111422,
-	middle-end/111659, middle-end/113354, middle-end/113406,
-	middle-end/113409, middle-end/113410, modula2/111956, other/113399,
-	rtl-optimization/96388, rtl-optimization/111554,
-	rtl-optimization/113048, rust/108111, target/105522, target/107201,
-	target/112573, target/112944, target/112973, target/113122,
-	target/113156, target/113221, target/113247, target/113281,
-	target/113393, target/113404, target/113429, testsuite/109705,
-	testsuite/111850, testsuite/113366, testsuite/113369,
-	testsuite/113446, testsuite/113452, translation/108890,
-	tree-optimization/91624, tree-optimization/107823,
-	tree-optimization/110251, tree-optimization/110422,
-	tree-optimization/110450, tree-optimization/110768,
-	tree-optimization/110794, tree-optimization/110841,
-	tree-optimization/110852, tree-optimization/110941,
-	tree-optimization/112774, tree-optimization/113091,
-	tree-optimization/113287, tree-optimization/113361,
-	tree-optimization/113370, tree-optimization/113371,
-	tree-optimization/113372, tree-optimization/113374,
-	tree-optimization/113385, tree-optimization/113408,
-	tree-optimization/113421, tree-optimization/113431,
-	tree-optimization/113475
-
-* Sat Jan 13 2024 Jakub Jelinek <jakub@redhat.com> 14.0.1-0.1
-- new package

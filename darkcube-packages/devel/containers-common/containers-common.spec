@@ -1,11 +1,4 @@
-# Below definitions are used to deliver config files from a particular branch
-# of c/image, c/storage  and c/shortnames vendored in all of Buildah, Podman and Skopeo.
-# These vendored components must have the same version. If it is not the case,
-# pick the oldest version on c/image, c/storage and c/shortnames vendored in
-# Buildah/Podman/Skopeo.
 
-# Packit will automatically update the image and storage versions on Fedora and
-# CentOS Stream dist-git PRs.
 %global container_libs_branch podman-5.8
 %global container_libs_url https://raw.githubusercontent.com/containers/container-libs/refs/heads/%{container_libs_branch}
 
@@ -17,7 +10,6 @@ Version: %{container_libs_version}
 Release: 2%{?dist}
 License: Apache-2.0
 BuildArch: noarch
-# for BuildRequires: go-md2man
 ExclusiveArch: %{golang_arches} noarch
 Summary: Common configuration and documentation for containers
 BuildRequires: git-core
@@ -63,7 +55,6 @@ Source27: %{container_libs_url}/common/docs/containerignore.5.md
 Source29: REKOR-signing-key
 Source30: SIGSTORE-redhat-release3
 
-# scripts used for synchronization with upstream and shortname generation
 Source100: update.sh
 Source102: pyxis.sh
 
@@ -116,7 +107,6 @@ install -m0644 %{SOURCE24} %{buildroot}%{_sysconfdir}/containers/policy.json
 install -dp %{buildroot}%{_sharedstatedir}/containers/sigstore
 install -m0644 %{SOURCE25} %{buildroot}%{_sysconfdir}/containers/registries.d/default.yaml
 
-# for containers-common
 install -dp %{buildroot}%{_mandir}/man5
 go-md2man -in %{SOURCE2} -out %{buildroot}%{_mandir}/man5/containers-storage.conf.5
 go-md2man -in %{SOURCE4} -out %{buildroot}%{_mandir}/man5/containers-registries.conf.5
@@ -139,21 +129,17 @@ install -m0644 %{SOURCE3} %{buildroot}%{_datadir}/containers/mounts.conf
 install -m0644 %{SOURCE7} %{buildroot}%{_datadir}/containers/seccomp.json
 install -m0644 %{SOURCE13} %{buildroot}%{_datadir}/containers/containers.conf
 
-# for signature verification
 %if 0%{?fedora} || 0%{?centos}
 install -dp %{buildroot}%{_sysconfdir}/pki/sigstore
 install -m0644 %{SOURCE29} %{buildroot}%{_sysconfdir}/pki/sigstore
 install -m0644 %{SOURCE30} %{buildroot}%{_sysconfdir}/pki/sigstore
 %endif
 
-# install secrets patch directory
 install -d -p -m 755 %{buildroot}/%{_datadir}/rhel/secrets
-# rhbz#1110876 - update symlinks for subscription management
 ln -s ../../../..%{_sysconfdir}/pki/entitlement %{buildroot}%{_datadir}/rhel/secrets/etc-pki-entitlement
 ln -s ../../../..%{_sysconfdir}/rhsm %{buildroot}%{_datadir}/rhel/secrets/rhsm
 ln -s ../../../..%{_sysconfdir}/yum.repos.d/redhat.repo %{buildroot}%{_datadir}/rhel/secrets/redhat.repo
 
-# Placeholder check to silence rpmlint
 %check
 
 %files
@@ -197,110 +183,3 @@ ln -s ../../../..%{_sysconfdir}/yum.repos.d/redhat.repo %{buildroot}%{_datadir}/
 %{_datadir}/rhel/secrets/*
 
 %files extra
-
-%changelog
-* Sat Feb 14 2026 Jindrich Novy <jnovy@redhat.com> - 6:5.8-2
-- Convert to unified source - container-libs
-- Related: RHEL-111917
-
-* Thu Feb 05 2026 Jindrich Novy <jnovy@redhat.com> - 5:0.64.2-7
-- do not allow the shortname to contain registry
-- Resolves: RHEL-147179
-
-* Thu Feb 05 2026 Jindrich Novy <jnovy@redhat.com> - 5:0.64.2-6
-- update shortnames and vendored components for RHEL-10.2
-- Resolves: RHEL-146877
-
-* Thu Sep 25 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.64.0-5
-- Update rhel-shortnames-overrides to include complete list of UBI/RHEL images
-- Related: RHEL-111917
-
-* Mon Aug 18 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.64.0-4
-- update vendored components for 10.1
-- Related: RHEL-80817
-
-* Tue Aug 12 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.63.1-3
-- remove the ugly installation hack in tests
-- Related: RHEL-80817
-
-* Mon Aug 11 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.63.1-2
-- update shortnames from Pyxis
-- Related: RHEL-80817
-
-* Wed Jun 11 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.63.0-1
-- update vendored components
-- Related: RHEL-80817
-
-* Sun Jun 08 2025 Lokesh Mandvekar <lsm5@redhat.com> - 5:0.62.0-2
-- fetch TMT podman revdep tests from podman dist-git
-- needs at least podman 5.4.0-7.el10
-- Related: RHEL-80817
-
-* Thu Feb 13 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.62.0-1
-- update vendored components
-- Related: RHEL-58990
-
-* Thu Feb 06 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.61.0-5
-- Be sure log-driver is the podman default, not k8s-file
-- Resolves: RHEL-78154
-
-* Thu Feb 06 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.61.0-4
-- Update shortnames from Pyxis
-- Resolves: RHEL-66760
-
-* Tue Jan 28 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.61.0-3
-- ship RHEL shortnames only in RHEL (thanks to Dennis Gilmore)
-- Resolves: RHEL-75943
-
-* Wed Jan 15 2025 Jindrich Novy <jnovy@redhat.com> - 5:0.61.0-2
-- Add missing oci-hooks.5 man page
-- Related: RHEL-58990
-
-* Mon Dec 16 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.61.0-1
-- make spec file compatible with RHEL
-- update vendored components
-- Resolves: RHEL-69842
-
-* Tue Nov 26 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-13
-- update vendored components
-- Related: RHEL-58990
-
-* Mon Nov 25 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-12
-- Use proper log_driver: k8s-file
-- Resolves: RHEL-68081
-
-* Thu Oct 31 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-11
-- Install shortnames from Pyxis and overrides
-- Resolves: RHEL-34940
-
-* Wed Oct 30 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-10
-- don't use registry yaml files from upstream but RHEL10 dedicated ones
-- Resolves: RHEL-65203
-
-* Wed Oct 30 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-9
-- ensure required configurations for RHEL10 is present
-- Resolves: RHEL-58990
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 5:0.60.2-8
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Tue Oct 29 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-7
-- Enable sigstore support
-- Resolves: RUN-2164
-
-* Tue Sep 10 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-6
-- package GPG keys only on Fedora and CentOS
-- Related: RHEL-39410
-
-* Mon Sep 09 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-5
-- include relevant GPG keys
-- Resolves: RHEL-57720
-
-* Thu Sep 05 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-4
-- update update.sh script and set logdriver to file
-- Resolves: RHEL-57101
-
-* Wed Aug 28 2024 Jindrich Novy <jnovy@redhat.com> - 5:0.60.2-3
-- Obsolete containernetworking-plugins
-- Resolves: RHEL-39410

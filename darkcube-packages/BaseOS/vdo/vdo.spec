@@ -7,7 +7,6 @@ License: GPL-2.0-only
 URL: https://github.com/dm-vdo/vdo
 Source0: %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
-# DarkCube Patch
 Patch1001: 0001-Add-RISC-V-support.patch
 
 %if 0%{?fedora}
@@ -26,7 +25,6 @@ BuildRequires: zlib-devel
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# Disable an automatic dependency due to a file in examples/monitor.
 %global __requires_exclude perl
 %if 0%{?rhel}
 %global bash_completions_dir %{_datadir}/bash-completion/completions
@@ -98,36 +96,3 @@ This package provides the user-space support tools for VDO.
 %{_mandir}/man8/vdolistmetadata.8*
 %{_mandir}/man8/vdoreadonly.8*
 %{_mandir}/man8/vdorecover.8*
-
-%changelog
-* Thu Nov 20 2025 Andrew Lukoshko <alukoshko@almalinux.org> - 8.3.2.1-1.alma.1
-- Add RISC-V support from openEuler
-
-* Wed Nov 19 2025 - Chung Chung <cchung@redhat.com> - 8.3.2.1-1
-- Add vdocalculatesize utility.
-- Improve handling of corrupt index metadata.
-- Resolves: RHEL-129392
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 8.3.0.71-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Oct 17 2024 - Chung Chung <cchung@redhat.com> - 8.3.0.72-1
-- Update to 8.3.0.72
-  Resolves: RHEL-62965
-
-* Thu Oct 17 2024 - Chung Chung <cchung@redhat.com> - 8.3.0.72-1
-- Update to 8.3.0.72
-  Resolves: RHEL-62965
-
-* Fri Jun 28 2024 - Susan LeGendre-McGhee <slegendr@redhat.com> - 8.3.0.71-1
-- Import package files from Fedora and update spec for RHEL.
-- Resolves: RHELPLAN-170321
-
-* Fri Jun 07 2024 - Susan LeGendre-McGhee <slegendr@redhat.com> - 8.3.0.71-1
-- Update to 8.3.0.71 (#2290537)
-- Modify build command to ensure the version is reported correctly
-
-* Thu May 09 2024 - Susan LeGendre-McGhee <slegendr@redhat.com> - 8.3.0.70-1
-- Initial package
-

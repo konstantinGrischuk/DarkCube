@@ -71,36 +71,3 @@ the %{name} library.
 %files utils
 %{_bindir}/dlc3
 %{_bindir}/elc3
-
-%changelog
-* Sun Nov 09 2025 Neal Gompa <ngompa@centosproject.org> - 1.1.3-1
-- Rebase to 1.1.3
-  Resolves: RHEL-127169
-
-* Tue Jun 17 2025 Tomas Pelka <tpelka@redhat.com> - 1.0.4-7
-- Bump release for CRB inclusion
-  Resolves: RHEL-96893
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.0.4-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.0.4-5
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Nov 13 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 1.0.4-2
-- Review fixes
-
-* Fri Aug 04 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 1.0.4-1
-- Update to 1.0.4
-- Review updates
-- Split utils out to subpackage
-
-* Thu Jun 22 2023 Peter Robinson <pbrobinson@fedoraproject.org> 1.0.3-1
-- Initial package

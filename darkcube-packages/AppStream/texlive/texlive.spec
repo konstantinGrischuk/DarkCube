@@ -1,4 +1,3 @@
-# workaround for parallelism build issue
 %global _smp_mflags -j6
 
 %global tl_epoch 13
@@ -12,23 +11,17 @@
 %global usr_fmtutil_cnf %{_texdir}/texmf-dist/web2c/fmtutil.cnf
 %global fmtutil_cnf_d %{_texdir}/fmtutil.cnf.d
 
-# We do not want this.
 %global __brp_mangle_shebangs /usr/bin/true
 
-# don't export private perl modules
 %global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\((LatexIndent.*|PDF::Reuse.*|Pedigree.*|TeXLive.*|Tk::path_tre)\\)
 
-# We do not want exec perms changing.
 %global __brp_mangle_shebangs_exclude ^$
 
-# Remove luajittex
 %global luajittex 0
 
-# Remove xdvi due to X11 removal from rhel10/c10s
 %global xdvi 0
 
-# texlive tex4ht java classes are not built for i686 as it requires javac for building
 %ifarch %{ix86}
 %global build_tex4ht_java 0
 %else
@@ -40,8 +33,7 @@ Version: %{source_date}
 Release: 6%{?dist}
 Epoch: %{tl_epoch}
 Summary: TeX formatting system
-Group: Applications/Publishing
-License: Apache-2.0 AND Artistic-2.0 AND BSD-3-Clause AND GFDL-1.1-or-later AND GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND Knuth-CTAN AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND LPPL-1.3a+ AND LPPL-1.3c AND MIT AND OFL-1.1 AND LicenseRef-Fedora-Public-Domain
+License: Apache-2.0 AND Artistic-2.0 AND BSD-3-Clause AND GFDL-1.1-or-later AND GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND Knuth-CTAN AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND LPPL-1.3a+ AND LPPL-1.3c AND MIT AND OFL-1.1 AND Public-Domain
 URL: http://tug.org/texlive/
 BuildRequires: make
 BuildRequires: gcc gcc-c++
@@ -70,13 +62,10 @@ BuildRequires: potrace-devel
 BuildRequires: autoconf automake libtool
 BuildRequires: gmp-devel
 BuildRequires: mpfr-devel
-# This is really for macros.
 BuildRequires: python3-devel python3-setuptools
-# RPATH DIE DIE DIE
 BuildRequires: chrpath
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-# need javac to build tex4ht.jar
 %if 0%{?build_tex4ht_java}
 BuildRequires: /usr/bin/javac
 %endif
@@ -85,15 +74,12 @@ Requires: texlive-scheme-basic
 Requires: texlive-collection-latexrecommended
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
 
-## Use create-clean-texlive.sh to generate clean tarball from released build tarballs, found here:
-# https://ctan.math.illinois.edu/systems/texlive/Source/%%{source_name}.tar.xz
 Source0: texlive-%{source_date}-source-clean.tar.xz
 Source1: macros.texlive
 Source2: https://ctan.math.illinois.edu/systems/texlive/tlnet/tlpkg/texlive.tlpdb.xz
 Source3: texlive-licenses.tar.xz
 Source4: generate-fmtutilcnf
 Source5: gnu-freefont.metainfo.xml
-# script to generate clean tarball from released build tarballs
 Source6: create-clean-texlive.sh
 Source100: https://ctan.math.illinois.edu/systems/texlive/tlnet/archive/attachfile2.doc.tar.xz
 Source101: https://ctan.math.illinois.edu/systems/texlive/tlnet/archive/attachfile2.tar.xz
@@ -811,35 +797,22 @@ Patch1: tl-kpfix.patch
 Patch2: tl-format.patch
 Patch5: texlive-2016-kpathsea-texlive-path.patch
 
-# fix warnings in tex4ht
 Patch6: texlive-20240311-tex4ht.patch
 
-# fix texmf.cnf so that it finds texinfo bits in Fedora
 Patch8: texlive-20240311-texinfo-path-fix.patch
 
-# Fix libgs detection in configure/configure.ac in dvisvgm
-# Patch20: texlive-20190410-dvisvgm-fix-libgs-detection.patch
-# Since we need to include tlmgr.pl for texconfig
-# lets try to keep people from shooting themselves with it
 Patch21: texlive-20190410-tlmgr-ignore-warning.patch
 
-# Fix pdflatex run out of memory
 Patch30: texlive-base-20220321-out-of-memory.patch
 
-# Just remove obsolete decRefCnt check from configure, valid in either case.
 Patch32: texlive-base-20220321-xpdf-no-GfxFont-decRefCnt.patch
 
-# libpaper v2 changes
-# 1. one psutils test needs adjustment, see https://github.com/rrthomas/libpaper/issues/23
 Patch37: texlive-base-libpaperv2.patch
 
-# Fix issue where off_t could be set incorrectly on i686 due to order of header load
 Patch44: texlive-base-20220321-pdf-header-order-fix.patch
 
-# Fix interpreter on perl scripts (thanks again to Debian)
 Patch46: texlive-base-20230311-fix-scripts.patch
 
-# Fix build error with GCC 14
 Patch47: texlive-base-20230311-typecasts.patch
 Patch48: texlive-base-20230311-typefixes.patch
 
@@ -847,7 +820,6 @@ Patch101: etex-addlanguage-fix-bz1215257.patch
 Patch108: texlive-2017-xepersian-python.patch
 Patch109: texlive-2021-py3-and-pep8.patch
 Patch110: tabu-update-to-git-930bc77.patch
-# Fix texmfcnf.lua for Fedora layout (thanks to Preining Norbert)
 Patch111: texlive-2024-fedora-texmfcnf.lua.patch
 
 %description
@@ -875,14 +847,12 @@ TeX Live licenses shipped in text form.
 %package lib
 Summary: Shared libraries for TeX-related files
 Provides: texlive-kpathsea-lib = %{epoch}:%{source_date}-%{release}
-# We have to straight up lie about this to ensure the upgrade.
 Provides: texlive-kpathsea-lib(%{__isa}) = 6:2016
 Obsoletes: texlive-kpathsea-lib < 2015
 Provides: bundled(lua) = 5.2.4
 
 %description lib
 TeX specific shared libraries.
-
 
 %package lib-devel
 Summary: Development files for TeX specific shared libraries
@@ -892,7 +862,6 @@ Obsoletes: texlive-kpathsea-lib-devel < %{tl_epoch}:%{source_date}
 
 %description lib-devel
 Development files for TeX specific shared libraries.
-
 
 %package ae
 Provides: tex-ae = %{epoch}:%{source_date}-%{release}
@@ -1030,7 +999,6 @@ substitutes for the bitmapped EC fonts are now available, via
 the CM-super, Latin Modern and (in a restricted way) CM-LGC
 font sets.
 
-
 %package algorithms
 Provides: tex-algorithms = %{epoch}:%{source_date}-%{release}
 Provides: tex-algorithms-doc = %{epoch}:%{source_date}-%{release}
@@ -1053,7 +1021,6 @@ algorithm package defines a floating algorithm environment
 designed to work with the algorithmic style. Within an
 algorithmic environment a number of commands for typesetting
 popular algorithmic constructs are available.
-
 
 %package amscls
 Provides: tex-amscls = %{epoch}:%{source_date}-%{release}
@@ -1086,7 +1053,6 @@ articles for the AMS), amsbook (for books) and amsproc (for
 proceedings), together with some supporting material. The
 material is made available as part of the AMS-LaTeX
 distribution.
-
 
 %package amsfonts
 Provides: tex-amsfonts = %{epoch}:%{source_date}-%{release}
@@ -1366,7 +1332,6 @@ source. The distribution also includes the canonical Type 1
 versions of the Computer Modern family of fonts. Plain TeX and
 LaTeX macros for using the fonts are provided.
 
-
 %package amsmath
 Provides: tex-amsmath = %{epoch}:%{source_date}-%{release}
 Provides: tex-amsmath-doc = %{epoch}:%{source_date}-%{release}
@@ -1401,13 +1366,12 @@ are empheq, which provides functions for decorating and
 highlighting mathematics, and ntheorem, for specifying theorem
 (and similar) definitions.
 
-
 %package anysize
 Provides: tex-anysize = %{epoch}:%{source_date}-%{release}
 Provides: tex-anysize-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-anysize-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-anysize-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: A simple package to set up document margins
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -1418,7 +1382,6 @@ Provides: tex(anysize.sty) = %{epoch}:%{source_date}-%{release}
 This package is considered obsolete; alternatives are the
 typearea package from the koma-script bundle, or the geometry
 package.
-
 
 %package appendix
 Provides: tex-appendix = %{epoch}:%{source_date}-%{release}
@@ -1443,7 +1406,6 @@ before the appendices are listed. The word `Appendices' or
 similar can be typeset as a \part-like heading (page) in the
 body. An appendices environment is provided which can be used
 instead of the \appendix command.
-
 
 %package arabxetex
 Provides: tex-arabxetex = %{epoch}:%{source_date}-%{release}
@@ -1543,7 +1505,6 @@ typesetting the Holy Quran, typesetting bidirectional critical
 editions (with ednotes), and information on various recommended
 OpenType fonts for the Arabic script and for transliterating
 Oriental languages.
-
 
 %package arphic
 Provides: tex-arphic = %{epoch}:%{source_date}-%{release}
@@ -2718,7 +2679,6 @@ with the CJK package. Arphic is actually the name of the
 company that which created the fonts (and put them under a GPL-
 like licence).
 
-
 %package attachfile
 Provides: tex-attachfile = %{epoch}:%{source_date}-%{release}
 Provides: tex-attachfile-doc = %{epoch}:%{source_date}-%{release}
@@ -2749,7 +2709,6 @@ attachment basis. Attachfile makes it easy to attach files and
 customize their appearance in the enclosing document. The
 package supports the Created, Modified, and Size keys in the
 EmbeddedFile's Params dictionary.
-
 
 %package avantgar
 Provides: tex-avantgar = %{epoch}:%{source_date}-%{release}
@@ -2917,7 +2876,6 @@ Symbol); - URW Bookman; - URW Chancery L Medium Italic
 (substituting for Adobe's Avant Garde); and - URW Palladio L
 (substituting for Adobe's Palatino).
 
-
 %package babelbib
 Provides: tex-babelbib = %{epoch}:%{source_date}-%{release}
 Provides: tex-babelbib-doc = %{epoch}:%{source_date}-%{release}
@@ -2938,7 +2896,6 @@ citation may be written in another language, or the whole
 bibliography can be typeset in a language chosen by the user.
 In addition, the package supports commands to change the
 typography of the bibliographies.
-
 
 %package babel
 Provides: tex-babel = %{epoch}:%{source_date}-%{release}
@@ -3023,7 +2980,6 @@ that remain to be incorporated. Examples are: Arabic; Magyar
 (Hungarian); Serbian written in cyrillic; Spanish; and Spanish,
 using Mexican conventions.. Users of XeTeX are advised to use
 polyglossia rather than Babel.
-
 
 %package beamer
 Provides: tex-beamer = %{epoch}:%{source_date}-%{release}
@@ -3478,7 +3434,6 @@ PGF works with plain (pdf-)TeX, (pdf-)LaTeX, and ConTeXt.
 Unlike pstricks, it can produce either PostScript or PDF
 output.
 
-
 %package xkeyval
 Provides: tex-xkeyval = %{epoch}:%{source_date}-%{release}
 Provides: tex-xkeyval-doc = %{epoch}:%{source_date}-%{release}
@@ -3508,7 +3463,6 @@ and to define families of key definitions; these all help use
 in documents where several packages define their own sets of
 keys.
 
-
 %package xcolor
 Provides: tex-xcolor = %{epoch}:%{source_date}-%{release}
 Provides: tex-xcolor-doc = %{epoch}:%{source_date}-%{release}
@@ -3534,7 +3488,6 @@ models. Additionally, there is a command for alternating row
 colors plus repeated non-aligned material (like horizontal
 lines) in tables. Colors can be mixed like
 \color{red!30!green!40!blue}.
-
 
 %package bera
 Provides: tex-bera = %{epoch}:%{source_date}-%{release}
@@ -3650,7 +3603,6 @@ three font families: Bera Serif (a slab-serif Roman), Bera Sans
 Support for use in LaTeX is also provided. The Bera family is a
 repackaging, for use with TeX, of the Bitstream Vera family.
 
-
 %package beton
 Provides: tex-beton = %{epoch}:%{source_date}-%{release}
 Provides: tex-beton-doc = %{epoch}:%{source_date}-%{release}
@@ -3666,7 +3618,6 @@ Provides: tex(beton.sty) = %{epoch}:%{source_date}-%{release}
 %description beton
 Typeset a LaTeX2e document with the Concrete fonts designed by
 Don Knuth and used in his book "Concrete Mathematics".
-
 
 %package bibtex
 Provides: tex-bibtex = %{epoch}:%{source_date}-%{release}
@@ -3698,7 +3649,6 @@ urged to consider using biber with biblatex to typeset its
 output. In particular, it is best to avoid BibTeX in favour of
 biblatex, if at all possible.
 
-
 %package kpathsea
 License: LGPL-2.1-or-later
 Summary: Path searching library for TeX-related files
@@ -3710,7 +3660,6 @@ Provides: tex-kpathsea-bin = %{epoch}:%{source_date}-%{release}
 Obsoletes: texlive-kpathsea-bin < %{tl_epoch}:%{source_date}
 Provides: texlive-kpathsea-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: texlive-kpathsea-doc < %{tl_epoch}:%{source_date}
-# We absolutely need this to go in first, since the trigger needs it
 Requires(post): texlive-texlive-scripts = %{epoch}:%{source_date}-%{release}
 Requires: coreutils, grep
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -3726,7 +3675,6 @@ locating feature required for movable installations, layered on
 top of a general search mechanism. It is not distributed
 separately, but rather is released and maintained as part of
 the TeX live sources.
-
 
 %package bibtopic
 Provides: tex-bibtopic = %{epoch}:%{source_date}-%{release}
@@ -3753,7 +3701,6 @@ bibliographic 'topic', each of which will be processed
 separately by BibTeX. If you want to have bibliographies
 specific to one part of a document, see the packages bibunits
 or chapterbib.
-
 
 %package bidi
 Provides: tex-bidi = %{epoch}:%{source_date}-%{release}
@@ -3912,7 +3859,6 @@ A convenient interface for typesetting bidirectional texts with
 plain TeX and LaTeX. The package includes adaptations for use
 with many other commonly-used packages.
 
-
 %package bigfoot
 Provides: tex-bigfoot = %{epoch}:%{source_date}-%{release}
 Provides: tex-bigfoot-doc = %{epoch}:%{source_date}-%{release}
@@ -3942,7 +3888,6 @@ Note that the majority of the bigfoot package's interface is
 identical to that of manyfoot; users should seek information
 from that package's documentation. The bigfoot bundle also
 provides the perpage and suffix packages.
-
 
 %package bookman
 Provides: tex-bookman = %{epoch}:%{source_date}-%{release}
@@ -4142,7 +4087,6 @@ Symbol); - URW Bookman; - URW Chancery L Medium Italic
 (substituting for Adobe's Avant Garde); and - URW Palladio L
 (substituting for Adobe's Palatino).
 
-
 %package booktabs
 Provides: tex-booktabs = %{epoch}:%{source_date}-%{release}
 Provides: tex-booktabs-doc = %{epoch}:%{source_date}-%{release}
@@ -4161,7 +4105,6 @@ extra commands as well as behind-the-scenes optimisation.
 Guidelines are given as to what constitutes a good table in
 this context. From version 1.61, the package offers longtable
 compatibility.
-
 
 %package breakurl
 Provides: tex-breakurl = %{epoch}:%{source_date}-%{release}
@@ -4184,7 +4127,6 @@ dvips driver is being used, the original \url doesn't allow
 line breaks in the middle of the created link: the link comes
 in one atomic piece. This package allows such line breaks in
 the generated links.
-
 
 %package caption
 Provides: tex-caption = %{epoch}:%{source_date}-%{release}
@@ -4216,7 +4158,6 @@ compatibility notes, for other packages, is provided in the
 documentation. The package also provides the "caption outside
 float" facility, in the same way that simpler packages like
 capt-of do. The package supersedes caption2.
-
 
 %package carlisle
 Provides: tex-carlisle = %{epoch}:%{source_date}-%{release}
@@ -4251,7 +4192,6 @@ counters' reset lists; - A package to rescale fonts to
 arbitrary sizes; - A jiffy to create 'slashed' for physicists;
 and - An environment for including HTML in LaTeX documents.
 
-
 %package changebar
 Provides: tex-changebar = %{epoch}:%{source_date}-%{release}
 Provides: tex-changebar-doc = %{epoch}:%{source_date}-%{release}
@@ -4270,7 +4210,6 @@ Identify areas of text to be marked with changebars with the
 package uses 'drivers' to place the bars; the available drivers
 can work with dvitoln03, dvitops, dvips, the emTeX and TeXtures
 DVI drivers, and VTeX and PDFTeX.
-
 
 %package changepage
 Provides: tex-changepage = %{epoch}:%{source_date}-%{release}
@@ -4293,7 +4232,6 @@ file. The package is an extraction of code from the memoir
 class, whose user interface it shares. It is intended the this
 package will eventually replace the chngpage package, which is
 distributed with the package.
-
 
 %package charter
 Provides: tex-charter = %{epoch}:%{source_date}-%{release}
@@ -4364,7 +4302,6 @@ Provides: tex(bchro8t.vf) = %{epoch}:%{source_date}-%{release}
 A commercial text font donated for the common good. Support for
 use with LaTeX is available in freenfss, part of psnfss.
 
-
 %package chngcntr
 Provides: tex-chngcntr = %{epoch}:%{source_date}-%{release}
 Provides: tex-chngcntr-doc = %{epoch}:%{source_date}-%{release}
@@ -4381,7 +4318,6 @@ Provides: tex(chngcntr.sty) = %{epoch}:%{source_date}-%{release}
 Defines commands \counterwithin (which sets up a counter to be
 reset when another is incremented) and \counterwithout (which
 unsets such a relationship).
-
 
 %package cite
 Provides: tex-cite = %{epoch}:%{source_date}-%{release}
@@ -4405,7 +4341,6 @@ issues of representation, including comprehensive management of
 break points. The package is compatible with both hyperref and
 backref. The package is (unsurprisingly) part of the cite
 bundle of the author's citation-related packages.
-
 
 %package cjk
 Provides: tex-cjk = %{epoch}:%{source_date}-%{release}
@@ -4595,7 +4530,6 @@ interface to the Emacs editor (cjk-enc.el) which gives
 simultaneous, easy-to-use support to a bunch of other scripts
 in addition to the above: - Cyrillic, - Greek, - Latin-based
 scripts, - Russian and - Vietnamese.
-
 
 %package cns
 Provides: tex-cns = %{epoch}:%{source_date}-%{release}
@@ -4869,7 +4803,6 @@ Provides: tex(c7so1226.tfm) = %{epoch}:%{source_date}-%{release}
 %description cns
 cns package
 
-
 %package collectbox
 Provides: tex-collectbox = %{epoch}:%{source_date}-%{release}
 Provides: tex-collectbox-doc = %{epoch}:%{source_date}-%{release}
@@ -4884,7 +4817,6 @@ Provides: tex(collectbox.sty) = %{epoch}:%{source_date}-%{release}
 
 %description collectbox
 collectbox package
-
 
 %package environ
 Provides: tex-environ = %{epoch}:%{source_date}-%{release}
@@ -4908,7 +4840,6 @@ example: \NewEnviron{test} wraps the entire environment body in
 square brackets, doing the right thing in ignoring leading and
 trailing spaces.
 
-
 %package garuda-c90
 Provides: tex-garuda-c90 = %{epoch}:%{source_date}-%{release}
 License: LPPL-1.3c
@@ -4925,7 +4856,6 @@ Provides: tex(fgdr8z.tfm) = %{epoch}:%{source_date}-%{release}
 
 %description garuda-c90
 garuda-c90 package
-
 
 %package fonts-tlwg
 Provides: tex-fonts-tlwg = %{epoch}:%{source_date}-%{release}
@@ -5162,7 +5092,6 @@ A collection of free Thai fonts, supplied as FontForge sources,
 and with LaTeX .fd files. This package depends on the thailatex
 package.
 
-
 %package ifoddpage
 Provides: tex-ifoddpage = %{epoch}:%{source_date}-%{release}
 Provides: tex-ifoddpage-doc = %{epoch}:%{source_date}-%{release}
@@ -5177,7 +5106,6 @@ Provides: tex(ifoddpage.sty) = %{epoch}:%{source_date}-%{release}
 
 %description ifoddpage
 ifoddpage package
-
 
 %package norasi-c90
 Provides: tex-norasi-c90 = %{epoch}:%{source_date}-%{release}
@@ -5195,7 +5123,6 @@ Provides: tex(ftnr8z.tfm) = %{epoch}:%{source_date}-%{release}
 
 %description norasi-c90
 norasi-c90 package
-
 
 %package uhc
 Provides: tex-uhc = %{epoch}:%{source_date}-%{release}
@@ -8374,7 +8301,6 @@ Provides: tex(wmjxo9.vf) = %{epoch}:%{source_date}-%{release}
 Support for Korean documents written in Korean standard KSC
 codes for LaTeX2e.
 
-
 %package wadalab
 Provides: tex-wadalab = %{epoch}:%{source_date}-%{release}
 Provides: tex-wadalab-doc = %{epoch}:%{source_date}-%{release}
@@ -9508,7 +9434,6 @@ PDF documents (created automatically by dvipdfmx) work
 correctly. All font bundles now contain virtual Unicode
 subfonts.
 
-
 %package cmap
 Provides: tex-cmap = %{epoch}:%{source_date}-%{release}
 Provides: tex-cmap-doc = %{epoch}:%{source_date}-%{release}
@@ -9523,7 +9448,6 @@ Provides: tex(cmap.sty) = %{epoch}:%{source_date}-%{release}
 
 %description cmap
 cmap package
-
 
 %package cmextra
 Provides: tex-cmextra = %{epoch}:%{source_date}-%{release}
@@ -9548,7 +9472,6 @@ Provides: tex(cmvtti10.tfm) = %{epoch}:%{source_date}-%{release}
 
 %description cmextra
 cmextra package
-
 
 %package cm-lgc
 Provides: tex-cm-lgc = %{epoch}:%{source_date}-%{release}
@@ -10021,7 +9944,6 @@ single size only; it offers a compact set for 'general'
 working. The fonts themselves are encoded to external
 standards, and virtual fonts are provided for use with TeX.
 
-
 %package cm-super
 Provides: tex-cm-super = %{epoch}:%{source_date}-%{release}
 Provides: tex-cm-super-doc = %{epoch}:%{source_date}-%{release}
@@ -10465,7 +10387,6 @@ Cyrillic-based languages), and bringing many ameliorations in
 typesetting quality. The fonts exhibit the same metrics as the
 MetaFont-encoded originals.
 
-
 %package cm
 Provides: tex-cm = %{epoch}:%{source_date}-%{release}
 Provides: tex-cm-doc = %{epoch}:%{source_date}-%{release}
@@ -10566,7 +10487,6 @@ distribution, and also the BaKoMa distribution). The Computer
 Modern fonts have inspired many later families, notably the
 European Computer Modern and the Latin Modern families.
 
-
 %package collection-basic
 Summary: Essential programs and files
 BuildArch: noarch
@@ -10608,7 +10528,6 @@ Requires: texlive-texlive-common-doc
 Requires: texlive-texlive-en
 Requires: texlive-texlive-msg-translations
 Requires: texlive-texlive-scripts
-# Requires: texlive-tlshell
 Requires: texlive-unicode-data
 %if %{xdvi}
 Requires: texlive-xdvi
@@ -10621,7 +10540,6 @@ These files are regarded as basic for any TeX system, covering
 plain TeX macros, Computer Modern fonts, and configuration for
 common drivers; no LaTeX.
 
-
 %package glyphlist
 Provides: tex-glyphlist = %{epoch}:%{source_date}-%{release}
 License: LPPL-1.3c
@@ -10632,7 +10550,6 @@ Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
 
 %description glyphlist
 glyphlist package
-
 
 %package dvipdfmx
 Provides: tex-dvipdfmx = %{epoch}:%{source_date}-%{release}
@@ -10664,7 +10581,6 @@ executable. A secondary design goal is to support as many "PDF"
 features as does pdfTeX. There being no documentation as such,
 users are advised to consult the documentation of dvipdfm (as
 well, of course, as the package Readme.
-
 
 %package dvips
 Provides: tex-dvips = %{epoch}:%{source_date}-%{release}
@@ -10797,7 +10713,6 @@ level. It provides means of translating input on the way into
 TeX. It allows, for example, translation of multibyte
 sequences, such as utf-8 encoding.
 
-
 %package etex
 Provides: tex-etex = %{epoch}:%{source_date}-%{release}
 Provides: tex-etex-doc = %{epoch}:%{source_date}-%{release}
@@ -10815,7 +10730,6 @@ it were TeX unmodified). E-TeX has been specified by the LaTeX
 team as the engine for the development of LaTeX, in the
 immediate future; as a result, LaTeX programmers may (in all
 current TeX distributions) assume e-TeX functionality.
-
 
 %package etex-pkg
 Provides: tex-etex-pkg = %{epoch}:%{source_date}-%{release}
@@ -10835,7 +10749,6 @@ extensions offered by e-TeX; in particular, it modifies LaTeX's
 register allocation macros to make use of the extended register
 range. The etoolbox and etextools packages provide macros that
 make more sophisticated use of e-TeX's facilities.
-
 
 %package gsftopk
 Provides: tex-gsftopk = %{epoch}:%{source_date}-%{release}
@@ -11416,7 +11329,6 @@ Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
 Provides: tex(fmtutil-hdr.cnf) = %{epoch}:%{source_date}-%{release}
 Provides: tex(updmap-hdr.cfg) = %{epoch}:%{source_date}-%{release}
-# perl
 BuildArch: noarch
 
 %description texlive.infra
@@ -14393,7 +14305,6 @@ formats, and LaTeX support (for use with a variety of
 encodings) is provided. Vietnamese and Cyrillic characters were
 added by Han The Thanh and Valek Filippov, respectively.
 
-
 %package tex-gyre-math
 Provides: tex-tex-gyre-math = %{epoch}:%{source_date}-%{release}
 Provides: tex-tex-gyre-math-doc = %{epoch}:%{source_date}-%{release}
@@ -14414,7 +14325,6 @@ made available in OpenType format, only; fonts will conform to
 the developing standards for OpenType maths fonts. TeX-Gyre-
 Math-Pagella (to match Tex-Gyre-Pagella) and TeX-Gyre-Math-
 Termes (to match Tex-Gyre-Termes) fonts are provided.
-
 
 %package times
 Provides: tex-times = %{epoch}:%{source_date}-%{release}
@@ -15309,12 +15219,7 @@ Requires: texlive-luatex
 Requires: texlive-pdftex
 Requires: texlive-latexconfig
 Requires: texlive-latex-fonts
-# As a result of changes in textcomp, it requests TS1 fonts for some things
-# most notably, \textbullet. Since people probably want a working itemize
-# even on rather minimal installs, we add an explicit Requires on texlive-cm-super
-# here. (bz1867927) 
 Requires: texlive-cm-super
-# Another font dependency
 Requires: texlive-psnfss
 Requires(post,postun): coreutils
 Requires: tex(multicol.sty)
@@ -15468,7 +15373,6 @@ Provides: tex(utf8-2018.def) = %{epoch}:%{source_date}-%{release}
 Provides: tex(utf8.def) = %{epoch}:%{source_date}-%{release}
 Provides: texlive-texmf-latex = %{epoch}:%{source_date}-%{release}
 Obsoletes: texlive-texmf-latex < %{source_date}
-# symlinks
 BuildArch: noarch
 
 %description latex
@@ -15594,7 +15498,6 @@ Provides: tex(unicode.sty) = %{epoch}:%{source_date}-%{release}
 Packages providing XML parsing, UTF-8 parsing, Unicode
 entities, and common formatting object definitions for jadetex.
 
-
 %package tex4ht
 Provides: tex-tex4ht = %{epoch}:%{source_date}-%{release}
 Provides: tex-tex4ht-bin = %{epoch}:%{source_date}-%{release}
@@ -15626,7 +15529,6 @@ restricted-syntax systems such as hyperlatex and gellmu. Note
 that CTAN no longer holds the definitive sources of the
 package: see the 'Readme' file.
 
-
 %package xmltex
 Provides: tex-xmltex = %{epoch}:%{source_date}-%{release}
 Provides: tex-xmltex-bin = %{epoch}:%{source_date}-%{release}
@@ -15655,7 +15557,6 @@ Requires: texlive-hyph-utf8
 Requires: texlive-latexconfig
 Provides: tex(xmltex.cfg) = %{epoch}:%{source_date}-%{release}
 Provides: tex(xmltex.tex) = %{epoch}:%{source_date}-%{release}
-# symlinks
 BuildArch: noarch
 
 %description xmltex
@@ -15732,7 +15633,6 @@ Provides: tex(latex-base) = %{tl_version}
 These packages are mandated by the core LaTeX team, or at least
 very strongly recommended.
 
-
 %package colortbl
 Provides: tex-colortbl = %{epoch}:%{source_date}-%{release}
 Provides: tex-colortbl-doc = %{epoch}:%{source_date}-%{release}
@@ -15750,7 +15650,6 @@ Provides: tex(colortbl.sty) = %{epoch}:%{source_date}-%{release}
 %description colortbl
 The package allows rows and columns to be coloured, and even
 individual cells.
-
 
 %package fancyhdr
 Provides: tex-fancyhdr = %{epoch}:%{source_date}-%{release}
@@ -15772,7 +15671,6 @@ constructing headers and footers, and for controlling their use
 (for example, at times when LaTeX would automatically change
 the heading style in use).
 
-
 %package fix2col
 Provides: tex-fix2col = %{epoch}:%{source_date}-%{release}
 Provides: tex-fix2col-doc = %{epoch}:%{source_date}-%{release}
@@ -15790,7 +15688,6 @@ Fix mark handling so that \firstmark is taken from the first
 column if that column has any marks at all; keep two column
 floats like figure* in sequence with single column floats like
 figure.
-
 
 %package geometry
 Provides: tex-geometry = %{epoch}:%{source_date}-%{release}
@@ -15822,7 +15719,6 @@ just its standard name (such as a4, letter, etc.). An important
 feature is the package's ability to communicate the paper size
 it's set up to the output (whether via DVI \specials or via
 direct interaction with PDF(La)TeX).
-
 
 %package graphics
 Provides: tex-graphics = %{epoch}:%{source_date}-%{release}
@@ -15875,7 +15771,6 @@ document (for example, rotation and scaling). For extended
 documentation see epslatex. The package is part of the graphics
 bundle, which is one of the collections in the LaTeX 'required'
 set of packages.
-
 
 %package hyperref
 Provides: tex-hyperref = %{epoch}:%{source_date}-%{release}
@@ -15954,10 +15849,9 @@ distributed with the backref and nameref packages, which make
 use of the facilities of hyperref. The package depends on the
 author's kvoptions, ltxcmdsand refcount packages.
 
-
 %package ltxmisc
 Provides: tex-ltxmisc = %{epoch}:%{source_date}-%{release}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Miscellaneous LaTeX packages, etc
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -15986,7 +15880,6 @@ Provides: tex(vrbexin.sty) = %{tl_version}
 %description ltxmisc
 ltxmisc package
 
-
 %package mfnfss
 Provides: tex-mfnfss = %{epoch}:%{source_date}-%{release}
 Provides: tex-mfnfss-doc = %{epoch}:%{source_date}-%{release}
@@ -16012,7 +15905,6 @@ typeset with old german fonts designed by Yannis Haralambous. -
 pandora, a package to typeset with Pandora fonts designed by
 Neena Billawala. Note that support for the Pandora fonts is
 also available via the pandora-latex package.
-
 
 %package mptopdf
 License: LPPL-1.3c
@@ -16061,7 +15953,6 @@ compatible with natbib - plainnat, unsrtnat, abbrnat. The
 bibliography styles produced by custom-bib are designed from
 the start to be compatible with natbib.
 
-
 %package oberdiek
 Provides: tex-oberdiek = %{epoch}:%{source_date}-%{release}
 Provides: tex-oberdiek-doc = %{epoch}:%{source_date}-%{release}
@@ -16079,9 +15970,7 @@ Requires: texlive-iftex
 Requires: texlive-kvoptions
 Requires: texlive-infwarerr
 Requires: texlive-pdftexcmds
-# hypcap.sty is included separated hypcap package (texlive-2024)
 Requires: texlive-hypcap
-# To complete the bundle
 Requires: tex(amsmath.sty)
 Requires: tex(array.sty)
 Requires: tex(atveryend.sty)
@@ -16219,7 +16108,6 @@ different technique for scaling Helvetica, and treats Courier
 as a lost cause (there are better free fixed-width available
 now, than there were when pslatex was designed). As a result,
 pslatex is widely considered obsolete.
-
 
 %package psnfss
 Provides: tex-psnfss = %{epoch}:%{source_date}-%{release}
@@ -16373,7 +16261,6 @@ which uses Palatino as base font, with the mathpazo fonts. The
 bundle as a whole is part of the LaTeX 'required' set of
 packages.
 
-
 %package pspicture
 Provides: tex-pspicture = %{epoch}:%{source_date}-%{release}
 Provides: tex-pspicture-doc = %{epoch}:%{source_date}-%{release}
@@ -16390,7 +16277,6 @@ Provides: tex(pspicture.sty) = %{epoch}:%{source_date}-%{release}
 A replacement for LaTeX's picture macros, that uses PostScript
 \special commands. The package is now largely superseded by
 pict2e.
-
 
 %package tools
 Provides: tex-tools = %{epoch}:%{source_date}-%{release}
@@ -16451,7 +16337,6 @@ array, bm, calc, dcolumn, delarray, enumerate, fileerr,
 fontsmpl, ftnright, hhline, indentfirst, layout, longtable,
 multicol, rawfonts, showkeys, somedefs, tabularx, theorem,
 trace, varioref, verbatim, xr, and xspace.
-
 
 %package collection-latexrecommended
 Summary: LaTeX recommended packages
@@ -16538,7 +16423,6 @@ Requires: texlive-collection-fontsrecommended
 A collection of recommended add-on packages for LaTeX which
 have widespread use.
 
-
 %package crop
 Provides: tex-crop = %{epoch}:%{source_date}-%{release}
 Provides: tex-crop-doc = %{epoch}:%{source_date}-%{release}
@@ -16566,7 +16450,6 @@ page. A configuration command is provided for the info line
 font. Options for better collaboration with dvips, pdftex and
 vtex are provided.
 
-
 %package ctable
 Provides: tex-ctable = %{epoch}:%{source_date}-%{release}
 Provides: tex-ctable-doc = %{epoch}:%{source_date}-%{release}
@@ -16593,7 +16476,6 @@ an environment, a command with 4 arguments is used; the first
 is optional and is used for key,value pairs generating
 variations on the defaults and offering a route for future
 extensions.
-
 
 %package ec
 Provides: tex-ec = %{epoch}:%{source_date}-%{release}
@@ -17189,7 +17071,6 @@ Type 1 set, Latin Modern, is not actually a direct development
 of the EC set, and differs from the EC in a number of
 particulars.
 
-
 %package eso-pic
 Provides: tex-eso-pic = %{epoch}:%{source_date}-%{release}
 Provides: tex-eso-pic-doc = %{epoch}:%{source_date}-%{release}
@@ -17212,7 +17093,6 @@ Eso-pic is an extension of everyshi. Using everyshi's
 \EveryShipout command, eso-pic adds one or more user commands
 to LaTeX's shipout actions.
 
-
 %package euler
 Provides: tex-euler = %{epoch}:%{source_date}-%{release}
 Provides: tex-euler-doc= %{epoch}:%{source_date}-%{release}
@@ -17233,7 +17113,6 @@ as it might be written by a mathematician with excellent
 handwriting." [concrete-tug] The euler package is based on
 Knuth's macros for the book 'Concrete Mathematics'. The text
 fonts for the Concrete book are supported by the beton package.
-
 
 %package extsizes
 Provides: tex-extsizes = %{epoch}:%{source_date}-%{release}
@@ -17264,7 +17143,6 @@ Provides classes extarticle and extreport, extletter, extbook,
 extproc which allow for documents with a base font of size 8-
 20pt.
 
-
 %package fancybox
 Provides: tex-fancybox = %{epoch}:%{source_date}-%{release}
 Provides: tex-fancybox-doc = %{epoch}:%{source_date}-%{release}
@@ -17282,7 +17160,6 @@ Provides variants of \fbox: \shadowbox, \doublebox, \ovalbox,
 \Ovalbox, with helpful tools for using box macros and flexible
 verbatim macros. You can box mathematics, floats, center,
 flushleft, and flushright, lists, and pages.
-
 
 %package fancyref
 Provides: tex-fancyref = %{epoch}:%{source_date}-%{release}
@@ -17303,7 +17180,6 @@ package's reference commands (\fref and \Fref) that recognise
 what sort of object is being referenced. So, for example, the
 label for a \section would be expected to be of the form
 'sec:foo': the package would recognise the 'sec:' part.
-
 
 %package fancyvrb
 Provides: tex-fancyvrb = %{epoch}:%{source_date}-%{release}
@@ -17332,7 +17208,6 @@ environments; save and restore verbatim text and environments;
 write and read files in verbatim mode; build "example"
 environments (showing both result and verbatim source).
 
-
 %package float
 Provides: tex-float = %{epoch}:%{source_date}-%{release}
 Provides: tex-float-doc = %{epoch}:%{source_date}-%{release}
@@ -17353,7 +17228,6 @@ improve the behaviour of the old ones. The package also
 provides the H float modifier option of the obsolete here
 package. You can select this as automatic default with
 \floatplacement{figure}{H}.
-
 
 %package fontspec
 Provides: tex-fontspec = %{epoch}:%{source_date}-%{release}
@@ -17388,7 +17262,6 @@ OpenType fonts through the NFSS in LaTeX running on XeTeX or
 LuaTeX engines. The package requires the l3kernel and xparse
 bundles from the LaTeX 3 development team.
 
-
 %package kastrup
 Provides: tex-kastrup = %{epoch}:%{source_date}-%{release}
 Provides: tex-kastrup-doc = %{epoch}:%{source_date}-%{release}
@@ -17403,7 +17276,6 @@ Provides: tex(binhex.tex) = %{epoch}:%{source_date}-%{release}
 
 %description kastrup
 kastrup package
-
 
 %package fp
 Provides: tex-fp = %{epoch}:%{source_date}-%{release}
@@ -17435,7 +17307,6 @@ Provides: tex(fp.tex) = %{epoch}:%{source_date}-%{release}
 An extensive collection of arithmetic operations for fixed
 point real numbers of high precision.
 
-
 %package index
 Provides: tex-index = %{epoch}:%{source_date}-%{release}
 Provides: tex-index-doc = %{epoch}:%{source_date}-%{release}
@@ -17458,7 +17329,6 @@ robust \index command. It supplies short hand notations for the
 \index command (^{word}) and a * variation of \index
 (abbreviated _{word}) that prints the word being indexed, as
 well as creating an index entry for it.
-
 
 %package jknapltx
 Provides: tex-jknapltx = %{epoch}:%{source_date}-%{release}
@@ -17499,7 +17369,6 @@ RSFS fonts in maths; - extra alignments for \parboxes; - swap
 Roman and Sans fonts; - transliterate semitic languages; -
 patches to make (La)TeX formulae embeddable in SGML; - use
 maths "minus" in text as appropriate; - simple Young tableaux.
-
 
 %package koma-script
 Provides: tex-koma-script = %{epoch}:%{source_date}-%{release}
@@ -17655,7 +17524,6 @@ its own version number, the number below is only the version of
 scrbook, scrreprt, scrartcl, scrlttr2 and typearea. These are
 the main parts of the bundle.
 
-
 %package l3kernel
 Provides: tex-l3kernel = %{epoch}:%{source_date}-%{release}
 Provides: tex-l3kernel-doc = %{epoch}:%{source_date}-%{release}
@@ -17721,7 +17589,6 @@ conventions can be used with regular LaTeX 2e packages. All the
 files of the bundle are also available in the Subversion (SVN)
 repository of the LaTeX3 Project.
 
-
 %package l3packages
 Provides: tex-l3packages = %{epoch}:%{source_date}-%{release}
 License: LPPL-1.3c
@@ -17755,7 +17622,6 @@ declaring document commands; and - xtemplate, which provides a
 means of defining generic functions using a key-value syntax.
 All the files of the bundle are also available in the
 Subversion (SVN) repository of the LaTeX3 Project.
-
 
 %package l3experimental
 Provides: tex-l3experimental = %{epoch}:%{source_date}-%{release}
@@ -17843,7 +17709,6 @@ are also available, using either \lstinline|...| or | ... |
 (after defining the | token with the \lstMakeShortInline
 command).
 
-
 %package mdwtools
 Provides: tex-mdwtools = %{epoch}:%{source_date}-%{release}
 Provides: tex-mdwtools-doc = %{epoch}:%{source_date}-%{release}
@@ -17875,7 +17740,6 @@ support; - mathenv for various alignment in maths; - list
 handling; - mdwmath which adds some minor changes to LaTeX
 maths; - a rewrite of LaTeX's tabular and array environments; -
 verbatim handling; and - syntax diagrams.
-
 
 %package memoir
 Provides: tex-memoir = %{epoch}:%{source_date}-%{release}
@@ -17926,7 +17790,6 @@ Note, however, that current versions of hyperref actually load
 the package automatically if they detect that they are running
 under memoir.
 
-
 %package metalogo
 Provides: tex-metalogo = %{epoch}:%{source_date}-%{release}
 Provides: tex-metalogo-doc= %{epoch}:%{source_date}-%{release}
@@ -17946,7 +17809,6 @@ Provides: tex(metalogo.sty) = %{epoch}:%{source_date}-%{release}
 This package exposes spacing parameters for various TeX logos
 to the end user, to optimise the logos for different fonts.
 Written especially for XeLaTeX users.
-
 
 %package microtype
 Provides: tex-microtype = %{epoch}:%{source_date}-%{release}
@@ -18006,7 +17868,6 @@ available with pdfTeX or LuaTeX. The alternative package
 `letterspace', which also works with plain TeX, provides the
 user commands for letterspacing only, omitting support for all
 other extensions.
-
 
 %package count1to
 License: LPPL-1.3c
@@ -18088,7 +17949,6 @@ Versions of the standard LaTeX article and report classes,
 rewritten to reflect a more European design, by the Dutch TeX
 Users Group NTG.
 
-
 %package parskip
 Provides: tex-parskip = %{epoch}:%{source_date}-%{release}
 Provides: tex-parskip-doc = %{epoch}:%{source_date}-%{release}
@@ -18105,7 +17965,6 @@ Provides: tex(parskip.sty) = %{epoch}:%{source_date}-%{release}
 Simply changing \parskip and \parindent leaves a layout that is
 untidy; this package (though it is no substitute for a
 properly-designed class) helps alleviate this untidiness
-
 
 %package pdfpages
 Provides: tex-pdfpages = %{epoch}:%{source_date}-%{release}
@@ -18142,7 +18001,6 @@ features like hyperlinks and article threads are provided. The
 package supports pdfTeX (pdflatex) and VTeX. With VTeX it is
 even possible to use this package to insert PostScript files,
 in addition to PDF files.
-
 
 %package powerdot
 Provides: tex-powerdot = %{epoch}:%{source_date}-%{release}
@@ -18201,7 +18059,6 @@ a handout mode. To view a presentation, DVI, PS or PDF output
 can be used. A powerful template system is available to easily
 develop new styles. A LyX layout file is provided.
 
-
 %package psfrag
 Provides: tex-psfrag = %{epoch}:%{source_date}-%{release}
 Provides: tex-psfrag-doc = %{epoch}:%{source_date}-%{release}
@@ -18223,7 +18080,6 @@ figure and placing simple text 'tags' where each replacement is
 to be placed, with PSfrag automatically removing these tags
 from the figure and replacing them with a user specified LaTeX
 construction, properly aligned, scaled, and/or rotated.
-
 
 %package rcs
 Provides: tex-rcs = %{epoch}:%{source_date}-%{release}
@@ -18251,13 +18107,12 @@ with a user manual, an internal interface description, full
 documentation of the implementation, style information for AUC-
 TeX, and test cases.
 
-
 %package sansmath
 Provides: tex-sansmath = %{epoch}:%{source_date}-%{release}
 Provides: tex-sansmath-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-sansmath-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-sansmath-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Maths in a sans font
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -18267,7 +18122,6 @@ Provides: tex(sansmath.sty) = %{epoch}:%{source_date}-%{release}
 %description sansmath
 The package defines a new math version sans, and a command
 \sansmath that behaves somewhat like \boldmath
-
 
 %package section
 Provides: tex-section = %{epoch}:%{source_date}-%{release}
@@ -18284,7 +18138,6 @@ Provides: tex(section.sty) = %{epoch}:%{source_date}-%{release}
 %description section
 The package implements a pretty extensive scheme to make more
 manageable the business of configuring LaTeX output.
-
 
 %package seminar
 Provides: tex-seminar = %{epoch}:%{source_date}-%{release}
@@ -18322,7 +18175,6 @@ tuned to 21st-century presentation styles. Note that the
 seminar distribution relies on the xcomment package, which was
 once part of the bundle, but now has a separate existence.
 
-
 %package sepnum
 Provides: tex-sepnum = %{epoch}:%{source_date}-%{release}
 Provides: tex-sepnum-doc = %{epoch}:%{source_date}-%{release}
@@ -18344,7 +18196,6 @@ configurable). The macro is fully expandable and not fragile
 \sepnumform, that may be used when defining \the<counter>
 macros.
 
-
 %package setspace
 Provides: tex-setspace = %{epoch}:%{source_date}-%{release}
 Provides: tex-setspace-doc = %{epoch}:%{source_date}-%{release}
@@ -18364,7 +18215,6 @@ onehalfspacing, and doublespacing. Alternatively the spacing
 can be changed as required with the \singlespacing,
 \onehalfspacing, and \doublespacing commands. Other size
 spacings also available.
-
 
 %package subfig
 Provides: tex-subfig = %{epoch}:%{source_date}-%{release}
@@ -18401,7 +18251,6 @@ driven and easier to use. To ease the transition from the
 subfigure package it includes a configuration file (subfig.cfg)
 which nearly emulates the subfigure package.
 
-
 %package textcase
 Provides: tex-textcase = %{epoch}:%{source_date}-%{release}
 Provides: tex-textcase-doc = %{epoch}:%{source_date}-%{release}
@@ -18426,7 +18275,6 @@ environment, one might say:
 \MakeTextUppercase{...\NoCaseChange{\begin{foo}}
 ...\NoCaseChange{\end{foo}}...}
 
-
 %package thumbpdf
 Provides: tex-thumbpdf = %{epoch}:%{source_date}-%{release}
 Provides: tex-thumbpdf-bin = %{epoch}:%{source_date}-%{release}
@@ -18442,7 +18290,6 @@ Requires: tex(ifluatex.sty)
 Requires: ghostscript
 Provides: tex(thumbpdf.sty) = %{epoch}:%{source_date}-%{release}
 Provides: tex(thumbpdf.tex) = %{epoch}:%{source_date}-%{release}
-# perl
 BuildArch: noarch
 
 %description thumbpdf
@@ -18452,7 +18299,6 @@ thumbnails which get represented in a TeX readable file that is
 read by the package thumbpdf.sty to automatically include the
 thumbnails. This arrangement works with both plain TeX and
 LaTeX.
-
 
 %package typehtml
 Provides: tex-typehtml = %{epoch}:%{source_date}-%{release}
@@ -18470,7 +18316,6 @@ Provides: tex(typehtml.sty) = %{epoch}:%{source_date}-%{release}
 %description typehtml
 Can handle almost all of HTML2, and most of the math fragment
 of the draft HTML3.
-
 
 %package underscore
 Provides: tex-underscore = %{epoch}:%{source_date}-%{release}
@@ -18492,7 +18337,6 @@ actual hyphenation point appears after the underscore, or
 merely a break point. The package also arranges that, while in
 text, '_' itself behaves as \textunderscore (the behaviour of _
 in maths mode is not affected.
-
 
 %package url
 Provides: tex-url = %{epoch}:%{source_date}-%{release}
@@ -18519,60 +18363,35 @@ argument. However, a package option "allows spaces", which is
 useful for operating systems where spaces are a common part of
 file names.
 
-
 %package collection-xetex
 Summary: XeTeX packages
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-collection-basic
-#Requires: tex-arabxetex
 Requires: tex-awesomebox
-#Requires: tex-bidi-atbegshi
-#Requires: tex-bidicontour
-#Requires: tex-bidipagegrid
-#Requires: tex-bidishadowtext
-#Requires: tex-businesscard-qrcode
-#Requires: tex-bidipresentation
-#Requires: tex-cqubeamer
 Requires: tex-fixlatvian
-#Requires: tex-font-change-xetex
 Requires: tex-fontbook
 Requires: tex-fontwrap
-#Requires: tex-interchar
-#Requires: tex-na-position
 Requires: tex-philokalia
 Requires: tex-ptext
 Requires: tex-realscripts
-#Requires: tex-simple-resume-cv
-#Requires: tex-simple-thesis-dissertation
-#Requires: tex-tetragonos
 Requires: tex-ucharclasses
-#Requires: tex-unicode-bidi
-#Requires: unimath-plain-xetex
 Requires: tex-unisugar
-#Requires: tex-xebaposter
-#Requires: tex-xechangebar
 Requires: tex-xecolor
 Requires: tex-xecyr
 Requires: tex-xeindex
 Requires: tex-xesearch
-#Requires: tex-xespotcolor
 Requires: tex-xetex
 Requires: tex-xetex-itrans
 Requires: tex-xetex-pstricks
-#Requires: tex-xetex-tibetan
 Requires: tex-xetexconfig
 Requires: tex-xetexfontinfo
-#Requires: tex-xetexko
-#Requires: zbmath-review-template
-#Requires: tex-xevlna
 Provides: tex(xetex) = %{epoch}:%{source_date}-%{release}
 Obsoletes: texlive-texmf-xetex < %{epoch}:%{source_date}-%{release}
 
 %description collection-xetex
 Packages for XeTeX, the Unicode/OpenType-enabled TeX by
 Jonathan Kew, http://tug.org/xetex.
-
 
 %package euenc
 Provides: tex-euenc = %{epoch}:%{source_date}-%{release}
@@ -18611,7 +18430,6 @@ euxunicode to be loaded (the package is part of this
 distribution). The package includes font definition files for
 use with the Latin Modern OpenType fonts.
 
-
 %package fixlatvian
 Provides: tex-fixlatvian = %{epoch}:%{source_date}-%{release}
 Provides: tex-fixlatvian-doc = %{epoch}:%{source_date}-%{release}
@@ -18637,7 +18455,6 @@ The package offers improvement of the Latvian language support
 in polyglossia, in particular in the area of the standard
 classes.
 
-
 %package fontbook
 Provides: tex-fontbook = %{epoch}:%{source_date}-%{release}
 Provides: tex-fontbook-doc = %{epoch}:%{source_date}-%{release}
@@ -18658,7 +18475,6 @@ Provides: tex(fontbook.sty) = %{epoch}:%{source_date}-%{release}
 The package provides a means of producing a 'book' of font
 samples (for evaluation, etc.).
 
-
 %package fontwrap
 Provides: tex-fontwrap = %{epoch}:%{source_date}-%{release}
 Provides: tex-fontwrap-doc = %{epoch}:%{source_date}-%{release}
@@ -18676,7 +18492,6 @@ The package (which runs under XeLaTeX) lets you bind fonts to
 specific unicode blocks, for automatic font tagging of
 multilingual text. The package uses Perl (via perltex) to
 construct its tables.
-
 
 %package mathspec
 Provides: tex-mathspec = %{epoch}:%{source_date}-%{release}
@@ -18704,7 +18519,6 @@ versions might to be incompatible with this version, as this
 version is incompatible with earlier versions. The package
 requires at least version 0.9995 of XeTeX.
 
-
 %package philokalia
 Provides: tex-philokalia = %{epoch}:%{source_date}-%{release}
 Provides: tex-philokalia-doc = %{epoch}:%{source_date}-%{release}
@@ -18728,7 +18542,6 @@ The philokalia package has been designed to ease the use of the
 Philokalia-Regular OpenType font with XeLaTeX. The font started
 as a project to digitize the typeface used to typeset the
 Philokalia books.
-
 
 %package polyglossia
 Provides: tex-polyglossia = %{epoch}:%{source_date}-%{release}
@@ -18839,7 +18652,6 @@ This package provides a complete Babel replacement for users of
 XeLaTeX; it relies on the fontspec package, version 2.0 at
 least. The current release offers support of 68 languages.
 
-
 %package ptext
 Provides: tex-ptext = %{epoch}:%{source_date}-%{release}
 Provides: tex-ptext-doc = %{epoch}:%{source_date}-%{release}
@@ -18856,7 +18668,6 @@ Provides: tex(ptext.sty) = %{epoch}:%{source_date}-%{release}
 The package provides lipsum-like facilities for the Persian
 language. The source of the filling text is the Persian epic
 "the Shanameh" (100 paragraphs are used.)
-
 
 %package realscripts
 Provides: tex-realscripts = %{epoch}:%{source_date}-%{release}
@@ -18881,13 +18692,12 @@ fontspec running on either XeLaTeX or LuaLaTeX. The package
 holds functions that were once parts of the xltxtra package,
 which now loads realscripts by default.
 
-
 %package ucharclasses
 Provides: tex-ucharclasses = %{epoch}:%{source_date}-%{release}
 Provides: tex-ucharclasses-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-ucharclasses-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-ucharclasses-doc < %{epoch}:%{source_date}-%{release}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Switch fonts in XeTeX according to what is being processed
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -18901,7 +18711,6 @@ one Unicode block to another in the text of a document. This
 way, you can write a document with no explicit font selection,
 but a series of rules of the form "when entering block ...,
 switch font to use ...".
-
 
 %package unisugar
 Provides: tex-unisugar = %{epoch}:%{source_date}-%{release}
@@ -18922,7 +18731,6 @@ single Unicode characters, and also provides support for such
 aliases in RTL-text. The package requires an TeX-alike system
 that uses Unicode input in a native way: current examples are
 XeTeX and LuaTeX.
-
 
 %package xecjk
 Provides: tex-xecjk = %{epoch}:%{source_date}-%{release}
@@ -18958,7 +18766,6 @@ have become used to, in the CJK package. The package requires a
 current version of xtemplate (and hence of the current LaTeX 3
 development environment.
 
-
 %package xecolor
 Provides: tex-xecolor = %{epoch}:%{source_date}-%{release}
 Provides: tex-xecolor-doc = %{epoch}:%{source_date}-%{release}
@@ -18977,7 +18784,6 @@ Provides: tex(xecolor.sty) = %{epoch}:%{source_date}-%{release}
 This is a simple package which defines about 140 different
 colours using XeTeX's colour feature. The colours can be used
 in bidirectional texts without any problem.
-
 
 %package xecyr
 Provides: tex-xecyr = %{epoch}:%{source_date}-%{release}
@@ -18999,7 +18805,6 @@ Provides: tex(xecyr.sty) = %{epoch}:%{source_date}-%{release}
 Helper tools for using Cyrillic languages with XeLaTeX and
 babel.
 
-
 %package xeindex
 Provides: tex-xeindex = %{epoch}:%{source_date}-%{release}
 Provides: tex-xeindex-doc = %{epoch}:%{source_date}-%{release}
@@ -19019,7 +18824,6 @@ The package is based on XeSearch, and will automatically index
 words or phrases in an XeLaTeX document. Words are declared in
 a list, and every occurrence then creates an index entry whose
 content can be fully specified beforehand.
-
 
 %package xepersian
 Provides: tex-xepersian = %{epoch}:%{source_date}-%{release}
@@ -19115,7 +18919,6 @@ Provides: tex(xepersian.sty) = %{epoch}:%{source_date}-%{release}
 The package supports Persian typesetting, using the Persian
 Modern fonts, by default.
 
-
 %package xesearch
 Provides: tex-xesearch = %{epoch}:%{source_date}-%{release}
 Provides: tex-xesearch-doc = %{epoch}:%{source_date}-%{release}
@@ -19138,7 +18941,6 @@ LaTeX and ConTeXt). The main application for the moment is
 XeIndex, an automatic index for XeLaTeX, but examples are given
 of simple use to check spelling, count words, and highlight
 syntax of programming languages.
-
 
 %package xetex
 Provides: tex-xetex = %{epoch}:%{source_date}-%{release}
@@ -19198,7 +19000,6 @@ Provides: tex(crop.cfg) = %{epoch}:%{source_date}-%{release}
 unicode-letters, and special crop.cfg and hyperref.cfg for
 XeTeX.
 
-
 %package xetex-itrans
 Provides: tex-xetex-itrans = %{epoch}:%{source_date}-%{release}
 Provides: tex-xetex-itrans-doc = %{epoch}:%{source_date}-%{release}
@@ -19224,13 +19025,12 @@ The package provides maps for use with XeLaTeX with coding done
 using itrans. Fontspec maps are provided for Devanagari
 (Sanskrit), for Sanskrit in Kannada and for Kannada itself.
 
-
 %package xetex-pstricks
 Provides: tex-xetex-pstricks = %{epoch}:%{source_date}-%{release}
 Provides: tex-xetex-pstricks-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-xetex-pstricks-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-xetex-pstricks-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Running PStricks under XeTeX
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -19243,7 +19043,6 @@ documents will load it in preference to the standard
 pstricks.con configuration file. With this configuration, many
 PSTricks features can be used in xelatex or plain xetex
 documents.
-
 
 %package xetex-tibetan
 Provides: tex-xetex-tibetan = %{epoch}:%{source_date}-%{release}
@@ -19262,7 +19061,6 @@ Provides: tex(wylie.map) = %{epoch}:%{source_date}-%{release}
 The package provides a map for use with Jonathan Kew's TECkit,
 to translate Tibetan to Unicode (range 0F00-0FFF).
 
-
 %package xetexfontinfo
 Provides: tex-xetexfontinfo = %{epoch}:%{source_date}-%{release}
 Provides: tex-xetexfontinfo-doc = %{epoch}:%{source_date}-%{release}
@@ -19280,7 +19078,6 @@ Provides: tex(opentype-info.tex) = %{epoch}:%{source_date}-%{release}
 A pair of documents to reveal the font features supported by
 fonts usable in XeTeX. Use OpenType-info.tex for OpenType
 fonts, and AAT-info.tex for AAT fonts (Mac OS X only).
-
 
 %package xltxtra
 Provides: tex-xltxtra = %{epoch}:%{source_date}-%{release}
@@ -19312,7 +19109,6 @@ fontspec package, so that it should not ordinarily be necessary
 to load it explicitly. The package relies on the metalogo
 package for typesetting the XeTeX and XeLaTeX logos.
 
-
 %package xunicode
 Provides: tex-xunicode = %{epoch}:%{source_date}-%{release}
 Provides: tex-xunicode-doc = %{epoch}:%{source_date}-%{release}
@@ -19334,7 +19130,6 @@ the fontenc does for 8-bit (and the like) fonts: convert
 accent-glyph sequence to a single Unicode character for output.
 The package also covers glyphs specified by packages (such as
 tipa) which define many commands for single text glyphs.
-
 
 %package csquotes
 Provides: tex-csquotes = %{epoch}:%{source_date}-%{release}
@@ -19369,7 +19164,6 @@ well as the optional active quotes are freely configurable. The
 package is dependent on e-TeX, and requires the author's
 etoolbox package.
 
-
 %package currfile
 Provides: tex-currfile = %{epoch}:%{source_date}-%{release}
 Provides: tex-currfile-doc = %{epoch}:%{source_date}-%{release}
@@ -19397,7 +19191,6 @@ of such a file. The depth of inclusion is made available,
 together with the "parent" (including file) and "parents" (all
 including files to the root of the tree). The package
 supersedes FiNK.
-
 
 %package datetime
 Provides: tex-datetime = %{epoch}:%{source_date}-%{release}
@@ -19469,7 +19262,6 @@ format. The package overrides babel's date format, having its
 own library of date formats in different languages. The package
 requires the fmtcount package.
 
-
 %package fmtcount
 Provides: tex-fmtcount = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-fmtcount-doc = %{epoch}:%{source_date}-%{release}
@@ -19514,7 +19306,6 @@ documents are provided. This package was originally provided as
 part of the author's datetime package, but is now distributed
 separately.
 
-
 %package dvipng
 Provides: tex-dvipng = %{epoch}:%{source_date}-%{release}
 Provides: tex-dvipng-doc = %{epoch}:%{source_date}-%{release}
@@ -19552,7 +19343,7 @@ Provides: tex-eepic = %{epoch}:%{source_date}-%{release}
 Provides: tex-eepic-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-eepic-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-eepic-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Extensions to epic and the LaTeX drawing tools
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -19569,7 +19360,6 @@ lines much faster with much less TeX memory, and providing
 several new commands for drawing ellipses, arcs, splines, and
 filled circles and ellipses. The package uses tpic \special
 commands.
-
 
 %package enumitem
 Provides: tex-enumitem = %{epoch}:%{source_date}-%{release}
@@ -19592,13 +19382,12 @@ addition provides functions to compute the layout of labels,
 and to 'clone' the standard environments, to create new
 environments with counters of their own.
 
-
 %package epsf
 Provides: tex-epsf = %{epoch}:%{source_date}-%{release}
 Provides: tex-epsf-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-epsf-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-epsf-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Simple macros for EPS inclusion
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -19614,7 +19403,6 @@ sophisticated standard LaTeX graphics bundle of packages (which
 are also available to Plain TeX users, either via its Plain TeX
 version, or through the support offered by etex).
 
-
 %package epstopdf
 Provides: tex-epstopdf = %{epoch}:%{source_date}-%{release}
 Provides: texlive-epstopdf-bin = %{epoch}:%{source_date}-%{release}
@@ -19626,7 +19414,6 @@ License: BSD-3-Clause
 Summary: Convert EPS to 'encapsulated' PDF using Ghostscript
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
-# perl
 BuildArch: noarch
 
 %description epstopdf
@@ -19642,7 +19429,6 @@ of the text is not horizontal. LaTeX users may make use of the
 epstopdf package, which will run the epstopdf script "on the
 fly", thus giving the illusion that PDFLaTeX is accepting EPS
 graphic files.
-
 
 %package etoolbox
 Provides: tex-etoolbox = %{epoch}:%{source_date}-%{release}
@@ -19670,7 +19456,6 @@ offer alternative ways of implementing some LaTeX kernel
 commands; nevertheless, the package will not modify any part of
 the LaTeX kernel.
 
-
 %package filecontents
 Provides: tex-filecontents = %{epoch}:%{source_date}-%{release}
 Provides: tex-filecontents-doc = %{epoch}:%{source_date}-%{release}
@@ -19692,7 +19477,6 @@ can only be used in the preamble of a document. The
 filecontents package removes these limitations, letting you
 overwrite existing files and letting you use
 filecontents/filecontents* anywhere.
-
 
 %package filehook
 Provides: tex-filehook = %{epoch}:%{source_date}-%{release}
@@ -19722,7 +19506,6 @@ file specific hooks only used for named files are provided; two
 hooks are provided for the end of \included files -- one
 before, and one after the final \clearpage.
 
-
 %package fncychap
 Provides: tex-fncychap = %{epoch}:%{source_date}-%{release}
 Provides: tex-fncychap-doc = %{epoch}:%{source_date}-%{release}
@@ -19742,7 +19525,6 @@ Optionally one can modify the formatting routines in order to
 create additional chapter headings. This package was previously
 known as FancyChapter.
 
-
 %package fontware
 Provides: tex-fontware = %{epoch}:%{source_date}-%{release}
 Provides: texlive-fontware-bin = %{epoch}:%{source_date}-%{release}
@@ -19756,7 +19538,6 @@ Requires: %{name}-lib%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description fontware
 fontware package
-
 
 %package footmisc
 Provides: tex-footmisc = %{epoch}:%{source_date}-%{release}
@@ -19787,7 +19568,6 @@ packages, though those are both also portmanteau packages.
 by the present package.) The perpage option is also offered by
 footnpag and by the rather more general-purpose perpage
 
-
 %package framed
 Provides: tex-framed = %{epoch}:%{source_date}-%{release}
 provides: tex-framed-doc = %{epoch}:%{source_date}-%{release}
@@ -19810,7 +19590,6 @@ the environment); breaks are also allowed in the course of the
 framed/shaded matter. There is also a command \MakeFramed to
 make your own framed-style environments.
 
-
 %package hyphenat
 Provides: tex-hyphenat = %{epoch}:%{source_date}-%{release}
 Provides: tex-hyphenat-doc = %{epoch}:%{source_date}-%{release}
@@ -19830,7 +19609,6 @@ enable hyphenation within 'words' that contain non-alphabetic
 characters (e.g., that include underscores), and hyphenation of
 text typeset in monospaced (e.g., cmtt) fonts.
 
-
 %package ifmtarg
 Provides: tex-ifmtarg = %{epoch}:%{source_date}-%{release}
 Provides: tex-ifmtarg-doc = %{epoch}:%{source_date}-%{release}
@@ -19845,7 +19623,6 @@ Provides: tex(ifmtarg.sty) = %{epoch}:%{source_date}-%{release}
 
 %description ifmtarg
 ifmtarg package
-
 
 %package iftex
 Provides: tex-iftex = %{epoch}:%{source_date}-%{release}
@@ -19877,7 +19654,6 @@ testing which engine is being used for typesetting. The package
 also provides the \RequirePDFTeX, \RequireXeTeX, and
 \RequireLuaTeX commands which throw an error if pdfTeX, XeTeX
 or LuaTeX (respectively) is not the engine in use.
-
 
 %package kerkis
 Provides: tex-kerkis = %{epoch}:%{source_date}-%{release}
@@ -20146,7 +19922,6 @@ mathematics; small caps and old-style number glyphs are also
 available. The philosophy, and the design process, of the
 Kerkis fonts is discussed in a paper in TUGboat 23(3/4), 2002.
 
-
 %package lastpage
 Provides: tex-lastpage = %{epoch}:%{source_date}-%{release}
 Provides: tex-lastpage-doc = %{epoch}:%{source_date}-%{release}
@@ -20166,7 +19941,6 @@ the introduction of a new label which can be referenced like
 \pageref{LastPage} to give a reference to the last page of a
 document. It is particularly useful in the page footer that
 says: Page N of M.
-
 
 %package lettrine
 Provides: tex-lettrine = %{epoch}:%{source_date}-%{release}
@@ -20188,7 +19962,6 @@ typically those described in the French typographic books. In
 particular, it has facilities for the paragraph text's left
 edge to follow the outline of capitals that have a regular
 shape (such as "A" and "V").
-
 
 %package lualatex-math
 Provides: tex-lualatex-math = %{epoch}:%{source_date}-%{release}
@@ -20215,7 +19988,6 @@ functionality. The fixes are mostly moved from the unicode-math
 package to this package since they are not directly related to
 Unicode mathematics typesetting.
 
-
 %package luaotfload
 Provides: tex-luaotfload = %{epoch}:%{source_date}-%{release}
 Provides: texlive-luaotfload-bin = %{epoch}:%{source_date}-%{release}
@@ -20233,7 +20005,6 @@ Requires: texlive-lua-uni-algos
 Requires: tex(luatexbase.sty)
 Provides: tex(luaotfload-blacklist.cnf) = %{epoch}:%{source_date}-%{release}
 Provides: tex(luaotfload.sty) = %{epoch}:%{source_date}-%{release}
-# lua
 BuildArch: noarch
 
 %description luaotfload
@@ -20241,13 +20012,12 @@ The package adopts the TrueType/OpenType Font loader code
 provided in ConTeXt, and adapts it to use in Plain TeX and
 LaTeX. It works under LuaLaTeX only.
 
-
 %package luatexbase
 Provides: tex-luatexbase = %{epoch}:%{source_date}-%{release}
 Provides: tex-luatexbase-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-luatexbase-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-luatexbase-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Basic resource management for LuaTeX code
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -20275,7 +20045,6 @@ callbacks extension; and luatexbase-regs: allocation of
 registers and the like. In addition, the (unadorned) luatexbase
 package loads all the above in one fell swoop.
 
-
 %package makecmds
 Provides: tex-makecmds = %{epoch}:%{source_date}-%{release}
 Provides: tex-makecmds-doc = %{epoch}:%{source_date}-%{release}
@@ -20293,7 +20062,6 @@ The package provides a \makecommand command, which is like
 \(re)newcommand except it always (re)defines a command. There
 is also \makeenvironment and \provideenvironment for
 environments.
-
 
 %package marginnote
 Provides: tex-marginnote = %{epoch}:%{source_date}-%{release}
@@ -20313,13 +20081,12 @@ instead of \marginpar at almost every place where \marginpar
 cannot be used, e.g., inside floats, footnotes, or in frames
 made with the framed package.
 
-
 %package mnsymbol
 Provides: tex-mnsymbol = %{epoch}:%{source_date}-%{release}
 Provides: tex-mnsymbol-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-mnsymbol-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-mnsymbol-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Mathematical symbol font for Adobe MinionPro
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -20479,7 +20246,6 @@ designed to configure its use with any font other than Minion
 Pro, but (for example) simply loading mnsymbol after mathpazo
 will probably do what is needed.
 
-
 %package mparhack
 Provides: tex-mparhack = %{epoch}:%{source_date}-%{release}
 Provides: tex-mparhack-doc = %{epoch}:%{source_date}-%{release}
@@ -20495,7 +20261,6 @@ Provides: tex(mparhack.sty) = %{epoch}:%{source_date}-%{release}
 %description mparhack
 Implements a workaround for the LaTeX bug that marginpars will
 sometimes come out at the wrong margin.
-
 
 %package multido
 Provides: tex-multido = %{epoch}:%{source_date}-%{release}
@@ -20517,7 +20282,6 @@ used when working on the loop variable, so that the package is
 equally applicable in graphics applications like PSTricks as it
 is with the more common integer loops.
 
-
 %package multirow
 Provides: tex-multirow = %{epoch}:%{source_date}-%{release}
 Provides: tex-multirow-doc = %{epoch}:%{source_date}-%{release}
@@ -20537,7 +20301,6 @@ The package has a lot of flexibility, including an option for
 specifying an entry at the "natural" width of its text. The
 package is distributed with the bigdelim and bigstrut packages,
 which can be used to advantage with \multirow cells.
-
 
 %package ncctools
 Provides: tex-ncctools = %{epoch}:%{source_date}-%{release}
@@ -20599,7 +20362,6 @@ entries; - generalised text-stretching; - generation of new
 theorem-like environments; - control of the text area; -
 centred page layouts; and - an un-numbered top-level section.
 
-
 %package overpic
 Provides: tex-overpic = %{epoch}:%{source_date}-%{release}
 Provides: tex-overpic-doc = %{epoch}:%{source_date}-%{release}
@@ -20622,7 +20384,6 @@ included eps graphic. LaTeX commands can be placed on the
 graphic at defined positions. A grid for orientation is
 available.
 
-
 %package paralist
 Provides: tex-paralist = %{epoch}:%{source_date}-%{release}
 Provides: tex-paralist-doc = %{epoch}:%{source_date}-%{release}
@@ -20640,7 +20401,6 @@ Provides enumerate and itemize environments that can be used
 within paragraphs to format the items either as running text or
 as separate paragraphs with a preceding number or symbol. Also
 provides compacted versions of enumerate and itemize.
-
 
 %package parallel
 Provides: tex-parallel = %{epoch}:%{source_date}-%{release}
@@ -20662,13 +20422,12 @@ facing pages. This arrangement of text is commonly used when
 typesetting translations, but it can have value when comparing
 any two texts.
 
-
 %package placeins
 Provides: tex-placeins = %{epoch}:%{source_date}-%{release}
 Provides: tex-placeins-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-placeins-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-placeins-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Control float placement
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -20679,7 +20438,6 @@ Provides: tex(placeins.sty) = %{epoch}:%{source_date}-%{release}
 Defines a \FloatBarrier command, beyond which floats may not
 pass; useful, for example, to ensure all floats for a section
 appear before the next \section command.
-
 
 %package preprint
 Provides: tex-preprint = %{epoch}:%{source_date}-%{release}
@@ -20705,7 +20463,6 @@ captions, etc., to end document, - fullpage, to set narrow page
 margins and set a fixed page style, and - sublabel, which
 permits counters to be subnumbered.
 
-
 %package pst-3d
 Provides: tex-pst-3d = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-3d-doc = %{epoch}:%{source_date}-%{release}
@@ -20724,7 +20481,6 @@ Provides: tex(pst-3d.sty) = %{epoch}:%{source_date}-%{release}
 The pst-3d package provides basic macros for shadows, tilting
 and three dimensional representations of text or graphical
 objects.
-
 
 %package pst-blur
 Provides: tex-pst-blur = %{epoch}:%{source_date}-%{release}
@@ -20745,7 +20501,6 @@ Pst-blur is a package built for use with PSTricks. It provides
 macros that apply blurring to the normal shadow function of
 PSTricks.
 
-
 %package pst-coil
 Provides: tex-pst-coil = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-coil-doc = %{epoch}:%{source_date}-%{release}
@@ -20763,7 +20518,6 @@ Provides: tex(pst-coil.sty) = %{epoch}:%{source_date}-%{release}
 %description pst-coil
 Pst-coil is a PSTricks based package for coils and zigzags and
 for coil and zigzag node connections.
-
 
 %package pst-eps
 Provides: tex-pst-eps = %{epoch}:%{source_date}-%{release}
@@ -20784,7 +20538,6 @@ Pst-eps is a PSTricks-based package for exporting PSTricks
 images 'on the fly' to encapsulated PostScript (EPS) image
 files, which can then be read into a document in the usual way.
 
-
 %package pst-fill
 Provides: tex-pst-fill = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-fill-doc = %{epoch}:%{source_date}-%{release}
@@ -20802,7 +20555,6 @@ Provides: tex(pst-fill.sty) = %{epoch}:%{source_date}-%{release}
 %description pst-fill
 Pst-fill is a PSTricks-based package for filling and tiling
 areas or characters.
-
 
 %package pst-grad
 Provides: tex-pst-grad = %{epoch}:%{source_date}-%{release}
@@ -20823,7 +20575,6 @@ Pst-grad is a PSTricks based package for filling with colour
 gradients. Supported are colours in the RGB, CMYK or HSB
 models. Other colour gradient mechanisms are to be found in
 package pst-slpe.
-
 
 %package pst-math
 Provides: tex-pst-math = %{epoch}:%{source_date}-%{release}
@@ -20851,7 +20602,6 @@ SpecialCoor "!", which is useful for placing labels). The
 package also provides a routine SIMPSON for numerical
 integration and a solver of linear equation systems.
 
-
 %package pst-node
 Provides: tex-pst-node = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-node-doc = %{epoch}:%{source_date}-%{release}
@@ -20876,7 +20626,6 @@ mathematical diagrams, linguistic syntax diagrams, and so on.
 The package contents were previously distributed as a part of
 the pstricks base distribution.
 
-
 %package pst-plot
 Provides: tex-pst-plot = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-plot-doc = %{epoch}:%{source_date}-%{release}
@@ -20897,7 +20646,6 @@ Provides: tex(pst-plot.sty) = %{epoch}:%{source_date}-%{release}
 The package provides plotting of data (typically from external
 files), using PSTricks. Plots my be configured using a wide
 variety of parameters.
-
 
 %package pstricks-add
 Provides: tex-pstricks-add = %{epoch}:%{source_date}-%{release}
@@ -20929,7 +20677,6 @@ tangent lines of curves or functions; - solving and printing
 differential equationd; - box plots; - matrix plots; and - pie
 charts. The package makes use of PostScript routines provided
 by pst-math.
-
 
 %package pstricks
 Provides: tex-pstricks = %{epoch}:%{source_date}-%{release}
@@ -21023,7 +20770,6 @@ PDF(La)TeX. This limitation may be overcome by using either the
 pst-pdf or the pdftricks package, to generate a PDF inclusion
 from a PSTricks diagram.
 
-
 %package pst-slpe
 Provides: tex-pst-slpe = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-slpe-doc = %{epoch}:%{source_date}-%{release}
@@ -21050,7 +20796,6 @@ concentric and radial gradients; - it provides a command
 appearance; and - uses the xkeyval package for the extended key
 handling.
 
-
 %package pst-text
 Provides: tex-pst-text = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-text-doc = %{epoch}:%{source_date}-%{release}
@@ -21072,7 +20817,6 @@ Pst-text is a PSTricks based package for plotting text along a
 different path and manipulating characters. It includes the
 functionality of the old package pst-char.
 
-
 %package pst-tree
 Provides: tex-pst-tree = %{epoch}:%{source_date}-%{release}
 Provides: tex-pst-tree-doc = %{epoch}:%{source_date}-%{release}
@@ -21091,7 +20835,6 @@ Provides: tex(pst-tree.sty) = %{epoch}:%{source_date}-%{release}
 pst-tree is a pstricks package that defines a macro \pstree
 which offers a structured way of joining nodes created using
 pst-node in order to draw trees.
-
 
 %package qstest
 Provides: tex-qstest = %{epoch}:%{source_date}-%{release}
@@ -21120,7 +20863,6 @@ their package documentation, providing illustrated examples
 that are automatically verified to work as expected. Check the
 README file for details.
 
-
 %package sauerj
 Provides: tex-sauerj = %{epoch}:%{source_date}-%{release}
 Provides: tex-sauerj-doc = %{epoch}:%{source_date}-%{release}
@@ -21147,7 +20889,6 @@ optional parameters, a package for multiple column parallel
 texts, a tool for processing key-value structured lists, and
 macros for typesetting a number as a German-language string.
 
-
 %package scheme-basic
 Summary: basic scheme (plain and latex)
 BuildArch: noarch
@@ -21161,7 +20902,6 @@ This is the basic TeX Live scheme: it is a small set of files
 sufficient to typeset plain TeX or LaTeX documents in
 PostScript or PDF, using the Computer Modern fonts.  This
 scheme corresponds to collection-basic and collection-latex.
-
 
 %package sectsty
 Provides: tex-sectsty = %{epoch}:%{source_date}-%{release}
@@ -21180,7 +20920,6 @@ A LaTeX2e package to help change the style of any or all of
 LaTeX's sectional headers in the article, book, or report
 classes. Examples include the addition of rules above or below
 a section title.
-
 
 %package showexpl
 Provides: tex-showexpl = %{epoch}:%{source_date}-%{release}
@@ -21204,7 +20943,6 @@ Provides: tex(showexpl.sty) = %{epoch}:%{source_date}-%{release}
 This package provides a way to typeset LaTeX source code and
 the related result in the same document.
 
-
 %package soul
 Provides: tex-soul = %{epoch}:%{source_date}-%{release}
 Provides: tex-soul-doc = %{epoch}:%{source_date}-%{release}
@@ -21226,7 +20964,6 @@ have to treat text syllable by syllable. This is shown in two
 examples. The package itself does not support UTF-8 input in
 ordinary (PDF)LaTeX; some UTF-8 support is offered by package
 soulutf8
-
 
 %package stmaryrd
 Provides: tex-stmaryrd = %{epoch}:%{source_date}-%{release}
@@ -21261,7 +20998,6 @@ is provided for use under LaTeX; the package supports the
 "only" option (provided by the somedefs package) to restrict
 what is loaded, for those who don't need the whole font.
 
-
 %package subfigure
 Provides: tex-subfigure = %{epoch}:%{source_date}-%{release}
 Provides: tex-subfigure-doc = %{epoch}:%{source_date}-%{release}
@@ -21286,7 +21022,6 @@ each subfigure. An optional first argument is used as the
 caption for that subfigure. This package is now obsolescent:
 new users should use subfig instead.
 
-
 %package svn-prov
 Provides: tex-svn-prov = %{epoch}:%{source_date}-%{release}
 Provides: tex-svn-prov-doc = %{epoch}:%{source_date}-%{release}
@@ -21305,7 +21040,6 @@ LaTeX macros \ProvidesPackage, \ProvidesClass and \ProvidesFile
 where the file name and date is extracted from Subversion Id
 keywords. The file name may also be given explicitly as an
 optional argument.
-
 
 %package t2
 Provides: tex-t2 = %{epoch}:%{source_date}-%{release}
@@ -21361,7 +21095,6 @@ positions on the LaTeX page. There are several reasons why this
 might be useful, an important one being to help the creation of
 large-format conference posters.
 
-
 %package threeparttable
 Provides: tex-threeparttable = %{epoch}:%{source_date}-%{release}
 Provides: tex-threeparttable-doc = %{epoch}:%{source_date}-%{release}
@@ -21382,7 +21115,6 @@ the old problem of putting footnotes in tables -- by making
 footnotes entirely unnecessary. Note that a threeparttable is
 not a float of itself; but you can place it in a table or a
 table* environment, if necessary.
-
 
 %package titlesec
 Provides: tex-titlesec = %{epoch}:%{source_date}-%{release}
@@ -21408,7 +21140,6 @@ providing simple one-step page styles. Also includes a package
 to change the page styles when there are floats in a page. You
 may assign headers/footers to individual floats, too.
 
-
 %package titling
 Provides: tex-titling = %{epoch}:%{source_date}-%{release}
 Provides: tex-titling-doc = %{epoch}:%{source_date}-%{release}
@@ -21429,7 +21160,6 @@ the \maketitle command and \thanks commands, and makes the
 Multiple titles are allowed in a single document. New titling
 elements can be added and a titlepage title can be centered on
 a physical page.
-
 
 %package adjustbox
 Provides: tex-adjustbox = %{epoch}:%{source_date}-%{release}
@@ -21459,7 +21189,6 @@ Provides: tex(trimclip.sty) = %{epoch}:%{source_date}-%{release}
 %description adjustbox
 adjustbox package
 
-
 %package tocloft
 Provides: tex-tocloft = %{epoch}:%{source_date}-%{release}
 Provides: tex-tocloft-doc = %{epoch}:%{source_date}-%{release}
@@ -21476,7 +21205,6 @@ Provides: tex(tocloft.sty) = %{epoch}:%{source_date}-%{release}
 Provides control over the typography of the Table of Contents,
 List of Figures and List of Tables, and the ability to create
 new `List of ...'. The ToC \parskip can be changed.
-
 
 %package type1cm
 Provides: tex-type1cm = %{epoch}:%{source_date}-%{release}
@@ -21503,7 +21231,6 @@ application than just those using scaleable versions of the
 fonts. Note that the LaTeX distribution now contains a package
 fix-cm, which performs the task of type1cm, as well as doing
 the same job for T1- and TS1-encoded ec fonts.
-
 
 %package ucs
 Provides: tex-ucs = %{epoch}:%{source_date}-%{release}
@@ -21756,7 +21483,6 @@ coding mathematical formulae. Note that the bundle previously
 had an alias "unicode"; that alias has now been withdrawn, and
 no package of that name now exists.
 
-
 %package ulem
 Provides: tex-ulem = %{epoch}:%{source_date}-%{release}
 Provides: tex-ulem-doc = %{epoch}:%{source_date}-%{release}
@@ -21777,7 +21503,6 @@ output look as if it comes from a typewriter. The package also
 offers double and wavy underlining, and striking out (line
 through words) and crossing out (/// over words). The package
 works with both Plain TeX and LaTeX.
-
 
 %package unicode-math
 Provides: tex-unicode-math = %{epoch}:%{source_date}-%{release}
@@ -21817,7 +21542,6 @@ There is no support for extra alphabets in the Unicode 'private
 use area'. The package relies on recent versions of the
 fontspec package and the l3kernel and l3packages bundles.
 
-
 %package varwidth
 Provides: tex-varwidth = %{epoch}:%{source_date}-%{release}
 Provides: tex-varwidth-doc = %{epoch}:%{source_date}-%{release}
@@ -21834,7 +21558,6 @@ Provides: tex(varwidth.sty) = %{epoch}:%{source_date}-%{release}
 The varwidth environment is superficially similar to minipage,
 but the specified width is just a maximum value -- the box may
 get a narrower "natural" width.
-
 
 %package was
 Provides: tex-was = %{epoch}:%{source_date}-%{release}
@@ -21858,7 +21581,6 @@ interest: - compliance of maths typesetting with ISO standards;
 both decimal separator and maths; and - upright Greek letters
 in maths.
 
-
 %package wrapfig
 Provides: tex-wrapfig = %{epoch}:%{source_date}-%{release}
 Provides: tex-wrapfig-doc = %{epoch}:%{source_date}-%{release}
@@ -21876,7 +21598,6 @@ Allows figures or tables to have text wrapped around them. Does
 not work in combination with list environments, but can be used
 in a parbox or minipage, and in twocolumn format. Supports the
 float package.
-
 
 %package xifthen
 Provides: tex-xifthen = %{epoch}:%{source_date}-%{release}
@@ -21903,7 +21624,6 @@ complex expressions as introduced by the package calc, together
 with the ability of defining new commands to handle complex
 tests. The package requires e-TeX features.
 
-
 %package xstring
 Provides: tex-xstring = %{epoch}:%{source_date}-%{release}
 Provides: tex-xstring-doc = %{epoch}:%{source_date}-%{release}
@@ -21926,7 +21646,6 @@ package works equally in Plain TeX and LaTeX (though e-TeX is
 always required). The strings to be processed may contain
 (expandable) macros.
 
-
 %package xtab
 Provides: tex-xtab = %{epoch}:%{source_date}-%{release}
 Provides: tex-xtab-doc = %{epoch}:%{source_date}-%{release}
@@ -21942,7 +21661,6 @@ Provides: tex(xtab.sty) = %{epoch}:%{source_date}-%{release}
 %description xtab
 Xtab is an extended and somewhat improved version of
 supertabular; it provides tables that break across pages.
-
 
 %package metapost
 Provides: tex-metapost = %{epoch}:%{source_date}-%{release}
@@ -22013,7 +21731,6 @@ MetaPost uses a language based on that of Metafont to produce
 precise technical illustrations. Its output is scalable
 PostScript or SVG, rather than the bitmaps Metafont creates.
 
-
 %package collection-metapost
 Summary: MetaPost (and Metafont) drawing packages
 BuildArch: noarch
@@ -22060,7 +21777,6 @@ Requires: texlive-collection-basic
 %description collection-metapost
 collection-metapost package
 
-
 %package graphics-def
 Provides: tex-graphics-def = %{epoch}:%{source_date}-%{release}
 Provides: tex-dvipdfmx-def = %{epoch}:%{source_date}-%{release}
@@ -22106,7 +21822,7 @@ Provides: %{name}-xmltexconfig = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-tex-ini-files-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-tex-ini-files-doc < %{tl_epoch}:%{source_date}
 Obsoletes: %{name}-xmltexconfig < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Model TeX format creation files
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -22123,7 +21839,6 @@ are also used to allow existing format source files to be used
 with newer engines, for example to adapt the plain e-TeX source
 file to work with XeTeX and LuaTeX.
 
-
 %package texlive-common-doc
 Summary: Documentation for texlive-common
 Provides: tex-texlive-common-doc = %{epoch}:%{source_date}-%{release}
@@ -22131,7 +21846,6 @@ BuildArch: noarch
 
 %description texlive-common-doc
 Documentation for texlive-common
-
 
 %package texlive-en
 Provides: tex-texlive-en = %{epoch}:%{source_date}-%{release}
@@ -22161,13 +21875,11 @@ BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
 
-
 %description texlive-msg-translations
 This package contains the translated messages of the TeX Live
 installer and TeX Live Manager.  For information on creating or
 updating translations, see
 http://tug.org/texlive/doc.html#install-tl-xlate.
-
 
 %package texlive-scripts
 Provides: tex-texlive-scripts = %{epoch}:%{source_date}-%{release}
@@ -22186,11 +21898,10 @@ Obsoletes: texlive-tetex < 7:20200327
 Includes install-tl, tl-portable, rungs, etc.; not needed for
 tlmgr to run but still ours.  Not included in tlcritical.
 
-
 %package texlive-scripts-extra
 Provides: tex-texlive-scripts-extra = %{epoch}:%{source_date}-%{release}
 Provides: texlive-texlive-scripts-extra-bin = %{epoch}:%{source_date}-%{release}
-License: GPL-1.0-or-later AND LPPL-1.3c AND LicenseRef-Fedora-Public-Domain
+License: GPL-1.0-or-later AND LPPL-1.3c AND Public-Domain
 Summary: TeX Live scripts
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
@@ -22204,7 +21915,6 @@ BuildArch: noarch
 Miscellaneous scripts maintained as part of TeX Live, but not important for
 the infrastructure. Thus, this is not part of scheme-infraonly or tlcritical,
 just a normal package.
-
 
 %package trimspaces
 Provides: tex-trimspaces = %{epoch}:%{source_date}-%{release}
@@ -22224,7 +21934,6 @@ spaces around a token list (commands are provided to remove
 spaces before, spaces after, or both); or to remove surrounding
 spaces within a macro definition, or to define space-stripped
 macros.
-
 
 %package unicode-data
 Provides: tex-unicode-data = %{epoch}:%{source_date}-%{release}
@@ -22273,13 +21982,12 @@ programming. The bundle is based on lua modules shipped with
 ConTeXt, and are made available in this bundle for use
 independent of ConTeXt.
 
-
 %package import
 Provides: tex-import = %{epoch}:%{source_date}-%{release}
 Provides: tex-import-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-import-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-import-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Establish input relative to a directory
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -22292,7 +22000,6 @@ The commands \import{full_path}{file} and
 LaTeX mechanisms (\input, \include and \includegraphics) to
 load files relative to the \import-ed directory. There are also
 \includefrom, \subincludefrom, and * variants of the commands.
-
 
 %package tabu
 Provides: tex-tabu = %{epoch}:%{source_date}-%{release}
@@ -22332,7 +22039,6 @@ column type indication (p, m and b). \begin{tabu} to <dimen>
 specifies a target width, and \begin{tabu} spread <dimen>
 enlarges the environment's "natural" width.
 
-
 %package linegoal
 Provides: tex-linegoal = %{epoch}:%{source_date}-%{release}
 Provides: tex-linegoal-doc = %{epoch}:%{source_date}-%{release}
@@ -22358,13 +22064,12 @@ through the zref-savepos package. Example: Some text:
 four \\\hline \end{tabularx} will position the table after the
 initial text, and make the table fill the rest of the line.
 
-
 %package graphics-cfg
 Provides: tex-graphics-cfg = %{epoch}:%{source_date}-%{release}
 Provides: tex-graphics-cfg-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-graphics-cfg-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-graphics-cfg-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Sample configuration files for LaTeX color and graphics
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -22380,13 +22085,12 @@ was added to graphics and color in the 2016-02-01 release. The
 LuaTeX option is only used for LuaTeX versions from 0.87, older
 versions use the pdfTeX option as before.
 
-
 %package wasy
 Provides: tex-wasy = %{epoch}:%{source_date}-%{release}
 Provides: tex-wasy-doc = %{epoch}:%{source_date}-%{release}
 Provides: %{name}-wasy-doc = %{epoch}:%{source_date}-%{release}
 Obsoletes: %{name}-wasy-doc < %{tl_epoch}:%{source_date}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: The wasy fonts (Waldi symbol fonts)
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -22406,7 +22110,6 @@ bundle presents the fonts in Metafont format, but they are also
 available in Adobe Type 1 format. Support under LaTeX is
 provided by the wasysym package.
 
-
 %package ltabptch
 Provides: tex-ltabptch = %{epoch}:%{source_date}-%{release}
 Provides: tex-ltabptch-doc = %{epoch}:%{source_date}-%{release}
@@ -22424,7 +22127,6 @@ Provides: tex(ltabptch.sty) = %{epoch}:%{source_date}-%{release}
 A patch for LaTeX bugs tools/3180 and tools/3480. The patch
 applies to version 4.11 of longtable.
 
-
 %package manfnt-font
 Provides: tex-manfnt-font = %{epoch}:%{source_date}-%{release}
 License: LPPL-1.3c
@@ -22438,7 +22140,6 @@ Provides: tex(manfnt.pfb) = %{epoch}:%{source_date}-%{release}
 
 %description manfnt-font
 manfnt-font package
-
 
 %package finstrut
 Provides: tex-finstrut = %{epoch}:%{source_date}-%{release}
@@ -22458,7 +22159,6 @@ used at the end of footnote texts to insert a strut to avoid
 mis-spacing of multiple footnotes. Unfortunately the command
 can cause a blank line at the end of a footnote. The package
 provides a solution to this problem.
-
 
 %package lineno
 Provides: tex-lineno = %{epoch}:%{source_date}-%{release}
@@ -22518,7 +22218,6 @@ on possible glitches. The bundle also contains the flexisym and
 mathstyle packages, which are both designated as support for
 breqn.
 
-
 %package mathtools
 Provides: tex-mathtools = %{epoch}:%{source_date}-%{release}
 Provides: tex-mathtools-doc = %{epoch}:%{source_date}-%{release}
@@ -22555,7 +22254,6 @@ for specifying the column alignment; More building blocks:
 multlined, cases-like environments, new gathered environments;
 Maths versions of \makebox, \llap, \rlap etc.; Cramped math
 styles; and more... Mathtools requires mhsetup.
-
 
 %package mflogo-font
 Provides: tex-mflogo-font = %{epoch}:%{source_date}-%{release}
@@ -22604,7 +22302,6 @@ that's not a float. Note that the caption package includes a
 \captionof command that is an extension of that provided by
 this package.
 
-
 %package eqparbox
 Provides: tex-eqparbox = %{epoch}:%{source_date}-%{release}
 Provides: tex-eqparbox-doc = %{epoch}:%{source_date}-%{release}
@@ -22632,7 +22329,6 @@ alignment purposes, as is evidenced by the examples in
 eqparbox's documentation. Various derivatives of \eqparbox are
 also provided.
 
-
 %package needspace
 Provides: tex-needspace = %{epoch}:%{source_date}-%{release}
 Provides: tex-needspace-doc = %{epoch}:%{source_date}-%{release}
@@ -22649,7 +22345,6 @@ Provides: tex(needspace.sty) = %{epoch}:%{source_date}-%{release}
 Provides commands to disable pagebreaking within a given
 vertical space. If there is not enough space between the
 command and the bottom of the page, a new page will be started.
-
 
 %package tabulary
 Provides: tex-tabulary = %{epoch}:%{source_date}-%{release}
@@ -22672,7 +22367,6 @@ for variable width columns (\raggedright', \centering,
 \raggedleft, and normally justified). In contrast to tabularx's
 X columns, the width of each column is weighted according to
 the natural width of the widest cell in the column.
-
 
 %package upquote
 Provides: tex-upquote = %{epoch}:%{source_date}-%{release}
@@ -22739,7 +22433,6 @@ Requires: texlive-tex-ini-files
 %description collection-htmlxml
 Packages to convert LaTeX to XML/HTML, and typeset XML/SGML.
 
-
 %package classpack
 Provides: tex-classpack = %{epoch}:%{source_date}-%{release}
 Provides: tex-classpack-doc = %{epoch}:%{source_date}-%{release}
@@ -22757,7 +22450,6 @@ The package provides an experiment in using XML (specifically
 DocBook 5) to mark up and maintain LaTeX classes and packages.
 XSLT 2 styleheets generate the .dtx and .ins distribution files
 expected by end users.
-
 
 %package latex2man
 Provides: tex-latex2man = %{epoch}:%{source_date}-%{release}
@@ -22805,7 +22497,6 @@ users). It is required by the luatexbase package (v1.0 onward)
 which uses ctablestack to provide a back-compatibility form of
 this concept.
 
-
 %package luatex85
 Provides: tex-luatex85 = %{epoch}:%{source_date}-%{release}
 Provides: tex-luatex85-doc = %{epoch}:%{source_date}-%{release}
@@ -22821,7 +22512,6 @@ Provides: tex(luatex85.sty) = %{epoch}:%{source_date}-%{release}
 %description luatex85
 The package provides emulation of pdfTeX primitives for LuaTeX
 v0.85+.
-
 
 %package dvisvgm
 Provides: tex-dvisvgm = %{epoch}:%{source_date}-%{release}
@@ -22849,7 +22539,6 @@ mapfile and PostScript specials. Users will need a working TeX
 installation including the kpathsea library. For more detailed
 information, see the project page.
 
-
 %package babel-english
 Provides: tex-babel-english = %{epoch}:%{source_date}-%{release}
 Provides: tex-babel-english-doc = %{epoch}:%{source_date}-%{release}
@@ -22867,7 +22556,6 @@ The package provides the language definition file for support
 of English in babel. Care is taken to select british
 hyphenation patterns for British English and Australian text,
 and default ('american') patterns for Canadian and USA text.
-
 
 %package awesomebox
 Provides: tex-awesomebox = %{epoch}:%{source_date}-%{release}
@@ -22889,7 +22577,6 @@ text to inform or alert readers about something particular. The
 specific aim of this package is to use FontAwesome icons to
 ease the illustration of these blocks. This package requires
 FontAwesome and XeLaTeX or LuaLaTeX.
-
 
 %package fontawesome
 Provides: tex-fontawesome = %{epoch}:%{source_date}-%{release}
@@ -23164,7 +22851,6 @@ Provides: tex(m-ch-de.sty) = %{epoch}:%{source_date}-%{release}
 Provides: tex(m-ch-en.sty) = %{epoch}:%{source_date}-%{release}
 Provides: tex(m-ch-nl.sty) = %{epoch}:%{source_date}-%{release}
 Provides: tex(m-pictex.sty) = %{epoch}:%{source_date}-%{release}
-# shell and lua
 BuildArch: noarch
 
 %description context
@@ -23184,7 +22870,6 @@ This package provides macros for adding to, and reordering the
 list of graphics file extensions recognised by package
 graphics.
 
-
 %package auxhook
 Summary: Hooks for auxiliary files
 License: LPPL-1.3c
@@ -23195,7 +22880,6 @@ BuildArch: noarch
 %description auxhook
 This package auxhook provides hooks for adding stuff at the
 begin of .aux files.
-
 
 %package grffile
 Summary: Extended file name support for graphics (legacy package)
@@ -23213,7 +22897,6 @@ package by default is a stub that just loads graphicx. However,
 \usepackage{grffile}[=v1] may be used to access version 1(.18)
 of the package if that is needed.
 
-
 %package kvoptions
 Summary: Key value format for package options
 License: LPPL-1.3c
@@ -23226,7 +22909,6 @@ BuildArch: noarch
 %description kvoptions
 This package offers support for package authors who want to use
 options in key-value format for their package options.
-
 
 %package infwarerr
 Summary: Complete set of information/warning/error message macros
@@ -23241,7 +22923,6 @@ warning and error messages. Under LaTeX, the commands are
 wrappers for the corresponding LaTeX commands; under Plain TeX
 they are available as complete implementations.
 
-
 %package pdftexcmds
 Summary: LuaTeX support for pdfTeX utility functions
 License: LPPL-1.3c
@@ -23255,7 +22936,6 @@ number of utility functions are not available. This package
 tries to fill the gap and implements some of the missing
 primitives using Lua.
 
-
 %package intcalc
 Summary: Expandable arithmetic operations with integers
 License: LPPL-1.3c
@@ -23267,7 +22947,6 @@ BuildArch: noarch
 This package provides expandable arithmetic operations with
 integers, using the e-TeX extension \numexpr if it is
 available.
-
 
 %package etexcmds
 Summary: Avoid name clashes with e-TeX commands
@@ -23281,7 +22960,6 @@ New primitive commands are introduced in e-TeX; sometimes the
 names collide with existing macros. This package solves the
 name clashes by adding a prefix to e-TeX's commands. For
 example, eTeX's \unexpanded is provided as \etex@unexpanded.
-
 
 %package zref
 Summary: A new reference scheme for LaTeX
@@ -23336,7 +23014,7 @@ provide the facilities of the xr and xr-hyper packages.
 
 %package wasy-type1
 Summary: Type 1 versions of wasy fonts
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-wasy
 Provides: tex(wasy.map) = %{tl_version}
@@ -23486,7 +23164,7 @@ the .dtx with plain TeX to create one.
 
 %package colorprofiles
 Summary: Collection of free ICC profiles
-License: LPPL-1.3c AND MIT AND LicenseRef-Fedora-Public-Domain AND Zlib
+License: LPPL-1.3c AND MIT AND Public-Domain AND Zlib
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
 Provides: tex(FOGRA39L_coated.icc) = %{tl_version}
 Provides: tex(colorprofiles.sty) = %{tl_version}
@@ -23501,7 +23179,7 @@ as well as TeX and LaTeX packages to access them.
 
 %package hyphenex
 Provides: tex-hyphenex = %{tl_version}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: US English hyphenation exceptions file
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
@@ -23562,7 +23240,7 @@ LuaTeX with HarfBuzz library for glyph shaping.
 
 %package modes
 Summary: A collection of Metafont mode_def's
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
 BuildArch: noarch
 
@@ -23774,7 +23452,7 @@ fixed names).
 
 %package notoccite
 Provides: tex-notoccite = %{tl_version}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Prevent trouble from citations in table of contents, etc
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
 Requires: texlive-kpathsea >= %{epoch}:%{source_date}-%{release}
@@ -24204,7 +23882,7 @@ package, which in turn requires that it runs under e-TeX.
 
 %package relsize
 Provides: tex-relsize = %{tl_version}
-License: LicenseRef-Fedora-Public-Domain
+License: Public-Domain
 Summary: Set the font size relative to the current font size
 BuildArch: noarch
 Requires: texlive-base >= %{epoch}:%{source_date}-%{release}
@@ -24246,7 +23924,6 @@ Provides: tex(xpatch.sty) = %{tl_version}
 The package generalises the macro patching commands provided by
 Philipp Lehmann's etoolbox.
 
-
 %package hypdoc
 Summary: Hyper extensions for doc.sty
 License: LPPL-1.3c
@@ -24258,7 +23935,6 @@ BuildArch: noarch
 This package adds hypertext features to the package doc that is
 used in the documentation system of LaTeX2e. Bookmarks are
 added and references are linked as far as possible.
-
 
 %package pdfcol
 Summary: Macros for maintaining colour stacks under pdfTeX
@@ -24273,7 +23949,6 @@ file pdftex.def for package color defines and uses a main
 colour stack since version v0.04b. This package is intended for
 package writers. It defines macros for setting and maintaining
 new colour stacks.
-
 
 %package hopatch
 Summary: Load patches for packages
@@ -24445,23 +24120,17 @@ xz -dc %{SOURCE0} | tar x
 %patch -P47 -p1 -b .gcc-14-typecast
 %patch -P48 -p1 -b .gcc-14-typefixes
 
-# Setup copies of the licenses
 for l in `unxz -c %{SOURCE3} | tar t`; do
 ln -s ../../texlive/licenses/$l $l
 done
 
-# Disable broken tests
-# updmap-cmdline-test.pl is not useful and it will fail because it finds the system perl bits instead of the local copy
 sed -i 's|TESTS = tests/updmap-cmdline-test.pl||g' source/texk/texlive/Makefile.in
 sed -i 's|TESTS = tests/updmap-cmdline-test.pl||g' source/texk/texlive/Makefile.am
-# bibtex8 fails on x86_64 and i686, but not really. I think this test might also be using the older system bits
 sed -i 's|bibtex8_tests = tests/bibtex8.test|bibtex8_tests =|g' source/texk/bibtex-x/Makefile.in
 sed -i 's|bibtex8_tests = tests/bibtex8.test|bibtex8_tests =|g' source/texk/bibtex-x/Makefile.am
-# wcfname.test
 sed -i 's|eptexdir/wcfname.test||g' source/texk/web2c/eptexdir/am/eptex.am
 sed -i 's|eptexdir/wcfname.test||g' source/texk/web2c/Makefile.in
 
-# Source100 at index 8 is our first "normal" noarch source file.
 %global mysources %{lua: for index,value in ipairs(sources) do if index >= 8 then print(value.." ") end end}
 
 %build
@@ -24469,7 +24138,6 @@ sed -i 's|eptexdir/wcfname.test||g' source/texk/web2c/Makefile.in
 export CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing"
 export CXXFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing"
 
-# use system icu
 rm -rf libs/icu/
 
 cd source
@@ -24558,7 +24226,6 @@ cd work
     --disable-chktex \
     --disable-rpath
 
-# disable rpath
 for i in `find . -name libtool`; do
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' $i
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' $i
@@ -24567,7 +24234,6 @@ done
 %make_build world STRIPPROG=/bin/true STRIP=/bin/true
 
 %if 0%{?build_tex4ht_java}
-# build java classes for tex4ht from source and remove the prebuilt one
 mkdir tex4ht-java
 cd ../texk/tex4htk/java
 javac *.java */*.java */*/*.java -d ../../../work/tex4ht-java
@@ -24576,36 +24242,29 @@ jar cvf ../tex4ht-java/tex4ht.jar .
 %endif
 
 %install
-# make directories
 mkdir -p %{buildroot}%{_texdir}/texmf-config/web2c
 mkdir -p %{buildroot}%{_texmf_var}
 
-# make symlinks
 pushd %{buildroot}%{_texdir}/texmf-config/web2c
 ln -s ../../texmf-dist/web2c/updmap.cfg updmap.cfg
 popd
 
-# make compatibility symlink
 pushd %{buildroot}%{_datadir}
 mkdir -p texlive/texmf-local/texmf-compat
 ln -s texlive/texmf-local/texmf-compat texmf
 popd
 
-# install binaries
 mkdir -p %{buildroot}%{_bindir}
 rm -f source/inst/bin/man
 cp -a source/inst/bin/* %{buildroot}%{_bindir}
 
-# install libs
 mkdir -p %{buildroot}%{_libdir}
 cp -d source/inst/lib/*.so* %{buildroot}%{_libdir}
 cp -a source/inst/lib/pkgconfig %{buildroot}%{_libdir}
 
-# install includes
 mkdir -p %{buildroot}%{_includedir}
 cp -r source/inst/include/* %{buildroot}%{_includedir}
 
-# install shared files
 mkdir -p %{buildroot}%{_datadir}
 mkdir -p %{buildroot}%{_texdir}
 pushd source/inst/share
@@ -24614,7 +24273,6 @@ cp -a man %{buildroot}%{_datadir}/
 cp -a texmf-dist %{buildroot}%{_texdir}/
 popd
 
-# relocate binaries to %%{_bindir} and fix relative symlinks
 pushd %{buildroot}%{_bindir}
 for i in `find . -type l`; do
 if [ "`readlink $i | grep '..' | wc -l`" == "1" ]; then
@@ -24626,8 +24284,6 @@ done
 popd
 
 %if %{luajittex}
-# drop i386-linux packages so we need to make symlinks manuall
-# luatex
 pushd %{buildroot}%{_bindir}
 for f in texluajit texluajitc ; do
  ln -fs luajittex $f
@@ -24635,7 +24291,6 @@ done
 popd
 %endif
 
-# make a mtxrun stub
 pushd %{buildroot}%{_bindir}
 rm -f mtxrun
 cat > mtxrun << EOF
@@ -24645,7 +24300,6 @@ EOF
 chmod 0755 mtxrun
 popd
 
-# fix context
 pushd %{buildroot}%{_bindir}
 rm -f context
 cat > context << EOF
@@ -24658,13 +24312,11 @@ EOF
 chmod 0755 context
 popd
 
-# Fix pkgconfig files
 for file in $(find %{buildroot}%{_libdir}/pkgconfig/ -type f -name '*.pc')
 do sed -i 's|%{_builddir}/%{name}-%{source_date}/source/inst|/usr|g' $file
    sed -i 's|/usr/lib|%{_libdir}|g' $file
 done
 
-# install noarch stuffs
 tmpdir="%{buildroot}%{_texdir}/temp"
 for f in %{mysources} ; do
   n="$(basename $f)"
@@ -24685,32 +24337,22 @@ for f in %{mysources} ; do
   rm -rf $tmpdir
 done
 
-# Patches to component tarballs
 pushd %{buildroot}%{_texdir}/texmf-dist
-# neuter tlmgr a bit
 patch -p1 < %{_sourcedir}/texlive-20190410-tlmgr-ignore-warning.patch
 
-# Fix texmfcnf.lua
 patch -p1 < %{_sourcedir}/texlive-2024-fedora-texmfcnf.lua.patch
 
-# Fix interpreter on perl scripts
 patch -p1 < %{_sourcedir}/texlive-base-20230311-fix-scripts.patch
 popd
 
-# We want the texmf.cnf we patched, not the vanilla one from the kpathsea.tar.xz
 cp -a source/texk/kpathsea/texmf.cnf %{buildroot}%{_texdir}/texmf-dist/web2c/texmf.cnf
 
-# Apply fixes
-# We do it here because this is the first time we have the complete tree.
-# bz1384067
 sed -i 's|\\sc |\\scshape |g' %{buildroot}%{_texdir}/texmf-dist/bibtex/bst/base/acm.bst
 sed -i 's|\\sc |\\scshape |g' %{buildroot}%{_texdir}/texmf-dist/bibtex/bst/base/siam.bst
 
-# disable all hyphenations
 cp -f %{buildroot}%{_texdir}/texmf-dist/tex/generic/config/language.us %{buildroot}%{_texdir}/texmf-dist/tex/generic/config/language.dat
 cp -f %{buildroot}%{_texdir}/texmf-dist/tex/generic/config/language.us.def %{buildroot}%{_texdir}/texmf-dist/tex/generic/config/language.def
 
-# config files in /etc symlinked
 mkdir -p %{buildroot}%{_sysconfdir}/texlive/web2c
 mkdir -p %{buildroot}%{_sysconfdir}/texlive/dvips/config
 mkdir -p %{buildroot}%{_sysconfdir}/texlive/tex/generic/config
@@ -24722,7 +24364,6 @@ for i in mktex.cnf texmfcnf.lua texmf.cnf updmap.cfg; do
  popd
 done
 
-# configure texmf-local - make it visible to kpathsea
 sed -i -e 's|^TEXMFLOCAL.*|TEXMFLOCAL = $TEXMFROOT/texmf-local//|' %{buildroot}%{_sysconfdir}/texlive/web2c/texmf.cnf
 
 mv %{buildroot}%{_texdir}/texmf-dist/dvips/config/config.ps %{buildroot}%{_sysconfdir}/texlive/dvips/config/
@@ -24730,30 +24371,15 @@ pushd %{buildroot}%{_texdir}/texmf-dist/dvips/config/
 ln -fs ../../../../../..%{_sysconfdir}/texlive/dvips/config/config.ps config.ps
 popd
 
-# Move the stock fmtutil.cnf under /etc and make sure everything is commented out
 mv %{buildroot}%{usr_fmtutil_cnf} %{buildroot}%{etc_fmtutil_cnf}
 sed -i '/^[a-z].*$/s/^/\#\!\ /' %{buildroot}%{_sysconfdir}/texlive/web2c/fmtutil.cnf
 
-# Split the stock texmf.cnf file:
-# * Look for lines like "# from foo:" and use those as the names of the files
-#   we generate.
-# * Take the text starting at "# from foo:" and ending just before the next
-#   line containing just '#' (or EOF).
-# * remove '#!'
-# * Add a single line containing '#' to the beginning
-# * Stuff that into a file named "foo" in %%_texdir/fmtutil.cnf.d
-#
-# This is a bit fragile as the precise format of the stock fmtutil.cnf file
-# could change.
-# The leading '#' and the "# from foo:" line are added to the output only to
-# match the existing format of the file, just in case some tool cares.
 mkdir %{buildroot}%{_texdir}/fmtutil.cnf.d
 for i in $(grep '^# from .*:$' %{buildroot}%{etc_fmtutil_cnf}|sed 's/^# from //; s/:$//'); do
     echo "#" > %{buildroot}%{fmtutil_cnf_d}/$i
     sed -n "s/^#! //; /^# from $i:\$/,/^#\$/{/^#\$/!p}" %{buildroot}%{etc_fmtutil_cnf} >> %{buildroot}%{fmtutil_cnf_d}/$i
 done
 
-# Install the fmtutil.cnf generation script
 install -D -p -m 755 -t %{buildroot}%{_sbindir} %{SOURCE4}
 
 mv %{buildroot}%{_texdir}/texmf-dist/tex/generic/config/language.dat %{buildroot}%{_sysconfdir}/texlive/tex/generic/config/
@@ -24761,35 +24387,24 @@ pushd %{buildroot}%{_texdir}/texmf-dist/tex/generic/config/
 ln -sf ../../../../../../..%{_sysconfdir}/texlive/tex/generic/config/language.dat language.dat
 popd
 
-# create macro file for building texlive
 mkdir -p %{buildroot}%{_rpmmacrodir}
 cp -a %{SOURCE1} %{buildroot}%{_rpmmacrodir}/macros.texlive
 
-# install texlive.tlpdb
 xzcat %{SOURCE2} > %{buildroot}%{_texdir}/texlive.tlpdb
-# make a symlink so texdoc is happy
 pushd %{buildroot}%{_texdir}/tlpkg
 ln -s ../texlive.tlpdb .
 popd
 
-# install licenses
 mkdir -p %{buildroot}%{_texdir}/licenses
 pushd %{buildroot}%{_texdir}/licenses
 xz -dc %{SOURCE3} | tar x
 popd
 
-# nuke useless tlmgr packaging stuff and doc droppings
 rm -f %{buildroot}/%{_texdir}/install-tl
 rm -rf %{buildroot}%{_texdir}/tlpkg/gpg/
 rm -rf %{buildroot}%{_texdir}/tlpkg/tltcl/
 rm -rf %{buildroot}%{_texdir}/tlpkg/tlpobj/
 rm -rf %{buildroot}%{_texdir}/texmf-dist/tlpkg/tlpobj/
-# texconfig needs tlmgr.pl
-# We're only including what it needs, no more.
-# rm -f %{buildroot}%{_texdir}/texmf-dist/doc/man/man1/tlmgr.1
-# rm -f %{buildroot}%{_texdir}/texmf-dist/scripts/texlive/tlmgr.pl
-# rm -f %{buildroot}%{_bindir}/tlmgr
-# rm -f %{buildroot}%{_texdir}/tlpkg/installer/config.guess
 rm -f %{buildroot}%{_texdir}/texmf-dist/scripts/texlive/tlmgr.pl.orig
 rm -f %{buildroot}%{_texdir}/texmf-dist/scripts/texlive/tl-errmess.*
 rm -f %{buildroot}%{_texdir}/texmf-dist/scripts/texlive/tlmgrgui.pl
@@ -24816,33 +24431,26 @@ rm -rf %{buildroot}%{_texdir}/texmf-dist/doc/man/man*/*.pdf
 rm -rf %{buildroot}%{_texdir}/texmf-dist/doc/man/Makefile
 rm -rf %{buildroot}%{_texdir}/texmf-dist/doc/man/man*/Makefile
 rm -rf %{buildroot}%{_texdir}/texmf-dist/doc/info/dir
-# nuke unwanted ptexenc devel files
 rm -rf %{buildroot}%{_includedir}/ptexenc
-# nuke context windows files
 rm -f %{buildroot}/%{_texdir}/texmf-dist/scripts/context/stubs/mswin/*
 rm -f %{buildroot}/%{_texdir}/texmf-dist/scripts/context/stubs/win64/*
 rm -f %{buildroot}/%{_texdir}/texmf-dist/scripts/context/stubs/source/*
 
-# not sure why this is here
 rm -rf %{buildroot}%{_texdir}/texmf-dist/source
 
-# patch etex
 pushd %{buildroot}%{_texdir}/texmf-dist/tex/plain/etex/
 patch -p0 < %{_sourcedir}/etex-addlanguage-fix-bz1215257.patch
 popd
 
-# fixed mangling shebang, inconsistent use of tabs and spaces and python syntax
 pushd  %{buildroot}%{_texdir}/texmf-dist/
 patch -p0 < %{_sourcedir}/texlive-2017-xepersian-python.patch
 patch -p0 < %{_sourcedir}/texlive-2021-py3-and-pep8.patch
 popd
 
-# Patch tabu
 pushd %{buildroot}%{_texdir}/texmf-dist/tex/latex/tabu/
 patch -p0 < %{_sourcedir}/tabu-update-to-git-930bc77.patch
 popd
 
-# drop for minimal installation
 for f in a2ping a5toa4 adhocfilelist afm2afm afm2pl aleph amstex arara arlatex authorindex autoinst \
   autosp bbl2bib bbox bg5+latex bg5+pdflatex bg5conv bg5latex bg5pdflatex bibdoiadd bibexport bibexport.sh \
   bibmradd bibtex8 bibtexu bibzbladd bundledoc cachepic cef5conv cef5latex cef5pdflatex cefconv ceflatex \
@@ -24923,61 +24531,45 @@ rm -rf %{buildroot}%{_texdir}/texmf-dist/ttf2pk \
        %{buildroot}%{_texdir}/texmf-dist/tex/generic/babel/locale/ar
 
 pushd %{buildroot}%{_texdir}
-# ALWAYS NUKE THIS IF IT IS HERE.
 rm -rf texmf-var
-# AND NOW WE MAKE THE SYMLINK.
 ln -s ../../..%{_texmf_var} texmf-var
 popd
 
-# sync built/distro binaries
 pushd %{buildroot}%{_bindir}
 [ ! -e mfplain ] && ln -s mpost mfplain
 [ ! -e texlua ] && ln -s luatex texlua
 [ ! -e texluac ] && ln -s luatex texluac
 
-# remove latexmk
-# This lives in the "latexmk" package in Fedora.
 rm -f latexmk
 rm -rf %{buildroot}%{_texdir}/texmf-dist/scripts/latexmk
 rm -f %{buildroot}%{_datadir}/texlive/texmf-dist/doc/man/man1/latexmk.*
 
-# Fix symlinks for helper scripts
 rm -rf mktexmf
 ln -fs ../share/texlive/texmf-dist/scripts/texlive/mktexmf mktexmf
 popd
 
-
-# Move docs
 mkdir -p %{buildroot}%{_datadir}/
 mkdir -p %{buildroot}%{_infodir}/
 cp -R %{buildroot}%{_texdir}/texmf-dist/doc/man %{buildroot}%{_datadir}/
 find %{buildroot}%{_texdir}/texmf-dist/doc/man -type f | xargs rm -f
 mv %{buildroot}%{_texdir}/texmf-dist/doc/info/* %{buildroot}%{_infodir}/
 
-# Remove cjk-gs-integrate files
-# Yes, we probably should remove the source, but there is a possibility that we will
-# re-add this subpackage at some point.
 rm -rf %{buildroot}%{_bindir}/cjk-gs-integrate
 rm -rf %{buildroot}%{_texdir}/texmf-dist/scripts/cjk-gs-integrate
 rm -rf %{buildroot}%{_texdir}/texmf-dist/doc/fonts/cjk-gs-integrate
 rm -rf %{buildroot}%{_texdir}/texmf-dist/fonts/misc/cjk-gs-integrate
 
-# remove luajittex
 %if ! %{luajittex}
 rm -f %{buildroot}%{_mandir}/man1/luajittex.1* \
       %{buildroot}/usr/share/texlive/fmtutil.cnf.d/luajittex
 %endif
 
-# remove context-legacy
 rm -f %{buildroot}/usr/share/texlive/fmtutil.cnf.d/context-legacy
 
-# disable all formats
 sed -i '/^[a-z].*$/s/^/\#\!\ /' %{buildroot}%{_sysconfdir}/texlive/web2c/fmtutil.cnf
 
-# add reference to support old texmf tree
 sed -i -e 's|^TEXMFLOCAL.*|TEXMFLOCAL = $TEXMFROOT/texmf-local//|' %{buildroot}/%{_sysconfdir}/texlive/web2c/texmf.cnf
 
-# Make this perl module show up in @INC
 mkdir -p %{buildroot}%{_datadir}/perl5
 pushd %{buildroot}%{_datadir}/perl5
 ln -fs ../texlive/tlpkg/TeXLive TeXLive
@@ -24985,17 +24577,14 @@ popd
 
 rm -f %{buildroot}%{_mandir}/man1/texmfstart*
 
-# gnu-freefont
 mkdir -p %{buildroot}%{_datadir}/fonts
 pushd %{buildroot}%{_datadir}/fonts
 ln -s ../texlive/texmf-dist/fonts/opentype/public/gnu-freefont .
 popd
 
-# install AppStream metadata
 mkdir -p %{buildroot}%{_datadir}/appdata/
 install -m 644 %{SOURCE5} %{buildroot}%{_datadir}/appdata/
 
-# Some (most) of the binaries are ending up with RPATH despite our best efforts.
 for i in afm2pl afm2tfm aleph bibtex bibtex8 bibtexu chkdvifont chktex ctie ctangle ctwill ctwill-refsort \
          ctwill-twinx cweave detex disdvi dt2dv dv2dt dvi2tty dvibook dviconcat dvicopy dvilj dvilj2p dvilj4 \
          dvilj4l dvipng dvipos dvips dviselect dvispc dvisvgm dvitodvi dvitype eptex euptex gftodvi gftopk \
@@ -25011,19 +24600,14 @@ for i in afm2pl afm2tfm aleph bibtex bibtex8 bibtexu chkdvifont chktex ctie ctan
    fi
 done
 
-# And remove the rpath from this library.
 chrpath --delete %{buildroot}%{_libdir}/libptexenc.so.*
 
-# This map file provided by texlive-scripts is not useful and confuses lots of things when it ends up in pdftex.map
-# Renaming it should prevent it from being included
 mv %{buildroot}%{_texdir}/texmf-dist/fonts/map/dvips/tetex/dvipdfm35.map %{buildroot}%{_texdir}/texmf-dist/fonts/map/dvips/tetex/dvipdfm35.oldmap
 
 %if 0%{?build_tex4ht_java}
-# install java classes for tex4ht from source and remove the prebuilt one
 cp -f source/work/tex4ht-java/tex4ht.jar %{buildroot}%{_texdir}/texmf-dist/tex4ht/bin/tex4ht.jar
 %endif
 
-# SCRIPTLETS
 %pretrans base -p <lua>
 path = "/usr/share/texmf"
 st = posix.stat(path)
@@ -25055,25 +24639,16 @@ export TEXMFLOCAL=/usr/share/texlive/texmf-local
 %{_bindir}/mtxrun --generate &> /dev/null || :
 
 %transfiletriggerin kpathsea -- %{_texdir}
-# Commented lines are DEBUG mode
-# touch /usr/share/texlive/kpathsea.log
-# /usr/share/texlive/texmf-dist/scripts/texlive/mktexlsr --version 2>&1 | tee -a /usr/share/texlive/kpathsea.log || :
-# /usr/share/texlive/texmf-dist/scripts/texlive/mktexlsr --verbose 2>&1 | tee -a /usr/share/texlive/kpathsea.log || :
-# /usr/bin/sh -x %{_bindir}/texhash 2>&1 | tee -a /usr/share/texlive/kpathsea.log || :
 /usr/share/texlive/texmf-dist/scripts/texlive/mktexlsr 2> /dev/null || :
 export TEXMF=/usr/share/texlive/texmf-dist
 export TEXMFCNF=/usr/share/texlive/texmf-dist/web2c
 export TEXMFCACHE=/var/lib/texmf
-# %{_bindir}/fmtutil-sys --all 2>&1 | tee -a /usr/share/texlive/kpathsea.log || :
 %{_bindir}/fmtutil-sys --all &> /dev/null || :
 
 %transfiletriggerpostun kpathsea -- %{_texdir}
 /usr/share/texlive/texmf-dist/scripts/texlive/mktexlsr 2> /dev/null || :
 
 %transfiletriggerin kpathsea -- %{_texdir}/texmf-dist/fonts/map/dvips/
-# MixedMap list, from directory with _EVERY_ tex subpackage unpacked: for i in `grep -r "addMixedMap" tlpkg/ |cut -d ":" -f 2- | sort -n | uniq | cut -d " " -f 3`; do printf "$i|"; done
-# Map list, from directory with _EVERY_ tex subpackage unpacked: for i in `grep -r "addMap" tlpkg/ |cut -d ":" -f 2- | sort -n | uniq | cut -d " " -f 3`; do printf "$i|"; done
-# NO OTHER MAPS SHOULD BE ADDED. That road leads to madness.
 list=`grep "\.map" | sort -n | uniq`
 while read -r line; do
         [ -z "$line" ] && continue
@@ -25086,14 +24661,10 @@ while read -r line; do
                 fi
         fi
 done <<< "$list"
-# With the demise of updmap-map, we need to make system maps here.
-# %{_bindir}/updmap-sys --quiet --nomkmap >/dev/null || :
 yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %{_bindir}/updmap-sys --quiet --force 2>&1 || :
 
 %transfiletriggerpostun kpathsea -- %{_texdir}/texmf-dist/fonts/map/dvips/
-# I am not sure we need to do this, but it is not harmful.
-# TODO: see if we can safely remove everything above the updmap-sys calls
 list=`grep "\.map" | sort -n | uniq`
 while read -r line; do
         [ -z "$line" ] && continue
@@ -25106,8 +24677,6 @@ while read -r line; do
                 fi
         fi
 done <<< "$list"
-# With the demise of updmap-map, we need to make system maps here.
-# %{_bindir}/updmap-sys --quiet --nomkmap >/dev/null || :
 yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %{_bindir}/updmap-sys --quiet --force 2>&1 || :
 
@@ -25124,7 +24693,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %{_texdir}/texlive.tlpdb
 %{_texdir}/tlpkg/texlive.tlpdb
 %{_rpmmacrodir}/macros.texlive
-# Mostly we own directories.
 %dir %{_sysconfdir}/texlive
 %dir %{_sysconfdir}/texlive/dvips
 %dir %{_sysconfdir}/texlive/dvips/config
@@ -25307,7 +24875,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %license knuth.txt
 %{_texdir}/texmf-dist/bibtex/bib/base/
 %{_texdir}/texmf-dist/bibtex/bst/base/
-# exclude bibtex8 stuff
 %exclude %{_texdir}/texmf-dist/bibtex/csf/base/
 %{_mandir}/man1/bibtex.1*
 %doc %{_texdir}/texmf-dist/doc/bibtex/
@@ -27052,7 +26619,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %attr(0644, root, root) %verify(not md5 size mtime) %ghost %{_texdir}/texmf-dist/ls-R
 %attr(0644, root, root) %verify(not md5 size mtime) %ghost %{_texdir}/texmf-local/ls-R
 
-
 %files lib-devel
 %dir %{_includedir}/kpathsea
 %{_includedir}/kpathsea/*
@@ -27393,13 +26959,8 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %files context
 %license lppl1.3c.txt
 %{_bindir}/context
-# %%{_bindir}/contextjit
-# %%{_bindir}/luatools
 %{_bindir}/mtxrun
-# %%{_bindir}/mtxrunjit
-# %%{_bindir}/texexec
 %{_mandir}/man1/context.1*
-# %%{_mandir}/man1/luatools.1*
 %{_mandir}/man1/mtx-babel.1*
 %{_mandir}/man1/mtx-base.1*
 %{_mandir}/man1/mtx-bibtex.1*
@@ -27423,7 +26984,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %{_mandir}/man1/mtx-interface.1*
 %{_mandir}/man1/mtx-kpse.1*
 %{_mandir}/man1/mtx-metapost.1*
-# %%{_mandir}/man1/mtx-metatex.1*
 %{_mandir}/man1/mtx-modules.1*
 %{_mandir}/man1/mtx-package.1*
 %{_mandir}/man1/mtx-patterns.1*
@@ -27436,7 +26996,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %{_mandir}/man1/mtx-spell.1*
 %{_mandir}/man1/mtx-synctex.1*
 %{_mandir}/man1/mtx-texworks.1*
-# %%{_mandir}/man1/mtx-timing.1*
 %{_mandir}/man1/mtx-tools.1*
 %{_mandir}/man1/mtx-unicode.1*
 %{_mandir}/man1/mtx-unzip.1*
@@ -27445,8 +27004,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %{_mandir}/man1/mtx-watch.1*
 %{_mandir}/man1/mtx-youless.1*
 %{_mandir}/man1/mtxrun.1*
-# %%{_mandir}/man1/texexec.1*
-# %%{_texdir}/texmf-dist/bibtex/bst/context/
 %exclude %{_texdir}/texmf-dist/tex/context/third/pgf
 %exclude %{_texdir}/texmf-dist/scripts/context/perl/mptopdf.pl
 %{_texdir}/texmf-dist/context/
@@ -27469,9 +27026,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %{_texdir}/texmf-dist/scripts/context/
 %{_texdir}/texmf-dist/tex/context/
 %{_texdir}/texmf-dist/tex/generic/context/
-# %%{_texdir}/texmf-dist/tex/latex/context/
-# %%{fmtutil_cnf_d}/context
-# move to texlive-extentions in EPEL
 %exclude %{_texdir}/texmf-dist/doc/context/
 
 %files auxhook
@@ -27649,8 +27203,6 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %files minitoc
 %license lppl1.3c.txt
 %{_texdir}/texmf-dist/tex/latex/minitoc/
-# drop minitoc/minitoc.dtx due to bad license
-# %%doc %%{_texdir}/texmf-dist/doc/latex/minitoc/
 
 %files notoccite
 %license pd.txt
@@ -27844,650 +27396,3 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 %license lppl1.3c.txt
 %doc %{_texdir}/texmf-dist/doc/latex/hypcap
 %{_texdir}/texmf-dist/tex/latex/hypcap
-
-%changelog
-* Wed Jan 14 2026 eabdullin <eabdullin@almalinux.org> - 13:20240311-6.alma.1
-- Exclude tex4ht-java classes for i686 as it requires javac for building
-
-* Fri Dec 06 2024 Than Ngo <than@redhat.com> - 13:20240311-6
-- Resolves: RHEL-70243, remove xdvi due to removal of X11 in ghostscript
-- Resolves: RHEL-69757, fix python-sphinx FTBFS
-
-* Fri Nov 08 2024 Than Ngo <than@redhat.com> - 13:202403
-- Add two subpackages for texlive 2024: firstaid, hypcap
-  can't find latex2e-first-aid-for-external-files.ltx file
-- Drop luajittex
-Resolves: RHEL-65862
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 13:20240311-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Oct 14 2024 Than Ngo <than@redhat.com> - 13:20240311-3
-- include luajit for x86_64 only as it only supports this arch
-- fix requirement on tex-kpathsea, texlive-base
-- fix unicode issues
-- add rpminspect.yaml
-
-Related: RHEL-59868
-
-* Mon Oct 07 2024 Than Ngo <than@redhat.com> - 13:20240311-2
-- removed obsoleted patch
-- fixed file conflicts in bibtex, oberdiek, xetex, attachfile, xepersian
-- fixed texlive-docindex conflict with texlive-base
-Related: RHEL-59868
-Resolves: RHEL-53483, RHEL-53786
-
-* Sat Oct 05 2024 Than Ngo <than@redhat.com> - 13:20240311-1
-- Resolves: RHEL-59868, update to texlive-2024
-
-* Tue Jul 02 2024 Than Ngo <than@redhat.com> - 12:20230311-19
-- Resolves: RHEL-45900, convert license to SPDX
-
-* Wed Jun 26 2024 Than Ngo <than@redhat.com> - 12:20230311-18
-- Fixed eufm font mapping
-- Added missing license and fixed file list in texlive-plain
-Related: RHEL-34826
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 12:20230311-17
-- Bump release for June 2024 mass rebuild
-
-* Sat Jun 22 2024 Than Ngo <than@redhat.com> - 12:20230311-16
-- disable Build in parallel due to random build error
-Related: RHEL-34826
-
-* Fri Jun 21 2024 Than Ngo <than@redhat.com> - 12:20230311-15
-- add missing lua-uni-algos and dependency in texlive-luaotfload
-Related: RHEL-34826
-
-* Mon Jun 10 2024 Than Ngo <than@redhat.com> - 12:20230311-14
-- texlive should use it's own xpdf based library
-- fixed rpminspect issues
-- fixed source urls
-Related: RHEL-34826
-
-* Mon Jun 03 2024 Than Ngo <than@redhat.com> - 12:20230311-13
-- Resolves: RHEL-34826, rebuilt against new xpdf
-
-* Fri Feb 02 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 12:20230311-12
-- Rebuilt for ICU 74
-
-* Wed Aug 09 2023 Than Ngo <than@redhat.com> - 12:20230311-11
-- cleanup deps
-
-* Fri Jul 28 2023 Than Ngo <than@redhat.com> - 12:20230311-10
-- remove LPPL-1.3 as it is not recognized by SPDX
-
-* Fri Jul 14 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 12:20230311-9
-- Rebuilt for ICU 73.2
-
-* Wed Jul 05 2023 Than Ngo <than@redhat.com> - 12:20230311-8
-- fix mtxrun stub
-- patch texmfcnf.lua
-- fix mptopdf.pl and thumbpdf.pl to have proper interpreter lines
-
-* Tue Jun 27 2023 Than Ngo <than@redhat.com> - 12:20230311-7
-- fix deps, hopatch.sty was moved from oberdiek into seperates packages
-
-* Tue Jun 27 2023 Than Ngo <than@redhat.com> - 12:20230311-6
-- fix deps, hypdoc.sty and pdfcol.sty were moved from oberdiek into seperates packages
-
-* Tue Jun 20 2023 Than Ngo <than@redhat.com> - 12:20230311-5
-- remove arabxetex from ELN
-- fix luatex security, CVE-2023-32700
-
-* Tue Jun 20 2023 Than Ngo <than@redhat.com> - 12:20230311-4
-- updated scriptlet to generate system TL font maps
-- drop tibetan
-
-* Tue Jun 06 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 12:20230311-3
-- Remove unnecessary dependency on fontawesome-fonts
-
-* Tue May 30 2023 Than Ngo <than@redhat.com> - 12:20230311-2
-- migrated to SPDX licenses
-
-* Sun May 28 2023 Than Ngo <than@redhat.com> - 12:20230311-1
-- update to texlive-2023
-
-* Mon Feb 14 2022 Than Ngo <than@redhat.com> - 9:20200406-25
-- Resolves: #2031879, fix invalid symlink to mktexmf
-
-* Sun Dec 12 2021 Than Ngo <than@redhat.com> - 9:20200406-24
-- Related: #2014453, fixed dependencies 
-
-* Tue Oct 19 2021 Than Ngo <than@redhat.com> - 9:20200406-23
-- Resolves: #2014453, runtime requirement on python-unversioned-command
-
-* Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 9:20200406-22
-- Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
-  Related: rhbz#1991688
-
-* Mon Jul 05 2021 Than Ngo <than@redhat.com> - 9:20200406-21
-- Related: #1960650, updated create-clean-texlive.sh, dropped ps2pk
-
-* Tue Jun 22 2021 Mohan Boddu <mboddu@redhat.com> - 9:20200406-20
-- Rebuilt for RHEL 9 BETA for openssl 3.0
-  Related: rhbz#1971065
-
-* Sun Jun 20 2021 Than Ngo <than@redhat.com> - 9:20200327-19
-- Related: #1960650, add create-clean-texlive.sh to generate clean tarball from released build tarballs, update URLs
-
-* Fri May 28 2021 Than Ngo <than@redhat.com> - 9:20200327-18
-- Related: #1960650 - fixed license tags and rpath issue
-
-* Tue May 25 2021 Than Ngo <than@redhat.com> - 9:20200327-17
-- Resolves: #1960650 - Texlive is missing xpatch.sty
-
-* Tue May 18 2021 Than Ngo <than@redhat.com> - 9:20200327-16
-- Related: #1958286, Rebuild Texlive due to API/ABI change in poppler
-
-* Mon May 10 2021 Than Ngo <than@redhat.com> - 9:20200327-15
-- Resolves: #1958286, Rebuild Texlive due to API/ABI change in poppler
-
-* Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 9:20200327-14
-- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
-
-* Fri Feb 12 2021 Than Ngo <than@redhat.com> - 9:20200327-13
-- built sfmath as noarch
-
-* Thu Feb 11 2021 Than Ngo <than@redhat.com> - 9:20200327-12
-- add missing sfmath
-
-* Tue Feb 09 2021 Than Ngo <than@redhat.com> - 9:20200327-11
-- updated latex source - htlatex command can't find latex2e-first-aid-for-external-files.ltx file
-- dropped latex-bin
-
-* Mon Feb 08 2021 Than Ngo <than@redhat.com> - 9:20200327-10
-- Fixed scriptlet failure
-
-* Mon Feb 01 2021 Than Ngo <than@redhat.com> - 9:20200327-9
-- Resolves: #1923259, add missing acronym and relsize
-
-* Mon Jan 25 2021 Than Ngo <than@redhat.com> - 9:20200327-8
-- Resolves: #1919975, Fix paths in pkgconfig files
-
-* Tue Jan 19 2021 Troy Dawson <tdawson@redhat.com> - 9:20200327-7
-- Rebuild for poppler 21.01.0
-
-* Thu Jan 14 2021 Than Ngo <than@redhat.com> - 9:20200327-5
-- Fixed bz#1915756 - multilib issue
-
-* Tue Jan 12 2021 Than Ngo <than@redhat.com> - 9:20200327-4
-- Fixed bz#1910000, add missing gnu-freefont
-
-* Sun Dec 06 2020 Than Ngo <than@redhat.com> - 9:20200327-3
-- Resolves: #1899651, #1899631, added tex(preview.sty) need by latex2html and texi2html
-
-* Thu Nov 19 2020 Than Ngo <than@redhat.com> - 9:20200327-2
-- moved texlive.tlpdb.xz to lookaside cache
-- updated source url
-- cleaned up scriptlets and rpm file lists
-- fixed luatex issue found by tier1 test
-- added obsolete metapackage to handle obsolete texlive subpackages
-
-* Wed Nov 18 2020 Than Ngo <than@redhat.com> - 9:20200327-1
-- update to 20200327
-
-* Wed Jun 03 2020 Than Ngo <than@redhat.com> - 7:20180414-17
-- Related: #1829136, fix for tps-rpmtest
-
-* Wed May 06 2020 Than Ngo <than@redhat.com> - 7:20180414-16
-- Resolves: #1829136, add missing pst-tools, pst-arrow and fix the dependency issue
-
-* Mon Apr 06 2020 Than Ngo <than@redhat.com> - 7:20180414-15
-- Resolves: #1796238, add missing tlmgr
-
-* Fri Jun 28 2019 Marek Kasik <mkasik@redhat.com> - 7:20180414-14
-- Rebuild due to soname bump in poppler-0.66.0-21
-- Resolves: #1715843
-
-* Fri Jan 18 2019 Than Ngo <than@redhat.com> - 7:20180414-13
-- Resolves: #1665917, annocheck distro flag failures
-
-* Thu Nov 08 2018 Than Ngo <than@redhat.com> - 7:20180414-12
-- texconfig is needed in texconfig-sys, added Requirement texlive-texconfig
-- multilib issue detected by rpmdiff
-- drop obsoleted patch for poppler-0.58
-- XML validity issue
-  Related: #1602712
-
-* Fri Oct 05 2018 Than Ngo <than@redhat.com> - 7:20180414-11
-- Resolves: #1602712, review covscan
-
-* Thu Sep 27 2018 Than Ngo <than@redhat.com> - 7:20180414-10
-- Resolves: #1632804, CVE-2018-17407
-
-* Fri Sep 21 2018 Than Ngo <than@redhat.com> - 7:20180414-9
-- Fixed #1624178, another annocheck distro flag failures
-
-* Wed Sep 12 2018 Than Ngo <than@redhat.com> - 7:20180414-8
-- Fixed #1624178 annocheck distro flag failures
-
-* Tue Jul 31 2018 Than Ngo <than@redhat.com> - 7:20180414-7
-- fixed VerifyTest
-
-* Thu Jul 12 2018 Marek Kasik <mkasik@redhat.com> - 7:20180414-6
-- Rebuild for poppler-0.66.0
-- Backport required fixes
-
-* Wed Jul 11 2018 Than Ngo <than@redhat.com> - 7:20180414-5
-- fixed trigger error
-
-* Mon Jul 09 2018 Than Ngo <than@redhat.com> - 7:20180414-4
-- adjust python3 shebang to make it point at #!%%{_python3}
-
-* Thu Jul 05 2018 Than Ngo <than@redhat.com> - 7:20180414-3
-- fixed source url 
-
-* Mon Jun 18 2018 Than Ngo <than@redhat.com> - 7:20180414-2
-- fixed tetex-dvips dependency
-
-* Tue May 29 2018 Than Ngo <than@redhat.com> - 7:20180414-1
-- update to 2018
-
-* Tue May 29 2018 Than Ngo <than@redhat.com> - 7:20170524-11                                                           
-- add Provides: tetex-latex to the latex subpackage
-
-* Mon May 28 2018 Than Ngo <than@redhat.com> - 7:20170524-10
-- rebuild against new poppler
-
-* Mon May 07 2018 Than Ngo <than@redhat.com> - 7:20170524-9
-- fixed FTBFS in rhel8 mass rebuild, mangling shebang
-- added python3 support
-
-* Tue Mar 27 2018 Than Ngo <than@redhat.com> - 7:20170524-8
-- cleanup
-- disabled t1lib
-
-* Wed Mar 07 2018 Than Ngo <than@redhat.com> - 7:20170524-7
-- fixed conflicting requests: texlive-collection-basic, fontawesome
-
-* Sun Jan 28 2018 Than Ngo <than@redhat.com> - 7:20170524-6
-- fix wrong provides tex(english.ldf)
-- add babel-english. add fontawesome, awesomebox
-- add reference to support old texmf tree
-- fix build issue, not found html.sty and texinfo.tex
-
-* Sun Jan 28 2018 Than Ngo <than@redhat.com> - 7:20170524-5
-- fix typo in pdflatex which causes several build failures
-
-* Fri Jan 26 2018 Than Ngo <than@redhat.com> - 7:20170524-4
-- add ctablestack, luatex85, dvisvgm
-- add provide tetex-dvips
-- fix changelog
-
-* Fri Jan 26 2018 Than Ngo <than@redhat.com> - 7:20170524-3
-- add anyfontsize, classpack, collection-htmlxml, latex2man
-- add provide tetex-tex4ht, jadetex, tetex-tex4ht, texlive-collection-htmlxml, tex(anyfontsize.sty), texlive-latex2man
-
-* Thu Jan 25 2018 Than Ngo <than@redhat.com> - 7:20170524-2
-- add capt-of, eqparbox, needspace, tabulary, upquote which are needed
-  to build krb5
-
-* Sun Jan 21 2018 Than Ngo <than@redhat.com> - 7:20170524-1
-- update to TeX Live 2017
-- merge spot's changes
-
-* Mon Sep 21 2015 Than Ngo <than@redhat.com> - 2:2012-38.20130427_r30134
-- Resolves: bz#1198299, directory not owned by any package issue
-
-* Thu Sep 17 2015 Than Ngo <than@redhat.com> - 2:2012-37.20130427_r30134
-- Resolves: bz#1198299, add texlive-adjustbox
-
-* Tue Jun 09 2015 Than Ngo <than@redhat.com> - 2:2012-36.20130427_r30134
-- fix rpath issue in mpost (rpmdiff)
-
-* Mon Jun 08 2015 Than Ngo <than@redhat.com> - 2:2012-35.20130427_r30134
-- Resolves: bz#948318, wrong selinux context
-
-* Thu Apr 23 2015 Than Ngo <than@redhat.com> - 2:2012-34.20130427_r30134
-- Resolves: bz#1064453, add missing texlive-metapost and groff.enc
-  Resolves: bz#948532, add missing manpages for pdfxmltex, xmltex
-  Resolves: bz#1213886, tex4ht-bin requires latex
-  Resolves: bz#1217556, port for poppler-0.26.5
-  Resolves: bz#1035679, scriptlet errors when installing texlive packages
-  Resolves: bz#1184987, add texlive-titling
-
-* Tue Aug 19 2014 Than Ngo <than@redhat.com> - 2:2012-33.20130427_r30134
-- Resolves: bz#1125696
-
-* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2:2012-32.20130427_r30134
-- Mass rebuild 2014-01-24
-
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2:2012-31.20130427_r30134
-- Mass rebuild 2013-12-27
-
-* Wed Nov 20 2013 Than Ngo <than@redhat.com> - 2:2012-30.20130427_r30134
-- bz#1035679, Scriptlet errors
-
-* Wed Nov 20 2013 Than Ngo <than@redhat.com> - 2:2012-29.20130427_r30134
-- fix issue in RPath
-
-* Wed Nov 13 2013 Than Ngo <than@redhat.com> - 2:2012-28.20130427_r30134
-- fix multilib issue 
-- fix RPM requirement
-- fix issue in RPath
-- fix issue in XML validity
-
-* Wed Aug 14 2013 Than Ngo <than@redhat.com> - 2:2012-27-20130427
-- compile sources with -fno-strict-overflow
-- fix file permission
-
-* Wed Aug 14 2013 Than Ngo <than@redhat.com> - 2:2012-26-20130427
-- do not mark symlinks as %dir
-
-* Tue Jun 25 2013 Marek Kasik <mkasik@redhat.com> - 2012-25.1-20130427
-- Rebuild (poppler-0.22.5)
-
-* Fri Jun 21 2013 Than Ngo <than@redhat.com> - 2012-25-20130427
-- add missing dvipng
-
-* Wed Jun 19 2013 Than Ngo <than@redhat.com> - 2012-24-20130427
-- add missing fncychap, fontware, framed, sectsty, threeparttable, tocloft
-wrapfig, xtab
-
-* Fri Jun 14 2013 Than Ngo <than@redhat.com> - 2012-23-20130427
-- adapt for rhel
-
-* Mon Apr 29 2013 Tom Callaway <spot@fedoraproject.org> - 2012-22-20130427
-- obsolete/provide ctan-musixtex-fonts and tex-musixtex
-
-* Sat Apr 27 2013 Jindrich Novy <novyjindrich@gmail.com> - 2012-21-20130427
-- add missing shebang to context script
-- mark language.dat as config file (#929367)
-- add scripts for checking out sources and CTAN archives
-
-* Wed Mar 27 2013 Jindrich Novy <novyjindrich@gmail.com> - 2012-20-20130321
-- bring chkweb back to life
-- fix context script (#924918)
-- prefer scripts installed from sources than from CTAN
-- BR: ghostscript-devel because of dvisvgm (#924662)
-
-* Tue Mar 19 2013 Jindrich Novy <novyjindrich@gmail.com> - 2012-19-20130318
-- fix wrapper for context, remove chkweb man page (#910952)
-
-* Mon Mar 11 2013 Ralf Corsépius <corsepiu@fedoraproject.org> - 2012-18-20130310
-- Remove %%config from %%{_sysconfdir}/rpm/macros.*
-(https://fedorahosted.org/fpc/ticket/259).
-
-* Fri Mar  8 2013 Jindrich Novy <jnovy@redhat.com> 2012-17-20130310
-- run updmap-sys --syncwithtrees posttrans (#915086)
-- don't conflict with other packages (#913678)
-- obsolete tex-cm-lgc (#907728)
-- obsolete tex-kerkis (#907726)
-- fix clashes with xmltex (#877690)
-- use fedora latexmk instead of texlive latexmk (#914689)
-- fix broken symlinks in /usr/bin (#910952)
-- fmtutil doesn't print jadetex errors any more (#875266)
-- fix post scriptlets
-
-* Tue Feb  5 2013 Jindrich Novy <jnovy@redhat.com> 2012-16-20130205
-- fix symlinks pointing to system utilities (#907643)
-- add BR: texinfo because of makeinfo
-
-* Mon Jan 28 2013 Jindrich Novy <jnovy@redhat.com> 2012-15-20130131
-- enlarge tex(latex) dependency set, introduce tex(latex-base) (#904147)
-- fix post-scriptlets (#875257)
-- ship macros.texlive (#885762)
-- depend directly on texlive-kpathsea-lib
-- disable rpath
-
-* Fri Jan 18 2013 Marek Kasik <mkasik@redhat.com> 2012-14-20130102
-- Rebuild (poppler-0.22.0)
-
-* Fri Jan 11 2013 Jindrich Novy <jnovy@redhat.com> 2012-13-20130102
-- make dvips require latex-fonts (#879661)
-
-* Mon Jan  7 2013 Jindrich Novy <jnovy@redhat.com> 2012-12-20130102
-- fix dependencies and upgrade path (#892054, #891709)
-- do not ship windows and other unneeded files
-
-* Wed Jan  2 2013 Jindrich Novy <jnovy@redhat.com> 2012-11-20130102
-- sync with CTAN
-- added new buildrequires
-- don't use texlive's psutils
-- don't obsolete latexmk (#868996)
-
-* Thu Dec  6 2012 Jindrich Novy <jnovy@redhat.com> 2012-10-20121205
-- sync with CTAN
-- compile also C++ sources with -fno-strict-aliasing
-- ship adhocfilelist
-- fix changelog dates
-
-* Tue Nov 20 2012 Jindrich Novy <jnovy@redhat.com> 2012-9-20121120
-- obsolete metapost-metauml (#573863)
-- update BR perl-MD5 to perl(Digest::MD5) - required for updmap
-- remove redundant posttrans executions in texlive-base (#865650)
-- own ls-R in texmf-local directory
-
-* Wed Nov 14 2012 Jindrich Novy <jnovy@redhat.com> 2012-8-20121115
-- prevent sed from being verbose in install log when uninstalling
-- be sure the old /usr/share/texmf tree is indexed and searched by
-kpathsea (#876710)
-- drop patch to fix build for dvisvgm, it is now applied upstream
-- fix dependencies in texlive and texlive-base subpackages (#875364)
-
-* Sat Nov 10 2012 Jindrich Novy <jnovy@redhat.com> 2012-7-20121107
-- run mtxrun only once per transaction (#865650), this considerably
-speeds up installation time
-
-* Wed Nov  7 2012 Jindrich Novy <jnovy@redhat.com> 2012-6-20121107
-- use -std=c++11 for all C++ apps in texlive to avoid symbol problems
-(thanks to Jakub Jelinek)
-
-* Sun Nov  4 2012 Jindrich Novy <jnovy@redhat.com> 2012-5-20121024
-- don't conflict with latexmk (#868996)
-- unify versioning for both binary and noarch subpackages
-- remove lcdf-typetools hack for s390(x)
-
-* Wed Oct 24 2012 Jindrich Novy <jnovy@redhat.com> 2012-3-20121024
-- sync with upstream - fixes problem lcdf-typetools tests
-- disable largefile support to fix pdflatex on 32bit arches (#872231)
-- put compatibility TEXMF tree reference into texm-local instead
-symlinking it to /usr/share/texmf directly
-
-* Fri Oct 19 2012 Jindrich Novy <jnovy@redhat.com> 2012-3-20121019
-- sync with upstream sources
-- make /usr/share/texmf visible to kpathsea, make texmf-local
-pointing to it (#867656, #864875)
-- fix versioning of binary packages
-
-* Tue Oct  9 2012 Jindrich Novy <jnovy@redhat.com> 2012-3-20120926
-- obsolete chktex (#864211)
-- make config.ps a config file (#441171)
-- fix post/postun scriptlet dependencies
-- all subpackages now have %%dist tag
-
-* Sat Oct  6 2012 Jindrich Novy <jnovy@redhat.com> 2012-2-20120926
-- drop relase subpackage (no more needed as TL is now in Fedora)
-- fix -doc dependencies
-- remove (not-built) asymtote from source tarball
-- undefined catalogue version defaults to 0
-- perform automatic license audit
-- include also packages not part of any scheme
-- don't strip binaries so that we can generate debuginfo (#863635)
-- clean up depsolver
-
-* Wed Oct  3 2012 Jindrich Novy <jnovy@redhat.com> 2012-1-20120926
-- introduce TeX Live 2012 to Fedora (#488651)
-- fixes: #619481, #759534, #814880, #819157
-
-* Thu Jun 14 2012 Jindrich Novy <jnovy@redhat.com> 2012-1-20120613
-- update to 2012 final
-- obsolete system latexmk
-- include dvisvgm back
-
-* Mon Apr  9 2012 Jindrich Novy <jnovy@redhat.com> 2012-0.1.20120408
-- temporarily disable dvisvgm due to gcc-4.7 compilation problems
-
-* Tue Jul 26 2011 Jindrich Novy <jnovy@redhat.com> 2011-1.20110726
-- update to the official TeX Live 2011 release
-
-* Sun Mar 13 2011 Jindrich Novy <jnovy@redhat.com> 2011-0.2.20110313
-- bump version to fix koma-skript versioning problem
-
-* Mon Feb 28 2011 Jindrich Novy <jnovy@redhat.com> 2011-0.1.20110227
-- fix upgrade path with old TL2007 xetex, context or dvips installed
-- fix package generation bug that caused some package might be missing
-from the repository
-(http://www.linux.cz/pipermail/texlive/2011-February/000086.html)
-- fix upstream source URLs
-
-* Tue Jan 25 2011 Jindrich Novy <jnovy@redhat.com> 2011-0.1.20110120
-- bump release to 2011 (we are using the 2011/dev SVN version)
-- add more file virtual provides (TFM, TTF, TTC, PFA, PFB, PCF, OTF,
-TEX, CNF, CFG, DEF, DAT, LDF, FD, ENC, MAP, VF, VPL, CLO, BUG, BUG2)
-
-* Thu Dec 23 2010 Jindrich Novy <jnovy@redhat.com> 2010-14.20110105
-- sync with upstream
-- install texlive.tlpdb for autodep finder
-
-* Wed Dec 15 2010 Jindrich Novy <jnovy@redhat.com> 2010-13.20101215
-- sync with upstream as of 15th Dec
-- fix dangling symlink (thanks to Michel Alexandre Salim)
-
-* Fri Nov 12 2010 Jindrich Novy <jnovy@redhat.com> 2010-13.20101112
-- temporarily disable dvi2tty because of failing test suite
-- package /etc/texmf and point texmf-config there
-
-* Fri Nov  5 2010 Jindrich Novy <jnovy@redhat.com> 2010-13.20101102
-- make release package part of the main build
-
-* Mon Oct 18 2010 Jindrich Novy <jnovy@redhat.com> 2010-12.20101016
-- texlive-jadetex-bin obsoletes jadetex
-
-* Fri Oct  8 2010 Jindrich Novy <jnovy@redhat.com> 2010-12.20101007
-- fix symlinks in /usr/bin so that they are not pointing to wrong location
-
-* Thu Oct  7 2010 Jindrich Novy <jnovy@redhat.com> 2010-11.20101007
-- sync with the latest TL2010 sources
-- don't make redundant copies of binaries, symlink them
-- fix symlinks to perl utilities
-
-* Wed Aug 25 2010 Jindrich Novy <jnovy@redhat.com> 2010-10.20100814
-- add obsolete of dvisvgm to allow smooth updates
-
-* Mon Aug 23 2010 Jindrich Novy <jnovy@redhat.com> 2010-9.20100814
-- fix file attributes and rpmlint warnings
-- define libdir when calling configure
-- rebuild against new poppler
-
-* Thu Jul 15 2010 Jindrich Novy <jnovy@redhat.com> 2010-8.20100715
-- move all the licenses and base directory hierarchy to texlive-base
-noarch subpackage
-- add automatic licensing code
-
-* Fri Jun  4 2010 Jindrich Novy <jnovy@redhat.com> 2010-7.20100604
-- sync with upstream (introducing mptopdf)
-- compile C source with -fno-strict-aliasing
-
-* Mon May 31 2010 Jindrich Novy <jnovy@redhat.com> 2010-7.20100531
-- switch to "tlpretest" source tree
-- add lua and ruby dependencies to packages requiring them
-- generate global package database "texlive.tlpdb" directly from
-tlpobj files shipped with each package
-
-* Wed May 19 2010 Jindrich Novy <jnovy@redhat.com> 2010-6.20100521
-- disable chktex so that build passes
-- fix dist tags in releases in binary packages
-
-* Fri Apr 30 2010 Jindrich Novy <jnovy@redhat.com> 2010-5.20100430
-- add dependencies resolution among biblatex files
-- another %%postun scriptlets fix
-
-* Wed Apr 21 2010 Jindrich Novy <jnovy@redhat.com> 2010-4.20100421
-- add Requires(posttrans) to the main package
-
-* Mon Apr 19 2010 Jindrich Novy <jnovy@redhat.com> 2010-3.20100419
-- bump version of binaries because of the kpathsea soname increase
-
-* Fri Apr 16 2010 Jindrich Novy <jnovy@redhat.com> 2010-0.1.20100416
-- sync with upstream, remove ptex stuff for now
-
-* Fri Apr 09 2010 Jindrich Novy <jnovy@redhat.com> 2010-0.1.20100329
-- use 2010 prefix
-- do not ship/build asymptote (#548761)
-
-* Fri Mar 26 2010 Jindrich Novy <jnovy@redhat.com> 2009-3.20100326
-- declare fmutil.cnf, updmap.cfg, context.cnf and texmf.cnf as config files
-so that they don't get overwritten with texlive-kpathsea update
-- move man and info pages to the main packages, not -doc
-
-* Fri Feb 19 2010 Jindrich Novy <jnovy@redhat.com> 2009-3.20100219
-- blacklist a4wide.sty because of bad (noinfo) license
-
-* Tue Nov 10 2009 Jindrich Novy <jnovy@redhat.com> 2009-2
-- install man and info pages into proper locations visible
-by man and info
-- update scriptlets
-- remove xindy bits
-
-* Mon Nov 09 2009 Jindrich Novy <jnovy@redhat.com> 2009-1
-- update to oficcially released TeX Live 2009
-- enable large file support
-
-* Sun Nov 01 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.13
-- remove postun scriptlet to avoid accidential removal of texmf bits
-when not removing the package
-
-* Fri Oct 23 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.12
-- tighten kpathsea devel dependency
-
-* Tue Oct 20 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.11
-- fix generation of packages that ships only documentation
-- fix versioning of packages without version but with revision
-- fix heuristics for gathering .sty files dependencies
-- include packages under GFSL license
-- make files in old texmf tree from previous installs visible
-- do not obsolete old kpathsea, try to coexist
-- remove dvipdfm, dvipdfmx,depend of Fedora ones
-
-* Sun Oct 18 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.10
-- TL2007 compatibility fixes:
-- create /usr/share/texmf symlink
-- clean all in post scriptlets
-
-* Fri Oct 02 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.9
-- fix kpathsea Provides/Obsoletes
-
-* Tue Sep 29 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.8
-- sync with latest upstream
-
-* Sat Sep 12 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.7
-- make kpathsea independent on the main texlive package
-
-* Thu Sep 10 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.6
-- remove packages under GFSL non-free license (tex-gyre)
-
-* Thu Sep  3 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.5
-- fix dependencies to hyphenation packages
-- fix provides/obsoletes
-
-* Mon Aug 31 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.4
-- require recommended LaTeX bits, the installation of pure
-scheme-basic is too minimalistic
-
-* Tue Aug 25 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.3
-- require system psutils and t1utils and don't build the TL ones
-- correctly obsolete old kpathsea
-- binaries now have -bin postfix
-- support for Fedora fonts
-
-* Thu Aug 20 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.2
-- add tetex-* virtual provides
-- fix unversioned requires
-- filter out unwanted libs and utilities from source
-
-* Wed Aug 12 2009 Jindrich Novy <jnovy@redhat.com> 2009-0.1
-- update to TeX Live 2009 - pretest
-
-* Mon Jun 29 2009 Jindrich Novy <jnovy@redhat.com> 2008-0.2
-- update to today's svn sources of binaries from upstream
-- fix directory -> symlink conversion
-- add ly1 (#488651)
-
-* Thu Aug 14 2008 Jindrich Novy <jnovy@redhat.com> 2008-0.1
-- initial packaging for TeX Live 2008
-- wrote tl2rpm.c to autogenerate packages and post scriptlets
-from TeX Live metadata
-- fix kpathsea default search path

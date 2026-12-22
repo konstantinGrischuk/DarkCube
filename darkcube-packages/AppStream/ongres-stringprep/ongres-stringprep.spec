@@ -35,7 +35,6 @@ This package contains javadoc for %{name}
 %autosetup -p1 -n "%upstream_name-%{version}"
 find \( -name '*.jar' -o -name '*.class' \) -delete
 
-# velocity-2 dependencies
 %pom_add_dep org.apache.commons:commons-lang3 codegenerator
 %pom_add_dep org.slf4j:slf4j-simple codegenerator
 
@@ -45,7 +44,6 @@ find \( -name '*.jar' -o -name '*.class' \) -delete
 %pom_remove_plugin :maven-source-plugin
 %pom_remove_plugin -r :maven-javadoc-plugin
 
-# codegenerator is only needed at build time, and has extra dependencies
 %mvn_package com.ongres.stringprep:codegenerator __noinstall
 
 %build
@@ -59,53 +57,3 @@ find \( -name '*.jar' -o -name '*.class' \) -delete
 
 %files javadoc -f .mfiles-javadoc
 %license LICENSE
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.1-16
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Fri Aug 09 2024 Marián Konček <mkoncek@redhat.com> - 1.1-15
-- Rebuild without generated Requires
-
-* Thu Aug 01 2024 Marián Konček <mkoncek@redhat.com> - 1.1-14
-- Set JDK version to 1.8
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.1-13
-- Bump release for June 2024 mass rebuild
-
-* Thu May 16 2024 Zuzana Miklankova <zmiklank@redhat.com> - 1.1-12
-- bump release for rebuild with gating.yaml
-
-* Mon Mar 04 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 1.1-11
-- Move velocity-2 dependencies to codegenerator
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Jul 25 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 1.1-8
-- Drop codegenerator from install
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Fri Jul 08 2022 Jiri Vanek <jvanek@redhat.com> - 1.1-4
-- Rebuilt for Drop i686 JDKs
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Fri Feb 12 2021 Ondrej Dubaj <odubaj@redhat.com> - 1.1-1
-- initial rpm

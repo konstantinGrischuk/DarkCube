@@ -1,20 +1,12 @@
 %bcond_without compat
 %bcond_without sanitizers
 
-# Be explicit about the soname in order to avoid unintentional changes.
-# Before modifying any of the sonames, this must be announced to the Fedora
-# community as it may break many other packages.
-# A change proposal is needed:
-# https://docs.fedoraproject.org/en-US/program_management/changes_policy/
 %global soname libz-ng.so.2
 %global compat_soname libz.so.1
 
-# Compatible with the following zlib version.
 %global zlib_ver 1.3.1
-# Obsoletes zlib versions less than.
 %global zlib_obsoletes 1.3
 
-# ABI files for ix86 and s390x are not available upstream.
 %global supported_abi_test aarch64 ppc64le x86_64
 
 Name:		zlib-ng
@@ -99,10 +91,8 @@ cat <<_EOF_
 ###########################################################################
 _EOF_
 
-# zlib-ng uses a different macro for library directory.
 %global cmake_param %{?with_sanitizers:-DWITH_SANITIZER=ON} -DWITH_RVV=OFF
 
-# Setting __cmake_builddir is not necessary in this step, but do it anyway for symmetry.
 %global __cmake_builddir %{_vpath_builddir}
 
 %ifarch s390x
@@ -122,9 +112,7 @@ cat <<_EOF_
 _EOF_
 
 %global __cmake_builddir %{_vpath_builddir}-compat
-# defining BUILD_SHARED_LIBS disables the static library
 %undefine _cmake_shared_libs
-# Disable new strategies in order to keep compatibility with zlib.
 %cmake %{cmake_param} -DZLIB_COMPAT=ON -DWITH_NEW_STRATEGIES=OFF
 %cmake_build
 %endif
@@ -142,7 +130,6 @@ _EOF_
 %ctest
 
 %ifarch ppc64le
-# Workaround Copr, that sets _target_cpu to ppc64le.
 %global target_cpu powerpc64le
 %else
 %global target_cpu %{_target_cpu}
@@ -173,7 +160,6 @@ _EOF_
 CHOST=%{target_cpu}-%{vendor}-linux-gnu sh test/abicheck.sh --zlib-compat
 %endif
 %endif
-
 
 %install
 %global __cmake_builddir %{_vpath_builddir}
@@ -215,106 +201,4 @@ CHOST=%{target_cpu}-%{vendor}-linux-gnu sh test/abicheck.sh --zlib-compat
 %files compat-static
 %{_libdir}/libz.a
 
-
 %endif
-
-
-%changelog
-* Mon Jan 13 2025 Lukas Javorsky <ljavorsk@redhat.com> - 2.2.3-1
-- Enable DFLTCC on s390x
-- Resolves: RHEL-135504
-
-* Sat Apr 19 2025 Andrea Bolognani <abologna@redhat.com> - 2.2.3-2
-- Disable RVV usage on riscv64 (thanks David Abdurachmanov)
-  Resolves: RHEL-87865
-
-* Mon Jan 13 2025 Lukas Javorsky <ljavorsk@redhat.com> - 2.2.3-1
-- Rebase to version 2.2.3
-
-* Wed Oct 30 2024 Lukas Javorsky <ljavorsk@redhat.com> - 2.2.2-1
-- Rebase to new major version 2.2.2
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.1.6-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2.1.6-3
-- Bump release for June 2024 mass rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jan 11 2024 Lukas Javorsky <ljavorsk@redhat.com> - 2.1.6-1
-- Rebase to version 2.1.6
-
-* Tue Jan 09 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 2.1.5-2
-- Add zlib-ng-compat-static to replace zlib-static
-
-* Wed Dec 20 2023 Tulio Magno Quites Machado Filho <tuliom@redhat.com> - 2.1.5-1
-- Update to zlib-ng 2.1.5
-
-* Wed Oct 18 2023 Tulio Magno Quites Machado Filho <tuliom@redhat.com> - 2.1.3-7
-- Improve the patch that defines the FAR macro
-
-* Wed Sep 27 2023 Tulio Magno Quites Machado Filho <tuliom@redhat.com> - 2.1.3-6
-- Add a patch that defines the FAR macro
-
-* Wed Sep 20 2023 Tulio Magno Quites Machado Filho <tuliom@redhat.com> - 2.1.3-5
-- Fix WITH_SANITIZER
-
-* Tue Sep 19 2023 Tulio Magno Quites Machado Filho <tuliom@redhat.com> - 2.1.3-4
-- Disable WITH_NEW_STRATEGIES in compat mode
-
-* Thu Aug 24 2023 Tulio Magno Quites Machado Filho <tuliom@redhat.com> - 2.1.3-3
-- Enable zlib compat build
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jul 11 2023 Ali Erdinc Koroglu <aekoroglu@fedoraproject.org> - 2.1.3-1
-- Update to 2.1.3
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Apr 14 2022 Ali Erdinc Koroglu <aekoroglu@fedoraproject.org> - 2.0.6-1
-- New upstream release 2.0.6
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.5-2.20210625gitc69f78bc5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Sat Aug 07 2021 Tulio Magno Quites Machado Filho <tuliom@ascii.art.br> - 2.0.2-5.20210625gitc69f78bc5e
-- Update to v2.0.5.
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.2-2.20210323git5fe25907e
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Sun Apr 18 2021 Tulio Magno Quites Machado Filho <tuliom@ascii.art.br> - 2.0.2-1.20210323gite5fe25907e
-- Update to v2.0.2.
-- Remove the manpage that got removed from upstream.
-
-* Thu Jan 28 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.9-0.4.20200912gite58738845
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Sun Sep 13 2020 Tulio Magno Quites Machado Filho <tuliom@ascii.art.br> - 1.9.9-0.3.20200912gite58738845
-- Update to a newer commit.
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.9-0.3.20200609gitfe69810c2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Thu Jul 09 2020 Tulio Magno Quites Machado Filho <tuliom@ascii.art.br> - 1.9.9-0.2.20200609gitfe69810c2
-- Replace cmake commands with new cmake macros
-
-* Mon Jul 06 2020 Tulio Magno Quites Machado Filho <tuliom@ascii.art.br> - 1.9.9-0.1.20200609gitfe69810c2
-- Improve the archive name.
-- Starte release at 0.1 as required for prerelease.
-- Make the devel package require an arch-dependent runtime subpackage.
-- Remove %%ldconfig_scriptlets.
-- Glob the man page extension.
-- Move unversioned shared library to the devel subpackage
-
-* Wed Jul 01 2020 Tulio Magno Quites Machado Filho <tuliom@ascii.art.br> - 1.9.9-0.20200609gitfe69810c2
-- Initial commit

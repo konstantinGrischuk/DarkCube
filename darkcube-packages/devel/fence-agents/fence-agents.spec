@@ -1,14 +1,3 @@
-###############################################################################
-###############################################################################
-##
-##  Copyright (C) 2019-2021 Red Hat, Inc.  All rights reserved.
-##
-##  This copyrighted material is made available to anyone wishing to use,
-##  modify, copy, or redistribute it subject to the terms and conditions
-##  of the GNU General Public License v.2.
-##
-###############################################################################
-###############################################################################
 
 Name: fence-agents
 Summary: Set of unified programs capable of host isolation ("fencing")
@@ -17,38 +6,22 @@ Release: 1%{?alphatag:.%{alphatag}}%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 URL: https://github.com/ClusterLabs/fence-agents
 Source0: https://fedorahosted.org/releases/f/e/fence-agents/%{name}-%{version}.tar.gz
-### HA support requirements-*.txt ###
 Source100: requirements-common.txt
 Source101: requirements-aliyun.txt
 Source102: requirements-aws.txt
 Source103: requirements-azure.txt
 Source104: requirements-google.txt
-### HA support libs/utils ###
-### BEGIN ###
-## pip download --no-binary :all: -r requirements-<name>.txt
-# common
 Source1000: pycurl-7.45.3.tar.gz
 Source1001: suds-community-1.1.2.tar.gz
-# aliyun
 Source1100: aliyun-python-sdk-ecs-4.24.71.tar.gz
 Source1101: aliyun-python-sdk-core-2.14.0.tar.gz
 Source1102: jmespath-0.10.0.tar.gz
-# aliyun-cli
 Source1150: aliyun-cli-3.0.198.tar.gz
-## TAG=$(git log --pretty="format:%h" -n 1)
-## distdir="aliyun-openapi-meta-${TAG}"
-## TARFILE="${distdir}.tar.gz"
-## rm -rf $TARFILE $distdir
-## git archive --prefix=$distdir/ HEAD | gzip > $TARFILE
 Source1151: aliyun-openapi-meta-5cf98b660.tar.gz
-## go mod vendor
 Source1152: aliyun-cli-go-vendor.tar.gz
-# awscli
 Source1200: s3transfer-0.10.0.tar.gz
-# aws
 Source1300: boto3-1.34.47.tar.gz
 Source1301: botocore-1.34.47.tar.gz
-# azure
 Source1400: azure-mgmt-compute-30.5.0.tar.gz
 Source1401: azure-mgmt-network-25.3.0.tar.gz
 Source1402: azure-identity-1.15.0.tar.gz
@@ -64,7 +37,6 @@ Source1411: msrest-0.7.1.zip
 Source1412: certifi-2024.2.2.tar.gz
 Source1413: PyJWT-2.8.0.tar.gz
 Source1414: portalocker-2.8.2.tar.gz
-# google
 Source1500: google-api-python-client-1.12.8.tar.gz
 Source1501: chardet-3.0.4.tar.gz
 Source1502: google-api-core-1.34.1.tar.gz
@@ -83,17 +55,11 @@ Source1514: pyroute2.ipset-0.6.13.tar.gz
 Source1515: pyroute2.ndb-0.6.13.tar.gz
 Source1516: pyroute2.nftables-0.6.13.tar.gz
 Source1517: pyroute2.nslink-0.6.13.tar.gz
-## NEEEDED FOR GOOGLE AUTH
-## INFO: pip is looking at multiple versions of google-auth to determine which version is compatible with other requirements. This could take a while.
-## ERROR: Could not find a version that satisfies the requirement rsa<5,>=3.1.4 (from google-auth) (from versions: none)
 Source1518: rsa-4.9.tar.gz
-# kubevirt
-## pip download --no-binary :all: openshift
 Source1600: openshift-0.13.2.tar.gz
 Source1601: kubernetes-29.0.0.tar.gz
 Source1602: python-string-utils-1.0.0.tar.gz
 Source1603: websocket-client-1.7.0.tar.gz
-### END
 
 Patch0: build-pythonpath.patch
 Patch1: ha-cloud-support-aliyun.patch
@@ -118,7 +84,6 @@ Patch7: bundled-suds.patch
 %global testagents virsh heuristics_ping
 %endif
 
-# skipped: pve, raritan, rcd-serial, virsh
 %global allfenceagents %(cat <<EOF
 fence-agents-amt-ws \\
 fence-agents-apc \\
@@ -164,21 +129,14 @@ fence-virt \\
 EOF)
 %endif
 
-# Build dependencies
-## general
 BuildRequires: autoconf automake libtool make
-## compiled code (-kdump)
 BuildRequires: gcc
-## man pages generating
 BuildRequires: libxslt
-## Python dependencies
 BuildRequires: python3-devel
-# dependencies for building HA support subpackages
 BuildRequires: python3-pip python3-wheel python3-setuptools python-poetry-core libcurl-devel git openssl-devel
 %ifarch x86_64
 BuildRequires: golang go-rpm-macros
 %endif
-# dependencies for HA support subpackages
 BuildRequires: python3-pexpect python3-ptyprocess python3-colorama python3-docutils python3-pyyaml python3-jmespath python3-pyasn1 python3-dateutil python3-urllib3 python3-six python3-cryptography python3-cffi python3-requests python3-requests-oauthlib python3-typing-extensions python3-packaging python3-charset-normalizer python3-idna python3-oauthlib python3-pycparser python3-protobuf python3-pyparsing
 
 %if 0%{?fedora} || 0%{?centos} || 0%{?rhel}
@@ -187,7 +145,6 @@ BuildRequires: openwsman-python3
 BuildRequires: python3-openwsman
 %endif
 
-# fence-virt
 %if 0%{?suse_version}
 %define nss_devel mozilla-nss-devel
 %define nspr_devel mozilla-nspr-devel
@@ -205,11 +162,7 @@ BuildRequires: %{systemd_units}
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-
-# turn off the brp-python-bytecompile script
-# (for F28+ or equivalent, the latter is the preferred form)
 %global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompilespace:.*$!!g')
-#undefine __brp_python_bytecompile
 
 %prep
 %setup -q -n %{name}-%{version}%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:-%{alphatag}}%{?dirty:-%{dirty}}
@@ -455,7 +408,6 @@ This package serves as a catch-all for all supported fence agents.
 %ifarch x86_64
 %package aliyun
 License: GPL-2.0-or-later AND LGPL-2.0-or-later AND Apache-2.0 AND BSD-3-Clause AND MIT
-Group: System Environment/Base
 Summary: Fence agent for Alibaba Cloud (Aliyun)
 Requires: fence-agents-common >= %{version}-%{release}
 Requires: ha-cloud-support = %{version}-%{release}
@@ -880,7 +832,6 @@ Fence agents for devices with IPMI interface.
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 Summary: Fence agent for use with kdump crash recovery service
 Requires: fence-agents-common = %{version}-%{release}
-# this cannot be noarch since it's compiled
 %description kdump
 Fence agent for use with kdump crash recovery service.
 %files kdump
@@ -903,7 +854,6 @@ Fence agent for KubeVirt platform.
 %files kubevirt
 %{_sbindir}/fence_kubevirt
 %{_mandir}/man8/fence_kubevirt.8*
-# bundled libraries
 %{_usr}/lib/%{name}/support/kubevirt/lib
 %exclude %{_usr}/lib/%{name}/support/kubevirt/README
 
@@ -952,7 +902,6 @@ Fence agent for OpenStack's Nova service.
 
 %package redfish
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
-Group: System Environment/Base
 Summary: Fence agent for Redfish
 Requires: fence-agents-common >= %{version}-%{release}
 Requires: python3-requests
@@ -1033,7 +982,6 @@ Fence agent for SCSI persistent reservations.
 %{_datadir}/cluster/fence_scsi_check_hardreboot
 %{_mandir}/man8/fence_scsi.8*
 
-# skipped from allfenceagents
 %package virsh
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 Summary: Fence agent for virtual machines based on libvirt
@@ -1097,7 +1045,6 @@ Fence agent for IBM z/VM over IP.
 %{_mandir}/man8/fence_zvmip.8*
 %endif
 
-# fence-virt
 
 %ifarch x86_64
 %package -n fence-virt
@@ -1178,30 +1125,3 @@ are located on corosync cluster nodes.
 %files -n fence-virtd-cpg
 %{_libdir}/fence-virt/cpg.so
 %endif
-
-%changelog
-* Tue Jul  2 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.15.0-1
-- new upstream release
-  Resolves: RHEL-45835
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 4.13.1-8
-- Bump release for June 2024 mass rebuild
-
-* Wed May 15 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.13.1-7
-- lib/all agents: use r"" to avoid SyntaxWarnings 
-  Resolves: RHEL-35663
-- fix pycurl bundled path
-  Resolves: RHEL-35986
-
-* Mon Apr 15 2024 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.13.1-6
-- Bundled missing libraries
-  Resolves: RHEL-25954
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.13.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.13.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Oct 17 2023 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.13.1-1
-- new upstream release

@@ -1,27 +1,18 @@
-## START: Set by rpmautospec
-## (rpmautospec version 0.8.1)
-## RPMAUTOSPEC: autorelease, autochangelog
 %define autorelease(e:s:pb:n) %{?-p:0.}%{lua:
     release_number = 1;
     base_release_number = tonumber(rpm.expand("%{?-b*}%{!?-b:1}"));
     print(release_number + base_release_number - 1);
 }%{?-e:.%{-e*}}%{?-s:.%{-s*}}%{!?-n:%{?dist}}.alma.1
-## END: Set by rpmautospec
 
-#region globals
-#region version
 %global maj_ver 22
 %global min_ver 1
 %global patch_ver 8
-#global rc_ver rc3
 
 %bcond_with snapshot_build
 %if %{with snapshot_build}
 %include %{_sourcedir}/version.spec.inc
 %endif
-#endregion version
 
-# Components enabled if supported by target architecture:
 %define gold_arches %{ix86} x86_64 aarch64 %{power64} s390x
 %ifarch %{gold_arches}
   %bcond_without gold
@@ -29,9 +20,6 @@
   %bcond_with gold
 %endif
 
-# Enable this in order to disable a lot of features and get to clang as fast
-# as possible. This is useful in order to bisect issues affecting LLVM, clang
-# or LLD.
 %bcond_with fastclang
 %if %{with fastclang}
 %define bcond_override_default_lldb 0
@@ -47,11 +35,7 @@
 %define bcond_override_default_check 0
 %endif
 
-# Build compat packages llvmN instead of main package for the current LLVM
-# version. Used on Fedora.
 %bcond_with compat_build
-# Bundle compat libraries for a previous LLVM version, as part of llvm-libs and
-# clang-libs. Used on RHEL.
 %bcond_with bundle_compat_lib
 %bcond_without check
 
@@ -60,7 +44,6 @@
 %global compat_ver %{compat_maj_ver}.1.8
 %endif
 
-# Compat builds do not include python-lit
 %if %{with compat_build}
 %bcond_with python_lit
 %else
@@ -79,23 +62,18 @@
 
 %ifarch ppc64le
 %if %{defined rhel} && 0%{?rhel} < 10
-# RHEL <= 9 use the IBM long double format, which is not supported by libc.
-# Since LLVM 21, parts of libc are required in order to build offload.
 %bcond_with offload
 %else
 %bcond_without offload
 %endif
 %else
 %ifarch %{ix86}
-# libomptarget is not supported on 32-bit systems.
 %bcond_with offload
 %else
 %bcond_without offload
 %endif
 %endif
 
-# MLIR version 22 started to require nanobind >= 2.9, which is only available
-# on Fedora >= 44.
 %if %{without compat_build} && %{defined fedora} && 0%{?fedora} >= 44
 %ifarch %{ix86}
 %bcond_with mlir
@@ -106,10 +84,7 @@
 %bcond_with mlir
 %endif
 
-#region flang
 %if %{without compat_build} && %{defined fedora} && 0%{?fedora} >= 44
-# Link error on i686.
-# s390x is not supported upstream yet.
 %ifarch i686 s390x
 %bcond_with flang
 %else
@@ -119,17 +94,12 @@
 
 %if %{with flang}
 
-# Sanity check for flang
-# flang depends on mlir, clang, flang, openmp.
-# Make sure those are being built.
 %if %{without mlir}
 %{error:flang must be built --with=mlir}
 %endif
 
-# Set Fortran build flags to nil because they contain flags that don't apply to flang.
 %global build_fflags %{nil}
 %endif
-#endregion flang
 
 %{lua:
 
@@ -167,18 +137,13 @@ function print_max_procs(per_proc_mem)
 end
 }
 
-
-# The libcxx build condition also enables libcxxabi and libunwind.
 %if %{without compat_build} && %{defined fedora}
 %bcond_without libcxx
 %else
 %bcond_with libcxx
 %endif
 
-# I've called the build condition "build_bolt" to indicate that this does not
-# necessarily "use" BOLT in order to build LLVM.
 %if %{without compat_build} && %{defined fedora}
-# BOLT only supports aarch64 and x86_64
 %ifarch aarch64 x86_64
 %bcond_without build_bolt
 %else
@@ -194,51 +159,33 @@ end
 %bcond_with polly
 %endif
 
-#region pgo
 %ifarch %{ix86}
 %bcond_with pgo
 %else
 %if 0%{?fedora} >= 43 || 0%{?rhel} >= 9
-# DarkCube: PGO ОТКЛЮЧЁН. Сборка instrumented LLVM + perf-training
-# (generate-profdata) падает:
-#   clang: error: '/opt/rh/gcc-toolset-15/root//usr/lib/gcc/
-#   x86_64-redhat-linux/15' does not contain a GCC installation
-# Наш GCC target = x86_64-darkcube-linux (%_vendor darkcube),
-# а perf-training запускает clang без /tmp/clang.cfg (--config),
-# поэтому clang ищет x86_64-redhat-linux.
-# PGO — оптимизация производительности, не обязательна для
-# сборки. Отключаем.
 %bcond_with pgo
 %else
 %bcond_with pgo
 %endif
 %endif
 
-# Sanity checks for PGO and bootstrapping
-#----------------------------------------
 %if %{with pgo}
 %ifarch %{ix86}
 %{error:Your architecture is not allowed for PGO because it is in this list: %{ix86}}
 %endif
 %endif
-#----------------------------------------
-#endregion pgo
 
-# Disable LTO on x86 and riscv in order to reduce memory consumption.
 %ifarch %ix86 riscv64
 %bcond_with lto_build
 %else
 %if %{defined rhel} && 0%{?rhel} <= 8
-# LTO builds got enabled on Fedora and RHEL >= 9 only.
 %bcond_with lto_build
 %else
 %bcond_without lto_build
 %endif
 %endif
 
-
 %if 0%{?rhel} == 8
-# RHEL8 still builds with gcc + ld.bfd.
 %bcond_with use_lld
 %else
 %bcond_without use_lld
@@ -248,8 +195,6 @@ end
 %{error:PGO requires --with=lld}
 %endif
 
-# For PGO Disable LTO for now because of LLVMgold.so not found error
-# Use LLVM_ENABLE_LTO:BOOL=ON flags to enable LTO instead
 %if 0%{without lto_build} || 0%{with pgo}
 %global _lto_cflags %nil
 %endif
@@ -260,16 +205,8 @@ end
 %bcond_with libclc
 %endif
 
-# We are building with clang for faster/lower memory LTO builds.
-# See https://docs.fedoraproject.org/en-US/packaging-guidelines/#_compiler_macros
-# Reminder: This only works on Fedora and RHEL >= 9.
 %global toolchain clang
 
-# Make sure that we are not building with a newer compiler than the targeted
-# version. For example, if we build LLVM 19 with Clang 20, then we'd build
-# LLVM libraries with Clang 20, and then the runtimes build would use the
-# just-built Clang 19. Runtimes that link against LLVM libraries would then
-# try to make Clang 19 perform LTO involving LLVM 20 bitcode.
 %if %{with compat_build}
 %global host_clang_maj_ver %{maj_ver}
 %endif
@@ -279,8 +216,6 @@ end
 %global __cxx /usr/bin/clang++-%{host_clang_maj_ver}
 %endif
 
-# The upper bound must remain and never exceed the latest RHEL version with GTS,
-# so that this does not apply to ELN or a brand new RHEL version.
 %if %{defined rhel} && 0%{?rhel} <= 10
 %global gts_version 15
 %endif
@@ -297,20 +232,13 @@ end
 %bcond_without multilib
 %endif
 
-# Opt out of https://fedoraproject.org/wiki/Changes/fno-omit-frame-pointer
-# https://bugzilla.redhat.com/show_bug.cgi?id=2158587
 %undefine _include_frame_pointers
 
-# Opt out of https://fedoraproject.org/wiki/Changes/StaticLibraryPreserveDebuginfo
-# Debuginfo for LLVM static libraries is huge.
 %undefine _preserve_static_debuginfo
-# Also make sure find-debuginfo does not waste time on these archives.
-# https://bugzilla.redhat.com/show_bug.cgi?id=2390105
 %if 0%{?fedora} >= 43
 %define _find_debuginfo_opts --no-ar-files
 %endif
 
-# Suffixless tarball name (essentially: basename -s .tar.xz llvm-project-17.0.6.src.tar.xz)
 %if %{with snapshot_build}
 %global src_tarball_dir llvm-project-%{llvm_snapshot_git_revision}
 %global src_manpage_tarball_dir llvm_man_pages-%{llvm_snapshot_yyyymmdd}
@@ -319,16 +247,7 @@ end
 %global src_manpage_tarball_dir llvm_man_pages-%{maj_ver}.%{min_ver}.%{patch_ver}
 %endif
 
-# LLD uses "fast" as the algortithm for generating build-id
-# values while ld.bfd uses "sha1" by default. We need to get lld
-# to use the same algorithm or otherwise we end up with errors like thise one:
-#
-#   "build-id found in [...]/usr/lib64/llvm21/bin/llvm-debuginfod-find too small"
-#
-# NOTE: Originally this is only needed for PGO but it doesn't hurt to have it on all the time.
 %global build_ldflags %{?build_ldflags} -Wl,--build-id=sha1
-
-#region LLVM globals
 
 %if %{with compat_build}
 %global pkg_name_llvm llvm%{maj_ver}
@@ -340,8 +259,6 @@ end
 %global exec_suffix %{nil}
 %endif
 
-# Apart from compiler-rt and libcxx, everything is installed into a
-# version-specific prefix. Non-compat packages add symlinks to this prefix.
 %global install_prefix %{_libdir}/llvm%{maj_ver}
 %global install_bindir %{install_prefix}/bin
 %global install_includedir %{install_prefix}/include
@@ -368,42 +285,21 @@ end
 %global install_pythondir %{python3_sitelib}/
 %endif
 
-# Lower memory usage of dwz on s390x
 %global _dwz_low_mem_die_limit_s390x 1
 %global _dwz_max_die_limit_s390x 1000000
 
 %global llvm_triple %{_target_platform}
 
-# https://fedoraproject.org/wiki/Changes/PythonSafePath#Opting_out
-# Don't add -P to Python shebangs
-# The executable Python scripts in /usr/share/opt-viewer/ import each other
 %undefine _py3_shebang_P
-
-#endregion LLVM globals
-
-#region CLANG globals
 
 %global pkg_name_clang clang%{pkg_suffix}
 
-#endregion CLANG globals
-
-#region COMPILER-RT globals
-
 %global pkg_name_compiler_rt compiler-rt%{pkg_suffix}
 
-# TODO(kkleine): do these optflags hurt llvm and/or clang?
-
-# see https://sourceware.org/bugzilla/show_bug.cgi?id=25271
 %global optflags %(echo %{optflags} -D_DEFAULT_SOURCE)
 
-# see https://gcc.gnu.org/bugzilla/show_bug.cgi?id=93615
 %global optflags %(echo %{optflags} -Dasm=__asm__)
 
-# Copy CFLAGS into ASMFLAGS, so -fcf-protection is used when compiling assembly files.
-# export ASMFLAGS=$CFLAGS
-#endregion COMPILER-RT globals
-
-#region openmp globals
 %global pkg_name_libomp libomp%{pkg_suffix}
 
 %global so_suffix %{maj_ver}.%{min_ver}
@@ -417,48 +313,27 @@ end
 %else
 %global libomp_arch %{_arch}
 %endif
-#endregion openmp globals
 
-#region LLD globals
 %global pkg_name_lld lld%{pkg_suffix}
-#endregion LLD globals
 
-#region LLDB globals
 %global pkg_name_lldb lldb%{pkg_suffix}
-#endregion LLDB globals
 
-#region MLIR globals
 %global pkg_name_mlir mlir%{pkg_suffix}
-#endregion MLIR globals
 
-#region libcxx globals
 %global pkg_name_libcxx libcxx
 %global pkg_name_libcxxabi libcxxabi
 %global pkg_name_llvm_libunwind llvm-libunwind
-#endregion libcxx globals
 
-#region BOLT globals
 %global pkg_name_bolt llvm-bolt%{pkg_suffix}
-#endregion BOLT globals
 
-#region polly globals
 %global pkg_name_polly polly%{pkg_suffix}
-#endregion polly globals
 
-#region flang globals
 %global pkg_name_flang flang%{pkg_suffix}
-#endregion flang globals
 
-#region libclc globals
 %if %{with libclc}
 %global pkg_name_libclc libclc%{pkg_suffix}
 %endif
-#endregion libclc globals
 
-#endregion globals
-
-#region packages
-#region main package
 Name:		%{pkg_name_llvm}
 Version:	%{maj_ver}.%{min_ver}.%{patch_ver}%{?rc_ver:~%{rc_ver}}%{?llvm_snapshot_version_suffix:~%{llvm_snapshot_version_suffix}}
 %if 0%{?rhel} == 8
@@ -494,110 +369,52 @@ Source3000: https://github.com/llvm/llvm-project/releases/download/llvmorg-%{com
 Source3001: https://github.com/llvm/llvm-project/releases/download/llvmorg-%{compat_ver}/llvm-project-%{compat_ver}.src.tar.xz.sig
 %endif
 
-# Sources we use to split up the main spec file in sections so that we can more
-# easily see what specfile sections are touched by a patch.
 %if %{with snapshot_build}
 Source1000: version.spec.inc
 %endif
 
-# Only used on RHEL-8, where rpmautospec is not available.
 Source1001: changelog
 
-# We've established the habit of numbering patches the following way:
-#
-#   0-499: All patches that are unconditionally applied
-#   500-1000: Patches applied under certain conditions (e.g. only on RHEL8)
-#   1500-1599: Patches for LLVM 15
-#   1600-1699: Patches for LLVM 16
-#   1700-1799: Patches for LLVM 17
-#   ...
-#   2000-2099: Patches for LLVM 20
-#
-# The idea behind this is that the last range of patch numbers (e.g. 2000-2099) allow
-# us to "deprecate" a patch instead of deleting it right away.
-# Suppose llvm upstream in git is at version 20 and there's a patch living
-# in some PR that has not been merged yet. You can copy that patch and put it
-# in a line like:
-#
-#   Patch2011: upstream.patch
-#
-# As time goes by, llvm moves on to LLVM 21 and meanwhile the patch has landed.
-# There's no need for you to remove the "Patch2011:" line. In fact, we encourage you
-# to not remove it for some time. For compat libraries and compat packages we might
-# still need this patch and so we're applying it automatically for you in those
-# situations. Remember that a compat library is always at least one major version
-# behind the latest packaged LLVM version.
-
-#region CLANG patches
 Patch2100: 0001-PATCH-clang-Make-funwind-tables-the-default-on-all-a.patch
 Patch2200: 0001-PATCH-clang-Make-funwind-tables-the-default-on-all-a.patch
 Patch2300: 0001-23-PATCH-clang-Make-funwind-tables-the-default-on-all-a.patch
 Patch102: 0003-PATCH-clang-Don-t-install-static-libraries.patch
 
-# Workaround a bug in ORC on ppc64le.
-# More info is available here: https://reviews.llvm.org/D159115#4641826
 Patch103: 0001-Workaround-a-bug-in-ORC-on-ppc64le.patch
 
-# With the introduction of --gcc-include-dir in the clang config file,
-# this might no longer be needed.
 Patch104: 0001-Driver-Give-devtoolset-path-precedence-over-Installe.patch
-#endregion CLANG patches
 
-# Fix lit tests for Python 3.15+ https://bugzilla.redhat.com/show_bug.cgi?id=2448969
 Patch2209: https://github.com/llvm/llvm-project/commit/0b6a1ef429.patch
 
-# s390x fix for unaligned memory access performance regressions.
 Patch2210: 0001-SystemZ-Avoid-unaligned-VL-VST-s-with-memcpy-memmove.patch
 
-# Fix a heap buffer overflow.
-# https://bugzilla.redhat.com/show_bug.cgi?id=2496390
 Patch2211: 0001-LLVM-Verifier-Fix-buffer-overflow-when-verifying-gc..patch
 
-# Fix miscompilation.
-# https://bugzilla.redhat.com/show_bug.cgi?id=2499684
 Patch2212: 0001-SDAG-Freeze-condition-in-select-of-load-fold-208683.patch
-# Fix a vector miscompilation
 Patch2213: 0001-X86-Fix-EVEX-compression-for-VPMOV-2M-KMOV-with-tied.patch
 
-#region LLD patches
 Patch106: 0001-19-Always-build-shared-libs-for-LLD.patch
 Patch2103: 0001-lld-Adjust-compressed-debug-level-test-for-s390x-wit.patch
 Patch2214: 0001-ELF-Simplify-AArch64-relocateAlloc.-NFC.patch
 Patch2215: 0001-LLD-AArch64-Make-adrp-ldr-relaxation-per-symbol-all-.patch
 Patch2216: 0001-lld-ELF-Concatenate-.gnu.build.attributes.-sections-.patch
-#endregion LLD patches
 
-#region polly patches
 Patch2102: 0001-20-polly-shared-libs.patch
 Patch2202: 0001-22-polly-shared-libs.patch
 Patch2302: 0001-22-polly-shared-libs.patch
-#endregion polly patches
 
-#region RHEL patches
-# RHEL 8 only
 Patch501: 0001-Fix-page-size-constant-on-aarch64-and-ppc64le.patch
-# Backport a fix for https://github.com/llvm/llvm-project/issues/165696 from
-# LLVM 22. The first patch is a requirement of the second patch.
-# Apply the fix to RHEL8 only because the other distros do not need this fix
-# because they already support kfunc __bpf_trap.
 Patch502: 0001-BPF-Support-Jump-Table-149715.patch
 Patch503: 0002-BPF-Remove-unused-weak-symbol-__bpf_trap-166003.patch
 Patch504: 0003-BPF-Remove-dead-code-related-to-__bpf_trap-global-va.patch
-#endregion RHEL patches
 
-# Fix for offload builds: The DeviceRTL libraries target device code and
-# don't support the mtls-dialect flag, so we need to patch the clang driver
-# to ignore it for these targets.
 Patch2101: 0001-clang-Add-a-hack-to-fix-the-offload-build-with-the-m.patch
 Patch2201: 0001-clang-Add-a-hack-to-fix-the-offload-build-with-the-m.patch
 
-# Fix segfault compiling plotters rust crate on ppc64le
 Patch2104: 0001-PowerPC-Add-check-for-cast-when-shufflevector-172443.patch
 
-# Fix for lldb python shell with python 3.14 (rbhz#2428608)
 Patch2105: 43cb4631c1f42dbfce78288b8ae30b5840ed59b3.patch
 
-# Fix for s390x vector miscompilation (rhbz#2430017)
 Patch2106: 0001-SystemZ-Fix-code-in-widening-vector-multiplication-1.patch
 
 %if 0%{?rhel} == 8
@@ -606,14 +423,9 @@ Patch2106: 0001-SystemZ-Fix-code-in-widening-vector-multiplication-1.patch
 %endif
 
 %if %{with fastclang}
-# fastclang depends on overriding default conditionals via
-# bcond_override_default which is only available on RPM 4.20 and newer.
-# More info:
-# https://rpm-software-management.github.io/rpm/manual/conditionalbuilds.html#overriding-defaults
 BuildRequires:	rpm >= 4.20
 %endif
 %if %{defined gts_version}
-# Required for 64-bit atomics on i686.
 BuildRequires: gcc-toolset-%{gts_version}-libatomic-devel
 BuildRequires: gcc-toolset-%{gts_version}-gcc-c++
 %endif
@@ -650,18 +462,14 @@ BuildRequires:	lld
 %endif
 
 %if %{build_docs}
-# This intentionally does not use python3_pkgversion. RHEL 8 does not have
-# python3.12-sphinx, and we are only using it as a binary anyway.
 BuildRequires:	python3-sphinx
 %endif
 %if 0%{?rhel} != 8
-# RHEL 8 does not have these packages for python3.12.
 BuildRequires: python%{python3_pkgversion}-psutil
 %endif
 %if %{undefined rhel} && %{build_docs}
 BuildRequires:	python%{python3_pkgversion}-myst-parser
 %endif
-# Needed for %%multilib_fix_c_header
 %if %{with multilib}
 BuildRequires:	multilib-rpm-config
 %endif
@@ -672,41 +480,32 @@ BuildRequires:	binutils-gold
 %endif
 %endif
 %ifarch %{valgrind_arches}
-# Enable extra functionality when run the LLVM JIT under valgrind.
 BuildRequires:	valgrind-devel
 %endif
 %if %{with libedit}
-# LLVM's LineEditor library will use libedit if it is available.
 BuildRequires:	libedit-devel
 %endif
-# We need python3-devel for %%py3_shebang_fix
 BuildRequires:	python%{python3_pkgversion}-devel
 %if 0%{?rhel} == 8
 BuildRequires:	python%{python3_pkgversion}-setuptools
 BuildRequires:	python%{python3_pkgversion}-rpm-macros
 %endif
 
-# For gpg source verification
 BuildRequires:	gnupg2
 
 BuildRequires:	swig
 BuildRequires:	libxml2-devel
 
-# For clang-offload-packager
 BuildRequires: elfutils-libelf-devel
 BuildRequires: libffi-devel
 
-# For scan-build
 BuildRequires: perl-interpreter
 BuildRequires:	perl-generators
 
-# We only need the emacs packaging macros, which are part of emacs-common.
 BuildRequires:	emacs-common
 
 BuildRequires:	libatomic
 
-# scan-build uses these perl modules so they need to be installed in order
-# to run the tests.
 BuildRequires: perl(Digest::MD5)
 BuildRequires: perl(File::Copy)
 BuildRequires: perl(File::Find)
@@ -726,14 +525,10 @@ BuildRequires: python%{python3_pkgversion}-pyyaml
 BuildRequires: python%{python3_pkgversion}-nanobind-devel
 %endif
 
-# This is required because we need "ps" when running LLDB tests
 BuildRequires: procps-ng
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# For reproducible pyc file generation
-# See https://docs.fedoraproject.org/en-US/packaging-guidelines/Python_Appendix/#_byte_compilation_reproducibility
-# Since Fedora 41 this happens automatically, and RHEL 8 does not support this.
 %if %{without compat_build} && (0%{?rhel} == 9 || 0%{?rhel} == 10)
 BuildRequires: /usr/bin/marshalparser
 %global py_reproducible_pyc_path %{buildroot}%{python3_sitelib}
@@ -748,32 +543,24 @@ LLVM is a compiler infrastructure designed for compile-time, link-time,
 runtime, and idle-time optimization of programs from arbitrary programming
 languages. The compiler infrastructure includes mirror sets of programming
 tools as well as libraries with equivalent functionality.
-#endregion main package
 
-#region LLVM lit package
 %if %{with python_lit}
 %package -n python%{python3_pkgversion}-lit
 Summary: LLVM lit test runner for Python 3
 
 BuildArch: noarch
 %if 0%{?rhel} == 8
-# Became python3.12-clang in LLVM 19
 Obsoletes: python3-lit < 18.9
 %else
-# This optional dependency is not available for python3.12 on RHEL 8.
 Recommends: python%{python3_pkgversion}-psutil
 %endif
 
 %description -n python%{python3_pkgversion}-lit
 lit is a tool used by the LLVM project for executing its test suites.
 %endif
-#endregion LLVM lit package
-
-#region LLVM packages
 
 %package -n %{pkg_name_llvm}-filesystem
 Summary: Filesystem package that owns the versioned llvm prefix
-# Was renamed immediately after introduction.
 Obsoletes: %{pkg_name_llvm}-resource-filesystem < 20
 %if %{with compat_build}
 Conflicts: llvm-filesystem < %{maj_ver}.99
@@ -786,22 +573,13 @@ This packages owns the versioned llvm prefix directory: $libdir/llvm$version
 Summary:	Libraries and header files for LLVM
 Requires:	%{pkg_name_llvm}%{?_isa} = %{version}-%{release}
 Requires:	%{pkg_name_llvm}-libs%{?_isa} = %{version}-%{release}
-# The installed LLVM cmake files will add -ledit to the linker flags for any
-# app that requires the libLLVMLineEditor, so we need to make sure
-# libedit-devel is available.
 %if %{with libedit}
 Requires:	libedit-devel
 %endif
 Requires:	libzstd-devel
-# The installed cmake files reference binaries from llvm-test, llvm-static, and
-# llvm-gtest.  We tried in the past to split the cmake exports for these binaries
-# out into separate files, so that llvm-devel would not need to Require these packages,
-# but this caused bugs (rhbz#1773678) and forced us to carry two non-upstream
-# patches.
 Requires:	%{pkg_name_llvm}-static%{?_isa} = %{version}-%{release}
 Requires:	%{pkg_name_llvm}-test%{?_isa} = %{version}-%{release}
 Requires:	%{pkg_name_llvm}-googletest%{?_isa} = %{version}-%{release}
-
 
 Requires(post):	alternatives
 Requires(postun):	alternatives
@@ -870,18 +648,11 @@ Summary: Statistics for the RPM build
 Statistics for the RPM build. Only available in snapshot builds.
 %endif
 
-#endregion LLVM packages
-
-#region CLANG packages
-
 %package -n %{pkg_name_clang}
 Summary:	A C language family front-end for LLVM
 
 Requires:	%{pkg_name_clang}-libs%{?_isa} = %{version}-%{release}
 
-# clang requires gcc, clang++ requires libstdc++-devel
-# - https://bugzilla.redhat.com/show_bug.cgi?id=1021645
-# - https://bugzilla.redhat.com/show_bug.cgi?id=1158594
 Requires:	libstdc++-devel
 Requires:	gcc-c++
 
@@ -911,14 +682,11 @@ Requires: gcc-toolset-%{gts_version}-gcc-c++
 %endif
 Recommends: %{pkg_name_compiler_rt}%{?_isa} = %{version}-%{release}
 Requires: %{pkg_name_llvm}-libs = %{version}-%{release}
-# atomic support is not part of compiler-rt
 %if %{defined gts_version}
 Recommends: gcc-toolset-%{gts_version}-libatomic-devel
 %else
 Recommends: libatomic%{?_isa}
 %endif
-# libomp-devel is required, so clang can find the omp.h header when compiling
-# with -fopenmp.
 Recommends: %{pkg_name_libomp}-devel%{_isa} = %{version}-%{release}
 Recommends: %{pkg_name_libomp}%{_isa} = %{version}-%{release}
 
@@ -929,15 +697,9 @@ Runtime library for clang.
 Summary: Development header files for clang
 Requires: %{pkg_name_clang}-libs = %{version}-%{release}
 Requires: %{pkg_name_clang}%{?_isa} = %{version}-%{release}
-# The clang CMake files reference tools from clang-tools-extra.
 Requires: %{pkg_name_clang}-tools-extra%{?_isa} = %{version}-%{release}
-# The clang cmake package depends on the LLVM cmake package.
 Requires: %{pkg_name_llvm}-devel%{?_isa} = %{version}-%{release}
 Provides: clang-devel(major) = %{maj_ver}
-# For the clangd language server contained in this subpackage,
-# add a Provides so users can just run "dnf install clangd."
-# This Provides is only present in the primary, unversioned clang package.
-# Users who want the compat versions can install them using the full name.
 %if %{without compat_build}
 Provides: clangd = %{version}-%{release}
 %endif
@@ -981,9 +743,6 @@ Requires: %{pkg_name_clang}-tools-extra = %{version}-%{release}
 %description -n %{pkg_name_clang}-tools-extra-devel
 Development header files for clang tools.
 
-# Put git-clang-format in its own package, because it Requires git
-# and we don't want to force users to install all those dependenices if they
-# just want clang.
 %package -n git-clang-format%{pkg_suffix}
 Summary:	Integration of clang-format for git
 Requires:	%{pkg_name_clang}-tools-extra = %{version}-%{release}
@@ -1001,15 +760,10 @@ Requires:      python(abi) = %{python3_version}
 %endif
 Provides:      python%{python3_pkgversion}-clang(major) = %{maj_ver}
 %if 0%{?rhel} == 8
-# Became python3.12-clang in LLVM 19
 Obsoletes: python3-clang < 18.9
 %endif
 %description -n python%{python3_pkgversion}-%{pkg_name_clang}
 Python3 bindings for clang.
-
-#endregion CLANG packages
-
-#region COMPILER-RT packages
 
 %package -n %{pkg_name_compiler_rt}
 Summary:	LLVM "compiler-rt" runtime libraries
@@ -1024,10 +778,6 @@ The compiler-rt project is a part of the LLVM project. It provides
 implementation of the low-level target-specific hooks required by
 code generation, sanitizer runtimes and profiling library for code
 instrumentation, and Blocks C language extension.
-
-#endregion COMPILER-RT packages
-
-#region OPENMP packages
 
 %package -n %{pkg_name_libomp}
 Summary: OpenMP runtime for clang
@@ -1056,10 +806,6 @@ Provides: libomp-devel(major) = %{maj_ver}
 OpenMP header files.
 URL: http://openmp.llvm.org
 
-#endregion OPENMP packages
-
-#region LLD packages
-
 %package -n %{pkg_name_lld}
 Summary:	The LLVM Linker
 
@@ -1076,8 +822,6 @@ The LLVM project linker.
 Summary:	Libraries and header files for LLD
 Requires: %{pkg_name_lld}-libs%{?_isa} = %{version}-%{release}
 %if %{without compat_build}
-# lld tools are referenced in the cmake files, so we need to add lld as a
-# dependency.
 Requires: %{pkg_name_lld}%{?_isa} = %{version}-%{release}
 %endif
 Provides: lld-devel(major) = %{maj_ver}
@@ -1094,9 +838,6 @@ Requires:	%{pkg_name_llvm}-libs%{?_isa} = %{version}-%{release}
 %description -n %{pkg_name_lld}-libs
 Shared libraries for LLD.
 
-#endregion LLD packages
-
-#region Toolset package
 %if 0%{?rhel}
 %package -n %{pkg_name_llvm}-toolset
 Summary:	Package that installs llvm-toolset
@@ -1107,9 +848,7 @@ Requires:	%{pkg_name_lld} = %{version}-%{release}
 %description -n %{pkg_name_llvm}-toolset
 This is the main package for llvm-toolset.
 %endif
-#endregion Toolset package
 
-#region LLDB packages
 %if %{with lldb}
 %package -n %{pkg_name_lldb}
 Summary:	Next generation high-performance debugger
@@ -1144,7 +883,6 @@ Summary:	Python module for LLDB
 Requires:	%{pkg_name_lldb}%{?_isa} = %{version}-%{release}
 
 %if 0%{?rhel} == 8
-# Became python3.12-lldb in LLVM 19
 Obsoletes: python3-lldb < 18.9
 %endif
 
@@ -1152,9 +890,7 @@ Obsoletes: python3-lldb < 18.9
 The package contains the LLDB Python module.
 %endif
 %endif
-#endregion LLDB packages
 
-#region MLIR packages
 %if %{with mlir}
 %package -n %{pkg_name_mlir}
 Summary:	Multi-Level Intermediate Representation Overview
@@ -1193,9 +929,7 @@ Requires: python%{python3_pkgversion}-numpy
 %description -n python%{python3_pkgversion}-mlir
 MLIR python bindings.
 %endif
-#endregion MLIR packages
 
-#region libcxx packages
 %if %{with libcxx}
 %package -n %{pkg_name_libcxx}
 Summary:	C++ standard library targeting C++11
@@ -1206,7 +940,6 @@ Requires: %{pkg_name_libcxxabi}%{?_isa} = %{version}-%{release}
 
 %description -n %{pkg_name_libcxx}
 libc++ is a new implementation of the C++ standard library, targeting C++11 and above.
-
 
 %package -n %{pkg_name_libcxx}-devel
 Summary:	Headers and libraries for %{pkg_name_libcxx} devel
@@ -1267,9 +1000,7 @@ Summary: Static library for LLVM libunwind
 Static library for LLVM libunwind.
 
 %endif
-#endregion libcxx packages
 
-#region BOLT packages
 %if %{with build_bolt}
 %package -n %{pkg_name_bolt}
 Summary:	A post-link optimizer developed to speed up large applications
@@ -1277,7 +1008,6 @@ License:	Apache-2.0 WITH LLVM-exception
 URL:		https://github.com/llvm/llvm-project/tree/main/bolt
 Requires:	%{pkg_name_llvm}-filesystem%{?_isa} = %{version}-%{release}
 
-# As hinted by bolt documentation
 Recommends:     gperftools-devel
 
 %description -n %{pkg_name_bolt}
@@ -1286,9 +1016,7 @@ BOLT is a post-link optimizer developed to speed up large applications.
 It achieves the improvements by optimizing application's code layout based on
 execution profile gathered by sampling profiler, such as Linux `perf` tool.
 %endif
-#endregion BOLT packages
 
-#region polly packages
 %if %{with polly}
 %package -n %{pkg_name_polly}
 Summary:	LLVM Framework for High-Level Loop and Data-Locality Optimizations
@@ -1296,7 +1024,6 @@ License:	Apache-2.0 WITH LLVM-exception
 URL:	http://polly.llvm.org
 Requires: %{pkg_name_llvm}-libs = %{version}-%{release}
 
-# We no longer ship polly-doc.
 Obsoletes: %{pkg_name_polly}-doc < 20
 
 %description -n %{pkg_name_polly}
@@ -1313,24 +1040,16 @@ Requires: %{pkg_name_polly} = %{version}-%{release}
 %description  -n %{pkg_name_polly}-devel
 Polly header files.
 %endif
-#endregion polly packages
 
-#region flang packages
 %if %{with flang}
 %package -n %{pkg_name_flang}
 Summary: a Fortran language front-end designed for integration with LLVM
 Requires: %{pkg_name_flang}-runtime%{?_isa} = %{version}-%{release}
-# flang installs headers in the clang resource directory
 Requires: %{pkg_name_clang}-resource-filesystem%{?_isa} = %{version}-%{release}
-# flang implicitly calls ld.bfd when linking and depends on the gcc runtime objects.
 Requires: binutils
 Requires: gcc
-# Up to version 17.0.6-1, flang used to provide a flang-devel package.
-# This changed in 17.0.6-2 and all development-related files are now
-# distributed in the main flang package.
 Obsoletes: %{pkg_name_flang}-devel < 17.0.6-2
 
-# We no longer ship flang-doc.
 Obsoletes: %{pkg_name_flang}-doc < 22
 
 License: Apache-2.0 WITH LLVM-exception
@@ -1349,9 +1068,7 @@ Conflicts: %{pkg_name_flang} < 17.0.6-2
 Flang runtime libraries.
 
 %endif
-#endregion flang packages
 
-#region libclc packages
 %if %{with libclc}
 %package -n %{pkg_name_libclc}
 Summary: An open source implementation of the OpenCL 1.1 library requirements
@@ -1395,13 +1112,9 @@ spirv64-unknown-unknown/libclc.spv files only, which are the subset required for
 Mesa OpenCL support with RustiCL.
 
 %endif
-#endregion libclc packages
-#endregion packages
 
-#region prep
 %prep
 %if %{without snapshot_build}
-# llvm
 %{gpgverify} --keyring='%{SOURCE6}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %endif
 
@@ -1409,15 +1122,11 @@ Mesa OpenCL support with RustiCL.
 %{gpgverify} --keyring='%{SOURCE6}' --signature='%{SOURCE3001}' --data='%{SOURCE3000}'
 %setup -T -q -b 3000 -n llvm-project-%{compat_ver}.src
 
-# Apply all patches with number < 500 (unconditionally)
-# See https://rpm-software-management.github.io/rpm/manual/autosetup.html
 %autopatch -M499 -p1
 
-# automatically apply patches based on LLVM version
 %autopatch -m%{compat_maj_ver}00 -M%{compat_maj_ver}99 -p1
 
 %if 0%{?rhel} == 8 && %{compat_maj_ver} < 22
-# The following patches have been backported from LLVM 22.
 %patch -p1 -P502
 %patch -p1 -P503
 %patch -p1 -P504
@@ -1425,37 +1134,22 @@ Mesa OpenCL support with RustiCL.
 
 %endif
 
-# Unpack the man pages first
 %if %{build_docs} == 0
 %autosetup -N -T -b 42 -n %{src_manpage_tarball_dir}
 %endif
 
-# -T     : Do Not Perform Default Archive Unpacking (without this, the <n>th source would be unpacked twice)
-# -b <n> : Unpack The nth Sources Before Changing Directory
-# -n     : Set Name of Build Directory
-#
-# see http://ftp.rpm.org/max-rpm/s1-rpm-inside-macros.html
 %autosetup -N -T -b 0 -n %{src_tarball_dir}
 
-# Apply all patches with number < 500 (unconditionally)
-# See https://rpm-software-management.github.io/rpm/manual/autosetup.html
 %autopatch -M499 -p1
 
-# automatically apply patches based on LLVM version
 %autopatch -m%{maj_ver}00 -M%{maj_ver}99 -p1
 
 %if %{defined rhel} && 0%{?rhel} == 8
 %patch -p1 -P501
 %endif
 
-#region LLVM preparation
-
 %py3_shebang_fix \
 	llvm/tools/opt-viewer/*.py
-
-#endregion LLVM preparation
-
-#region CLANG preparation
 
 %py3_shebang_fix \
 	clang-tools-extra/clang-tidy/tool/ \
@@ -1471,32 +1165,18 @@ Mesa OpenCL support with RustiCL.
 	clang/tools/scan-build-py/bin/* \
 	clang/tools/scan-build-py/libexec/*
 
-#endregion CLANG preparation
-
-#region COMPILER-RT preparation
-
 %py3_shebang_fix compiler-rt/lib/hwasan/scripts/hwasan_symbolize
 
-#endregion COMPILER-RT preparation
-
-#region lldb preparation
 %if %{build_docs}
-# Compat builds don't build python bindings, but should still build man pages.
 %if %{with compat_build}
 sed -i 's/LLDB_ENABLE_PYTHON/TRUE/' lldb/docs/CMakeLists.txt
 %endif
 %endif
-#endregion
 
-#region libcxx preparation
 %if %{with libcxx}
 %py3_shebang_fix libcxx/utils/
 %endif
-#endregion libcxx preparation
 
-#endregion prep
-
-#region python buildrequires
 %if %{with python_lit}
 %if 0%{?rhel} != 8
 %generate_buildrequires
@@ -1505,12 +1185,8 @@ cd llvm/utils/lit
 %pyproject_buildrequires
 %endif
 %endif
-#endregion python buildrequires
 
-#region build
 %build
-# TODO(kkleine): In clang we had this %ifarch s390 s390x aarch64 %ix86 ppc64le
-# Decrease debuginfo verbosity to reduce memory consumption during final library linking.
 %global reduce_debuginfo 0
 %ifarch %ix86 riscv64
 %global reduce_debuginfo 1
@@ -1520,7 +1196,6 @@ cd llvm/utils/lit
 %endif
 
 %if %reduce_debuginfo == 1
-# Decrease debuginfo verbosity to reduce memory consumption during final library linking
 %global optflags %(echo %{optflags} | sed 's/-g /-g1 /')
 %endif
 
@@ -1567,9 +1242,6 @@ cd llvm/utils/lit
 %endif
 
 %ifarch x86_64_v2
-# DarkCube: наш GCC target = x86_64-darkcube-linux (%_vendor darkcube).
-# Clang по умолчанию ищет x86_64-redhat-linux -> не находит GCC
-# installation в gcc-toolset-15 (firefox падал).
 %global gcc_triple --gcc-triple=x86_64-darkcube-linux
 %else
 %global gcc_triple --gcc-triple=%{_target_cpu}-darkcube-linux
@@ -1578,7 +1250,6 @@ cd llvm/utils/lit
 %global cfg_file_content %{gcc_triple}
 %global cfg_file_content_flang %{gcc_triple}
 
-# We want to use DWARF-5 on all snapshot builds.
 %if %{without snapshot_build} && %{defined rhel} && 0%{?rhel} < 10
 %global cfg_file_content %{cfg_file_content} -gdwarf-4 -g0
 %endif
@@ -1591,35 +1262,23 @@ cd llvm/utils/lit
 %endif
 %endif
 
-# Already use the new clang config file for the current build. This ensures
-# consistency between the runtimes and non-runtimes builds and makes sure that
-# the new configuration will work without going through a rebuild cycle.
-# Don't do this on RHEL 8, which does not build using clang.
 %if %{defined gts_version} && 0%{?rhel} != 8
 echo "%{cfg_file_content}" > /tmp/clang.cfg
 %global optflags  %{optflags} --config /tmp/clang.cfg
 %endif
 
-# Copy CFLAGS into ASMFLAGS, so -fcf-protection is used when compiling assembly files.
 export ASMFLAGS="%{build_cflags}"
 
-# We set CLANG_DEFAULT_PIE_ON_LINUX=OFF and PPC_LINUX_DEFAULT_IEEELONGDOUBLE=ON to match the
-# defaults used by Fedora's GCC.
-
-# Disable dwz because it takes a huge amount of time to decide not to
-# optimize things.
 %define _find_debuginfo_dwz_opts %{nil}
 
 cd llvm
 
-# Remember old values to reset to
 OLD_PATH="$PATH"
 OLD_LD_LIBRARY_PATH="$LD_LIBRARY_PATH"
 OLD_CWD="$PWD"
 
 %global builddir_instrumented $RPM_BUILD_DIR/instrumented-llvm
 
-#region LLVM lit
 %if %{with python_lit}
 pushd utils/lit
 %if 0%{?rhel} == 8
@@ -1629,16 +1288,11 @@ pushd utils/lit
 %endif
 popd
 %endif
-#endregion LLVM lit
 
 %if 0%{?rhel} == 8
 %undefine __cmake_in_source_build
 %endif
 
-#region cmake options
-
-# Common cmake arguments used by both the normal build and bundle_compat_lib.
-# Any ABI-affecting flags should be in here.
 %global cmake_common_args \\\
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\
     -DLLVM_ENABLE_RTTI=ON \\\
@@ -1652,12 +1306,6 @@ popd
     -DLLVM_ENABLE_EH=OFF
 
 %if 0%{?rhel} == 8
-# On RHEL 8 we build with gcc, but the runtimes are built with the just built
-# clang, so we need to pass clang supported compiler flags to the runtimes
-# build.  If we pass the gcc flags, some of the cmake feature checkes will
-# fail, because they use -Werror and emit an error when passed gcc specific
-# compiler flags like -specs.
-# Specifically, this is required in order to fix the libomptest.so build.
 
 function strip_specs {
   echo $1 | sed -e 's/-specs=[^ ]\+//g'
@@ -1684,7 +1332,6 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 
 %global cmake_config_args %{cmake_common_args}
 
-#region clang options
 %global cmake_config_args %{cmake_config_args} \\\
 	-DCLANG_BUILD_EXAMPLES:BOOL=OFF \\\
 	-DCLANG_CONFIG_FILE_SYSTEM_DIR=%{_sysconfdir}/%{pkg_name_clang}/ \\\
@@ -1705,33 +1352,23 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 %global cmake_config_args %{cmake_config_args} \\\
 	-DCLANG_RESOURCE_DIR=../lib/clang/%{maj_ver}
 %endif
-#endregion clang options
 
-#region compiler-rt options
 %global cmake_config_args %{cmake_config_args} \\\
 	-DCOMPILER_RT_INCLUDE_TESTS:BOOL=OFF \\\
 	-DCOMPILER_RT_INSTALL_PATH=%{_prefix}/lib/clang/%{maj_ver} \\\
 	-DLLVM_BUILD_EXTERNAL_COMPILER_RT:BOOL=ON
-#endregion compiler-rt options
 
-#region docs options
-
-# Add all *enabled* documentation targets (no doxygen but sphinx)
 %global cmake_config_args %{cmake_config_args} \\\
 	-DLLVM_ENABLE_DOXYGEN:BOOL=OFF \\\
 	-DLLVM_ENABLE_SPHINX:BOOL=%{build_docs_toggle} \\\
 	-DLLVM_BUILD_DOCS:BOOL=%{build_docs_toggle}
 
-# Configure sphinx:
-# Build man-pages but no HTML docs using sphinx
 %global cmake_config_args %{cmake_config_args} \\\
 	-DSPHINX_EXECUTABLE=/usr/bin/sphinx-build-3 \\\
 	-DSPHINX_OUTPUT_HTML:BOOL=OFF \\\
 	-DSPHINX_OUTPUT_MAN:BOOL=%{build_docs_toggle} \\\
 	-DSPHINX_WARNINGS_AS_ERRORS=OFF
-#endregion docs options
 
-#region lldb options
 %if %{with lldb}
 %if %{with compat_build}
 	%global cmake_config_args %{cmake_config_args} -DLLDB_ENABLE_PYTHON=OFF
@@ -1741,9 +1378,7 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 %endif
 %global cmake_config_args %{cmake_config_args} -DLLDB_INCLUDE_TESTS:BOOL=OFF
 %endif
-#endregion lldb options
 
-#region libcxx options
 %if %{with libcxx}
 %global cmake_config_args %{cmake_config_args}  \\\
 	-DCMAKE_POSITION_INDEPENDENT_CODE=ON \\\
@@ -1753,15 +1388,11 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 	-DLIBCXXABI_USE_LLVM_UNWINDER=OFF \\\
 	-DLIBUNWIND_INSTALL_INCLUDE_DIR=%{_includedir}/llvm-libunwind
 
-# If we don't set the .._INSTALL_LIBRARY_DIR variables,
-# the *.so files will be placed in a subdirectory that includes the triple
 %global cmake_config_args %{cmake_config_args}  \\\
 	-DLIBCXX_INSTALL_LIBRARY_DIR=%{_libdir} \\\
 	-DLIBCXXABI_INSTALL_LIBRARY_DIR=%{_libdir} \\\
 	-DLIBUNWIND_INSTALL_LIBRARY_DIR=%{_libdir}
 
-# If we don't adjust this, we will install into this unwanted location:
-# /usr/include/i686-redhat-linux-gnu/c++/v1/__config_site
 %global cmake_config_args %{cmake_config_args}  \\\
   -DLIBCXX_INSTALL_INCLUDE_TARGET_DIR=%{_includedir}/c++/v1 \\\
   -DLIBCXX_INSTALL_INCLUDE_DIR=%{_includedir}/c++/v1 \\\
@@ -1769,9 +1400,7 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
   -DLIBCXXABI_INSTALL_INCLUDE_DIR=%{_includedir}/c++/v1
 
 %endif
-#endregion libcxx options
 
-#region llvm options
 %global cmake_config_args %{cmake_config_args}  \\\
 	-DLLVM_APPEND_VC_REV:BOOL=OFF \\\
 	-DLLVM_BUILD_EXAMPLES:BOOL=OFF \\\
@@ -1796,9 +1425,7 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 	-DLLVM_TOOLS_INSTALL_DIR:PATH=bin \\\
 	-DLLVM_UNREACHABLE_OPTIMIZE:BOOL=OFF \\\
 	-DLLVM_UTILS_INSTALL_DIR:PATH=bin
-#endregion llvm options
 
-#region mlir options
 %if %{with mlir}
 %global cmake_config_args %{cmake_config_args} \\\
         -DMLIR_INCLUDE_DOCS:BOOL=%{build_docs_toggle} \\\
@@ -1809,16 +1436,12 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
         -DMLIR_ENABLE_BINDINGS_PYTHON:BOOL=ON
 
 %endif
-#endregion mlir options
 
-#region openmp options
 %global cmake_config_args %{cmake_config_args} \\\
 	-DOPENMP_INSTALL_LIBDIR=%{unprefixed_libdir} \\\
 	-DLIBOMP_INSTALL_ALIASES=OFF
 
 %if %{with offload}
-# We reset the cxxflags to "" here because this is compiling for a GPU
-# target, where our cflags are either questionable or actively wrong.
 %global cmake_config_args %{cmake_config_args} \\\
   -DRUNTIMES_amdgcn-amd-amdhsa_CMAKE_CXX_FLAGS="" \\\
   -DRUNTIMES_nvptx64-nvidia-cuda_CMAKE_CXX_FLAGS="" \\\
@@ -1833,45 +1456,28 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
   -DRUNTIMES_amdgcn-amd-amdhsa_LLVM_ENABLE_RUNTIMES="openmp"
 
 %if 0%{?__isa_bits} == 64
-# The following shouldn't be required, but due to a bug, we have to be
-# explicit about LLVM_LIBDIR_SUFFIX for nvptx64-nvidia-cuda.
-# TODO: Remove this after fixing
-# https://github.com/llvm/llvm-project/issues/159762
 %global cmake_config_args %{cmake_config_args} \\\
 	-DRUNTIMES_nvptx64-nvidia-cuda_LLVM_LIBDIR_SUFFIX=64
 %endif
 %endif
-#endregion openmp options
 
-#region polly options
 %if %{with polly}
 %global cmake_config_args %{cmake_config_args} \\\
   -DLLVM_POLLY_LINK_INTO_TOOLS=OFF
 %endif
-#endregion polly options
 
-#region flang options
 %if %{with flang}
 %global cmake_config_args %{cmake_config_args} \\\
   -DFLANG_INCLUDE_DOCS:BOOL=%{build_docs_toggle}
-# Build both, shared and static flang runtime objects.
-# See also https://llvm.org/devmtg/2025-04/slides/quick_talk/kruse_flang-rt.pdf
 %global cmake_config_args %{cmake_config_args} \\\
   -DFLANG_RT_ENABLE_SHARED:BOOL=ON \\\
   -DFLANG_RT_ENABLE_STATIC:BOOL=ON
-# The amount of RAM used per process has been set by trial and error.
-# This number may increase/decrease from time to time and may require changes.
-# We prefer to be on the safe side in order to avoid spurious errors.
 %global cmake_config_args %{cmake_config_args} \\\
   -DFLANG_PARALLEL_COMPILE_JOBS=%{lua: print_max_procs(3072)}
 %endif
-#endregion flang options
 
-#region libclc options
 %if %{with libclc}
 
-# Build SPIR-V targets with the SPIR-V backend, reset CXX flags and build libclc
-# runtime
 %global cmake_config_args %{cmake_config_args} \\\
   -DRUNTIMES_spirv32-unknown-unknown_LIBCLC_USE_SPIRV_BACKEND:BOOL=ON \\\
   -DRUNTIMES_spirv64-unknown-unknown_LIBCLC_USE_SPIRV_BACKEND:BOOL=ON \\\
@@ -1882,10 +1488,8 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
   -DRUNTIMES_spirv64-unknown-unknown_LLVM_ENABLE_RUNTIMES="libclc" \\\
   -DRUNTIMES_amdgcn-amd-amdhsa-llvm_LLVM_ENABLE_RUNTIMES="libclc"
 %endif
-#endregion libclc options
 
 %if %{with offload} ||  %{with libclc}
-# For the NVIDIA triple we potentially build both, openmp and libclc
 %global combined_runtimes %{?with_offload:openmp%{?with_libclc:;}}%{?with_libclc:libclc}
 %global cmake_config_args %{cmake_config_args} \\\
   -DRUNTIMES_nvptx64-nvidia-cuda_LLVM_ENABLE_RUNTIMES="%{combined_runtimes}"
@@ -1894,7 +1498,6 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
   -DLLVM_RUNTIME_TARGETS="%{runtime_targets}"
 %endif
 
-#region test options
 %global cmake_config_args %{cmake_config_args} \\\
 	-DLLVM_BUILD_TESTS:BOOL=ON \\\
 	-DLLVM_INCLUDE_TESTS:BOOL=ON \\\
@@ -1904,9 +1507,7 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 %if %{with lto_build}
 	%global cmake_config_args %{cmake_config_args} -DLLVM_UNITTEST_LINK_FLAGS="-fno-lto"
 %endif
-#endregion test options
 
-#region misc options
 %global cmake_config_args %{cmake_config_args} \\\
 	-DCMAKE_INSTALL_PREFIX=%{install_prefix} \\\
 	-DENABLE_LINKER_BUILD_ID:BOOL=ON \\\
@@ -1917,13 +1518,6 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 	-DOFFLOAD_INSTALL_LIBDIR=%{unprefixed_libdir}
 %endif
 
-# During the build, we use both the system clang and the just-built clang, and
-# they need to use the system and just-built shared objects respectively. If
-# we use LD_LIBRARY_PATH to point to our build directory, the system clang
-# may use the just-built shared objects instead, which may not be compatible
-# even if the version matches (e.g. when building compat libs or different rcs).
-# Instead, we make use of rpath during the build and only strip it on
-# installation using the CMAKE_SKIP_INSTALL_RPATH option.
 %global cmake_config_args %{cmake_config_args} -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON
 
 %if 0%{?fedora} || 0%{?rhel} > 9
@@ -1952,32 +1546,17 @@ CLANG_LDFLAGS=$(strip_specs "$LDFLAGS $CLANG_LDFLAGS_EXTRA")
 
 %if 0%{?rhel} == 8
 %ifnarch s390x
-	# This option uses the NUMBER_OF_LOGICAL_CORES query in CMake which doesn't
-	# work on s390x.
-	# https://gitlab.kitware.com/cmake/cmake/-/issues/26619
-	# The value 4096 was used after we've seen cases of memory exhaustion on a
-	# system with 64GiB RAM and 16 jobs. It worked a few times after applied,
-	# but we can't guarantee it's enough. It's important to remember that RHEL8
-	# uses GCC. This value should not be applied to a build using clang.
 	%global cmake_config_args %{cmake_config_args} -DLLVM_RAM_PER_COMPILE_JOB=4096
 %endif
 %endif
-#endregion misc options
 
 extra_cmake_args=''
-# TSan does not support 5-level page tables (https://github.com/llvm/llvm-project/issues/111492)
-# so do not run tests using tsan on systems that potentially use 5-level page tables.
 if grep 'flags.*la57' /proc/cpuinfo; then
   extra_cmake_args="$extra_cmake_args -DOPENMP_TEST_ENABLE_TSAN=OFF"
 fi
-#endregion cmake options
 
 %if %{with pgo}
-#region Instrument LLVM
 %global __cmake_builddir %{builddir_instrumented}
-
-# For -Wno-backend-plugin see https://llvm.org/docs/HowToBuildWithPGO.html
-#%%global optflags_for_instrumented %(echo %{optflags} -Wno-backend-plugin)
 
 %global cmake_config_args_instrumented %{cmake_config_args} \\\
   -DLLVM_ENABLE_PROJECTS:STRING="clang;lld" \\\
@@ -2000,18 +1579,12 @@ fi
   -DLLVM_ENABLE_LTO:BOOL=Thin \\\
   -DLLVM_USE_LINKER=lld
 
-# CLANG_INCLUDE_TESTS=ON is needed to make the target "generate-profdata" available
 %global cmake_config_args_instrumented %{cmake_config_args_instrumented} \\\
   -DCLANG_INCLUDE_TESTS:BOOL=ON
 
-# LLVM_INCLUDE_UTILS=ON is needed because the tests enabled by CLANG_INCLUDE_TESTS=ON
-# require "FileCheck", "not", "count", etc.
 %global cmake_config_args_instrumented %{cmake_config_args_instrumented} \\\
   -DLLVM_INCLUDE_UTILS:BOOL=ON
 
-# LLVM Profile Warning: Unable to track new values: Running out of static counters.
-# Consider using option -mllvm -vp-counters-per-site=<n> to allocate more value profile
-# counters at compile time.
 %global cmake_config_args_instrumented %{cmake_config_args_instrumented} \\\
   -DLLVM_VP_COUNTERS_PER_SITE=8
 
@@ -2025,37 +1598,24 @@ fi
 %global cmake_config_args_instrumented %{cmake_config_args_instrumented} \\\
   -DLLVM_PROFDATA=%{profdata}
 
-# TODO(kkleine): Should we see warnings like:
-# "function control flow change detected (hash mismatch)"
-# then read https://issues.chromium.org/issues/40633598 again.
 %cmake -G Ninja %{cmake_config_args_instrumented} $extra_cmake_args
 
-# Build all the tools we need in order to build generate-profdata and llvm-profdata
 %cmake_build --target libclang-cpp.so
 %cmake_build --target clang
 %cmake_build --target lld
 %cmake_build --target llvm-ar
 %cmake_build --target llvm-ranlib
-#endregion Instrument LLVM
 
-#region Perf training
 %cmake_build --target generate-profdata
 
-# Show top 10 functions in the profile
 %{profdata} show --topn=10 %{builddir_instrumented}/tools/clang/utils/perf-training/clang.profdata | %{cxxfilt}
 
 cp %{builddir_instrumented}/tools/clang/utils/perf-training/clang.profdata $RPM_BUILD_DIR/result.profdata
 
-# The instrumented files are not needed anymore.
-# Remove them in order to free disk space (~10GiB).
 rm -rf %{builddir_instrumented}
 
-#endregion Perf training
 %endif
 
-#region Final stage
-
-#region reset paths and globals
 function reset_paths {
 	export PATH="$OLD_PATH"
 	export LD_LIBRARY_PATH="$OLD_LD_LIBRARY_PATH"
@@ -2065,27 +1625,11 @@ reset_paths
 cd $OLD_CWD
 %global _vpath_srcdir .
 %global __cmake_builddir %{_vpath_builddir}
-#endregion reset paths and globals
 
 %global extra_cmake_opts %{nil}
 
 %if %{with pgo}
   %global extra_cmake_opts %{extra_cmake_opts} -DLLVM_PROFDATA_FILE=$RPM_BUILD_DIR/result.profdata
-  # There were a couple of errors that I ran into. One basically said:
-  #
-  #  Error: LLVM Profile Warning: Unable to track new values: Running out of
-  #  static counters. Consider using option -mllvm -vp-counters-per-site=<n> to
-  #  allocate more value profile counters at compile time.
-  #
-  # As a solution I’ve added the --vp-counters-per-site option but this resulted
-  # in a follow-up error:
-  #
-  #   Error: clang (LLVM option parsing): for the --vp-counters-per-site option:
-  #   may only occur zero or one times!
-  #
-  # The solution was to modify vp-counters-per-site option through
-  # LLVM_VP_COUNTERS_PER_SITE instead of adding it, hence the
-  # -DLLVM_VP_COUNTERS_PER_SITE=8.
   %global extra_cmake_opts %{extra_cmake_opts} -DLLVM_VP_COUNTERS_PER_SITE=8
 %endif
 
@@ -2100,16 +1644,10 @@ cd $OLD_CWD
 
 %cmake -G Ninja %{cmake_config_args} %{extra_cmake_opts} $extra_cmake_args
 
-# Build libLLVM.so first.  This ensures that when libLLVM.so is linking, there
-# are no other compile jobs running.  This will help reduce OOM errors on the
-# builders without having to artificially limit the number of concurrent jobs.
 %cmake_build --target LLVM
 
-# Also build libclang-cpp.so separately to avoid OOM errors.
-# This is to fix occasional OOM errors on the ppc64le COPR builders.
 %cmake_build --target libclang-cpp.so
 
-# Same for the three large MLIR dylibs.
 %if %{with mlir}
 %cmake_build --target libMLIR.so
 %cmake_build --target libMLIR-C.so
@@ -2118,28 +1656,14 @@ cd $OLD_CWD
 
 %cmake_build
 
-# If we don't build the runtimes target here, we'll have to wait for the %%check
-# section until these files are available but they need to be installed.
-#
-#   /usr/lib64/libomptarget.devicertl.a
-#   /usr/lib64/libomptarget-amdgpu-*.bc
-#   /usr/lib64/libomptarget-nvptx-*.bc
 %cmake_build --target runtimes
-#endregion Final stage
 
 %if %{with lto_build}
-# The LTO cache is not needed anymore.
-# Remove it in order to free disk space.
 rm -rfv %{_vpath_builddir}/lto.cache
 %endif
 
-# Strip debug info from static libraries before the install phase because
-# LLVM already consumes a lot of disk space (i.e. > 150GiB).
-# The install phase duplicates files on disk, causing errors if the disk is
-# too small.
 RPM_BUILD_ROOT=$(realpath ..)/%{build_libdir} %__brp_strip_static_archive
 
-#region compat lib
 cd ..
 
 %if %{with bundle_compat_lib}
@@ -2150,8 +1674,6 @@ cd ..
 %global compat_lib_cmake_args -DLLVM_ENABLE_EH=ON
 %endif
 
-# MIPS and Arm targets were disabled in LLVM 20, but we still need them
-# enabled for the compat libraries.
 %cmake -S ../llvm-project-%{compat_ver}.src/llvm -B ../llvm-compat-libs -G Ninja \
     -DCMAKE_INSTALL_PREFIX=%{buildroot}%{_libdir}/llvm%{compat_maj_ver}/ \
     -DCMAKE_SKIP_RPATH=ON \
@@ -2161,20 +1683,14 @@ cd ..
     %{cmake_common_args} \
     %{compat_lib_cmake_args}
 
-
-
 %ninja_build -C ../llvm-compat-libs LLVM
 %ninja_build -C ../llvm-compat-libs libclang.so
 %ninja_build -C ../llvm-compat-libs libclang-cpp.so
 %ninja_build -C ../llvm-compat-libs liblldb.so
 
 %endif
-#endregion compat lib
-#endregion build
 
-#region install
 %install
-#region LLVM installation
 
 pushd llvm
 
@@ -2186,7 +1702,6 @@ pushd utils/lit
 %pyproject_install
 %endif
 
-# Strip out #!/usr/bin/env python
 sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python3_sitelib}/lit/*.py
 popd
 %endif
@@ -2194,7 +1709,6 @@ popd
 %cmake_install
 
 %if %{with flang}
-# Create ld.so.conf.d entry
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
 cat >> %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{pkg_name_flang}-%{_arch}.conf << EOF
 %{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}/
@@ -2205,7 +1719,6 @@ popd
 
 mkdir -p %{buildroot}/%{_bindir}
 
-# Install binaries needed for lit tests
 %global test_binaries llvm-isel-fuzzer llvm-opt-fuzzer
 
 for f in %{test_binaries}
@@ -2214,11 +1727,9 @@ do
     chrpath --delete %{buildroot}%{install_bindir}/$f
 done
 
-# Install libraries needed for unittests
 install %{build_libdir}/libLLVMTestingSupport.a %{buildroot}%{install_libdir}
 install %{build_libdir}/libLLVMTestingAnnotations.a %{buildroot}%{install_libdir}
 
-# Fix multi-lib
 %if %{with multilib}
 %multilib_fix_c_header --file %{install_includedir}/llvm/Config/llvm-config.h
 %endif
@@ -2226,14 +1737,12 @@ install %{build_libdir}/libLLVMTestingAnnotations.a %{buildroot}%{install_libdir
 %if %{without compat_build}
 
 %if %{with gold}
-# Add symlink to lto plugin in the binutils plugin directory.
 %{__mkdir_p} %{buildroot}%{_libdir}/bfd-plugins/
 ln -s -t %{buildroot}%{_libdir}/bfd-plugins/ ../LLVMgold.so
 %endif
 
 %else
 
-# Create ld.so.conf.d entry
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
 cat >> %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{pkg_name_llvm}-%{_arch}.conf << EOF
 %{install_libdir}
@@ -2244,8 +1753,6 @@ EOF
 mkdir -p %{buildroot}%{install_datadir}/llvm-cmake
 cp -Rv cmake/* %{buildroot}%{install_datadir}/llvm-cmake
 
-# Install a placeholder to redirect users of the formerly shipped
-# HTML documentation to the upstream HTML documentation.
 mkdir -pv %{buildroot}%{_pkgdocdir}/html
 cat <<EOF > %{buildroot}%{_pkgdocdir}/html/index.html
 <!doctype html>
@@ -2273,21 +1780,12 @@ cat <<EOF > %{buildroot}%{_pkgdocdir}/html/index.html
 </html>
 EOF
 
-#endregion LLVM installation
-
-#region CLANG installation
-
-# Add a symlink in bindir to clang-format-diff
 ln -s ../share/clang/clang-format-diff.py %{buildroot}%{install_bindir}/clang-format-diff
 
-# Install the PGO profile that was used to build this LLVM into the clang package
 %if 0%{with pgo}
 cp -v $RPM_BUILD_DIR/result.profdata %{buildroot}%{install_datadir}/llvm-pgo.profdata
 %endif
 
-# File in the macros file for other packages to use.  We are not doing this
-# in the compat package, because the version macros would # conflict with
-# eachother if both clang and the clang compat package were installed together.
 %if %{without compat_build}
 install -p -m0644 -D %{SOURCE2005} %{buildroot}%{_rpmmacrodir}/macros.%{pkg_name_clang}
 sed -i -e "s|@@CLANG_MAJOR_VERSION@@|%{maj_ver}|" \
@@ -2295,13 +1793,10 @@ sed -i -e "s|@@CLANG_MAJOR_VERSION@@|%{maj_ver}|" \
        -e "s|@@CLANG_PATCH_VERSION@@|%{patch_ver}|" \
        %{buildroot}%{_rpmmacrodir}/macros.%{pkg_name_clang}
 
-# install scanbuild-py to python sitelib.
 mv %{buildroot}%{install_prefix}/lib/{libear,libscanbuild} %{buildroot}%{python3_sitelib}
-# Cannot use {libear,libscanbuild} style expansion in py_byte_compile.
 %py_byte_compile %{__python3} %{buildroot}%{python3_sitelib}/libear
 %py_byte_compile %{__python3} %{buildroot}%{python3_sitelib}/libscanbuild
 
-# Move emacs integration files to the correct directory
 mkdir -p %{buildroot}%{_emacs_sitestartdir}
 for f in clang-format.el clang-include-fixer.el; do
 mv %{buildroot}{%{install_datadir}/clang,%{_emacs_sitestartdir}}/$f
@@ -2309,51 +1804,36 @@ done
 
 %else
 
-# Not sure where to put these python modules for the compat build.
 rm -Rf %{buildroot}%{install_prefix}/lib/{libear,libscanbuild}
 rm %{buildroot}%{install_bindir}/scan-build-py
 
-# Not sure where to put the emacs integration files for the compat build.
 rm -Rf %{buildroot}%{install_datadir}/clang/*.el
 
 %endif
 
-# install clang python bindings
 mkdir -p %{buildroot}%{install_pythondir}/clang/
-# If we don't default to true here, we'll see this error:
-# install: omitting directory 'bindings/python/clang/__pycache__'
-# NOTE: this only happens if we include the gdb plugin of libomp.
-# Remove the plugin with command and we're good: rm -rf %{buildroot}/%{_datarootdir}/gdb
 install -p -m644 clang/bindings/python/clang/* %{buildroot}%{install_pythondir}/clang/
 %py_byte_compile %{__python3} %{buildroot}%{install_pythondir}/clang/
 
-# Create manpage symlink for clang++
 ln -s clang-%{maj_ver}.1 %{buildroot}%{install_mandir}/man1/clang++.1
 
-# Fix permissions of scan-view scripts
 chmod a+x %{buildroot}%{install_datadir}/scan-view/{Reporter.py,startfile.py}
 
-# multilib fix
 %if %{with multilib}
 %multilib_fix_c_header --file %{install_includedir}/clang/Config/config.h
 %endif
 
-# remove editor integrations (bbedit, sublime, emacs, vim)
 rm -vf %{buildroot}%{install_datadir}/clang/clang-format-bbedit.applescript
 rm -vf %{buildroot}%{install_datadir}/clang/clang-format-sublime.py*
 
-# TODO: What are the Fedora guidelines for packaging bash autocomplete files?
 rm -vf %{buildroot}%{install_datadir}/clang/bash-autocomplete.sh
 
 %if %{without compat_build}
-# Move clang resource directory to default prefix.
 mkdir -p %{buildroot}%{_prefix}/lib/clang
 mv %{buildroot}%{install_prefix}/lib/clang/%{maj_ver} %{buildroot}%{_prefix}/lib/clang/%{maj_ver}
 %endif
-# Create any missing sub-directories in the clang resource directory.
 mkdir -p %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/{bin,include,lib,share}/
 
-# Add versioned resource directory macro
 mkdir -p %{buildroot}%{_rpmmacrodir}/
 echo "%%clang%{maj_ver}_resource_dir %%{_prefix}/lib/clang/%{maj_ver}" >> %{buildroot}%{_rpmmacrodir}/macros.%{pkg_name_clang}
 
@@ -2361,62 +1841,34 @@ mkdir -p %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/
 echo " %{cfg_file_content}" >> %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang.cfg
 echo " %{cfg_file_content}" >> %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang++.cfg
 %ifarch x86_64
-# On x86_64, install an additional set of config files so -m32 works.
 echo " %{cfg_file_content}" >> %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-clang.cfg
 echo " %{cfg_file_content}" >> %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-clang++.cfg
 %endif
 
-
-#endregion CLANG installation
-
-#region COMPILER-RT installation
-
-# Triple where compiler-rt libs are installed. If it differs from llvm_triple, then there is
-# also a symlink llvm_triple -> compiler_rt_triple.
 %global compiler_rt_triple %{llvm_triple}
 
 %ifarch ppc64le
-# Fix install path on ppc64le so that the directory name matches the triple used
-# by clang.
 mkdir -pv %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
 mv %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/powerpc64le-redhat-linux-gnu/* %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
 %endif
 
 %ifarch %{ix86}
-# Fix install path on ix86 so that the directory name matches the triple used
-# by clang on both actual ix86 (i686) and on x86_64 with -m32 (i386):
 %global compiler_rt_triple i386-redhat-linux-gnu
 %if "%{llvm_triple}" != "%{compiler_rt_triple}"
 ln -s %{compiler_rt_triple} %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
 %endif
 %endif
 
-#endregion COMPILER-RT installation
-
-#region OPENMP installation
-
-# Remove static libraries with equivalent shared libraries
 rm -rf %{buildroot}%{install_libdir}/libarcher_static.a
 
-# Remove the openmp gdb plugin for now
 rm -rf %{buildroot}/%{install_datadir}/gdb
-# # TODO(kkleine): These was added to avoid a permission issue
-# chmod go+w %{buildroot}/%{_datarootdir}/gdb/python/ompd/ompdModule.so
-# chmod +w %{buildroot}/%{_datarootdir}/gdb/python/ompd/ompdModule.so
 
 %if %{with offload}
-# Remove files that we don't package, yet.
 rm %{buildroot}%{install_bindir}/llvm-offload-device-info
 rm %{buildroot}%{install_bindir}/llvm-omp-kernel-replay
 %endif
 
-#endregion OPENMP installation
-
-#region LLD installation
-
 %if %{without compat_build}
-# Required when using update-alternatives:
-# https://docs.fedoraproject.org/en-US/packaging-guidelines/Alternatives/
 touch %{buildroot}%{_bindir}/ld
 %endif
 
@@ -2424,46 +1876,33 @@ touch %{buildroot}%{_bindir}/ld
 install -D -m 644 -t  %{buildroot}%{install_mandir}/man1/ lld/docs/ld.lld.1
 %endif
 
-#endregion LLD installation
-
-#region LLDB installation
 %if %{with lldb}
 %if %{with multilib}
 %multilib_fix_c_header --file %{install_includedir}/lldb/Host/Config.h
 %endif
 
 %if %{without compat_build}
-# Move python package out of llvm prefix.
 mkdir -p %{buildroot}%{python3_sitearch}
 mv %{buildroot}%{install_prefix}/%{_lib}/python%{python3_version}/site-packages/lldb %{buildroot}/%{python3_sitearch}
 rmdir %{buildroot}%{install_prefix}/%{_lib}/python%{python3_version}/site-packages
 rmdir %{buildroot}%{install_prefix}/%{_lib}/python%{python3_version}
 
-# python: fix binary libraries location
 liblldb=$(basename $(readlink -e %{buildroot}%{install_libdir}/liblldb.so))
 ln -vsf "../../../${liblldb}" %{buildroot}%{python3_sitearch}/lldb/_lldb.so
 %py_byte_compile %{__python3} %{buildroot}%{python3_sitearch}/lldb
 %endif
 %endif
-#endregion LLDB installation
 
-#region mlir installation
 %if %{with mlir}
 mkdir -p %{buildroot}/%{python3_sitearch}
 mv %{buildroot}%{install_prefix}/python_packages/mlir_core/mlir %{buildroot}/%{python3_sitearch}
-# These directories should be empty now.
 rmdir %{buildroot}%{install_prefix}/python_packages/mlir_core %{buildroot}%{install_prefix}/python_packages
-# Unneeded files.
 rm -rf %{buildroot}%{install_prefix}/src/python
 %endif
-#endregion mlir installation
 
-#region flang installation
 %if %{with flang}
-# Remove unnecessary files.
 rm -rfv %{buildroot}%{install_libdir}/cmake/flang
 
-# Remove runtime development headers (see https://github.com/llvm/llvm-project/pull/165610)
 rm -rfv %{buildroot}%{install_includedir}/flang-rt
 
 rm -v %{buildroot}%{install_libdir}/libFIRAnalysis.a \
@@ -2497,38 +1936,22 @@ rm -v %{buildroot}%{install_libdir}/libFIRAnalysis.a \
       %{buildroot}%{install_libdir}/libFIROpenACCTransforms.a \
       %{buildroot}%{install_libdir}/libMIFDialect.a
 
-
 %if %{maj_ver} < 23
 find %{buildroot}%{install_includedir}/flang -type f -a ! -iname '*.mod' -delete
 %else
-# Remove header files that are only needed for writing plugins.
-# TODO: Maybe we should package these in the future.
 rm -Rf %{buildroot}%{install_includedir}/flang
 %endif
 
-# this is a test binary
 rm -v %{buildroot}%{install_bindir}/f18-parse-demo
 
-# Probably this directory already existed before
 mkdir -pv %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/
 echo " %{cfg_file_content_flang}" >> %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-flang.cfg
 %ifarch x86_64
-# On x86_64, install an additional config file.
 echo " %{cfg_file_content_flang}" >> %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-flang.cfg
 %endif
 %endif
-#endregion flang installation
 
-#region libcxx installation
 %if %{with libcxx}
-# We can't install the unversionned path on default location because that would conflict with
-# https://src.fedoraproject.org/rpms/libunwind
-#
-# The versionned path has a different soname (libunwind.so.1 compared to
-# libunwind.so.8) so they can live together in %%{_libdir}
-#
-# ABI wise, even though llvm-libunwind's library is named libunwind, it doesn't
-# have the exact same ABI as gcc's libunwind (it actually provides a subset).
 rm %{buildroot}%{_libdir}/libunwind.so
 mkdir -p %{buildroot}/%{_libdir}/llvm-unwind/
 
@@ -2536,21 +1959,14 @@ pushd %{buildroot}/%{_libdir}/llvm-unwind
 ln -s ../libunwind.so.1.0 libunwind.so
 popd
 %endif
-#endregion libcxx installation
 
-#region BOLT installation
-# We don't ship libLLVMBOLT*.a
 rm -f %{buildroot}%{install_libdir}/libLLVMBOLT*.a
-#endregion BOLT installation
 
-# Move files from src to dest and replace the old files in src with relative
-# symlinks.
 move_and_replace_with_symlinks() {
     local src="$1"
     local dest="$2"
     mkdir -p "$dest"
 
-    # Change to source directory to simplify relative paths
     (cd "$src" && \
         find * -type d -exec mkdir -p "$dest/{}" \; && \
         find * \( -type f -o -type l \) -exec mv "$src/{}" "$dest/{}" \; \
@@ -2558,14 +1974,10 @@ move_and_replace_with_symlinks() {
 }
 
 %if %{build_docs} == 0
-# Install the man pages before the symlinks below are created
 cp -v ../%{src_manpage_tarball_dir}/* %{buildroot}%{install_mandir}/man1/
 %endif
 
 %if %{without compat_build}
-# Move files from the llvm prefix to the system prefix and replace them with
-# symlinks. We do it this way around because symlinks between multilib packages
-# would conflict otherwise.
 move_and_replace_with_symlinks %{buildroot}%{install_bindir} %{buildroot}%{_bindir}
 move_and_replace_with_symlinks %{buildroot}%{install_libdir} %{buildroot}%{_libdir}
 move_and_replace_with_symlinks %{buildroot}%{install_libexecdir} %{buildroot}%{_libexecdir}
@@ -2573,8 +1985,6 @@ move_and_replace_with_symlinks %{buildroot}%{install_includedir} %{buildroot}%{_
 move_and_replace_with_symlinks %{buildroot}%{install_datadir} %{buildroot}%{_datadir}
 %endif
 
-# Create versioned symlinks for binaries.
-# Do this at the end so it includes any files added by preceding steps.
 mkdir -p %{buildroot}%{_bindir}
 for f in %{buildroot}%{install_bindir}/*; do
   filename=`basename $f`
@@ -2584,7 +1994,6 @@ for f in %{buildroot}%{install_bindir}/*; do
   %if %{with compat_build}
     ln -s ../../%{install_bindir}/$filename %{buildroot}/%{_bindir}/$filename-%{maj_ver}
   %else
-    # clang-NN and flang-NN are already created by the build system.
     if [[ "$filename" =~ ^(clang|flang)$ ]]; then
       continue
     fi
@@ -2597,23 +2006,18 @@ for f in %{buildroot}%{install_mandir}/man1/*; do
   filename=`basename $f`
   filename=${filename%.1}
   %if %{with compat_build}
-    # Move man pages to system install prefix.
     mv $f %{buildroot}%{_mandir}/man1/$filename-%{maj_ver}.1
   %else
-    # Create suffixed symlink.
     ln -s $filename.1 %{buildroot}%{_mandir}/man1/$filename-%{maj_ver}.1
   %endif
 done
 rm -rf %{buildroot}%{install_mandir}
 
-# As an exception, always keep llvm-config in the versioned prefix.
-# The llvm-config in the default prefix will be managed by alternatives.
 %if %{without compat_build}
 rm %{buildroot}%{install_bindir}/llvm-config
 mv %{buildroot}%{_bindir}/llvm-config %{buildroot}%{install_bindir}/llvm-config
 %endif
 
-# ghost presence for llvm-config, managed by alternatives.
 touch %{buildroot}%{_bindir}/llvm-config-%{maj_ver}
 %if %{without compat_build}
 touch %{buildroot}%{_bindir}/llvm-config
@@ -2625,15 +2029,9 @@ install -m 0755 ../llvm-compat-libs/lib/libclang.so.%{compat_maj_ver}* %{buildro
 install -m 0755 ../llvm-compat-libs/lib/libclang-cpp.so.%{compat_maj_ver}* %{buildroot}%{_libdir}
 install -m 0755 ../llvm-compat-libs/lib/liblldb.so.%{compat_maj_ver}* %{buildroot}%{_libdir}
 %endif
-#endregion install
 
-#region check
 %check
-# TODO(kkleine): Instead of deleting test files we should mark them as expected
-# to fail. See https://llvm.org/docs/CommandGuide/lit.html#cmdoption-lit-xfail
 
-# Tell if the GTS version used by the newly built clang is equal to the
-# expected version.
 function is_gts_equal {
     local gts_used=$(`pwd`/%{_vpath_builddir}/bin/clang -v 2>&1 | grep "Selected GCC installation" | sed 's|.*/\([0-9]\+\)$|\1|')
     if [[ -z "%{gts_version}" ]]; then
@@ -2643,90 +2041,49 @@ function is_gts_equal {
     return $?
 }
 
-# Increase open file limit while running tests.
 if [[ $(ulimit -n) -lt 10000 ]]; then
   ulimit -n 10000
 fi
 
 %ifarch ppc64le
-# TODO: Re-enable when ld.gold fixed its internal error.
 rm llvm/test/tools/gold/PowerPC/mtriple.ll
 %endif
 
-# non reproducible errors
-# TODO(kkleine): Add this to XFAIL instead?
 rm llvm/test/tools/dsymutil/X86/swift-interface.test
 
 cd llvm
 
 %if %{with check}
 
-#region Helper functions
-# Call this function before setting up a next component to test.
 function reset_test_opts()
 {
-    # See https://llvm.org/docs/CommandGuide/lit.html#general-options
     export LIT_OPTS="-vv --time-tests"
-    # --timeout needs psutil package, so disable it on RHEL 8.
     %if %{undefined rhel} || 0%{?rhel} > 8
     export LIT_OPTS="$LIT_OPTS --timeout=600"
     %endif
 
-    # Set to mark tests as expected to fail.
-    # See https://llvm.org/docs/CommandGuide/lit.html#cmdoption-lit-xfail
     unset LIT_XFAIL
     unset LIT_XFAIL_NOT
 
-    # Set to mark tests to not even run.
-    # See https://llvm.org/docs/CommandGuide/lit.html#cmdoption-lit-filter-out
-    # Unfortunately LIT_FILTER_OUT is not accepting a list but a regular expression.
-    # To make this easily maintainable, we'll create an associate array in bash,
-    # to which you can append and later we'll join that array and escape dots (".")
-    # in your test paths. The following line resets this array.
-    # See also the function "test_list_to_regex".
     test_list_filter_out=()
     unset LIT_FILTER_OUT
 
-    # Set for filtering out unit tests.
-    # See http://google.github.io/googletest/advanced.html#running-a-subset-of-the-tests
     unset GTEST_FILTER
 
-    # Some test (e.g. mlir) require this to be set.
     unset PYTHONPATH
 
-    # We use them in some cases.
     unset LIT_NUM_SHARDS LIT_RUN_SHARD
 }
 
-# Convert array of test names into a regex.
-# Call this function with an indexed array.
-#
-# Example:
-#
-#    testlist=()
-#    testlist+=("foo")
-#    testlist+=("bar")
-#    export LIT_FILTER_OUT=$(test_list_to_regex testlist)
-#
-# Then $LIT_FILTER_OUT should evaluate to: (foo|bar)
 function test_list_to_regex()
 {
     local -n arr=$1
-    # Prepare LIT_FILTER_OUT regex from index bash array
-    # Join each element with a pipe symbol (regex for "or")
     arr=$(printf "|%s" "${arr[@]}")
-    # Remove the initial pipe symbol
     arr=${arr:1}
-    # Properly escape path dots (".") for use in regular expression
     arr=$(echo $arr | sed 's/\./\\./g')
-    # Add enclosing parenthesis
     echo "($arr)"
 }
 
-# Similar to test_list_to_regex() except that this function exports
-# the LIT_FILTER_OUT if there are tests in the given list.
-# If there are no tests, the LIT_FILTER_OUT is unset in order to
-# avoid issues with the llvm test system.
 function adjust_lit_filter_out()
 {
   local -n arr=$1
@@ -2737,34 +2094,24 @@ function adjust_lit_filter_out()
     unset LIT_FILTER_OUT
   fi
 }
-#endregion Helper functions
 
-#region Test LLVM lit
-# It's fine to always run this, even if we're not shipping python-lit.
 reset_test_opts
 %ifnarch riscv64
 %cmake_build --target check-lit
 %endif
-#endregion Test LLVM lit
 
-#region Test libclc
 %if %{with libclc}
 reset_test_opts
 %cmake_build --target check-libclc
 %endif
-#endregion Test libclc
 
-#region Test LLVM
 reset_test_opts
-# Xfail testing of update utility tools
 export LIT_XFAIL="tools/UpdateTestChecks"
 
 %ifnarch riscv64
 %cmake_build --target check-llvm
 %endif
-#endregion Test LLVM
 
-#region Test CLANG
 reset_test_opts
 export LIT_XFAIL="$LIT_XFAIL;clang/test/CodeGen/profile-filter.c"
 
@@ -2777,34 +2124,17 @@ test_list_filter_out+=("Clang :: OpenMP/declare_variant_device_isa_codegen_1.c")
 %ifnarch riscv64
 %cmake_build --target check-clang
 %endif
-#endregion Test Clang
 
-#region Test Clang Tools
 reset_test_opts
 %ifarch %ix86
-# Clang Tools :: clang-tidy/checkers/altera/struct-pack-align.cpp
 export LIT_XFAIL="$LIT_XFAIL;clang-tidy/checkers/altera/struct-pack-align.cpp"
 %endif
 %ifnarch riscv64
 %cmake_build --target check-clang-tools
 %endif
-#endregion Test Clang Tools
 
-#region Test OPENMP
 reset_test_opts
 
-# TODO(kkleine): OpenMP tests are currently not run on rawhide (see https://bugzilla.redhat.com/show_bug.cgi?id=2252966):
-#
-# + /usr/bin/cmake --build redhat-linux-build -j6 --verbose --target check-openmp
-# Change Dir: '/builddir/build/BUILD/openmp-17.0.6.src/redhat-linux-build'
-# Run Build Command(s): /usr/bin/ninja-build -v -j 6 check-openmp
-# [1/1] cd /builddir/build/BUILD/openmp-17.0.6.src/redhat-linux-build && /usr/bin/cmake -E echo check-openmp\ does\ nothing,\ dependencies\ not\ found.
-#
-# We're marking the tests that are failing with the follwing error as expected to fail (XFAIL):
-#
-#   gdb.error: No symbol "ompd_sizeof____kmp_gtid" in current context
-#
-# NOTE: It could be a different symbol in some tests.
 export LIT_XFAIL="api_tests/test_ompd_get_curr_task_handle.c"
 export LIT_XFAIL="$LIT_XFAIL;api_tests/test_ompd_get_enclosing_parallel_handle.c"
 export LIT_XFAIL="$LIT_XFAIL;api_tests/test_ompd_get_generating_task_handle.c"
@@ -2829,15 +2159,12 @@ export LIT_XFAIL="$LIT_XFAIL;api_tests/test_ompd_get_display_control_vars.c"
 export LIT_XFAIL="$LIT_XFAIL;api_tests/test_ompd_get_thread_handle.c"
 
 %if %{with pgo}
-# TODO(kkleine): I unset LIT_XFAIL here because the tests above unexpectedly passed since Aug 16th on fedora-40-x86_64
 unset LIT_XFAIL
 %endif
 
-# The following test is flaky and we'll filter it out
 test_list_filter_out+=("libomp :: affinity/kmp-abs-hw-subset.c")
 test_list_filter_out+=("libomp :: ompt/teams/distribute_dispatch.c")
 
-# These tests fail more often than not, but not always.
 test_list_filter_out+=("libomp :: worksharing/for/omp_collapse_many_GELTGT_int.c")
 test_list_filter_out+=("libomp :: worksharing/for/omp_collapse_many_GTGEGT_int.c")
 test_list_filter_out+=("libomp :: worksharing/for/omp_collapse_many_LTLEGE_int.c")
@@ -2848,27 +2175,11 @@ test_list_filter_out+=("libomp :: flush/omp_flush.c")
 test_list_filter_out+=("libomp :: worksharing/for/omp_for_schedule_guided.c")
 %endif
 
-# The following tests seem pass on ppc64le and x86_64 and aarch64 only:
 %ifnarch ppc64le x86_64 s390x aarch64
-# Passes on ppc64le:
-#   libomptarget :: powerpc64le-ibm-linux-gnu :: mapping/target_derefence_array_pointrs.cpp
-#   libomptarget :: powerpc64le-ibm-linux-gnu-LTO :: mapping/target_derefence_array_pointrs.cpp
-# Passes on x86_64:
-#   libomptarget :: x86_64-pc-linux-gnu :: mapping/target_derefence_array_pointrs.cpp
-#   libomptarget :: x86_64-pc-linux-gnu-LTO :: mapping/target_derefence_array_pointrs.cpp
-# Passes on s390x:
-#   libomptarget :: s390x-ibm-linux-gnu :: mapping/target_derefence_array_pointrs.cpp
-#   libomptarget :: s390x-ibm-linux-gnu-LTO :: mapping/target_derefence_array_pointrs.cpp
 export LIT_XFAIL="$LIT_XFAIL;mapping/target_derefence_array_pointrs.cpp"
 %endif
 
 %ifnarch x86_64
-# Passes on x86_64:
-#   libomptarget :: x86_64-pc-linux-gnu :: api/ompx_3d.c
-#   libomptarget :: x86_64-pc-linux-gnu :: api/ompx_3d.cpp
-#   libomptarget :: x86_64-pc-linux-gnu-LTO :: api/ompx_3d.c
-#   libomptarget :: x86_64-pc-linux-gnu-LTO :: api/ompx_3d.cpp
-# libomptarget :: aarch64-unknown-linux-gnu ::
 export LIT_XFAIL="$LIT_XFAIL;api/ompx_3d.c"
 export LIT_XFAIL="$LIT_XFAIL;api/ompx_3d.cpp"
 %endif
@@ -2949,34 +2260,14 @@ export LIT_XFAIL="$LIT_XFAIL;offloading/thread_state_2.c"
 
 adjust_lit_filter_out test_list_filter_out
 
-# This allows openmp tests to be re-run 4 times. Once they pass
-# after being re-run, they are marked as FLAKYPASS.
-# See https://github.com/llvm/llvm-project/pull/141851 for the
-# --max-retries-per-test option.
-# We don't know if 4 is the right number to use here we just
-# need to start with some number.
-# Once https://github.com/llvm/llvm-project/pull/142413 landed
-# we can see the exact number of attempts the tests needed
-# to pass. And then we can adapt this number.
 export LIT_OPTS="$LIT_OPTS --max-retries-per-test=4"
 
 %if %{with flang}
-# Without this we run into a libflang_rt.runtime.so not found error.
-# See https://github.com/llvm/llvm-project/pull/150722 for why this only
-# happens when flang is found.
 export LD_LIBRARY_PATH=%{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
 %endif
 
 %if 0%{?rhel}
-# libomp tests are often very slow on s390x brew builders
 %ifnarch s390x riscv64
-# Rarely, the system clang uses a GCC installation directory that is
-# different from what we'd like to build with.
-# Our newly built clang ends up using that old GCC because of the config
-# files under /etc/clang pointing to the old GCC. We won't be able to run all
-# tests because the installed libatomic cannot be found due to our newly built
-# clang using the wrong GCC directory, e.g. we installed the libatomic from
-# the latest GTS, but the installed GCC is 1 version earlier.
 if is_gts_equal; then
     %cmake_build --target check-openmp
 fi
@@ -2984,68 +2275,33 @@ fi
 %else
 %cmake_build --target check-openmp
 %endif
-#endregion Test OPENMP
 
 %if %{with lldb}
-# Don't run LLDB tests on s390x because more than 150 tests are failing there
 %ifnarch s390x
-## TODO(kkleine): Come back and re-enable testing for LLDB
-## #region LLDB unit tests
-## reset_test_opts
-## %%cmake_build --target check-lldb-unit
-## #endregion LLDB unit tests
-##
-## #region LLDB SB API tests
-## reset_test_opts
-## %%cmake_build --target check-lldb-api
-## #endregion LLDB SB API tests
-##
-## #region LLDB shell tests
-## reset_test_opts
-## %%cmake_build --target check-lldb-shell
-## #endregion LLDB shell tests
 %endif
 %endif
 
-#region test libcxx
-# TODO(kkleine): Fedora rawhide didn't contain check runs. Evaluate if we want them here.
-#endregion test libcxx
-
-
-#region Test LLD
 reset_test_opts
 %ifnarch riscv64
 %cmake_build --target check-lld
 %endif
-#endregion Test LLD
 
-#region Test MLIR
 %if %{with mlir}
 reset_test_opts
 
 %ifarch s390x
-# s390x does not support half-float
 test_list_filter_out+=("MLIR :: python/ir/array_attributes.py")
 test_list_filter_out+=("MLIR :: python/execution_engine.py")
 %endif
 
 %ifarch ppc64le
-# Medium code model can result in relocation failures, see:
-# https://github.com/llvm/llvm-project/issues/129499
 
-# Additionally, support for converting to/from fp16 was added on
-# Power9 processors (aka. Power ISA 3.0). Even if the above issue
-# is fixed, avoid running execution_engine.py on servers that do
-# not support this ISA level, using the following condition:
-# if ! LD_SHOW_AUXV=1 /bin/true | grep -q arch_3_00; then
 test_list_filter_out+=("MLIR :: python/execution_engine.py")
 test_list_filter_out+=("MLIR :: python/multithreaded_tests.py")
 test_list_filter_out+=("MLIR :: python/global_constructors.py")
 %endif
 
 %if %{with flang}
-# TODO(kkleine): This test needs to be re-enabled. I currently only fails when building with flang.
-# Here's the test failure: https://gist.github.com/kwk/5d551e27a28dfc1b34a09dca781f91df
 test_list_filter_out+=("MLIR :: mlir-pdll-lsp-server/view-output.test")
 %endif
 
@@ -3054,26 +2310,14 @@ adjust_lit_filter_out test_list_filter_out
 export PYTHONPATH=%{buildroot}/%{python3_sitearch}
 %cmake_build --target check-mlir
 %endif
-#endregion Test MLIR
 
-#region BOLT tests
 %if %{with build_bolt}
 reset_test_opts
 
-# Beginning with LLVM 20 this test has the "non-root-user" requirement
-# and then the test should pass. But now it is flaky, hence we can only
-# filter it out.
 test_list_filter_out+=("BOLT :: unreadable-profile.test")
 
 %ifarch aarch64
-# Failing test cases on aarch64
-# TODO(kkleine): The following used to fail on aarch64 but passed today.
-#export LIT_XFAIL="$LIT_XFAIL;cache+-deprecated.test"
-#export LIT_XFAIL="$LIT_XFAIL;bolt-icf.test"
-#export LIT_XFAIL="$LIT_XFAIL;R_ABS.pic.lld.cpp"
 
-# The following tests require LSE in order to run.
-# More info at: https://github.com/llvm/llvm-project/issues/86485
 if ! grep -q atomics /proc/cpuinfo; then
   test_list_filter_out+=("BOLT :: runtime/AArch64/basic-instrumentation.test")
   test_list_filter_out+=("BOLT :: runtime/AArch64/hook-fini.test")
@@ -3088,25 +2332,17 @@ adjust_lit_filter_out test_list_filter_out
 
 %cmake_build --target check-bolt
 %endif
-#endregion BOLT tests
 
-#region polly tests
 %if %{with polly}
 reset_test_opts
 %cmake_build --target check-polly
 %endif
-#endregion polly tests
 
-#region flang tests
 %if %{with flang}
 reset_test_opts
 
-# https://github.com/llvm/llvm-project/issues/126051
 test_list_filter_out+=("Flang :: Driver/linker-flags.f90")
 
-# We filter our the location.f90 test for now because with LTO+PGO enabled,
-# We miss the location.f90 entry in the loc_kind_array[ base, inclusion] entry.
-# https://github.com/llvm/llvm-project/issues/156629
 test_list_filter_out+=("Flang :: Lower/location.f90")
 
 adjust_lit_filter_out test_list_filter_out
@@ -3115,18 +2351,13 @@ adjust_lit_filter_out test_list_filter_out
 %cmake_build --target check-flang-rt
 
 %endif
-#endregion flang tests
 
 %endif
 
 %if %{with snapshot_build}
-# Do this here instead of in install so the check targets are also included.
 cp %{_vpath_builddir}/.ninja_log %{buildroot}%{_datadir}
 %endif
 
-#endregion check
-
-#region misc
 %ldconfig_scriptlets -n %{pkg_name-llvm}-libs
 
 %if %{without compat_build}
@@ -3136,17 +2367,10 @@ cp %{_vpath_builddir}/.ninja_log %{buildroot}%{_datadir}
 %post -n %{pkg_name_llvm}-devel
 update-alternatives --install %{_bindir}/llvm-config-%{maj_ver} llvm-config-%{maj_ver} %{install_bindir}/llvm-config %{__isa_bits}
 %if %{without compat_build}
-# Prioritize newer LLVM versions over older and 64-bit over 32-bit.
 update-alternatives --install %{_bindir}/llvm-config llvm-config %{install_bindir}/llvm-config $((%{maj_ver}*100+%{__isa_bits}))
 
-# Remove old llvm-config-%{__isa_bits} alternative. This will only do something during the
-# first upgrade from a version that used it. In all other cases it will error, so suppress the
-# expected error message.
 update-alternatives --remove llvm-config %{_bindir}/llvm-config-%{__isa_bits} 2>/dev/null ||:
 
-# During the upgrade from LLVM 16 (F38) to LLVM 17 (F39), we found out the
-# main llvm-devel package was leaving entries in the alternatives system.
-# Try to remove them now.
 for v in 14 15 16; do
   if [[ -e %{_bindir}/llvm-config-$v
         && "x$(%{_bindir}/llvm-config-$v --version | awk -F . '{ print $1 }')" != "x$v" ]]; then
@@ -3160,12 +2384,6 @@ if [ $1 -eq 0 ]; then
   update-alternatives --remove llvm-config%{exec_suffix} %{install_bindir}/llvm-config
 fi
 %if %{without compat_build}
-# There are a number of different cases here:
-# Uninstall: Remove alternatives.
-# Patch version upgrade: Keep alternatives.
-# Major version upgrade with installation of compat package: Keep alternatives for compat package.
-# Major version upgrade without installation of compat package: Remove alternatives. However, we
-# can't distinguish it from the previous case, so we conservatively leave it behind.
 if [ $1 -eq 0 ]; then
   update-alternatives --remove llvm-config-%{maj_ver} %{install_bindir}/llvm-config
 fi
@@ -3180,9 +2398,7 @@ if [ $1 -eq 0 ] ; then
   update-alternatives --remove ld %{_bindir}/ld.lld
 fi
 %endif
-#endregion misc
 
-#region files
 %define expand_bins() %{lua:
   local bindir = rpm.expand("%{_bindir}")
   local install_bindir = rpm.expand("%{install_bindir}")
@@ -3223,7 +2439,6 @@ fi
 %define expand_includes() %{expand_generic -d %{_includedir} -i %{install_includedir} %*}
 %define expand_datas() %{expand_generic -d %{_datadir} -i %{install_datadir} %*}
 
-#region LLVM lit files
 %if %{with python_lit}
 %files -n python%{python3_pkgversion}-lit
 %license llvm/utils/lit/LICENSE.TXT
@@ -3232,9 +2447,6 @@ fi
 %{python3_sitelib}/lit-*-info/
 %{_bindir}/lit
 %endif
-#endregion LLVM lit files
-
-#region LLVM files
 
 %files -n %{pkg_name_llvm}-filesystem
 %dir %{install_prefix}
@@ -3510,10 +2722,6 @@ fi
 %{_datadir}/.ninja_log
 %endif
 
-#endregion LLVM files
-
-#region CLANG files
-
 %files -n %{pkg_name_clang}
 %license clang/LICENSE.TXT
 %{expand_bins %{expand:
@@ -3531,17 +2739,14 @@ fi
 %{expand_datas %{expand: llvm-pgo.profdata }}
 %endif
 
-
 %files -n %{pkg_name_clang}-libs
 %license clang/LICENSE.TXT
 %{_prefix}/lib/clang/%{maj_ver}/include/*
-# Part of compiler-rt:
 %exclude %{_prefix}/lib/clang/%{maj_ver}/include/fuzzer
 %exclude %{_prefix}/lib/clang/%{maj_ver}/include/orc
 %exclude %{_prefix}/lib/clang/%{maj_ver}/include/profile
 %exclude %{_prefix}/lib/clang/%{maj_ver}/include/sanitizer
 %exclude %{_prefix}/lib/clang/%{maj_ver}/include/xray
-# Part of libomp-devel:
 %exclude %{_prefix}/lib/clang/%{maj_ver}/include/omp*.h
 
 %expand_libs libclang.so.%{maj_ver}*
@@ -3676,9 +2881,6 @@ fi
 %files -n python%{python3_pkgversion}-%{pkg_name_clang}
 %license clang/LICENSE.TXT
 %{install_pythondir}/clang/
-#endregion CLANG files
-
-#region COMPILER-RT files
 
 %files -n %{pkg_name_compiler_rt}
 %license compiler-rt/LICENSE.TXT
@@ -3693,7 +2895,6 @@ fi
 
 %{_prefix}/lib/clang/%{maj_ver}/share/*.txt
 
-# Files that appear on all targets
 %{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/libclang_rt.*
 %{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/clang_rt.crtbegin.o
 %{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/clang_rt.crtend.o
@@ -3702,14 +2903,9 @@ fi
 %{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/liborc_rt.a
 %endif
 
-# Additional symlink if two triples are in use.
 %if "%{llvm_triple}" != "%{compiler_rt_triple}"
 %{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
 %endif
-
-#endregion COMPILER-RT files
-
-#region OPENMP files
 
 %files -n %{pkg_name_libomp}
 %license openmp/LICENSE.TXT
@@ -3746,9 +2942,6 @@ fi
 
 %expand_includes offload
 %endif
-#endregion OPENMP files
-
-#region LLD files
 
 %files -n %{pkg_name_lld}
 %license lld/LICENSE.TXT
@@ -3786,16 +2979,11 @@ fi
     liblldWasm.so.*
 }}
 
-#endregion LLD files
-
-#region Toolset files
 %if 0%{?rhel}
 %files -n %{pkg_name_llvm}-toolset
 %license LICENSE.TXT
 %endif
-#endregion Toolset files
 
-#region LLDB files
 %if %{with lldb}
 %files -n %{pkg_name_lldb}
 %license lldb/LICENSE.TXT
@@ -3807,8 +2995,6 @@ fi
     lldb-mcp
     lldb-server
 }}
-# Usually, *.so symlinks are kept in devel subpackages. However, the python
-# bindings depend on this symlink at runtime.
 %{expand_libs %{expand:
     liblldb*.so
     liblldb.so.*
@@ -3831,10 +3017,7 @@ fi
 %{python3_sitearch}/lldb
 %endif
 %endif
-#endregion LLDB files
 
-
-#region MLIR files
 %if %{with mlir}
 %files -n %{pkg_name_mlir}
 %license LICENSE.TXT
@@ -3884,9 +3067,7 @@ fi
 %files -n python%{python3_pkgversion}-%{pkg_name_mlir}
 %{python3_sitearch}/mlir/
 %endif
-#endregion MLIR files
 
-#region flang files
 %if %{with flang}
 %files -n %{pkg_name_flang}
 %license flang/LICENSE.TXT
@@ -3923,9 +3104,7 @@ fi
 %config(noreplace) %{_sysconfdir}/ld.so.conf.d/%{pkg_name_flang}-%{_arch}.conf
 
 %endif
-#region flang files
 
-#region libclc files
 %if %{with libclc}
 %files -n %{pkg_name_libclc}
 %license libclc/LICENSE.TXT
@@ -3943,9 +3122,7 @@ fi
 %{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.spv
 %{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.a
 %endif
-#endregion libclc files
 
-#region libcxx files
 %if %{with libcxx}
 
 %files -n %{pkg_name_libcxx}
@@ -3998,9 +3175,7 @@ fi
 %files -n %{pkg_name_llvm_libunwind}-static
 %{_libdir}/libunwind.a
 %endif
-#endregion libcxx files
 
-#region BOLT files
 %if %{with build_bolt}
 %files -n %{pkg_name_bolt}
 %license bolt/LICENSE.TXT
@@ -4018,9 +3193,7 @@ fi
     libbolt_rt_instr.a
 }}
 %endif
-#endregion BOLT files
 
-#region polly files
 %if %{with polly}
 %files -n %{pkg_name_polly}
 %license polly/LICENSE.TXT
@@ -4037,12 +3210,3 @@ fi
 %expand_libs cmake/polly
 
 %endif
-#endregion polly files
-
-#endregion files
-
-%changelog
-## START: Generated by rpmautospec
-* Tue Aug 04 2026 Eduard Abdullin <eabdullin@almalinux.org> - 22.1.8-1.alma.1
-- RPMAUTOSPEC: unresolvable merge
-## END: Generated by rpmautospec

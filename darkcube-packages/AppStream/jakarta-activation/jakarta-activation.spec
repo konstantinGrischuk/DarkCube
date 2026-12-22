@@ -4,9 +4,6 @@ Name:           jakarta-activation
 Version:        2.1.2
 Release:        7%{?dist}
 Summary:        Jakarta Activation API
-# the whole project is licensed under (EPL-2.0 or BSD)
-# the source code additionally can be licensed under GPLv2 with exceptions
-# we only ship built source code
 License:        EPL-2.0 OR BSD-3-Clause OR GPL-2.0-only WITH Classpath-exception-2.0
 URL:            https://jakartaee.github.io/jaf-api/
 BuildArch:      noarch
@@ -23,7 +20,6 @@ BuildRequires:  maven-local
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 %endif
-
 
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -45,7 +41,6 @@ This package contains javadoc for %{name}.
 pushd api
 %pom_remove_parent
 
-# remove custom doclet configuration
 %pom_remove_plugin :maven-javadoc-plugin
 
 %pom_remove_plugin -r :buildnumber-maven-plugin
@@ -68,69 +63,3 @@ popd
 
 %files javadoc -f api/.mfiles-javadoc
 %license LICENSE.md NOTICE.md
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.1.2-7
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 2.1.2-6
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2.1.2-5
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jan 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Sep 01 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.1.2-2
-- Convert License tag to SPDX format
-
-* Fri Aug 18 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.1.2-1
-- Update to upstream version 2.1.2
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Feb 08 2023 Marian Koncek <mkoncek@redhat.com> - 2.1.1-3
-- Change license, reduce dependencies
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Dec 22 2022 Marian Koncek <mkoncek@redhat.com> - 2.1.1-1
-- Update to upstream version 2.1.1
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Sat Feb 05 2022 Jiri Vanek <jvanek@redhat.com> - 1.2.2-6
-- Rebuilt for java-17-openjdk as system jdk
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Jun 28 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.2.2-3
-- Temporarily disable javadoc generation
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Jul 29 2020 Fabio Valentini <decathorpe@gmail.com> - 1.2.2-1
-- Update to version 1.2.2.
-- Drop custom maven-compiler-plugin overrides in favor of upstream settings.
-
-* Wed Jul 29 2020 Fabio Valentini <decathorpe@gmail.com> - 1.2.1-7
-- Override javac source / target versions with 1.8 to fix build with Java 11.
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed May 20 2020 Fabio Valentini <decathorpe@gmail.com> - 1.2.1-5
-- Package unretired and renamed from jaf.

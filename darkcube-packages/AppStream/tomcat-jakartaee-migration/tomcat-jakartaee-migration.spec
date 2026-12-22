@@ -62,7 +62,3 @@ API documentation for %{name}.
 %files javadoc -f .mfiles-javadoc
 %{_datarootdir}/licenses/%{name}-javadoc/ADDITIONAL_LICENSE_INFO
 %license LICENSE.txt
-
-%changelog
-* Mon Aug 12 2024 Adam Krajcik <akrajcik@redhat.com> - 1.0.6-1
-- Add tomcat-jakartaee-migration package to RHEL 10

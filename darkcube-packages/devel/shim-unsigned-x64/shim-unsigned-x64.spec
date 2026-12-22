@@ -16,7 +16,6 @@
 %global __debug_install_post %{SOURCE100} %{efiarch} %{efialtarch}
 %undefine _debuginfo_subpackages
 
-
 Name:		shim-unsigned-%{efiarch}
 Version:	16.1
 Release:	1%{?dist}
@@ -29,7 +28,6 @@ Source4:	shim.patches
 
 Source100:	shim-find-debuginfo.sh
 
-# DarkCube Source
 Source2: dbx.esl
 Source3: sbat.darkcube.csv
 Source101: darkcube-sb-cert-1.der
@@ -47,10 +45,6 @@ BuildRequires:  efitools
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# Shim uses OpenSSL, but cannot use the system copy as the UEFI ABI is not
-# compatible with SysV (there's no red zone under UEFI) and there isn't a
-# POSIX-style C library.
-# BuildRequires:	OpenSSL
 Provides:	bundled(openssl) = %{openssl_vre}
 
 %global desc \
@@ -73,7 +67,6 @@ Provides:	bundled(openssl) = %{openssl_vre}
 
 %package debuginfo
 Summary:	Debug information for shim-unsigned-%{efiarch}
-Group:		Development/Debug
 AutoReqProv:	0
 BuildArch:	noarch
 
@@ -82,7 +75,6 @@ BuildArch:	noarch
 
 %package -n shim-unsigned-%{efialtarch}-debuginfo
 Summary:	Debug information for shim-unsigned-%{efialtarch}
-Group:		Development/Debug
 AutoReqProv:	0
 BuildArch:	noarch
 
@@ -91,7 +83,6 @@ BuildArch:	noarch
 
 %package debugsource
 Summary:	Debug Source for shim-unsigned
-Group:		Development/Debug
 AutoReqProv:	0
 BuildArch:	noarch
 
@@ -107,7 +98,6 @@ mkdir build-%{efialtarch}
 cp %{SOURCE3} data/
 
 %build
-# Prepare vendor_db.esl file
 openssl x509 -inform DER -in %{SOURCE101} -out 01.pem
 openssl x509 -inform DER -in %{SOURCE102} -out 02.pem
 openssl x509 -inform DER -in %{SOURCE103} -out 03.pem
@@ -166,119 +156,3 @@ cd ..
 %files debuginfo -f build-%{efiarch}/debugfiles.list
 
 %files debugsource -f build-%{efiarch}/debugsource.list
-
-%changelog
-* Wed Oct 29 2025 Eduard Abdullin <eabdullin@almalinux.org> - 16.1-1.el9.alma.1
-- Use DarkCube OS cert and SBAT entry
-
-* Mon Aug 18 2025 Peter Jones <pjones@redhat.com> - 16.1-1.el9
-- Update to shim-16.1
-  Resolves: RHEL-67333
-
-* Wed Feb 07 2024 Peter Jones <pjones@redhat.com> - 15.8-2.el9
-- Rebuild to fix the commit ident and MAKEFLAGS
-  Resolves: RHEL-11262
-
-* Tue Jan 23 2024 Peter Jones <pjones@redhat.com> - 15.8-1.el9
-- Update to shim-15.8 for CVE-2023-40547
-  Resolves: RHEL-11262
-
-* Wed Jun 01 2022 Peter Jones <pjones@redhat.com> - 15.6-1.el9
-- Update to shim-15.6 for CVE-2022-28737
-
-* Tue May 24 2022 Peter Jones <pjones@redhat.com> - 15.6~rc1-1.el9
-- Update to shim-15.6~rc1 for CVE-2022-28737
-
-* Wed Mar 09 2022 Peter Jones <pjones@redhat.com> - 15.5-1
-- Update to shim-15.5
-  Related: rhbz#1932057
-
-* Thu Apr 01 2021 Peter Jones <pjones@redhat.com> - 15.4-4
-- Fix the sbat data to actually match /this/ product.
-  Resolves: CVE-2020-14372
-  Resolves: CVE-2020-25632
-  Resolves: CVE-2020-25647
-  Resolves: CVE-2020-27749
-  Resolves: CVE-2020-27779
-  Resolves: CVE-2021-20225
-  Resolves: CVE-2021-20233
-
-* Wed Mar 31 2021 Peter Jones <pjones@redhat.com> - 15.4-3
-- Build with the correct certificate trust list for this OS.
-  Resolves: CVE-2020-14372
-  Resolves: CVE-2020-25632
-  Resolves: CVE-2020-25647
-  Resolves: CVE-2020-27749
-  Resolves: CVE-2020-27779
-  Resolves: CVE-2021-20225
-  Resolves: CVE-2021-20233
-
-* Wed Mar 31 2021 Peter Jones <pjones@redhat.com> - 15.4-2
-- Fix the ia32 build.
-  Resolves: CVE-2020-14372
-  Resolves: CVE-2020-25632
-  Resolves: CVE-2020-25647
-  Resolves: CVE-2020-27749
-  Resolves: CVE-2020-27779
-  Resolves: CVE-2021-20225
-  Resolves: CVE-2021-20233
-
-* Tue Mar 30 2021 Peter Jones <pjones@redhat.com> - 15.4-1
-- Update to shim 15.4
-  - Support for revocations via the ".sbat" section and SBAT EFI variable
-  - A new unit test framework and a bunch of unit tests
-  - No external gnu-efi dependency
-  - Better CI
-  Resolves: CVE-2020-14372
-  Resolves: CVE-2020-25632
-  Resolves: CVE-2020-25647
-  Resolves: CVE-2020-27749
-  Resolves: CVE-2020-27779
-  Resolves: CVE-2021-20225
-  Resolves: CVE-2021-20233
-
-* Wed Mar 24 2021 Peter Jones <pjones@redhat.com> - 15.3-0~1
-- Update to shim 15.3
-  - Support for revocations via the ".sbat" section and SBAT EFI variable
-  - A new unit test framework and a bunch of unit tests
-  - No external gnu-efi dependency
-  - Better CI
-  Resolves: CVE-2020-14372
-  Resolves: CVE-2020-25632
-  Resolves: CVE-2020-25647
-  Resolves: CVE-2020-27749
-  Resolves: CVE-2020-27779
-  Resolves: CVE-2021-20225
-  Resolves: CVE-2021-20233
-
-* Wed Jun 05 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-3
-- Make EFI variable copying fatal only on secureboot enabled systems
-  Resolves: rhbz#1715878
-- Fix booting shim from an EFI shell using a relative path
-  Resolves: rhbz#1717064
-
-* Tue Feb 12 2019 Peter Jones <pjones@redhat.com> - 15-2
-- Fix MoK mirroring issue which breaks kdump without intervention
-  Related: rhbz#1668966
-
-* Thu Apr 05 2018 Peter Jones <pjones@redhat.com> - 15-1
-- Update to shim 15
-- better checking for bad linker output
-- flicker-free console if there's no error output
-- improved http boot support
-- better protocol re-installation
-- dhcp proxy support
-- tpm measurement even when verification is disabled
-- REQUIRE_TPM build flag
-- more reproducable builds
-- measurement of everything verified through shim_verify()
-- coverity and scan-build checker make targets
-- misc cleanups
-
-* Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 13-0.2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Fri Aug 18 2017 Peter Jones <pjones@redhat.com> - 13-0.1
-- Make a new shim-unsigned-x64 package like the shim-unsigned-aarch64 one.
-- This will (eventually) supersede what's in the "shim" package so we can
-  make "shim" hold the signed one, which will confuse fewer people.

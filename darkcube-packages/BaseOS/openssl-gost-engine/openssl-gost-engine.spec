@@ -61,7 +61,6 @@ make %{?_smp_mflags}
 cd build
 DESTDIR=%{buildroot} make install
 
-# Provider configuration reference file
 mkdir -p %{buildroot}%{_sysconfdir}/pki/tls
 cat > %{buildroot}%{_sysconfdir}/pki/tls/openssl-gost.cnf <<'EOF'
 # GOST provider configuration for OpenSSL
@@ -82,7 +81,6 @@ activate = 1
 EOF
 
 %post
-# DarkCube: подключаем провайдер ГОСТ в openssl.cnf
 CNF=""
 for f in /etc/pki/tls/openssl.cnf /etc/ssl/openssl.cnf; do
     [ -f "$f" ] && { CNF="$f"; break; }
@@ -90,7 +88,6 @@ done
 
 if [ -n "$CNF" ]; then
     if ! grep -q "gostprov_sect" "$CNF" 2>/dev/null; then
-        # openssl_conf уже может быть задан — не дублируем
         if ! grep -q "^openssl_conf" "$CNF" 2>/dev/null; then
             printf '\n# DarkCube: GOST provider\nopenssl_conf = openssl_init\n' >> "$CNF"
         fi
@@ -137,9 +134,3 @@ exit 0
 
 %files devel
 %{_datadir}/cmake/GostProvider/
-
-%changelog
-* Sat Dec 06 2025 DarkCube Packaging Team <packaging@darkcube.ru> - 3.0.5-2
-- Initial package for DarkCube OS 10
-- Provider-only build (ENGINE API disabled for OpenSSL 3.5)
-- Automatic activation via %%post

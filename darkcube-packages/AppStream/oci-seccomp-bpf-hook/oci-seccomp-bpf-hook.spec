@@ -7,7 +7,6 @@
 %global debug_package   %{nil}
 %endif
 
-# use the same arch definitions as present in the bcc package
 ExclusiveArch:  x86_64 %{power64} aarch64 s390x armv7hl
 
 Name: oci-seccomp-bpf-hook
@@ -17,7 +16,6 @@ Release: 2%{?dist}
 ExclusiveArch: %{golang_arches_future}
 Summary: OCI Hook to generate seccomp json files based on EBF syscalls used by container
 URL: https://github.com/containers/oci-seccomp-bpf-hook
-# Tarball fetched from upstream
 Source0: https://github.com/containers/oci-seccomp-bpf-hook/archive/v%{version}.tar.gz
 BuildRequires: golang
 BuildRequires: go-md2man
@@ -34,8 +32,6 @@ BuildRequires: darkcube-release
 Requires: bcc
 Enhances: podman
 Enhances: cri-o
-# vendored libraries
-# awk '{print "Provides: bundled(golang("$1")) = "$2}' go.mod | sort | uniq | sed -e 's/-/_/g' -e '/bundled(golang())/d' -e '/bundled(golang(go\|module\|replace\|require))/d'
 Provides: bundled(golang(github.com/iovisor/gobpf)) = v0.2.1_0.20221005153822_16120a1bf4d4
 Provides: bundled(golang(github.com/opencontainers/runtime_spec)) = v1.3.0
 Provides: bundled(golang(github.com/seccomp/libseccomp_golang)) = v0.11.1
@@ -69,7 +65,6 @@ sed -i '/$(HOOK_DIR)\/%{name}.json/d' Makefile
 %build
 %set_build_flags
 export CGO_CFLAGS=$CFLAGS
-# These extra flags present in $CFLAGS have been skipped for now as they break the build
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-flto=auto//g')
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-Wp,D_GLIBCXX_ASSERTIONS//g')
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-specs=\/usr\/lib\/rpm\/redhat\/redhat-annobin-cc1//g')
@@ -105,10 +100,6 @@ cp -pav test/. %{buildroot}/%{_datadir}/%{name}/test/system
 
 %check
 %if 0%{?with_check} && 0%{?with_unit_test} && 0%{?with_devel}
-# Since we aren't packaging up the vendor directory we need to link
-# back to it somehow. Hack it up so that we can add the vendor
-# directory from BUILD dir as a gopath to be searched when executing
-# tests from the BUILDROOT dir.
 ln -s ./ ./vendor/src # ./vendor/src -> ./vendor
 
 export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
@@ -120,7 +111,6 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %gotest github.com/containers/oci-seccomp-bpf-hook/src/%{name}
 %endif
 
-#define license tag if not already defined
 %{!?_licensedir:%global license %doc}
 
 %files
@@ -134,17 +124,3 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %files tests
 %license LICENSE
 %{_datadir}/%{name}/test
-
-%changelog
-* Tue Aug 18 2026 Jindrich Novy <jnovy@redhat.com> - 1.3.0-2
-- Rebuild for golang-1.26.6 CVE fixes (CVE-2026-33811) - Resolves: RHEL-187182
-  RHEL-212011
-
-* Fri Jul 17 2026 Jindrich Novy <jnovy@redhat.com> - 1.3.0-1
-- update to https://github.com/containers/oci-seccomp-bpf-hook/releases/tag/v1.3.0
-- Resolves: RHEL-212011
-
-* Thu Apr 03 2025 Jindrich Novy <jnovy@redhat.com> - 1.2.11-1
-- update to https://github.com/containers/oci-seccomp-bpf-hook/releases/tag/v1.2.11
-- simplify spec
-- Resolves: RHEL-85838

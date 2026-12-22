@@ -1,6 +1,3 @@
-# Conditionals
-# Invoke "rpmbuild --without <feature>" or "rpmbuild --with <feature>"
-# to disable or enable specific features
 %bcond_without userflags
 %bcond_with runautogen
 
@@ -13,7 +10,6 @@ URL: https://github.com/corosync/corosync-qdevice
 Source0: https://github.com/corosync/corosync-qdevice/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1: corosync-qnetd.sysusers.conf
 
-# Runtime bits
 Requires: corosync >= 2.4.0
 Requires: corosynclib >= 2.4.0
 Requires: nss-tools
@@ -22,7 +18,6 @@ Requires: nss-tools
 BuildRequires: systemd
 BuildRequires: systemd-devel
 
-# Build bits
 BuildRequires: gcc
 BuildRequires: corosynclib-devel
 BuildRequires: libqb-devel
@@ -63,14 +58,10 @@ BuildRequires: darkcube-release
 %install
 %make_install
 
-## tree fixup
-# drop docs and html docs for now
 rm -rf %{buildroot}%{_docdir}/*
 mkdir -p %{buildroot}%{_sysconfdir}/sysconfig
-# /etc/sysconfig/corosync-qdevice
 install -p -m 644 init/corosync-qdevice.sysconfig.example \
    %{buildroot}%{_sysconfdir}/sysconfig/corosync-qdevice
-# /etc/sysconfig/corosync-qnetd
 install -p -m 644 init/corosync-qnetd.sysconfig.example \
    %{buildroot}%{_sysconfdir}/sysconfig/corosync-qnetd
 
@@ -155,114 +146,3 @@ script for creating NSS certificates and an init script.
 %{_mandir}/man8/corosync-qnetd-certutil.8*
 %{_mandir}/man8/corosync-qnetd.8*
 %{_sysusersdir}/corosync-qnetd.conf
-
-%changelog
-* Tue Nov 25 2025 Jan Friesse <jfriesse@redhat.com> - 3.0.4-1
-- Resolves: RHEL-123651
-- Resolves: RHEL-122739
-
-- New upstream release (RHEL-123651)
-- Support for running corosync-qnetd-tool and corosync-qdevice-tool
-  as a non-root user (RHEL-122739)
-
-* Tue Feb 18 2025 Jan Friesse <jfriesse@redhat.com> - 3.0.3-8
-- Resolves: RHEL-80063
-
-- Add support for sysusers.d functionality (RHEL-80063)
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 3.0.3-7
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 3.0.3-6
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.3-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.3-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.3-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jun 06 2023 Jan Friesse <jfriesse@redhat.com> - 3.0.3-2
-- migrated to SPDX license
-
-* Wed Mar 22 2023 Jan Friesse <jfriesse@redhat.com> - 3.0.3-1
-- New upstream release
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Nov 03 2022 Jan Friesse <jfriesse@redhat.com> - 3.0.2-1
-- New upstream release
-
-* Wed Jul 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Wed Jan 19 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Mon Nov 23 2020 Jan Friesse <jfriesse@redhat.com> - 3.0.1-1
-- New upstream release
-
-* Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jul 22 2020 Jan Friesse <jfriesse@redhat.com> - 3.0.0-9
-- Use make macros
-- https://fedoraproject.org/wiki/Changes/UseMakeBuildInstallMacro
-
-* Wed May 13 2020 Jan Friesse <jfriesse@redhat.com> - 3.0.0-8
-- Really rebuild for the new libqb
-
-* Wed May 13 2020 Jan Friesse <jfriesse@redhat.com> - 3.0.0-7
-- Rebuild for new libqb
-
-* Thu Mar 26 2020 Jan Friesse <jfriesse@redhat.com> - 3.0.0-6
-- Add CI tests
-- Enable gating
-
-* Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Wed Jul 24 2019 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Wed Mar 20 2019 Jan Friesse <jfriesse@redhat.com> - 3.0.0-3
-- Add license and use install -p
-
-* Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Wed Dec 12 2018 Jan Friesse <jfriesse@redhat.com> - 3.0.0-1
-- New upstream release
-
-* Fri Nov 23 2018 Jan Friesse <jfriesse@redhat.com> - 2.93.0-1
-- New upstream release
-
-* Thu Aug 09 2018 Jan Friesse <jfriesse@redhat.com> - 2.92.0-1
-- New upstream release
-
-* Thu Jul 12 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.91.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Fri Apr 27 2018 Jan Friesse <jfriesse@redhat.com> - 2.91.0-1
-- New upstream release
-
-* Thu Mar 22 2018 Jan Friesse <jfriesse@redhat.com> - 2.90.0-4
-- Rebuild for new Corosync
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.90.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Wed Jan 24 2018 Jan Friesse <jfriesse@redhat.com> - 2.90.0-2
-- Fix spec file according to advices given in review by
-  Robert-André Mauchin <zebob.m@gmail.com>
-
-* Tue Jan 23 2018 Jan Friesse <jfriesse@redhat.com> - 2.90.0-1
-- First upstream packaged version of corosync for rawhide review.

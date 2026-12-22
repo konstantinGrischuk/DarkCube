@@ -1,13 +1,8 @@
-# Todo: build docs
-# BuildRequires:  gtk-doc >= 1.14
-# configure --enable-gtk-doc --enable-gtk-doc-html --enable-gtk-doc-pdf
 
 %global ubuntu_release 16.04
 
-# Set to 1 to run testsuite
 %global with_tests 0
 
-# No gtk2 in RHEL 10
 %if 0%{?rhel} > 9
 %bcond_with    gtk2
 %else
@@ -19,14 +14,10 @@ Version:    %{ubuntu_release}.0
 Release:    32%{?dist}
 Summary:    Library for passing menus over DBus
 
-# All files installed in final rpms use C sources with dual licensing headers.
-# Tests compiled in the build process are licensed GPLv3
-
 License:    (LGPL-3.0-only OR LGPL-2.1-only) AND GPL-3.0-only
 URL:        https://launchpad.net/libdbusmenu
 Source0:    https://launchpad.net/libdbusmenu/%{ubuntu_release}/%{version}/+download/%{name}-%{version}.tar.gz
 
-# patch to remove -Werror flag - fixes build despite usage of deprecated things
 Patch0:     00-no-werror.patch
 
 BuildRequires: make
@@ -55,9 +46,6 @@ BuildRequires:  vala
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# pkgconfig file is checked for valgrind, but is actually only used for tests
-# https://bugzilla.redhat.com/show_bug.cgi?id=1262274
-# BuildRequires:  pkgconfig(valgrind)
 %if 0%{?with_tests}
 BuildRequires:  dbus-test-runner
 BuildRequires:  python2
@@ -156,7 +144,6 @@ Requires:   %{name}%{?_isa} = %{version}-%{release}
 %description gtk3-tests
 The %{name}-tests package contains test tools that use %{name}-gtk3.
 
-
 %prep
 %setup -q -n %{name}-%{version} -c
 
@@ -168,7 +155,6 @@ popd
 cp -a %{name}-%{version}/{README,COPYING,COPYING.2.1,COPYING-GPL3,AUTHORS,ChangeLog} .
 cp -a %{name}-%{version} %{name}-gtk3-%{version}
 
-
 %build
 build(){
 %configure --disable-static --disable-dumper --enable-introspection $*
@@ -179,7 +165,6 @@ pushd %{name}-gtk3-%{version}
 sed -i -e 's@^#!.*python$@#!/usr/bin/python2@' tools/dbusmenu-bench
 build --with-gtk=3
 cd tests
-# Need dbus-test-runner package for other tests.
 make test-glib-simple-items
 cd ..
 popd
@@ -190,7 +175,6 @@ sed -i -e 's@^#!.*python$@#!/usr/bin/python2@' tools/dbusmenu-bench
 build --with-gtk=2
 popd
 %endif
-
 
 %install
 pushd %{name}-gtk3-%{version}
@@ -209,12 +193,9 @@ find %{buildroot} -name '*.la' -delete
 popd
 %endif
 
-# Let rpmbuild pick the documents in the files section
 rm -fr %{buildroot}%{_docdir}/%{name}
 
-# Remove benchmarking tool written in python2
 rm %{buildroot}/%{_libexecdir}/dbusmenu-bench
-
 
 %if 0%{?with_tests}
 %check
@@ -301,139 +282,3 @@ done
 %files gtk3-tests
 %{_libexecdir}/%{name}-gtk3/test-glib-simple-items
 %{_libexecdir}/%{name}-gtk3/test-driver
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 16.04.0-32
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Fri Jul 12 2024 Takao Fujiwara <fujiwara@redhat.com> - 16.04.0-31
-- Remove Xvfb dependency
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 16.04.0-30
-- Bump release for June 2024 mass rebuild
-
-* Sun May 12 2024 Takao Fujiwara <fujiwara@redhat.com> - 16.04.0-29
-- Add gtk3-tests sub package
-
-* Sat May 11 2024 Takao Fujiwara <fujiwara@redhat.com> - 16.04.0-28
-- Add CI
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-27
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-26
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Nov 06 2023 Tomas Popela <tpopela@redhat.com> - 16.04.0-25
-- Drop the requirements on dbus-glib as the project was migrated to GDBus
-
-* Thu Nov 02 2023 Tomas Popela <tpopela@redhat.com> - 16.04.0-24
-- Build require GTK+ 2 conditionally (follow up fix for previous change)
-
-* Tue Oct 10 2023 Takao Fujiwara <fujiwara@redhat.com> - 16.04.0-23
-- Delete GTK2 sub packages for RHEL
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-22
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-21
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-20
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-19
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-18
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-17
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-16
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-15
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Mon Sep 09 2019 Fabio Valentini <decathorpe@gmail.com> - 16.04.0-14
-- Remove benchmarking tool, drop python2 dependency.
-
-* Mon Sep 09 2019 Fabio Valentini <decathorpe@gmail.com> - 16.04.0-13
-- Remove -Werror flag to fix build despite usage of deprecated things.
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-12
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Tue Feb 26 2019 Kalev Lember <klember@redhat.com> - 16.04.0-11
-- Explicitly enable gobject-introspection support
-
-* Mon Feb 04 2019 Kalev Lember <klember@redhat.com> - 16.04.0-10
-- Update BRs for vala packaging changes
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Mon Jul 02 2018 Charalampos Stratakis <cstratak@redhat.com> - 16.04.0-7
-- Remove gnome-doc-utils build dependency
-
-* Wed Feb 07 2018 Iryna Shcherbina <ishcherb@redhat.com> - 16.04.0-6
-- Update Python 2 dependency declarations to new packaging standards
-  (See https://fedoraproject.org/wiki/FinalizingFedoraSwitchtoPython3)
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Thu Aug 03 2017 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 16.04.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Mon Apr 17 2017 Simone Caronni <negativo17@gmail.com> - 16.04.0-2
-- Add tests, remove valgrind-devel build requirements (#1262274).
-- Disable tests until dbus-test-runner is available.
-
-* Sun Apr 16 2017 Simone Caronni <negativo17@gmail.com> - 16.04.0-1
-- Update to 16.04.0.
-
-* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 12.10.2-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 12.10.2-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 12.10.2-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
-
-* Sun Aug 17 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 12.10.2-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
-
-* Tue Jul 22 2014 Kalev Lember <kalevlember@gmail.com> - 12.10.2-7
-- Rebuilt for gobject-introspection 1.41.4
-
-* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 12.10.2-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
-
-* Mon Aug 26 2013 Eduardo Echeverria <echevemaster@gmail.com> - 12.10.2-5
-- switch to unversioned documentation directory
-
-* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 12.10.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
-
-* Sun Jun 02 2013 Dan Horák <dan[at]danny.cz> - 12.10.2-3
-- valgrind exists only on selected arches
-
-* Mon May 27 2013 Eduardo Echeverria <echevemaster@gmail.com> - 12.10.2-2
-- Fix issues with macros-in-comment
-- Fix cosmetics errors
-- Workaround for the docs files
-- Fix a issue with the ownership of the some directories
-
-* Sun Feb 17 2013 Eduardo Echeverria <echevemaster@gmail.com> - 12.10.2-1
-- initial packaging

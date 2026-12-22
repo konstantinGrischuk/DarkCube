@@ -29,7 +29,6 @@ BuildRequires: darkcube-release
 BuildRequires:    bpftool
 %endif
 
-# Always keep xdp-tools and libxdp packages in sync
 Requires:         libxdp = %{version}-%{release}
 
 %global _hardened_build 1
@@ -65,7 +64,6 @@ The libxdp-static package contains the static library version of libxdp.
 
 %prep
 %autosetup -p1 -n %{name}-%{version}
-
 
 %build
 export CFLAGS='%{build_cflags}'
@@ -123,138 +121,3 @@ cd $DESTDIR/$LIBDIR && ln -vs libxdp.so.%{_soversion} libxdp.so.1.5.0
 %{_includedir}/xdp/*.h
 %{_libdir}/libxdp.so
 %{_libdir}/pkgconfig/libxdp.pc
-
-%changelog
-* Wed Mar 25 2026 Toke Høiland-Jørgensen <toke@redhat.com> 1.6.3-1
-- Upstream version bump
-- Drop ndisc6 patch
-
-* Thu Feb 19 2026 Toke Høiland-Jørgensen <toke@redhat.com> 1.6.2-1
-- Upstream version bump
-
-* Wed Jan 7 2026 Toke Høiland-Jørgensen <toke@redhat.com> 1.6.0-1
-- Upstream version bump
-- Drop upstreamed patch
-
-* Fri Oct 3 2025 Toke Høiland-Jørgensen <toke@redhat.com> 1.5.7-1
-- Upstream version bump
-- Add annocheck exceptions for BPF objects (Felix)
-- Re-enable debug builds (Felix)
-- Add libcap-ng-devel to BuildDepends
-
-* Wed Jun 4 2025 Toke Høiland-Jørgensen <toke@redhat.com> 1.5.5-1
-- Upstream version bump
-- Fix build with Clang 20
-
-* Fri Mar 7 2025 Toke Høiland-Jørgensen <toke@redhat.com> 1.5.3-1
-- Upstream version bump
-
-* Tue Jan 14 2025 Toke Høiland-Jørgensen <toke@redhat.com> 1.5.1-1
-- Upstream version bump
-
-* Thu Jan 9 2025 Toke Høiland-Jørgensen <toke@redhat.com> 1.5.0-1
-- Upstream version bump
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.4.2-3
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.4.2-2
-- Bump release for June 2024 mass rebuild
-
-* Tue Jan 30 2024 Toke Høiland-Jørgensen <toke@redhat.com> 1.4.2-1
-- Upstream version bump
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Oct 20 2023 Toke Høiland-Jørgensen <toke@redhat.com> 1.4.1-1
-- Upstream version bump
-
-* Wed Aug 9 2023 Toke Høiland-Jørgensen <toke@redhat.com> 1.4.0-3
-- Migrated to SPDX format for licenses
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jul 6 2023 Toke Høiland-Jørgensen <toke@redhat.com> 1.4.0-1
-- Upstream version bump
-
-* Thu Feb 23 2023 Toke Høiland-Jørgensen <toke@redhat.com> 1.3.1-1
-- Upstream version bump
-
-* Fri Feb 10 2023 Toke Høiland-Jørgensen <toke@redhat.com> 1.3.0-1
-- Upstream version bump
-- Add patch to enable building without bpftool on i686
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.9-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Dec 14 2022 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.9-1
-- Upstream version bump
-
-* Thu Nov 03 2022 Jiri Olsa <jolsa@kernel.org> 1.2.8-2
-- libbpf 1.0 build
-
-* Sun Sep 18 2022 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.8-1
-- Upstream version bump
-
-* Tue Aug 16 2022 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.6-1
-- Upstream version bump
-
-* Mon Aug 8 2022 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.5-1
-- Upstream version bump
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Feb 17 2022 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.3-1
-- Upstream version bump
-
-* Thu Jan 20 2022 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.2-1
-- Upstream version bump
-
-* Thu Jan 13 2022 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.1-1
-- Upstream version bump
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Wed Jul 7 2021 Toke Høiland-Jørgensen <toke@redhat.com> 1.2.0-1
-- Upstream version bump
-
-* Wed Feb 3 2021 Toke Høiland-Jørgensen <toke@redhat.com> 1.1.1-1
-- Upstream version bump
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Mon Jan 4 2021 Toke Høiland-Jørgensen <toke@redhat.com> 1.1.0-1
-- Upstream version bump
-
-* Thu Aug 20 2020 Toke Høiland-Jørgensen <toke@redhat.com> 1.0.1-1
-- Upstream version bump
-
-* Tue Aug 18 2020 Toke Høiland-Jørgensen <toke@redhat.com> 1.0.0-1
-- Upstream version bump
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0~beta3-0.2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jul 15 2020 Eelco Chaudron <echaudro@redhat.com> 1.0.0~beta3-0.1
-- Upstream version bump
-
-* Fri Jul 10 2020 Toke Høiland-Jørgensen <toke@redhat.com> 1.0.0~beta2-0.1
-- Upstream version bump
-
-* Mon Jun 15 2020 Toke Høiland-Jørgensen <toke@redhat.com> 1.0.0~beta1-0.1
-- Upstream version bump
-
-* Mon Apr 6 2020 Toke Høiland-Jørgensen <toke@redhat.com> 0.0.3-1
-- Upstream update, add libxdp sub-packages
-
-* Thu Nov 21 2019 Toke Høiland-Jørgensen <toke@redhat.com> 0.0.2-1
-- Upstream update
-
-* Fri Nov 8 2019 Toke Høiland-Jørgensen <toke@redhat.com> 0.0.1-1
-- Initial release

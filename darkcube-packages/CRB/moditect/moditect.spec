@@ -27,7 +27,6 @@ BuildRequires:  mvn(org.eclipse.aether:aether-util)
 BuildRequires:  mvn(org.ow2.asm:asm)
 %endif
 
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -58,7 +57,6 @@ Javadoc for %{name}.
 %pom_remove_parent parent
 %pom_xpath_inject 'pom:project' '<groupId>org.moditect</groupId>' parent
 
-# Missing dependencies in each submodule of integration tests
 %pom_disable_module integrationtest
 
 %pom_remove_plugin com.mycila:license-maven-plugin parent
@@ -79,32 +77,3 @@ rm core/src/test/java/org/moditect/test/AddModuleInfoTest.java
 
 %files javadoc -f .mfiles-javadoc
 %license LICENSE.txt
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.1.0-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 1.1.0-3
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.1.0-2
-- Bump release for June 2024 mass rebuild
-
-* Thu Feb 01 2024 Marian Koncek <mkoncek@redhat.com> - 1.1.0-1
-- Update to upstream version 1.1.0
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Dec 04 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.0.0-3
-- Implement bootstrap mode
-
-* Tue Aug 22 2023 Marian Koncek <mkoncek@redhat.com> - 1.0.0-2
-- Rebuild
-
-* Mon Jul 17 2023 Marián Konček <mkoncek@redhat.com> - 1.0.0-1
-- Initial build

@@ -16,8 +16,6 @@ BuildArch: noarch
 Requires: hunspell-filesystem
 Supplements: (hunspell and langpacks-ka)
 
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -27,30 +25,11 @@ Georgian hunspell dictionaries.
 %setup -q -n ka_GE.spell-%{version}
 
 %build
-# nothing here to build
 
 %install
 mkdir -p $RPM_BUILD_ROOT/%{_datadir}/%{dict_dirname}
 cp -p dictionaries/*.dic dictionaries/*.aff $RPM_BUILD_ROOT/%{_datadir}/%{dict_dirname}
 
-
 %files
 %doc README.md LICENSE.mit
 %{_datadir}/%{dict_dirname}/*
-
-%changelog
-* Mon Jun 16 2025 Parag Nemade <pnemade AT redhat DOT com> - 0.1-3.1
-- Add gating.yaml file
-
-* Thu Apr 24 2025 Parag Nemade <pnemade AT redhat DOT com> - 0.1-3
-- Fix Source and URL tags
-- Use correct upstream source tarball
-- Add Supplements for langpacks-ka
-- Enable this package to be used for EL < 9 version
-
-* Tue Mar 4  2025 Temuri Doghonadze <temuri.doghonadze@gmail.com> - 0.1-2
-- Changed versioning
-- spec file cleanup
-
-* Fri Feb 28 2025 Temuri Doghonadze <temuri.doghonadze@gmail.com> - 0.1-1
-- initial version

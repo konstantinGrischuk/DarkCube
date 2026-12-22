@@ -1,7 +1,6 @@
 
 %global qt_module qtlocation
 
-#global unstable 1
 %if 0%{?unstable}
 %global prerelease rc2
 %endif
@@ -14,7 +13,6 @@ Name:    qt6-%{qt_module}
 Version: 6.10.1
 Release: 1%{?dist}
 
-# Rest of the licenses are for Qt code in src/location and src/plugins
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
 %global  majmin %(echo %{version} | cut -d. -f1-2)
@@ -26,10 +24,8 @@ Source0: https://download.qt.io/development_releases/qt/%{majmin}/%{qt_version}/
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
 %endif
 
-# Upstream patches
 Patch0:  qtlocation-search-for-public-quickshapes-target-instead-of-private.patch
 
-# filter plugin/qml provides
 %global __provides_exclude_from ^(%{_qt6_archdatadir}/qml/.*\\.so|%{_qt6_plugindir}/.*\\.so)$
 
 BuildRequires: cmake
@@ -45,7 +41,6 @@ BuildRequires: qt6-qtshadertools-devel >= %{version}
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-
 
 %description
 The Qt Location API helps you create viable mapping solutions using
@@ -79,12 +74,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %prep
 %autosetup -n %{qt_module}-everywhere-src-%{qt_version}%{?unstable:-%{prerelease}} -p1
 
-
 %build
-# QT is known not to work properly with LTO at this point.  Some of the issues
-# are being worked on upstream and disabling LTO should be re-evaluated as
-# we update this change.  Until such time...
-# Disable LTO
 %global _lto_cflags %{nil}
 
 %cmake_qt6 \
@@ -94,14 +84,12 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %cmake_build
 
-
 %install
 %if 0%{?build_tests}
 %qt6_dont_autoinstall_tests
 %endif
 
 %if 0%{?build_tests}
-# FIXME: avoid SBOM for test plugins
 sed -i -e 's@.*qt_sbom/SPDXRef-Package-qtlocation-qt-plugin-TestGeoServicePlugin.cmake")@@' \
        -e 's@.*qt_sbom/SPDXRef-PackagedFile-qt-plugin-TestGeoServicePlugin.cmake")@@' \
        -e 's@.*qt_sbom/SPDXRef-Package-qtlocation-qt-plugin-GeocodingTestGeoServicePlugin.cmake")@@' \
@@ -121,8 +109,6 @@ sed -i -e 's@.*qt_sbom/SPDXRef-Package-qtlocation-qt-plugin-TestGeoServicePlugin
 %qt6_install_tests
 %endif
 
-## .prl/.la file love
-# nuke .prl reference(s) to %%buildroot, excessive (.la-like) libs
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in libQt6*.prl ; do
   sed -i -e "/^QMAKE_PRL_BUILD_DIR/d" ${prl_file}
@@ -132,7 +118,6 @@ for prl_file in libQt6*.prl ; do
   fi
 done
 popd
-
 
 %files
 %license LICENSES/GPL* LICENSES/LGPL*
@@ -167,71 +152,3 @@ popd
 %files tests
 %{_qt6_archdatadir}/tests
 %endif
-
-%changelog
-* Mon Nov 24 2025 Jan Grulich <jgrulich@redhat.com> - 6.10.1-1
-- 6.10.1
-  Resolves: RHEL-109197
-
-* Wed May 14 2025 Jan Grulich <jgrulich@redhat.com> - 6.9.1-1
-- 6.9.1
-  Resolves: RHEL-78538
-
-* Fri Dec 06 2024 Jan Grulich <jgrulich@redhat.com> - 6.8.1-1
-- 6.8.1
-  Resolves: RHEL-53982
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-3
-- Bump release for June 2024 mass rebuild
-
-* Tue Jun 04 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-2
-- Add rpminspect.yaml
-  Resolves: RHEL-36430
-
-* Fri May 31 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-1
-- 6.7.1
-  Resolves: RHEL-36430
-
-* Fri Apr 19 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-1
-- 6.7.0
-  Resolves: RHEL-27845
-  Resolves: RHEL-31154
-
-* Thu Mar 28 2024 Jan Grulich <jgrulich@redhat.com> - 6.6.1-4
-- Add -tests subpackage with unit tests that can run in CI
-  Resolves: RHEL-28239
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Nov 27 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.1-1
-- 6.6.1
-
-* Tue Oct 10 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.0-1
-- 6.6.0
-
-* Sun Oct 01 2023 Justin Zobel <justin.zobel@gmail.com> - 6.5.3-1
-- new version
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.5.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Fri Jul 21 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.2-1
-- 6.5.2
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-3
-- Rebuild for qtbase private API version change
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-2
-- Rebuild for qtbase private API version change
-
-* Wed May 24 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-1
-- 6.5.1
-

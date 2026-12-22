@@ -1,7 +1,4 @@
-# -*- rpm-spec -*-
 
-# This spec file assumes you are building for Fedora 32 or newer,
-# or for RHEL 8 or newer. It may need some tweaks for other distros.
 
 %global tls_priority "@LIBVIRT,SYSTEM"
 %global verdir %(echo ${version} | cut -d. -f1,2)
@@ -39,7 +36,6 @@ BuildRequires: mingw32-gettext
 BuildRequires: mingw32-libgcrypt
 BuildRequires: mingw32-gnutls
 BuildRequires: mingw32-gtk3
-
 
 BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc
@@ -127,7 +123,6 @@ allowing it to be completely asynchronous while remaining single threaded.
 Libraries, includes, etc. to compile with the gtk-vnc library
 
 %if %{with_mingw}
-# Mingw32
 %package -n mingw32-gvnc
 Summary: MinGW Windows port of VNC GObject
 BuildArch: noarch
@@ -156,7 +151,6 @@ screenshots of a VNC desktop
 gtk-vnc is a VNC viewer widget for GTK. It is built using coroutines
 allowing it to be completely asynchronous while remaining single threaded.
 
-# Mingw64
 %package -n mingw64-gvnc
 Summary: MinGW Windows port of VNC GObject
 BuildArch: noarch
@@ -200,7 +194,6 @@ chmod -x examples/*.pl examples/*.js examples/*.py
 %mingw_meson -Dintrospection=disabled
 %mingw_ninja
 %endif
-
 
 %install
 %meson_install
@@ -276,7 +269,6 @@ rm -f $RPM_BUILD_ROOT%{mingw64_mandir}/man1/gvnccapture.1*
 %{_datadir}/gir-1.0/GtkVnc-2.0.gir
 
 %if %{with_mingw}
-# Mingw32
 %files -n mingw32-gvnc -f mingw32-gtk-vnc.lang
 %doc AUTHORS
 %doc ChangeLog
@@ -298,7 +290,6 @@ rm -f $RPM_BUILD_ROOT%{mingw64_mandir}/man1/gvnccapture.1*
 %files -n mingw32-gvnc-tools
 %{mingw32_bindir}/gvnccapture.exe
 
-# Mingw64
 %files -n mingw64-gvnc -f mingw64-gtk-vnc.lang
 %doc AUTHORS
 %doc ChangeLog
@@ -320,59 +311,3 @@ rm -f $RPM_BUILD_ROOT%{mingw64_mandir}/man1/gvnccapture.1*
 %files -n mingw64-gvnc-tools
 %{mingw64_bindir}/gvnccapture.exe
 %endif
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.3.1-7
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.3.1-6
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jan 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Jan 16 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 1.3.1-1
-- Update to 1.3.1 release
-
-* Mon Aug  8 2022 Daniel P. Berrangé <berrange@redhat.com> - 1.3.0-5
-- Pull in mingw sub-packages
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Mon Nov 22 2021 Daniel P. Berrangé <berrange@redhat.com> - 1.3.0-1
-- Update to 1.3.0 release
-
-* Mon Aug 23 2021 Kalev Lember <klember@redhat.com> - 1.2.0-3
-- BR vala instead of vala-tools
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Wed Apr 14 2021 Daniel P. Berrangé <berrange@redhat.com> - 1.2.0-1
-- Update to 1.2.0 release
-- Drop outdated conditionals
-- Drop outdated ldconfig script
-- Use versioned obsoletes tags
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild

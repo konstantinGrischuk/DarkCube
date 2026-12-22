@@ -51,8 +51,6 @@ the GOST engine.
 %cmake_install
 
 %files
-# OpenSSL 3.5 удалил ENGINE API -> gost.so (engine) не собирается.
-# Остаётся провайдер: gostprov.so (ossl-modules) + libgostprov.so.
 %{_libdir}/ossl-modules/gostprov.so
 %{_libdir}/libgostprov.so
 %{_bindir}/gostsum
@@ -66,7 +64,3 @@ the GOST engine.
 %{_datadir}/cmake/GostProvider/GostProviderConfig.cmake
 %{_datadir}/cmake/GostProvider/GostProviderConfig-release.cmake
 %doc README.md
-
-%changelog
-* Sat Dec 06 2026 DarkCube Packaging Team <packaging@darkcube.ru> - 3.0.0-1
-- Initial package for DarkCube OS

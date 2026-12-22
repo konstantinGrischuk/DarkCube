@@ -12,7 +12,6 @@
 %bcond_without ffmpeg
 %endif
 
-#global unstable 1
 %if 0%{?unstable}
 %global prerelease rc2
 %endif
@@ -38,7 +37,6 @@ Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submod
 
 Patch0:  qtmultimedia-fix-build-on-x86-arch.patch
 
-# filter plugin/qml provides
 %global __provides_exclude_from ^(%{_qt6_archdatadir}/qml/.*\\.so|%{_qt6_plugindir}/.*\\.so)$
 
 BuildRequires: cmake
@@ -80,8 +78,6 @@ BuildRequires: pkgconfig(xrandr)
 BuildRequires: pkgconfig(xv)
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires: openssl-devel
-# workaround missing dep
-# /usr/include/gstreamer-1.0/gst/gl/wayland/gstgldisplay_wayland.h:26:10: fatal error: wayland-client.h: No such file or directory
 BuildRequires: wayland-devel
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -97,8 +93,6 @@ Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: qt6-qtbase-devel%{?_isa}
 Requires: qt6-qtdeclarative-devel%{?_isa}
-# Qt6Multimedia.pc containts:
-# Libs.private: ... -lpulse-mainloop-glib -lpulse -lglib-2.0
 Requires: pkgconfig(libpulse-mainloop-glib)
 %description devel
 %{summary}.
@@ -107,7 +101,6 @@ Requires: pkgconfig(libpulse-mainloop-glib)
 %package examples
 Summary: Programming examples for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
-# BuildRequires: qt6-qtmultimedia-devel >= %{version}
 %description examples
 %{summary}.
 %endif
@@ -123,7 +116,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %prep
 %autosetup -n %{qt_module}-everywhere-src-%{qt_version}%{?unstable:-%{prerelease}} -p1
-
 
 %build
 %if 0%{?rhel} && 0%{?rhel} < 10
@@ -141,14 +133,12 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %cmake_build
 
-
 %install
 %if 0%{?build_tests}
 %qt6_dont_autoinstall_tests
 %endif
 
 %if 0%{?build_tests}
-# FIXME: avoid SBOM for test plugins
 sed -i -e 's@.*qt_sbom/SPDXRef-Package-qtmultimedia-qt-plugin-MockMultimediaPlugin.cmake")@@' \
        -e 's@.*qt_sbom/SPDXRef-PackagedFile-qt-plugin-MockMultimediaPlugin.cmake")@@' \
        %_vpath_srcdir/%_vpath_builddir/qt_sbom/assemble_sbom.cmake
@@ -160,8 +150,6 @@ sed -i -e 's@.*qt_sbom/SPDXRef-Package-qtmultimedia-qt-plugin-MockMultimediaPlug
 %qt6_install_tests
 %endif
 
-## .prl/.la file love
-# nuke .prl reference(s) to %%buildroot, excessive (.la-like) libs
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in *.prl ; do
   sed -i -e "/^QMAKE_PRL_BUILD_DIR/d" ${prl_file}
@@ -172,9 +160,7 @@ for prl_file in *.prl ; do
 done
 popd
 
-# Probably not needed on Linux installs
 rm -r %{buildroot}%{_qt6_archdatadir}/mkspecs/features/ios/add_ios_ffmpeg_libraries.prf
-
 
 %ldconfig_scriptlets
 
@@ -271,143 +257,3 @@ rm -r %{buildroot}%{_qt6_archdatadir}/mkspecs/features/ios/add_ios_ffmpeg_librar
 %files tests
 %{_qt6_archdatadir}/tests
 %endif
-
-%changelog
-* Mon Nov 24 2025 Jan Grulich <jgrulich@redhat.com> - 6.10.1-1
-- 6.10.1
-  Resolves: RHEL-109197
-
-* Wed May 14 2025 Jan Grulich <jgrulich@redhat.com> - 6.9.1-1
-- 6.9.1
-  Resolves: RHEL-78540
-
-* Fri Dec 06 2024 Jan Grulich <jgrulich@redhat.com> - 6.8.1-1
-- 6.8.1
-  Resolves: RHEL-53982
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-3
-- Bump release for June 2024 mass rebuild
-
-* Tue Jun 04 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-2
-- Add rpminspect.yaml
-  Resolves: RHEL-36430
-
-* Fri May 31 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-1
-- 6.7.1
-  Resolves: RHEL-36430
-
-* Mon Apr 22 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-2
-- Backport Qt 6.7.1 fix for ABI breakage
-  Resolves: RHEL-33606
-
-* Fri Apr 19 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-1
-- 6.7.0
-  Resolves: RHEL-27845
-  Resolves: RHEL-31156
-
-* Thu Mar 28 2024 Jan Grulich <jgrulich@redhat.com> - 6.6.1-4
-- Add -tests subpackage with unit tests that can run in CI
-  Resolves: RHEL-28239
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Nov 27 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.1-1
-- 6.6.1
-
-* Tue Oct 10 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.0-1
-- 6.6.0
-
-* Sun Oct 01 2023 Justin Zobel <justin.zobel@gmail.com> - 6.5.3-1
-- new version
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.5.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Fri Jul 21 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.2-1
-- 6.5.2
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-4
-- Rebuild for qtbase private API version change
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-3
-- Rebuild for qtbase private API version change
-
-* Fri Jun 16 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 6.5.1-2
-- Drop unused openal-soft build dependency
-
-* Mon May 22 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-1
-- 6.5.1
-
-* Tue Apr 04 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.0-1
-- 6.5.0
-
-* Thu Mar 23 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.3-1
-- 6.4.3
-
-* Sun Mar 12 2023 Neal Gompa <ngompa@fedoraproject.org> - 6.4.2-4
-- Rebuild for ffmpeg 6.0
-
-* Tue Jan 31 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.2-3
-- migrated to SPDX license
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Jan 16 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.2-1
-- 6.4.2
-
-* Mon Dec 05 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.1-3
-- Move plugins out of -devel subpackage
-
-* Fri Dec 02 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.1-2
-- Build FFmpeg plugin
-
-* Wed Nov 23 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.1-1
-- 6.4.1
-
-* Mon Oct 31 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.0-1
-- 6.4.0
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Wed Jul 13 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.1-1
-- 6.3.1
-
-* Wed May 25 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.0-2
-- Enable examples
-
-* Wed Apr 13 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.0-1
-- 6.3.0
-
-* Fri Feb 25 2022 Jan Grulich <jgrulich@redhat.com> - 6.2.3-2
-- Enable s390x builds
-
-* Mon Jan 31 2022 Jan Grulich <jgrulich@redhat.com> - 6.2.3-1
-- 6.2.3
-
-* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Dec 14 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.2-1
-- 6.2.2
-
-* Fri Oct 29 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.1-1
-- 6.2.1
-
-* Thu Sep 30 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0-1
-- 6.2.0
-
-* Mon Sep 27 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc2-1
-- 6.2.0 - rc2
-
-* Thu Sep 16 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc-1
-- 6.2.0 - rc

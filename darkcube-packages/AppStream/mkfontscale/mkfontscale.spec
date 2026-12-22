@@ -20,8 +20,6 @@ BuildRequires: darkcube-release
 
 Conflicts:  xorg-x11-font-utils < 7.5-51
 
-# Used to be a separate upstream repo in xorg-x11-font-utils, now it's part
-# of mkfontscale. Keep the Provides alive though.
 Provides:   mkfontdir = %{version}
 
 %description
@@ -45,46 +43,3 @@ distributed separately for compatibility with older X11 versions.
 %{_bindir}/mkfontscale
 %{_mandir}/man1/mkfontdir.1*
 %{_mandir}/man1/mkfontscale.1*
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.2.2-8
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.2.2-7
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Sep 05 2023 Peter Hutterer <peter.hutterer@redhat.com>
-- SPDX migration: update to SPDX-compatible identifiers
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Apr 04 2022 Peter Hutterer <peter.hutterer@redhat.com> - 1.2.2-1
-- mkfontscale 1.2.2
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Thu Apr 08 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.2.1-2
-- Fix the Conflicts line to properly conflict with the -50 font-utils,
-  without a {?dist} <= doesn't work as expected.
-
-* Thu Feb 25 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.2.1-1
-- Split mkfontscale/mkfontdir out from xorg-x11-font-utils into its own
-  package (#1932734)

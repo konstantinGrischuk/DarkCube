@@ -1,4 +1,3 @@
-#no jars in this native build, so skip signing
 %define _jarsign_opts --nocopy
 
 %global namedreltag .Final
@@ -19,7 +18,6 @@ Source1:       %{name}.conf.sample
 Source2:       %{name}.te
 Source3:       %{name}.fc
  
-# 64 bit natives only
 ExcludeArch:      i686 i386
  
 BuildRequires:    httpd-devel
@@ -34,7 +32,6 @@ Requires:         httpd >= 0:2.4.6
 Requires:         apr
 Requires:         apr-util
  
-# SELinux subpackage
 %package selinux
 Summary:             mod_proxy_cluster SELinux policy
 BuildArch:           noarch
@@ -68,7 +65,6 @@ popd
 done
 popd
  
-# for SELinux
 mkdir selinux
 cp -p %{SOURCE2} selinux/
 cp -p %{SOURCE3} selinux/
@@ -103,14 +99,12 @@ fi
 %selinux_relabel_post -s %{selinuxtype}
  
 %post
-# first install
 if [ $1 -eq 1 ]; then
     %{_sbindir}/semanage port -a -t http_port_t -p udp 23364 || true
     %{_sbindir}/semanage port -a -t http_port_t -p tcp 6666 || true
 fi
  
 %postun
-# Delete port labeling when the package is removed
 if [ $1 -eq 0 ]; then
     %{_sbindir}/semanage port -d -t http_port_t -p udp 23364 || true
     %{_sbindir}/semanage port -d -t http_port_t -p tcp 6666 || true
@@ -125,14 +119,3 @@ fi
 %files selinux
 %{_datadir}/selinux/packages/%{selinuxtype}/%{name}.pp.*
 %ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/%{selinuxtype}/active/modules/200/%{name}
-
-
-%changelog
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.3.19-1.2
-- Bump release for June 2024 mass rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.19-1.1
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Sep 20 2023 Hui Wang <huwang@redhat.com> - 1.3.19-1
-- First build

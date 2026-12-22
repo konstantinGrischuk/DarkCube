@@ -1,11 +1,3 @@
-#
-# RPM spec file for the Printer Application Framework
-#
-# Copyright © 2020-2021 by Michael R Sweet
-#
-# Licensed under Apache License v2.0.  See the file "LICENSE" for more
-# information.
-#
 
 Summary: Printer Application Framework (PAPPL)
 Name: pappl
@@ -15,18 +7,10 @@ License: Apache-2.0 WITH LLVM-exception
 Source: https://github.com/michaelrsweet/pappl/releases/download/v%{version}/pappl-%{version}.tar.gz
 Url: https://www.msweet.org/pappl
 
-# Add listing raw sockets
-# https://github.com/michaelrsweet/pappl/pull/341
 Patch001: 0001-List-raw-sockets-during-printers-subcommand-if-avail.patch
-# https://github.com/michaelrsweet/pappl/commit/3f1c329fdd
 Patch002: 0001-Fix-port-number-user-input-when-adding-a-printer-Iss.patch
-# raise MAX_VENDOR https://sourceforge.net/p/gimp-print/mailman/gimp-print-devel/thread/e24b2385-6576-a949-a40d-3786c8067520%40gmail.com/#msg37353830
-# downstream only, Mike does not want to merge the change
 Patch003: pappl-max-vendors.patch
-# RHEL-67571 password is ignored when set in web ui
-# https://github.com/michaelrsweet/pappl/commit/f4d0039a
 Patch007: 0001-Fix-password-hash-comparisons-Issue-373.patch
-
 
 BuildRequires: avahi-devel
 BuildRequires: cups-devel
@@ -71,7 +55,6 @@ This package provides the PAPPL headers and development environment.
 %autosetup -S git
 
 %build
-#need this to enable build with '-D_TIME_BITS=64' flag
 export CPPFLAGS="$CPPFLAGS -D_FILE_OFFSET_BITS=64"
 %configure --enable-libjpeg\
   --enable-libpng\
@@ -80,8 +63,6 @@ export CPPFLAGS="$CPPFLAGS -D_FILE_OFFSET_BITS=64"
   --with-dnssd=avahi\
   --with-tls=gnutls\
   --with-dsoflags="$DSOFLAGS -Wl,-z,now,--as-needed"
-# add --enable-libpam once there is a new version - cosmetic issue, libpam is used when
-# found in buildroot, which is taken care of by BuilrRequires for pam-devel
 %make_build
 
 %install
@@ -115,93 +96,3 @@ make test
 %{_mandir}/man3/pappl-printer.3.gz
 %{_mandir}/man3/pappl-resource.3.gz
 %{_mandir}/man3/pappl-system.3.gz
-
-%changelog
-* Thu Nov 14 2024 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.6-5
-- RHEL-67571 password is ignored when set in web ui
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.4.6-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Aug 08 2024 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.6-3
-- the last change changes ABI - lprint has to be rebuilt
-
-* Mon Jul 29 2024 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.6-2
-- RHEL-50774 enlarge array for vendor specific attributtes
-
-* Wed Jul 17 2024 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.6-1
-- RHEL-25805 [pappl] rebase pappl to 1.4.6
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.4.4-4
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.4-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.4-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jan 11 2024 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.4-1
-- 2255704 - pappl-1.4.4 is available
-
-* Mon Dec 18 2023 Richard Lescak <rlescak@redhat.com> - 1.4.3-1
-- rebase to version 1.4.3 (#2250222)
-
-* Wed Oct 18 2023 Richard Lescak <rlescak@redhat.com> - 1.4.2-1
-- rebase to version 1.4.2 (#2238033)
-
-* Fri Oct 13 2023 Richard Lescak <rlescak@redhat.com> - 1.4.1-1
-- rebase to version 1.4.1 (#2238033)
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu May 11 2023 Richard Lescak <rlescak@redhat.com> - 1.3.2-1
-- rebase to version 1.3.2 (#2195988)
-
-* Thu Apr 13 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1.3.1-3
-- fix crash due invalid buffer size in `write_log()`
-- use the correct license tag
-
-* Thu Feb 16 2023 Richard Lescak <rlescak@redhat.com> - 1.3.1-2
-- SPDX migration
-
-* Thu Jan 19 2023 Richard Lescak <rlescak@redhat.com> - 1.3.1-1
-- Rebase to version 1.3.1 (#2157744)
-
-* Fri Dec 16 2022 Richard Lescak <rlescak@redhat.com> - 1.3.0-1
-- Rebase to version 1.3.0 (#2150441)
-
-* Fri Oct 21 2022 Richard Lescak <rlescak@redhat.com> - 1.2.3-1
-- Rebase to version 1.2.3 (#2133319)
-
-* Tue Sep 27 2022 Richard Lescak <rlescak@redhat.com> - 1.2.2-1
-- Rebase to version 1.2.2 (#2129391)
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.2.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Tue Jun 21 2022 Richard Lescak <rlescak@redhat.com> - 1.2.1-2
-- link libpappl with -Wl,-z,now 
-
-* Tue Jun 21 2022 Richard Lescak <rlescak@redhat.com> - 1.2.1-1
-- Rebase to version 1.2.1 (#2078148)
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Dec 17 2021 Richard Lescak <rlescak@redhat.com> - 1.1.0-1
-- Rebase to version 1.1.0 (#2020646)
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue May 25 2021 Richard Lescak <rlescak@redhat.com> - 1.0.3-1
-- Update to version 1.0.3 (#1962959)
-
-* Tue Apr 13 2021 Richard Lescak <rlescak@redhat.com> - 1.0.2-2
-- Added patch to fix tests, added DSOFLAGS in build, made changes according to review.
-
-* Fri Mar 26 2021 Richard Lescak <rlescak@redhat.com> - 1.0.2-1
-- Initial version of package

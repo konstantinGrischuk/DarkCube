@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT
 
 Epoch:   1
 Version: 2.002
@@ -69,7 +68,6 @@ python3 genfontconf.py "ja" "serif" "Noto Serif CJK JP" \
         "zh-hk:zh-mo:yue" "serif" "Noto Serif CJK HK" \
     | xmllint --format - |tee 65-0-google-noto-serif-cjk-vf-fonts.conf
 
-
 %build
 %fontbuild
 
@@ -80,33 +78,3 @@ python3 genfontconf.py "ja" "serif" "Noto Serif CJK JP" \
 %fontcheck
 
 %fontfiles
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1:2.002-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1:2.002-5
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.002-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jan 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.002-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Oct 10 2023 Peng Wu <pwu@redhat.com> - 1:2.002-2
-- Drop some Conflicts from the Noto Serif CJK fonts
-
-* Tue Aug 22 2023 Peng Wu <pwu@redhat.com> - 1:2.002-1
-- Update to 2.002
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.001-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu May  4 2023 Peng Wu <pwu@redhat.com> - 1:2.001-2
-- Fix obsoletes_serif macro (rhbz #2190290)
-
-* Fri Feb  3 2023 Peng Wu <pwu@redhat.com> - 1:2.001-1
-- Initial Packaging
-- Migrate to SPDX license

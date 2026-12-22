@@ -20,7 +20,6 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 Requires:	fontpackages-filesystem
 
-# This can be removed when F42 reaches EOL
 Obsoletes:      fontawesome-fonts < 1:4.7.0-16
 Provides:       fontawesome-fonts = 1:%{version}-%{release}
 
@@ -70,7 +69,6 @@ ln -s %{_fontconfig_templatedir}/%{fontconf} \
 mkdir -p %{buildroot}%{_datadir}/font-awesome-web/
 cp -a css less scss %{buildroot}%{_datadir}/font-awesome-web/
 
-# files:
 %_font_pkg -f %{fontconf} *.ttf *.otf
 %exclude %{_fontdir}/fontawesome-webfont.svg
 %exclude %{_fontdir}/fontawesome-webfont.woff
@@ -85,137 +83,3 @@ cp -a css less scss %{buildroot}%{_datadir}/font-awesome-web/
 %{_fontdir}/fontawesome-webfont.woff
 %{_fontdir}/fontawesome-webfont.woff2
 %{_fontdir}/fontawesome-webfont.eot
-
-%changelog
-* Tue Jun 30 2026 Rafael Jeffman <rjeffman@redhat.com> - 1:4.7.0-24
-- Rebuilt to make web subpackage available in AppStream
-  Resolves: RHEL-190850
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1:4.7.0-23
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1:4.7.0-22
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-21
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-20
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Sep 20 2023 Jerry James <loganjerry@gmail.com> - 1:4.7.0-19
-- Obsolete the fontawesome-fonts package (bz 2239785)
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-18
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Mon Apr 10 2023 Jerry James <loganjerry@gmail.com> - 1:4.7.0-17
-- Move fonts back to /usr/share/fonts/fontawesome
-
-* Fri Feb 24 2023 Jerry James <loganjerry@gmail.com> - 1:4.7.0-16
-- Name change to fontawesome4-fonts
-- Convert License tags to SPDX
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-15
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-14
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-13
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-12
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1:4.7.0-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jul 08 2020 Miro Hrončok <mhroncok@redhat.com> - 1:4.7.0-9
-- Add epoch to inter-subpackages requirement
-
-* Wed Jul 08 2020 Fabio Alessandro Locati <fale@fedoraproject.org> - 1:4.7.0-8
-- Rollback to FA4
-
-* Tue Jul 07 2020 Fabio Alessandro Locati <fale@fedoraproject.org> - 5.13.1-2
-- Provide the right font configuration
-- Drop ttf format since upstream affirms that otf is to be preferred
-
-* Sun Jul 05 2020 Fabio Alessandro Locati <fale@fedoraproject.org> - 5.13.1-1
-- Update to 5.13.1
-
-* Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Thu Oct 27 2016 Fabio Alessandro Locati <fale@fedoraproject.org> - 4.7.0-1
-- Update to 4.7.0
-
-* Sun May 22 2016 Fabio Alessandro Locati <fale@fedoraproject.org> - 4.6.3-1
-- Update to 4.6.3
-- Update the brand icons list using the script
-
-* Thu May 05 2016 Fabio Alessandro Locati <fale@fedoraproject.org> - 4.6.2-1
-- Update to 4.6.1
-- Update the brand icons list using a new script
-- Add the script to create brand icons list
-
-* Wed Apr 13 2016 Fabio Alessandro Locati <fale@fedoraproject.org> - 4.6.1-1
-- Update to 4.6.0
-- Update the brand list with the icons new in 4.6.0
-
-* Tue Mar 29 2016 Fabio Alessandro Locati <fale@fedoraproject.org> - 4.5.0-1
-- Update to 4.5.0
-- Update the brand list with the icons new in 4.5.0
-
-* Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Wed Nov 04 2015 Nils Philippsen <nils@redhat.com> - 4.4.0-2
-- include .eot files
-- amend -web license and summary, and descriptions
-
-* Thu Sep 17 2015 Matthias Runge <mrunge@redhat.com> - 4.4.0-1
-- update to 4.4.0
-
-* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 4.1.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
-
-* Thu Dec 04 2014 Matthias Runge <mrunge@redhad.com> - 4.1.0-2
-- include .woff and .svg files (rhbz#1110646)
-
-* Tue Jul 08 2014 Petr Vobornik <pvoborni@redhat.com> - 4.1.0-1
-- update to version 4.1.0
-- renamed web packaged dir from font-awesome-$version to font-awesome-web
-
-* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 4.0.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
-
-* Thu Jan 02 2014 Petr Vobornik <pvoborni@redhat.com> - 4.0.3-1
-- embeddable flag set to installable by ttembed
-- web package license updated to MIT
-- README-Trademarks.txt added
-
-* Mon Nov 04 2013 Ryan Lerch <ryanlerch@fedoraproject.org> - 4.0.3-0
-- initial package based off spot's package

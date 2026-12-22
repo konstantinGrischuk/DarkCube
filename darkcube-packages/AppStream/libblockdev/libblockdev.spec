@@ -19,13 +19,11 @@
 %define with_smart 1
 %define with_smartmontools 1
 
-# btrfs is not available on RHEL > 7
 %if 0%{?rhel} > 7 || %{with_btrfs} == 0
 %define with_btrfs 0
 %define btrfs_copts --without-btrfs
 %endif
 
-# ... but DarkCube restores btrfs support
 %if 0%{?rhel} > 7 && 0%{?darkcube}
 %define with_btrfs 1
 %undefine btrfs_copts
@@ -115,7 +113,6 @@ BuildRequires: gtk-doc
 BuildRequires: glib2-doc
 BuildRequires: autoconf-archive
 
-# obsolete removed subpackages to allow upgrades
 Provides: libblockdev-kbd = %{version}-%{release}
 Obsoletes: libblockdev-kbd < %{version}-%{release}
 Provides: libblockdev-vdo = %{version}-%{release}
@@ -138,7 +135,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: %{name}-utils-devel%{?_isa} = %{version}-%{release}
 Requires: glib2-devel
 
-# obsolete removed devel subpackages to allow upgrades
 Provides: libblockdev-kbd-devel = %{version}-%{release}
 Obsoletes: libblockdev-kbd-devel < %{version}-%{release}
 Provides: libblockdev-vdo-devel = %{version}-%{release}
@@ -180,7 +176,6 @@ Requires: glib2-devel
 This package contains header files and pkg-config files needed for development
 with the libblockdev-utils library.
 
-
 %if %{with_btrfs}
 %package btrfs
 BuildRequires: libbytesize-devel
@@ -202,7 +197,6 @@ Requires: %{name}-utils-devel%{?_isa} = %{version}-%{release}
 This package contains header files and pkg-config files needed for development
 with the libblockdev-btrfs plugin/library.
 %endif
-
 
 %if %{with_crypto}
 %package crypto
@@ -233,7 +227,6 @@ This package contains header files and pkg-config files needed for development
 with the libblockdev-crypto plugin/library.
 %endif
 
-
 %if %{with_dm}
 %package dm
 BuildRequires: device-mapper-devel
@@ -259,7 +252,6 @@ This package contains header files and pkg-config files needed for development
 with the libblockdev-dm plugin/library.
 %endif
 
-
 %if %{with_fs}
 %package fs
 BuildRequires: libblkid-devel
@@ -284,7 +276,6 @@ This package contains header files and pkg-config files needed for development
 with the libblockdev-fs plugin/library.
 %endif
 
-
 %if %{with_loop}
 %package loop
 Summary:     The loop plugin for the libblockdev library
@@ -304,7 +295,6 @@ Requires: glib2-devel
 This package contains header files and pkg-config files needed for development
 with the libblockdev-loop plugin/library.
 %endif
-
 
 %if %{with_lvm}
 %package lvm
@@ -352,7 +342,6 @@ This package contains header files and pkg-config files needed for development
 with the libblockdev-lvm-dbus plugin/library.
 %endif
 
-
 %if %{with_mdraid}
 %package mdraid
 BuildRequires: libbytesize-devel
@@ -374,7 +363,6 @@ Requires: glib2-devel
 This package contains header files and pkg-config files needed for development
 with the libblockdev-mdraid plugin/library.
 %endif
-
 
 %if %{with_mpath}
 %package mpath
@@ -421,7 +409,6 @@ This package contains header files and pkg-config files needed for development
 with the libblockdev-nvdimm plugin/library.
 %endif
 
-
 %if %{with_nvme}
 %package nvme
 BuildRequires: libnvme-devel
@@ -443,7 +430,6 @@ Requires: glib2-devel
 This package contains header files and pkg-config files needed for development
 with the libblockdev-nvme plugin/library.
 %endif
-
 
 %if %{with_part}
 %package part
@@ -467,7 +453,6 @@ This package contains header files and pkg-config files needed for development
 with the libblockdev-part plugin/library.
 %endif
 
-
 %if %{with_smart}
 %package smart
 BuildRequires: libatasmart-devel >= 0.17
@@ -489,7 +474,6 @@ Requires: glib2-devel
 This package contains header files and pkg-config files needed for development
 with the libblockdev-smart plugin/library.
 %endif
-
 
 %if %{with_smartmontools}
 %package smartmontools
@@ -513,7 +497,6 @@ Requires: glib2-devel
 This package contains header files and pkg-config files needed for development
 with the libblockdev-smart plugin/library.
 %endif
-
 
 %if %{with_swap}
 %package swap
@@ -641,7 +624,6 @@ Requires: %{name}-s390%{?_isa} = %{version}-%{release}
 %description plugins-all
 A meta-package that pulls all the libblockdev plugins as dependencies.
 
-
 %prep
 %autosetup -n %{name}-%{version} -p1
 
@@ -653,7 +635,6 @@ autoreconf -ivf
 %install
 %{make_install}
 find %{buildroot} -type f -name "*.la" | xargs %{__rm}
-
 
 %ldconfig_scriptlets
 %ldconfig_scriptlets utils
@@ -722,7 +703,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %ldconfig_scriptlets s390
 %endif
 
-
 %files
 %{!?_licensedir:%global license %%doc}
 %license LICENSE
@@ -769,7 +749,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/dbus.h
 %{_includedir}/blockdev/logging.h
 
-
 %if %{with_btrfs}
 %files btrfs
 %{_libdir}/libbd_btrfs.so.*
@@ -779,7 +758,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %dir %{_includedir}/blockdev
 %{_includedir}/blockdev/btrfs.h
 %endif
-
 
 %if %{with_crypto}
 %files crypto
@@ -791,7 +769,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/crypto.h
 %endif
 
-
 %if %{with_dm}
 %files dm
 %{_libdir}/libbd_dm.so.*
@@ -801,7 +778,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %dir %{_includedir}/blockdev
 %{_includedir}/blockdev/dm.h
 %endif
-
 
 %if %{with_fs}
 %files fs
@@ -815,7 +791,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/fs/*.h
 %endif
 
-
 %if %{with_loop}
 %files loop
 %{_libdir}/libbd_loop.so.*
@@ -826,7 +801,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/loop.h
 %endif
 
-
 %if %{with_lvm}
 %files lvm
 %{_libdir}/libbd_lvm.so.*
@@ -836,7 +810,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %dir %{_includedir}/blockdev
 %{_includedir}/blockdev/lvm.h
 %endif
-
 
 %if %{with_lvm_dbus}
 %files lvm-dbus
@@ -849,7 +822,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/lvm.h
 %endif
 
-
 %if %{with_mdraid}
 %files mdraid
 %{_libdir}/libbd_mdraid.so.*
@@ -859,7 +831,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %dir %{_includedir}/blockdev
 %{_includedir}/blockdev/mdraid.h
 %endif
-
 
 %if %{with_mpath}
 %files mpath
@@ -871,7 +842,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/mpath.h
 %endif
 
-
 %if %{with_nvdimm}
 %files nvdimm
 %{_libdir}/libbd_nvdimm.so.*
@@ -881,7 +851,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %dir %{_includedir}/blockdev
 %{_includedir}/blockdev/nvdimm.h
 %endif
-
 
 %if %{with_nvme}
 %files nvme
@@ -893,7 +862,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/nvme.h
 %endif
 
-
 %if %{with_part}
 %files part
 %{_libdir}/libbd_part.so.*
@@ -903,7 +871,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %dir %{_includedir}/blockdev
 %{_includedir}/blockdev/part.h
 %endif
-
 
 %if %{with_smart}
 %files smart
@@ -915,7 +882,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/smart.h
 %endif
 
-
 %if %{with_smartmontools}
 %files smartmontools
 %{_libdir}/libbd_smartmontools.so.*
@@ -926,7 +892,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %{_includedir}/blockdev/smart.h
 %endif
 
-
 %if %{with_swap}
 %files swap
 %{_libdir}/libbd_swap.so.*
@@ -936,7 +901,6 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %dir %{_includedir}/blockdev
 %{_includedir}/blockdev/swap.h
 %endif
-
 
 %if %{with_tools}
 %files tools
@@ -955,171 +919,3 @@ find %{buildroot} -type f -name "*.la" | xargs %{__rm}
 %endif
 
 %files plugins-all
-
-%changelog
-* Wed Mar 25 2026 Neal Gompa <ngompa@almalinux.org> - 3.4.0-3.alma.1
-- AlmaLinux changes: Enable Btrfs support
-
-* Mon Mar 23 2026 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-3
-- part: Check whether partition exists before setting GPT attributes
-  Resolves: RHEL-143353
-
-* Thu Oct 30 2025 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-2
-- lvm-dbus: Show better error for invalid LVM IDs
-  Resolves: RHEL-123039
-
-* Thu Sep 25 2025 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-1
-- Update to 3.4.0
-  Resolves: RHEL-114971
-
-* Mon Jun 23 2025 Vojtech Trefny <vtrefny@redhat.com> - 3.2.0-5
-- Don't allow suid and dev set on fs resize
-  Resolves: RHEL-96031
-
-* Tue Mar 11 2025 Vojtech Trefny <vtrefny@redhat.com> - 3.2.0-3
-- crypto: Add a function to set persistent flags for LUKS
-  Resolves: RHEL-82885
-
-* Wed Nov 13 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.2.0-2
-- nvme: Avoid element-type g-i annotations
-  Resolves: RHEL-66117
-
-* Wed Oct 30 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.2.0-1
-- Update to 3.2.0
-  Resolves: RHEL-60272
-  Resolves: RHEL-50820
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 3.1.0-9
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Sep 25 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-8
-- nvme: Add bd_nvme_is_tech_avail to the API file
-  Resolves: RHEL-60061
-
-* Wed Jul 24 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-7
-- Backport libblockdev-smart plugin
-  Resolves: RHEL-49675
-
-* Fri Jul 19 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-6
-- Fix passing size for pvresize over DBus
-  Resolves: RHEL-45872
-- Upstream kernel VDO support
-  Resolves: RHEL-31953
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 3.1.0-5
-- Bump release for June 2024 mass rebuild
-
-* Thu May 30 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-4
-- Check also for aliases in bd_utils_have_kernel_module
-  Resolves: RHEL-37249
-
-* Tue May 14 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-3
-- Fix creating MD RAID arrays without specifying bitmap localtion
-  Resolves: RHEL-31379
-- crypto: Fix double free in bd_crypto_luks_remove_key
-  Resolves: RHEL-31489
-- tests: Fix running tests without ntfsprogs
-  Resolves: RHEL-32875
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-1
-- tests: Skip some checks for btrfs errors with btrfs-progs 6.6.3 (vtrefny)
-- Fix missing progress initialization in bd_crypto_luks_add_key (vtrefny)
-- fs: Report reason for open() and ioctl() failures (tbzatek)
-- utils: Add expected printf string annotation (tbzatek)
-- lvm-dbus: Avoid using already-freed memory (tbzatek)
-- lvm-dbus: Fix leaking error (tbzatek)
-- python: Add a deepcopy function to our structs (vtrefny)
-- tests: Remove unreliable nvme attribute checks (tbzatek)
-- tests: Use BDPluginSpec constructor in LVM DBus plugin tests (vtrefny)
-- tests: Avoid setting up intermediary loop device for the nvme target (tbzatek)
-- tests: Default to /tmp for create_sparse_tempfile() (tbzatek)
-- part: Fix potential double free when getting parttype (vtrefny)
-- Mark NVDIMM plugin as deprecated since 3.1 (vtrefny)
-- tests: Remove some obsolete rules to skip tests (vtrefny)
-- fs: Add support for getting filesystem min size for NTFS and Ext (vtrefny)
-- fs: Fix allowed UUID for generic mkfs with VFAT (vtrefny)
-- fs: Add a generic function to check for fs info availability (vtrefny)
-- fs: Add a function to check label format for F2FS (vtrefny)
-- swap: Add support for checking label and UUID format (vtrefny)
-- ci: Remove the custom version command for Packit (vtrefny)
-- ci: Manually prepare spec file for Packit (vtrefny)
-- overrides: Remove unused 'sys' import (vtrefny)
-- Add BDPluginSpec constructor and use it in plugin_specs_from_names (vtrefny)
-- Sync spec with downstream (vtrefny)
-- ci: Add an action to compile libblockdev with different compilers (vtrefny)
-
-* Fri Oct 13 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.0.4-1
-- tests: Fix "invalid escape sequence '\#'" warning from Python 3.12 (vtrefny)
-- tests: Fail early when recompilation fails in library_test (vtrefny)
-- lvm-dbus: Replace g_critical calls with bd_utils_log_format (vtrefny)
-- Use log function when calling a plugin function that is not loaded (vtrefny)
-- logging: Default to DEBUG log level if compiled with --enable-debug (vtrefny)
-- nvme: Rework memory allocation for device ioctls (tbzatek)
-- packit: Add configuration for downstream builds (vtrefny)
-- fs: correct btrfs set label description (jvanderwaa)
-- fs: Disable progress for ntfsresize (vtrefny)
-- part: Do not open disk read-write for read only operations (vtrefny)
-- ci: Bump actions/checkout from v3 to v4 (vtrefny)
-- plugins: btrfs: use g_autofree where possible for g_free (jvanderwaa)
-- plugins: use g_autofree for free'ing g_char's (jvanderwaa)
-- spec: Move obsoleted devel subpackages to libblockdev-devel (vtrefny)
-- spec: Obsolete vdo plugin packages (vtrefny)
-
-* Wed Sep 06 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.0.3-2
-- Obsolete vdo plugin packages (#2237477)
-
-* Thu Aug 31 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.0.3-1
-- crypto: Correctly convert passphrases from Python to C (vtrefny)
-- tests: Minor NVMe HostNQN fixes (tbzatek)
-- nvme: Generate HostID when missing (tbzatek)
-- Always use "--fs ignore" with lvresize (mvollmer)
-- nvme: Use interim buffer for nvme_get_log_sanitize() (tbzatek)
-- fs: Fix memory leak (vtrefny)
-- fs: Fix leaking directories with temporary mounts (vtrefny)
-- tests: Specificy required versions when importing GLib and BlockDev introspection (biebl)
-- tests: Replace deprecated unittest assert calls (vtrefny)
-
-* Thu Jul 20 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.0.2-1
-- fs: Avoid excess logging in extract_e2fsck_progress (vtrefny)
-- loop: Report BD_LOOP_ERROR_DEVICE on empty loop devices (tbzatek)
-- lib: Silence the missing DEFAULT_CONF_DIR_PATH (tbzatek)
-- fs: Document that generic functions can mount filesystems (vtrefny)
-- fs: Use read-only mount where possible for generic FS functions (vtrefny)
-- docs: Fix test quotation (marecki)
-- fs: Fix unused error in extract_e2fsck_progress (vtrefny)
-- Use ntfsinfo instead of ntfscluster for faster bd_fs_ntfs_get_info (amubtdx)
-- Restrict list of exported symbols via -export-symbols-regex (biebl)
-- Fix formatting in NEWS.rst (vtrefny)
-
-* Tue Jul 04 2023 Python Maint <python-maint@redhat.com> - 3.0.1-2
-- Rebuilt for Python 3.12
-
-* Tue Jul 04 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.0.1-1
-- fs: Simplify struct BDFSInfo (tbzatek)
-- boilerplate_generator: Annotate stub func args as G_GNUC_UNUSED (tbzatek)
-- crypto: Remove stray struct redefinition (tbzatek)
-- loop: Remove unused variable (tbzatek)
-- build: Exit before AC_OUTPUT on error (tbzatek)
-- loop: define LOOP_SET_BLOCK_SIZE is not defined (giulio.benetti)
-- Make the conf.d directory versioned (vtrefny)
-- configure: Fix MAJOR_VER macro (vtrefny)
-- spec: Add dependency on libblockdev-utils to the s390 plugin (vtrefny)
-- nvme: Mark private symbols as hidden (tbzatek)
-- dist: Sync spec with downstream (vtrefny)
-- misc: Update steps and Dockerfile for Python documentation (vtrefny)
-- fs: Add missing copy and free functions to the header file (vtrefny)
-- lvm: Add bd_lvm_segdata_copy/free to the header file (vtrefny)
-- loop: Remove bd_loop_get_autoclear definition (vtrefny)
-- lvm: Fix declaration for bd_lvm_vdolvpoolname (vtrefny)
-- lvm: Make _vglock_start_stop static (vtrefny)
-- vdo_stats: Remove unused libparted include (vtrefny)
-
-* Thu Jun 29 2023 Python Maint <python-maint@redhat.com> - 3.0-2
-- Rebuilt for Python 3.12
-
-* Fri Jun 23 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.0-1
-- Libblockdev 3.0 release

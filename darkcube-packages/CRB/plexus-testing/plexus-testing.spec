@@ -22,7 +22,6 @@ BuildRequires:  mvn(org.eclipse.sisu:org.eclipse.sisu.plexus)
 BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
 %endif
 
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -34,7 +33,6 @@ Plexus components.
 %prep
 %setup -q -n %{name}-%{name}-%{version}
 
-# Some tests rely on Jakarta Injection API, which is not packaged
 rm src/test/java/org/codehaus/plexus/testing/TestJakartaComponent.java
 rm src/test/java/org/codehaus/plexus/testing/PlexusTestJakartaTest.java
 
@@ -47,17 +45,3 @@ rm src/test/java/org/codehaus/plexus/testing/PlexusTestJakartaTest.java
 %files -f .mfiles
 %doc README.md
 %license LICENSE
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.3.0-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 1.3.0-3
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.3.0-2
-- Bump release for June 2024 mass rebuild
-
-* Fri Feb 02 2024 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.3.0-1
-- Initial packaging

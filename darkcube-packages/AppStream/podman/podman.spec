@@ -7,11 +7,9 @@
 %global debug_package %{nil}
 %endif
 
-# https://issues.redhat.com/browse/RHEL-56365
 %global sequoia 1
 
 %global import_path github.com/containers/podman
-#%%global branch v6.0-rhel
 %global commit0 8303f2e25b675ea7f82099d615c60969aec15870
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
@@ -23,7 +21,6 @@
 
 %if %{defined fedora}
 %define build_with_btrfs 1
-# qemu-system* isn't packageed for CentOS Stream / RHEL
 %define qemu 1
 %endif
 
@@ -31,18 +28,15 @@
 %define copr_build 1
 %endif
 
-# Only RHEL and CentOS Stream rpms are built with fips-enabled go compiler
 %if %{defined rhel}
 %define fips_enabled 1
 %endif
 
 %global container_base_path go.podman.io
 
-# For LDFLAGS
 %global ld_project %{container_base_path}/%{name}/v6
 %global ld_libpod %{ld_project}/libpod
 
-# podman-machine subpackage will be present only on these architectures
 %global machine_arches x86_64 aarch64
 
 %if %{defined copr_build}
@@ -57,14 +51,7 @@ Epoch: 102
 %else
 Epoch: 7
 %endif
-# DO NOT TOUCH the Version string!
-# The TRUE source of this specfile is:
-# https://github.com/containers/podman/blob/main/rpm/podman.spec
-# If that's what you're reading, Version must be 0, and will be updated by Packit for
-# copr and koji builds.
-# If you're reading this on dist-git, the version is automatically filled in by Packit.
 Version: 6.1.1
-# The `AND` needs to be uppercase in the License for SPDX compatibility
 License: Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0
 Release: 1%{?dist}
 %if %{defined golang_arches_future}
@@ -74,7 +61,6 @@ ExclusiveArch: aarch64 ppc64le s390x x86_64 riscv64
 %endif
 Summary: Manage Pods, Containers and Container Images
 URL: https://%{name}.io/
-# All SourceN files fetched from upstream
 Source0: https://%{import_path}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 Provides: %{name}-manpages = %{epoch}:%{version}-%{release}
@@ -107,7 +93,6 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 Requires: catatonit
 Requires: conmon >= 2:2.1.7-2
-# Podman 6 requires the new config file layout.
 Requires: containers-common-extra >= 5:0.68.0
 %if %{defined sequoia}
 Requires: podman-sequoia
@@ -127,7 +112,6 @@ additional privileges.
 %{name} uses Buildah(1) internally to create container images.
 Both tools share image (not container) storage, hence each can use or
 manipulate images (but not containers) created by the other.
-
 
 %package docker
 Summary: Emulate Docker CLI using %{name}
@@ -222,7 +206,6 @@ https://docs.podman.io/en/latest/markdown/podman-machine.1.html
 %autosetup -Sgit -n %{name}-%{version}
 sed -i 's;@@PODMAN@@\;$(BINDIR);@@PODMAN@@\;%{_bindir};' Makefile
 
-# cgroups-v1 is supported on rhel9
 %if 0%{?rhel} == 9
 sed -i '/DELETE ON RHEL9/,/DELETE ON RHEL9/d' libpod/runtime.go
 %endif
@@ -231,7 +214,6 @@ sed -i '/DELETE ON RHEL9/,/DELETE ON RHEL9/d' libpod/runtime.go
 %set_build_flags
 export CGO_CFLAGS=$CFLAGS
 
-# These extra flags present in $CFLAGS have been skipped for now as they break the build
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-flto=auto//g')
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-Wp,D_GLIBCXX_ASSERTIONS//g')
 CGO_CFLAGS=$(echo $CGO_CFLAGS | sed 's/-specs=\/usr\/lib\/rpm\/redhat\/redhat-annobin-cc1//g')
@@ -249,21 +231,14 @@ LDFLAGS="-X %{ld_libpod}/define.buildInfo=${SOURCE_DATE_EPOCH:-$(date +%s)} \
          -X %{ld_libpod}/config._etcDir=%{_sysconfdir} \
          -X %{ld_project}/pkg/systemd/quadlet._binDir=%{_bindir}"
 
-# build rootlessport first
 %gobuild -o bin/rootlessport ./cmd/rootlessport
 
 export BASEBUILDTAGS="seccomp $(hack/systemd_tag.sh) $(hack/libsubid_tag.sh) libsqlite3 grpcnotrace"
 
-
-# libtrust_openssl buildtag switches to using the FIPS-compatible func
-# `ecdsa.HashSign`.
-# Ref 1: https://github.com/golang-fips/go/blob/main/patches/015-add-hash-sign-verify.patch#L22
-# Ref 2: https://github.com/containers/libtrust/blob/main/ec_key_openssl.go#L23
 %if %{defined fips_enabled}
 export BASEBUILDTAGS="$BASEBUILDTAGS libtrust_openssl"
 %endif
 
-# build %%{name}
 export BUILDTAGS="$BASEBUILDTAGS $(hack/btrfs_installed_tag.sh)"
 
 %if %{defined sequoia}
@@ -272,19 +247,15 @@ export BUILDTAGS="$BUILDTAGS containers_image_sequoia"
 
 %gobuild -o bin/%{name} ./cmd/%{name}
 
-# build %%{name}-remote
 export BUILDTAGS="$BASEBUILDTAGS exclude_graphdriver_btrfs remote"
 %gobuild -o bin/%{name}-remote ./cmd/%{name}
 
-# build quadlet
 export BUILDTAGS="$BASEBUILDTAGS $(hack/btrfs_installed_tag.sh)"
 %gobuild -o bin/quadlet ./cmd/quadlet
 
-# build %%{name}-testing
 export BUILDTAGS="$BASEBUILDTAGS $(hack/btrfs_installed_tag.sh)"
 %gobuild -o bin/podman-testing ./cmd/podman-testing
 
-# reset LDFLAGS for plugins binaries
 LDFLAGS=''
 
 %{__make} docs docker-docs
@@ -303,7 +274,6 @@ PODMAN_VERSION=%{version} %{__make} DESTDIR=%{buildroot} PREFIX=%{_prefix} ETCDI
 
 sed -i 's;%{buildroot};;g' %{buildroot}%{_bindir}/docker
 
-# do not include docker and podman-remote man pages in main package
 for file in `find %{buildroot}%{_mandir}/man[157] -type f | sed "s,%{buildroot},," | grep -v -e %{name}sh.1 -e remote -e docker`; do
     echo "$file*" >> %{name}.file-list
 done
@@ -314,17 +284,14 @@ install -d -p %{buildroot}%{_datadir}/%{name}/test/system
 cp -pav test/system %{buildroot}%{_datadir}/%{name}/test/
 
 %ifarch %{machine_arches}
-# symlink virtiofsd in %%{name} libexecdir for machine subpackage
 ln -s ../virtiofsd %{buildroot}%{_libexecdir}/%{name}
 %if !%{defined qemu}
 ln -s ../qemu-kvm %{buildroot}%{_libexecdir}/%{name}/qemu-system-%{arch}
 %endif
 %endif
 
-#define license tag if not already defined
 %{!?_licensedir:%global license %doc}
 
-# Include empty check to silence rpmlint warning
 %check
 
 %files -f %{name}.file-list
@@ -335,7 +302,6 @@ ln -s ../qemu-kvm %{buildroot}%{_libexecdir}/%{name}/qemu-system-%{arch}
 %{_libexecdir}/%{name}/rootlessport
 %{_libexecdir}/%{name}/quadlet
 %{_datadir}/bash-completion/completions/%{name}
-# By "owning" the site-functions dir, we don't need to Require zsh
 %dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_%{name}
 %dir %{_datadir}/fish/vendor_completions.d
@@ -379,154 +345,3 @@ ln -s ../qemu-kvm %{buildroot}%{_libexecdir}/%{name}/qemu-system-%{arch}
 %{_libexecdir}/%{name}/qemu-system-%{arch}
 %endif
 %endif
-
-%changelog
-* Wed Nov 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 7:6.1.1-1.alma.1
-- Enable build_with_btrfs on AlmaLinux 10
-
-* Wed Sep 09 2026 Jindrich Novy <jnovy@redhat.com> - 7:6.1.1-1
-- update to https://github.com/containers/podman/releases/tag/v6.1.1
-- Resolves: RHEL-252468
-
-* Tue Sep 01 2026 Jindrich Novy <jnovy@redhat.com> - 7:6.1.0-3
-- Rebuild for Go security fixes (Go 1.26.7)
-- Resolves: RHEL-241124 RHEL-241361 RHEL-241463 RHEL-241829 RHEL-241930 RHEL-242162
-
-* Thu Aug 20 2026 Jindrich Novy <jnovy@redhat.com> - 7:6.1.0-2
-- Rebuild for Go and security fixes
-- Resolves: RHEL-190079, RHEL-190852, RHEL-241124, RHEL-241361, RHEL-241463, RHEL-241829, RHEL-241930, RHEL-242162
-
-* Thu Aug 13 2026 Jindrich Novy <jnovy@redhat.com> - 7:6.1.0-1
-- update to https://github.com/containers/podman/releases/tag/v6.1.0
-- Resolves: RHEL-185733
-
-* Wed Jul 22 2026 Jindrich Novy <jnovy@redhat.com> - 7:6.0.2-1
-- update to the latest content of https://github.com/containers/podman/releases/tag/v6.0.2
-- Related: RHEL-185733
-
-* Fri Jul 17 2026 Jindrich Novy <jnovy@redhat.com> - 7:6.0.1-1
-- update to https://github.com/containers/podman/releases/tag/v6.0.1
-- Resolves: RHEL-185733
-
-* Fri Jun 26 2026 Jindrich Novy <jnovy@redhat.com> - 7:6.0.0-1
-- update to https://github.com/containers/podman/releases/tag/v6.0.0
-- Resolves: RHEL-185733
-
-* Wed Jun 17 2026 Jindrich Novy <jnovy@redhat.com> - 7:5.8.3-1
-- update to https://github.com/containers/podman/releases/tag/v5.8.3
-- Resolves: RHEL-185733
-* Thu Apr 16 2026 Jindrich Novy <jnovy@redhat.com> - 7:5.8.2-1
-- update to https://github.com/containers/podman/releases/tag/v5.8.2
-- Related: RHEL-168736
-
-* Mon Feb 16 2026 Jindrich Novy <jnovy@redhat.com> - 7:5.8.0-2
-- enable sequoia
-- Resolves: RHEL-56365
-
-* Fri Feb 13 2026 Jindrich Novy <jnovy@redhat.com> - 7:5.8.0-1
-- update to https://github.com/containers/podman/releases/tag/v5.8.0
-- Related: RHEL-122178
-
-* Thu Jan 29 2026 Jindrich Novy <jnovy@redhat.com> - 7:5.6.0-30
-- update to rhel-10.1.z version of podman
-- Related: RHEL-111917
-
-* Fri Aug 22 2025 Jindrich Novy <jnovy@redhat.com> - 7:5.6.0-2
-- update to the latest content of https://github.com/containers/podman/tree/v5.6-rhel
-  (https://github.com/containers/podman/commit/56f1962)
-- fixes "Work on RHEL10.1 packaging"
-- Related: RHEL-80817
-
-* Wed Aug 20 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.6.1-0.1
-- update to the latest content of https://github.com/containers/podman/tree/v5.6
-  (https://github.com/containers/podman/commit/d46b857)
-- fixes "Can not find network create and rm message from podman event when set --events-backend to journald"
-- Related: RHEL-109790
-
-* Fri Aug 15 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.6.0-1
-- update to https://github.com/containers/podman/releases/tag/v5.6.0
-- Related: RHEL-80817
-
-* Thu Jul 03 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.5.2-1
-- update to https://github.com/containers/podman/releases/tag/v5.5.2
-- Related: RHEL-80817
-
-* Tue Jun 10 2025 Lokesh Mandvekar <lsm5@redhat.com> - 6:5.5.1-2
-- Remove copr related seds from spec
-- Related: RHEL-80817
-
-* Mon Jun 09 2025 Jindrich Novy - 6:5.5.1-1
-- update to https://github.com/containers/podman/releases/tag/v5.5.1
-- Related: RHEL-80817
-
-* Fri May 02 2025 Lokesh Mandvekar <lsm5@redhat.com> - 6:5.4.0-7
-- Switch to TMT for gating tests
-- Resolves: RHEL-80817
-
-* Mon Apr 07 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.4.0-6
-- update to the latest content of https://github.com/containers/podman/tree/v5.4-rhel
-  (https://github.com/containers/podman/commit/a994a04)
-- fixes "podman tests are failing"
-- Resolves: RHEL-85826
-
-* Fri Apr 04 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.4.0-5
-- update to the latest content of https://github.com/containers/podman/tree/v5.4-rhel
-  (https://github.com/containers/podman/commit/f7bf65c)
-- fixes "Work on RHEL10.1 packaging"
-- Related: RHEL-80817
-
-* Tue Mar 18 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.4.0-4
-- update to the latest content of https://github.com/containers/podman/tree/v5.4-rhel
-  (https://github.com/containers/podman/commit/9ad4842)
-- fixes "CVE-2025-22869 podman: Denial of Service in the Key Exchange of golang.org/x/crypto/ssh [rhel-10.0]"
-- Resolves: RHEL-82776
-
-* Thu Mar 13 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.4.0-3
-- update to the latest content of https://github.com/containers/podman/tree/v5.4-rhel
-  (https://github.com/containers/podman/commit/45c2d1f)
-- fixes "CVE-2025-27144 podman: Go JOSE's Parsing Vulnerable to Denial of Service [rhel-10.1]"
-- Resolves: RHEL-80610
-
-* Fri Mar 07 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.4.0-2
-- update to the latest content of https://github.com/containers/podman/tree/v5.4-rhel
-  (https://github.com/containers/podman/commit/5e3accd)
-- Related: RHEL-80817
-
-* Wed Feb 12 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.4.0-1
-- update to https://github.com/containers/podman/releases/tag/v5.4.0
-- Related: RHEL-58990
-
-* Wed Jan 22 2025 Jindrich Novy <jnovy@redhat.com> - 6:5.3.2-1
-- update to https://github.com/containers/podman/releases/tag/v5.3.2
-- Related: RHEL-58990
-
-* Mon Dec 02 2024 Jindrich Novy <jnovy@redhat.com> - 6:5.3.1-3
-- Do not use ExcludeArch for machine but ifarch conditionals
-- Resolves: RHEL-69441
-
-* Thu Nov 28 2024 Jindrich Novy <jnovy@redhat.com> - 6:5.3.1-2
-- Reduce arches for podman-machine to x86_64 aarch64
-- Resolves: RHEL-69441
-
-* Mon Nov 25 2024 Jindrich Novy <jnovy@redhat.com> - 6:5.3.1-1
-- update to https://github.com/containers/podman/releases/tag/v5.3.1
-- Resolves: RHEL-24623
-
-* Mon Nov 11 2024 Jindrich Novy <jnovy@redhat.com> - 6:5.2.2-3
-- update to the latest content of https://github.com/containers/podman/tree/v5.2-rhel
-  (https://github.com/containers/podman/commit/e40738b)
-- Resolves: RHEL-61858
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 6:5.2.2-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Oct 09 2024 Jindrich Novy <jnovy@redhat.com> - 6:5.2.2-1
-- stick to v5.2-rhel upstream branch for RHEL
-- update to the latest content of https://github.com/containers/podman/tree/v5.2-rhel
-  (https://github.com/containers/podman/commit/458f9b4)
-- Related: RHEL-58990
-
-* Tue Oct 08 2024 Jindrich Novy <jnovy@redhat.com> - 5:5.2.4-1
-- update to https://github.com/containers/podman/releases/tag/v5.2.4
-- Related: RHEL-61719

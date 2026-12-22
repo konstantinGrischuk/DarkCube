@@ -41,8 +41,6 @@ BuildRequires: check-devel
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# bundled gnulib library exception, as per packaging guidelines
-# https://fedoraproject.org/wiki/Packaging:No_Bundled_Libraries
 Provides: bundled(gnulib)
 
 %description
@@ -50,7 +48,6 @@ The GNU Parted program allows you to create, destroy, resize, move,
 and copy hard disk partitions. Parted can be used for creating space
 for new operating systems, reorganizing disk usage, and copying data
 to new hard disks.
-
 
 %package devel
 Summary:  Files for developing apps which will manipulate disk partitions
@@ -63,7 +60,6 @@ manipulation. If you want to develop programs that manipulate disk
 partitions and filesystems using the routines provided by the GNU
 Parted library, you need to install this package.
 
-
 %prep
 %{gpgverify} --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -S git_am
@@ -73,24 +69,20 @@ iconv -f ISO-8859-1 -t UTF8 AUTHORS > tmp; touch -r AUTHORS tmp; mv tmp AUTHORS
 autoreconf -fiv
 CFLAGS="$RPM_OPT_FLAGS -Wno-unused-but-set-variable"; export CFLAGS
 %configure --disable-static --disable-gcc-warnings
-# Don't use rpath!
 %{__sed} -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 %{__sed} -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 %make_build
-
 
 %install
 %{__rm} -rf %{buildroot}
 %make_install
 
-# Remove components we do not ship
 %{__rm} -rf %{buildroot}%{_libdir}/*.la
 %{__rm} -rf %{buildroot}%{_infodir}/dir
 %{__rm} -rf %{buildroot}%{_bindir}/label
 %{__rm} -rf %{buildroot}%{_bindir}/disk
 
 %find_lang %{name}
-
 
 %check
 export LD_LIBRARY_PATH=$(pwd)/libparted/.libs:$(pwd)/libparted/fs/.libs
@@ -117,87 +109,3 @@ make check
 %{_libdir}/libparted-fs-resize.so
 %{_libdir}/pkgconfig/libparted.pc
 %{_libdir}/pkgconfig/libparted-fs-resize.pc
-
-
-%changelog
-* Tue Jan 21 2025 Brian C. Lane <bcl@redhat.com> - 3.6-7
-- tests: Add test for dvh with a bad checksum (bcl)
-  Related: RHEL-73220
-- libparted: Fix dvh disklabel unhandled exception (bcl)
-  Related: RHEL-73220
-- tests: Add test for SUN disklabel handling (bcl)
-  Related: RHEL-73220
-- libparted: Fix sun disklabel unhandled exception (bcl)
-  Resolves: RHEL-73220
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 3.6-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 3.6-5
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Mon Apr 10 2023 Brian C. Lane <bcl@redhat.com> - 3.6-1
-- Upstream 3.6 stable release
-- Dropping pre-3.5 changelog entries
-
-* Mon Mar 27 2023 Brian C. Lane <bcl@redhat.com> - 3.5.28-1
-- Upstream 3.5.28 Alpha release
-- Dropped all patches included in new upstream release
-- Bumped minor version on libparted.so and libparted-fs-resize.so
-
-* Fri Mar 17 2023 Brian C. Lane <bcl@redhat.com> - 3.5-11
-- parted: Fix ending sector location when using kibi IEC suffix (bcl)
-- tests: Fix formatting and snprintf warnings in tests. (bcl)
-- ui: Add checks for prompt being NULL (bcl)
-- strlist: Handle realloc error in wchar_to_str (bcl)
-- libparted: Fix potential NULL dereference in ped_disk_next_partition (bcl)
-- filesys: Check for null from close_fn (bcl)
-
-* Tue Feb 07 2023 Brian C. Lane <bcl@redhat.com> - 3.5-10
-- libparted: Fix problem with creating 1s partitions
-- tests: Fixing libparted test framework usage
-
-* Mon Jan 30 2023 Brian C. Lane <bcl@redhat.com> - 3.5-9
-- SPDX migration
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.5-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Dec 14 2022 Brian C. Lane <bcl@redhat.com> - 3.5-7
-- libparted: Fix handling of msdos partition types
-- tests: Add a libparted test for ped_partition_set_system on msdos
-- parted: Add display of GPT UUIDs in JSON output
-- Add no_automount flag support
-- increase xfs size to 300M
-
-* Mon Aug 08 2022 Brian C. Lane <bcl@redhat.com> - 3.5-6
-- Fix ped_partition_set_system handling of existing flags
-
-* Thu Aug 04 2022 Brian C. Lane <bcl@redhat.com> - 3.5-5
-- Update enum patch description for upstream
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.5-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Jun 20 2022 Adam Williamson <awilliam@redhat.com> - 3.5-3
-- Set _FIRST_ and _LAST_ macro values directly
-
-* Tue May 17 2022 Brian C. Lane <bcl@redhat.com> - 3.5-2
-- tests: t3200-type-change now passes (bcl)
-- parted: Reset the filesystem type when changing the id/uuid (bcl)
-- libparted: add swap flag for DASD label (aschnell)
-- parted: add type command (aschnell)
-- maint: post-release administrivia (bcl)
-
-* Mon Apr 18 2022 Brian C. Lane <bcl@redhat.com> - 3.5-1
-- Upstream 3.5 stable release

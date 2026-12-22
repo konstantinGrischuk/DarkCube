@@ -20,8 +20,6 @@ BuildRequires: gcc-toolset-%{gts_ver}-devel
 %global gitrev 226e8310eed1ce10784f98f199e1aa4b12ca86b7
 %global gcc_version 15.2.1
 %global gcc_major 15
-# Note, gcc_release must be integer, if you want to add suffixes to
-# %%{release}, append them after %%{gcc_release} on Release: line.
 %global gcc_release 8
 %global nvptx_tools_gitrev 87ce9dc5999e5fca2e1d3478a30888d9864c9804
 %global newlib_cygwin_gitrev d35cc82b5ec15bb8a5fe0fe11e183d1887992e99
@@ -33,16 +31,12 @@ BuildRequires: gcc-toolset-%{gts_ver}-devel
 %global _unpackaged_files_terminate_build 0
 %if 0%{?fedora:1}
 %global _performance_build 1
-# Hardening slows the compiler way too much.
 %undefine _hardened_build
 %endif
 %undefine _auto_set_build_flags
 %if 0%{?fedora} > 27 || 0%{?rhel} > 7
-# Until annobin is fixed (#1519165).
 %undefine _annotated_build
 %endif
-# Strip will fail on nvptx-none *.a archives and the brp-* scripts will
-# fail randomly depending on what is stripped last.
 %if 0%{?__brp_strip_static_archive:1}
 %global __brp_strip_static_archive %{__brp_strip_static_archive} || :
 %endif
@@ -173,82 +167,27 @@ Summary: GCC version %{gcc_major}
 Name: %{?scl_prefix}gcc
 Version: %{gcc_version}
 Release: %{gcc_release}.1%{?dist}
-# License notes for some of the less obvious ones:
-#   gcc/doc/cppinternals.texi: Linux-man-pages-copyleft-2-para
-#   isl: MIT, BSD-2-Clause
-#   libcody: Apache-2.0
-#   libphobos/src/etc/c/curl.d: curl
-# All of the remaining license soup is in newlib.
-License: GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
-# The source for this package was pulled from upstream's vcs.
-# %%{gitrev} is some commit from the
-# https://gcc.gnu.org/git/?p=gcc.git;h=refs/vendors/redhat/heads/gcc-%%{gcc_major}-branch
-# branch.  Use the following command to generate the tarball:
-# ./update-gcc.sh %%{gitrev}
-# optionally if say /usr/src/gcc/.git/ is an existing gcc git clone
-# ./update-gcc.sh %%{gitrev} /usr/src/gcc/.git/
-# to speed up the clone operations.  Note, %%{gitrev} macro in
-# gcc.spec shouldn't be updated before running the script, the script
-# will update it, fill in some %%changelog details etc.
+License: GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
 Source0: gcc-%{version}-%{DATE}.tar.xz
 Source1: https://gcc.gnu.org/pub/gcc/infrastructure/isl-%{isl_version}.tar.bz2
-#Source2: http://www.multiprecision.org/mpc/download/mpc-%%{mpc_version}.tar.gz
-#Source3: ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%%{doxygen_version}.src.tar.gz
-# The source for nvptx-tools package was pulled from upstream's vcs.  Use the
-# following commands to generate the tarball:
-# git clone --depth 1 https://github.com/MentorEmbedded/nvptx-tools.git nvptx-tools-dir.tmp
-# git --git-dir=nvptx-tools-dir.tmp/.git fetch --depth 1 origin %%{nvptx_tools_gitrev}
-# git --git-dir=nvptx-tools-dir.tmp/.git archive --prefix=nvptx-tools-%%{nvptx_tools_gitrev}/ %%{nvptx_tools_gitrev} | xz -9e > nvptx-tools-%%{nvptx_tools_gitrev}.tar.xz
-# rm -rf nvptx-tools-dir.tmp
 Source4: nvptx-tools-%{nvptx_tools_gitrev}.tar.xz
-# The source for nvptx-newlib package was pulled from upstream's vcs.  Use the
-# following commands to generate the tarball:
-# git clone https://sourceware.org/git/newlib-cygwin.git newlib-cygwin-dir.tmp
-# git --git-dir=newlib-cygwin-dir.tmp/.git archive --prefix=newlib-cygwin-%%{newlib_cygwin_gitrev}/ %%{newlib_cygwin_gitrev} ":(exclude)newlib/libc/sys/linux/include/rpc/*.[hx]" | xz -9e > newlib-cygwin-%%{newlib_cygwin_gitrev}.tar.xz
-# rm -rf newlib-cygwin-dir.tmp
 Source5: newlib-cygwin-%{newlib_cygwin_gitrev}.tar.xz
-#Source7: http://gcc.gnu.org/pub/gcc/infrastructure/mpfr-%%{mpfr_version}.tar.bz2
-#Source8: http://gcc.gnu.org/pub/gcc/infrastructure/gmp-%%{gmp_version}.tar.bz2
 URL: http://gcc.gnu.org
-# Need binutils with -pie support >= 2.14.90.0.4-4
-# Need binutils which can omit dot symbols and overlap .opd on ppc64 >= 2.15.91.0.2-4
-# Need binutils which handle -msecure-plt on ppc >= 2.16.91.0.2-2
-# Need binutils which support .weakref >= 2.16.91.0.3-1
-# Need binutils which support --hash-style=gnu >= 2.17.50.0.2-7
-# Need binutils which support mffgpr and mftgpr >= 2.17.50.0.2-8
-# Need binutils which support --build-id >= 2.17.50.0.17-3
-# Need binutils which support %%gnu_unique_object >= 2.19.51.0.14
-# Need binutils which support .cfi_sections >= 2.19.51.0.14-33
-# Need binutils which support --no-add-needed >= 2.20.51.0.2-12
-# Need binutils which support -plugin
-# Need binutils which support .loc view >= 2.30
-# Need binutils which support --generate-missing-build-notes=yes >= 2.31
-# Need binutils which support .base64 >= 2.43
 BuildRequires: %{?scl_prefix}binutils >= 2.43
-# For VTA guality testing
 %if 0%{?rhel} >= 9
 BuildRequires: gdb >= 7.4.50
 %else
 BuildRequires: %{?scl_prefix}gdb >= 7.4.50
 %endif
-# While gcc doesn't include statically linked binaries, during testing
-# -static is used several times.
 BuildRequires: glibc-static
 BuildRequires: zlib-devel, gettext, dejagnu, bison, flex, sharutils
 BuildRequires: texinfo, texinfo-tex, /usr/bin/pod2man
-#BuildRequires: systemtap-sdt-devel >= 1.3
-#BuildRequires: gmp-devel >= 4.1.2-8, mpfr-devel >= 3.1.0, libmpc-devel >= 0.8.1
-#BuildRequires: python3-devel, /usr/bin/python
 BuildRequires: gcc, gcc-c++, make
-# Make sure pthread.h doesn't contain __thread tokens
-# Make sure glibc supports stack protector
-# Make sure glibc supports DT_GNU_HASH
 BuildRequires: glibc-devel >= 2.4.90-13
 BuildRequires: elfutils-devel >= 0.147
 BuildRequires: elfutils-libelf-devel >= 0.147
 BuildRequires: libzstd-devel
 %ifarch ppc ppc64 ppc64le ppc64p7 s390 s390x sparc sparcv9 alpha
-# Make sure glibc supports TFmode long double
 BuildRequires: glibc >= 2.3.90-35
 %endif
 %ifarch %{multilib_64_archs}
@@ -260,29 +199,10 @@ BuildRequires: (glibc64 or glibc-devel(%{__isa_name}-64))
 %ifarch ia64
 BuildRequires: libunwind >= 0.98
 %endif
-# Need .eh_frame ld optimizations
-# Need proper visibility support
-# Need -pie support
-# Need --as-needed/--no-as-needed support
-# On ppc64, need omit dot symbols support and --non-overlapping-opd
-# Need binutils that owns /usr/bin/c++filt
-# Need binutils that support .weakref
-# Need binutils that supports --hash-style=gnu
-# Need binutils that support mffgpr/mftgpr
-# Need binutils that support --build-id
-# Need binutils that support %%gnu_unique_object
-# Need binutils that support .cfi_sections
-# Need binutils that support --no-add-needed
-# Need binutils that support -plugin
-# Need binutils that support .loc view >= 2.30
-# Need binutils which support --generate-missing-build-notes=yes >= 2.31
-# Need binutils that support .base64 >= 2.43
 Requires: %{?scl_prefix}binutils >= 2.43
-# Make sure gdb will understand DW_FORM_strp
 Conflicts: gdb < 5.1-2
 Requires: glibc-devel >= 2.2.90-12
 %ifarch ppc ppc64 ppc64le ppc64p7 s390 s390x sparc sparcv9 alpha
-# Make sure glibc supports TFmode long double
 Requires: glibc >= 2.3.90-35
 %endif
 BuildRequires: gmp-devel >= 4.3.2
@@ -297,11 +217,9 @@ BuildRequires: dblatex, texlive-collection-latex, docbook-style-xsl
 
 Requires: libgcc >= 4.1.2-43
 Requires: libgomp >= 4.4.4-13
-# lto-wrapper invokes make
 Requires: make
 Requires: (%{?scl_prefix}runtime >= %{gts_ver} with %{?scl_prefix}runtime < %{gts_next})
 AutoReq: true
-# Various libraries are imported.  #1859893 asks us to list them all.
 Provides: bundled(libiberty)
 Provides: bundled(libbacktrace)
 Provides: bundled(libffi)
@@ -389,7 +307,6 @@ Patch3015: 0018-Use-CXX11-ABI.patch
 Patch3017: 0020-more-fixes.patch
 Patch3018: 0021-libstdc++-disable-tests.patch
 
-# DarkCube Patch
 Patch9001: gcc15-riscv64-extfloat.patch
 
 %if 0%{?rhel} == 10
@@ -494,7 +411,6 @@ Autoreq: true
 The %{?scl_prefix}gcc%{!?scl:13}-gfortran package provides support for compiling Fortran
 programs with the GNU Compiler Collection.
 
-
 %package gdb-plugin
 Summary: GCC %{gcc_major} plugin for GDB
 Requires: %{?scl_prefix}gcc%{!?scl:13} = %{version}-%{release}
@@ -511,17 +427,13 @@ This package contains shared library with GCC %{gcc_major} JIT front-end.
 
 %package -n %{?scl_prefix}libgccjit-devel
 Summary: Support for embedding GCC inside programs and libraries
-Group: Development/Libraries
 Requires: %{?scl_prefix}libgccjit = %{version}-%{release}
-# We don't build it anymore.  See #2213635/#2213634.
-#Requires: %%{?scl_prefix}libgccjit-docs = %%{version}-%%{release}
 
 %description -n %{?scl_prefix}libgccjit-devel
 This package contains header files for GCC %{gcc_major} JIT front end.
 
 %package -n %{?scl_prefix}libgccjit-docs
 Summary: Documentation for embedding GCC inside programs and libraries
-Group: Development/Libraries
 BuildRequires: python3-sphinx
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -542,7 +454,6 @@ for __float128 math support and for Fortran REAL*16 support.
 
 %package -n %{?scl_prefix}libquadmath-devel
 Summary: GCC %{gcc_major} __float128 support
-Group: Development/Libraries
 %if 0%{!?scl:1}
 Requires: %{?scl_prefix}libquadmath%{_isa} = %{version}-%{release}
 %else
@@ -556,7 +467,6 @@ REAL*16 and programs using __float128 math.
 
 %package -n libitm
 Summary: The GNU Transactional Memory library
-Group: System Environment/Libraries
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -587,7 +497,6 @@ not stable, so plugins must be rebuilt any time GCC is updated.
 
 %package -n libatomic
 Summary: The GNU Atomic library
-Group: System Environment/Libraries
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -742,11 +651,8 @@ so that there cannot be any synchronization problems.
 rm -f gcc/testsuite/go.test/test/fixedbugs/issue19182.go
 %endif
 %if 0%{?rhel} <= 8
-# Requires pthread_cond_clockwait, only present in glibc 2.30.
 rm -f gcc/testsuite/g++.dg/tsan/pthread_cond_clockwait.C
 %endif
-#rm -f libphobos/testsuite/libphobos.gc/forkgc2.d
-#rm -rf libphobos/testsuite/libphobos.gc
 
 %patch -P1000 -p0 -b .libstdc++-compat~
 %patch -P1001 -p0 -b .libgfortran-compat~
@@ -757,7 +663,6 @@ rm -f gcc/testsuite/g++.dg/tsan/pthread_cond_clockwait.C
 touch -r isl-0.24/m4/ax_prog_cxx_for_build.m4 isl-0.24/m4/ax_prog_cc_for_build.m4
 %endif
 
-# Apply DTS-specific testsuite patches.
 %patch -P3000 -p1 -b .dts-test-0~
 %patch -P3001 -p1 -b .dts-test-1~
 %patch -P3002 -p1 -b .dts-test-2~
@@ -776,7 +681,6 @@ touch -r isl-0.24/m4/ax_prog_cxx_for_build.m4 isl-0.24/m4/ax_prog_cc_for_build.m
 %patch -P3017 -p1 -b .dts-test-17~
 %patch -P3018 -p1 -b .dts-test-18~
 
-# Applying DarkCube Patch
 %patch -P9001 -p1 -b .gcc15-riscv64-extfloat
 
 find gcc/testsuite -name \*.pr96939~ | xargs rm -f
@@ -784,7 +688,6 @@ find gcc/testsuite -name \*.pr96939~ | xargs rm -f
 echo 'Red Hat %{version}-%{gcc_release}' > gcc/DEV-PHASE
 
 %if 0%{?rhel} <= 8
-# Default to -gdwarf-4 rather than -gdwarf-5
 sed -i '/define DWARF_VERSION_DEFAULT/s/5/4/' gcc/defaults.h
 sed -i 's/\(version for most targets is \)5 /\14 /' gcc/doc/invoke.texi
 %endif
@@ -816,29 +719,23 @@ if [ -d libstdc++-v3/config/abi/post/sparc64-linux-gnu ]; then
 fi
 %endif
 
-# This test causes fork failures, because it spawns way too many threads
 rm -f gcc/testsuite/go.test/test/chan/goroutines.go
 
-# These tests get stuck and don't timeout.
 %ifarch ppc ppc64 ppc64le s390x
 rm -f libgomp/testsuite/libgomp.c/target-*.c
 rm -rf libgomp/testsuite/libgomp.oacc*
 rm -rf libgomp/testsuite/libgomp.graphite*
-# This uses a removed file (#2093997).
 rm -rf libgomp/testsuite/libgomp.fortran/pr90030.f90
 %endif
-# This test gets stuck.
 %ifarch %{ix86} ppc64 s390x
 rm -f libstdc++-v3/testsuite/30_threads/future/members/poll.cc
 %endif
 
-# Disable jQuery use (CVE-2020-11023).
 sed -i '/^SEARCHENGINE/s/YES/NO/' libstdc++-v3/doc/doxygen/user.cfg.in
 sed -i '/^GENERATE_TREEVIEW/s/YES/NO/' libstdc++-v3/doc/doxygen/user.cfg.in
 
 %build
 
-# Undo the broken autoconf change in recent Fedora versions
 export CONFIG_SITE=NONE
 
 CC=gcc
@@ -919,7 +816,6 @@ sed -i 's|libisl\([^-]\)|libgcc%{gcc_major}privateisl\1|g' \
 ../../isl-%{isl_version}/configure \
   CC=/usr/bin/gcc CXX=/usr/bin/g++ \
   CFLAGS="${CFLAGS:-%optflags} $ISL_FLAG_PIC" --prefix=`cd ..; pwd`/isl-install
-# Make sure we build with -g (#2155127).
 sed -i -e 's/CFLAGS =.*/& -g/' Makefile
 make %{?_smp_mflags} CFLAGS="${CFLAGS:-%optflags} $ISL_FLAG_PIC"
 make install
@@ -930,8 +826,6 @@ ln -sf libisl.so.23 libisl.so
 cd ../..
 %endif
 
-# Disabled on Intel because of:
-# https://bugzilla.redhat.com/show_bug.cgi?id=2091571#c1
 %if 0%{?rhel} == 8
 %ifnarch %{ix86} x86_64
 %{?scl:PATH=%{_bindir}${PATH:+:${PATH}}}
@@ -947,11 +841,6 @@ offloadtgts=nvptx-none
 %if %{build_offload_amdgcn}
 offloadtgts=${offloadtgts:+${offloadtgts},}amdgcn-amdhsa
 %endif
-# We're going to use the old long double format (double double) until RHEL10.
-# Only -static-lib{stdc++,gfortran}/libgcc would work with IEEE double.
-# Upstream also uses the old long double format, but Fedora uses the new
-# format.  To make things clearer, --with-long-double-format=ibm is used
-# explicitly.
 CONFIGURE_OPTS="\
 	--prefix=%{_prefix} --mandir=%{_mandir} --infodir=%{_infodir} \
 	--with-bugurl=http://bugs.darkcube.org/ \
@@ -1125,8 +1014,6 @@ make %{?_smp_mflags} BOOT_CFLAGS="$OPT_FLAGS" LDFLAGS_FOR_TARGET=-Wl,-z,relro,-z
 CC="`%{gcc_target_platform}/libstdc++-v3/scripts/testsuite_flags --build-cc`"
 CXX="`%{gcc_target_platform}/libstdc++-v3/scripts/testsuite_flags --build-cxx` `%{gcc_target_platform}/libstdc++-v3/scripts/testsuite_flags --build-includes`"
 
-# Build libgccjit separately, so that normal compiler binaries aren't -fpic
-# unnecessarily.
 mkdir objlibgccjit
 cd objlibgccjit
 CC="$CC" CXX="$CXX" CFLAGS="$OPT_FLAGS" \
@@ -1143,16 +1030,12 @@ cp -a Makefile{,.orig}
 sed -i -e '/^CHECK_TARGETS/s/$/ check-jit/' Makefile
 touch -r Makefile.orig Makefile
 rm Makefile.orig
-# No longer works.  See #2213635/#2213634.
-#make jit.sphinx.html
-#make jit.sphinx.install-html jit_htmldir=`pwd`/../../rpm.doc/libgccjit-devel/html
 cd ..
 
 %if %{build_isl}
 cp -a isl-install/lib/libisl.so.23 gcc/
 %endif
 
-# Make generated man pages even if Pod::Man is not new enough
 perl -pi -e 's/head3/head2/' ../contrib/texi2pod.pl
 for i in ../gcc/doc/*.texi; do
   cp -a $i $i.orig; sed 's/ftable/table/' $i.orig > $i
@@ -1160,7 +1043,6 @@ done
 make -C gcc generated-manpages
 for i in ../gcc/doc/*.texi; do mv -f $i.orig $i; done
 
-# Make generated doxygen pages.
 %if %{build_libstdcxx_docs}
 cd %{gcc_target_platform}/libstdc++-v3
 make doc-html-doxygen
@@ -1168,7 +1050,6 @@ make doc-man-doxygen
 cd ../..
 %endif
 
-# Copy various doc files here and there
 cd ..
 mkdir -p rpm.doc/gfortran rpm.doc/libquadmath rpm.doc/libitm
 mkdir -p rpm.doc/changelogs/{gcc/cp,gcc/jit,libstdc++-v3,libgomp,libatomic,libsanitizer}
@@ -1222,7 +1103,6 @@ make
 cd ../..
 %endif
 
-# Test the nonshared bits.
 mkdir libstdc++_compat_test
 cd libstdc++_compat_test
 readelf -Ws %{?scl:%{_root_prefix}}%{!?scl:%{_prefix}}/%{_lib}/libstdc++.so.6 | sed -n '/\.symtab/,$d;/ UND /d;/@GLIBC_PRIVATE/d;/\(GLOBAL\|WEAK\|UNIQUE\)/p' | awk '{ if ($4 == "OBJECT") { printf "%s %s %s %s %s\n", $8, $4, $5, $6, $3 } else { printf "%s %s %s %s\n", $8, $4, $5, $6 }}' | sed 's/ UNIQUE / GLOBAL /;s/ WEAK / GLOBAL /;s/@@GLIBCXX_\(LDBL_\)\?[0-9.]*//;s/@@CXXABI_TM_[0-9.]*//;s/@@CXXABI_FLOAT128//;s/@@CXXABI_\(LDBL_\)\?[0-9.]*//' | LC_ALL=C sort -u > system.abilist
@@ -1243,9 +1123,6 @@ cd ..
 rm -rf %{buildroot}
 mkdir -p %{buildroot}
 
-# RISC-V ABI wants to install everything in /lib64/lp64d or /usr/lib64/lp64d.
-# Make these be symlinks to /lib64 or /usr/lib64 respectively. See:
-# https://lists.fedoraproject.org/archives/list/devel@lists.fedoraproject.org/thread/DRHT5YTPK4WWVGL3GIN5BF2IKX2ODHZ3/
 %ifarch riscv64
 for d in %{buildroot}%{_libdir} %{buildroot}/%{_lib} \
 	  %{buildroot}%{_datadir}/gdb/auto-load/%{_prefix}/%{_lib} \
@@ -1283,8 +1160,6 @@ rm -f newlib
 %endif
 
 %{?scl:PATH=%{_bindir}${PATH:+:${PATH}}}
-# Also set LD_LIBRARY_PATH so that DTS eu-strip (called from find-debuginfo.sh)
-# can find the libraries it needs.
 %{?scl:export LD_LIBRARY_PATH=%{_libdir}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}}
 
 perl -pi -e \
@@ -1295,7 +1170,6 @@ cd obj-%{gcc_target_platform}
 
 TARGET_PLATFORM=%{gcc_target_platform}
 
-# There are some MP bugs in libstdc++ Makefiles
 make -C %{gcc_target_platform}/libstdc++-v3
 
 %if 0%{?scl:1}
@@ -1334,7 +1208,6 @@ ln -sf ../../../../bin/strip $FULLEPATH/strip
 cp -a isl-install/lib/libisl.so.23 $FULLPATH/
 %endif
 
-# fix some things
 ln -sf gcc %{buildroot}%{_prefix}/bin/cc
 mkdir -p %{buildroot}/lib
 ln -sf ..%{_prefix}/bin/cpp %{buildroot}/lib/cpp
@@ -1374,17 +1247,9 @@ for f in `find %{buildroot}%{_prefix}/include/c++/%{gcc_major}/%{gcc_target_plat
   for i in 1 2 4 8; do
     sed -i -e 's/#define _GLIBCXX_ATOMIC_BUILTINS_'$i' 1/#ifdef __GCC_HAVE_SYNC_COMPARE_AND_SWAP_'$i'\
 &\
-#endif/' $f
   done
 done
 
-# Nuke bits/*.h.gch dirs
-# 1) sometimes it is hard to match the exact options used for building
-#    libstdc++-v3 or they aren't desirable
-# 2) there are multilib issues, conflicts etc. with this
-# 3) it is huge
-# People can always precompile on their own whatever they want, but
-# shipping this for everybody is unnecessary.
 rm -rf %{buildroot}%{_prefix}/include/c++/%{gcc_major}/%{gcc_target_platform}/bits/*.h.gch
 
 %if %{build_libstdcxx_docs}
@@ -1395,7 +1260,6 @@ cp -r -p $libstdcxx_doc_builddir/html ../rpm.doc/libstdc++-v3/html/api
 mkdir -p %{buildroot}%{_mandir}/man3
 cp -r -p $libstdcxx_doc_builddir/man/man3/* %{buildroot}%{_mandir}/man3/
 find ../rpm.doc/libstdc++-v3 -name \*~ | xargs rm
-# We don't want to ship jQuery in the libstdc++-docs package.
 find ../rpm.doc/libstdc++-v3 -name jquery.js | xargs rm
 find ../rpm.doc/libstdc++-v3/html -name '*.html' | xargs sed -i '/<script type="text.javascript" src="jquery.js"><.script>/d'
 %endif
@@ -1797,7 +1661,6 @@ ln -sf lib64/libasan_preinit.o libasan_preinit.o
 %endif
 %if %{build_libubsan}
 ln -sf ../lib32/libubsan.a 32/libubsan.a
-# BZ #2027391
 mv -f lib64/libubsan.a libubsan.a
 %endif
 %else
@@ -1825,8 +1688,6 @@ ln -sf ../../../%{multilib_32_arch}-%{_vendor}-%{_target_os}%{?_gnu}/%{gcc_major
 %endif
 %endif
 
-# If we are building a debug package then copy all of the static archives
-# into the debug directory to keep them as unstripped copies.
 %if 0%{?_enable_debug_packages}
 mkdir -p $RPM_BUILD_ROOT%{?scl:%{_root_prefix}}%{!?scl:%{_prefix}}/lib/debug%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}
 adirs="$FULLPATH"
@@ -1849,7 +1710,6 @@ for f in `find $adirs -maxdepth 1 -a \
 done
 %endif
 
-# Strip debug info from Fortran/ObjC/Java static libraries
 strip -g `find . \( -name libgfortran.a  -o -name libgomp.a \
 		    -o -name libgcc.a -o -name libgcov.a \
 		    -o -name libquadmath.a -o -name libitm.a \
@@ -1927,11 +1787,8 @@ for h in `find $FULLPATH/include -name \*.h`; do
   fi
 done
 
-
 cd ..
 
-# Remove binaries we will not be including, so that they don't end up in
-# gcc-debuginfo
 rm -f %{buildroot}%{_prefix}/%{_lib}/{libffi*,libiberty.a,libstdc++*,libgfortran*} || :
 %if 0%{?scl:1}
 rm -f %{buildroot}%{_prefix}/%{_lib}/{libquadmath*,libitm*,libatomic*,libasan*,libtsan*,libubsan*,liblsan*}
@@ -1954,7 +1811,6 @@ rm -f %{buildroot}%{_prefix}/bin/{*c++*,cc,cpp}
 rm -f %{buildroot}%{_prefix}/bin/%{_target_platform}-gfortran || :
 
 %ifarch %{multilib_64_archs}
-# Remove libraries for the other arch on multilib arches
 rm -f %{buildroot}%{_prefix}/lib/lib*.so*
 rm -f %{buildroot}%{_prefix}/lib/lib*.a
 rm -f %{buildroot}/lib/libgcc_s*.so*
@@ -1969,7 +1825,6 @@ rm -f %{buildroot}/lib64/libgcc_s*.so*
 %ifnarch sparc64 ppc64
 %ifarch %{multilib_64_archs}
 cat <<\EOF > %{buildroot}%{_prefix}/bin/%{multilib_32_arch}-%{_vendor}-%{_target_os}%{?_gnu}-gcc-%{gcc_major}
-#!/bin/sh
 %ifarch s390x
 exec %{gcc_target_platform}-gcc-%{gcc_major} -m31 "$@"
 %else
@@ -1980,10 +1835,8 @@ chmod 755 %{buildroot}%{_prefix}/bin/%{multilib_32_arch}-%{_vendor}-%{_target_os
 %endif
 %endif
 
-# Help plugins find out nvra.
 echo %{?scl_prefix}gcc-%{version}-%{release}.%{_arch} > $FULLPATH/rpmver
 
-# Add symlink to lto plugin in the binutils plugin directory.
 %{__mkdir_p} %{buildroot}%{_libdir}/bfd-plugins/
 ln -s ../../libexec/gcc/%{gcc_target_platform}/%{gcc_major}/liblto_plugin.so \
   %{buildroot}%{_libdir}/bfd-plugins/
@@ -1996,7 +1849,6 @@ cp -a %{_builddir}/gcc-%{version}-%{DATE}/annobin-plugin/annobin*/gcc-plugin/.li
 pushd $FULLPATH/plugin/
 ln -sf gts-gcc-annobin.so.0.0.0 gts-gcc-annobin.so.0
 ln -sf gts-gcc-annobin.so.0.0.0 gts-gcc-annobin.so
-# On RHEL9 and later there is no GTS annobin from GTS15 onwards.
 %if 0%{?rhel} > 8
 ln -sf gts-gcc-annobin.so.0.0.0 annobin.so
 ln -sf gts-gcc-annobin.so.0.0.0 gcc-annobin.so
@@ -2010,7 +1862,6 @@ popd
 cd obj-%{gcc_target_platform}
 
 %{?scl:PATH=%{_bindir}${PATH:+:${PATH}}}
-# Test against the system libstdc++.so.6 + libstdc++_nonshared.a combo
 mv %{gcc_target_platform}/libstdc++-v3/src/.libs/libstdc++.so.6{,.not_here}
 mv %{gcc_target_platform}/libstdc++-v3/src/.libs/libstdc++.so{,.not_here}
 ln -sf %{?scl:%{_root_prefix}}%{!?scl:%{_prefix}}/%{_lib}/libstdc++.so.6 \
@@ -2024,7 +1875,6 @@ echo '/* GNU ld script
 cp -a %{gcc_target_platform}/libstdc++-v3/src/.libs/libstdc++_nonshared%{nonsharedver}.a \
   %{gcc_target_platform}/libstdc++-v3/src/.libs/libstdc++_nonshared.a
 
-# run the tests.
 LC_ALL=C make %{?_smp_mflags} -k check ALT_CC_UNDER_TEST=gcc ALT_CXX_UNDER_TEST=g++ \
      RUNTESTFLAGS="--target_board=unix/'{,-fstack-protector-strong}'" || :
 ( LC_ALL=C ../contrib/test_summary -t || : ) 2>&1 | sed -n '/^cat.*EOF/,/^EOF/{/^cat.*EOF/d;/^EOF/d;/^LAST_UPDATED:/d;p;}' > testresults
@@ -2053,7 +1903,6 @@ done
 tar cf - testlogs-%{_target_platform}-%{version}-%{release} | bzip2 -9c \
   | uuencode testlogs-%{_target_platform}.tar.bz2 || :
 rm -rf testlogs-%{_target_platform}-%{version}-%{release}
-
 
 %if 0%{?scl:1}
 %post gfortran
@@ -2470,7 +2319,6 @@ fi
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/32/libgomp.a
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/32/libgomp.so
 
-
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/32/libgccjit.so
 %if %{build_libquadmath}
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/32/libquadmath.a
@@ -2622,7 +2470,6 @@ fi
 %endif
 %doc rpm.doc/changelogs/libstdc++-v3/ChangeLog* libstdc++-v3/README*
 
-
 %if %{build_libstdcxx_docs}
 %files -n %{?scl_prefix}libstdc++-docs
 %{_mandir}/man3/*
@@ -2705,7 +2552,6 @@ fi
 %endif
 %dir %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}
 %ifarch %{ix86}
-# Need it for -m32.
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgfortran_nonshared.a
 %endif
 %doc rpm.doc/libquadmath/ChangeLog*
@@ -2752,7 +2598,6 @@ fi
 %endif
 
 %if %{build_libasan}
-# RHEL 10 system gcc has libasan.so.8.
 %if 0%{?rhel} < 10
 %files -n libasan8
 %{?scl:%{_root_prefix}}%{!?scl:%{_prefix}}/%{_lib}/libasan.so.8*
@@ -2783,7 +2628,6 @@ fi
 %endif
 
 %if %{build_libubsan}
-# GTS 12 libubsan1 would clash with the system RHEL 8 libubsan.
 %if 0%{?rhel} < 8
 %files -n libubsan1
 %{?scl:%{_root_prefix}}%{!?scl:%{_prefix}}/%{_lib}/libubsan.so.1*
@@ -2801,7 +2645,6 @@ fi
 %endif
 
 %if %{build_libtsan}
-# RHEL 10 system gcc has libtsan.so.2.
 %if 0%{?rhel} < 10
 %files -n libtsan2
 %{?scl:%{_root_prefix}}%{!?scl:%{_prefix}}/%{_lib}/libtsan.so.2*
@@ -2820,7 +2663,6 @@ fi
 %endif
 
 %if %{build_libhwasan}
-# RHEL 10 system gcc has libhwasan.so.0.
 %if 0%{?rhel} < 10
 %files -n libhwasan
 %{?scl:%{_root_prefix}}%{!?scl:%{_prefix}}/%{_lib}/libhwasan.so.0*
@@ -2839,7 +2681,6 @@ fi
 %endif
 
 %if %{build_liblsan}
-# Use the system liblsan, except for s390x on RHEL 8+9.
 %if 0%{?rhel} < 10
 %ifarch s390x
 %files -n liblsan
@@ -2922,91 +2763,3 @@ fi
 %{_prefix}/nvptx-none/bin
 %{_prefix}/nvptx-none/include
 %endif
-
-%changelog
-* Wed Nov 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 15.2.1-8.1.alma.1
-- Change to almalinux bugtracker
-- Set --with-arch_64=x86-64-v2 on v2 arch
-- Fix compilation on RISC-V
-
-* Wed Oct 07 2026 Jonathan Wakely <jwakely@redhat.com> - 15.2.1-8.1
-- fix CVE-2026-102010, PR libstdc++/127656 (RHEL-272104)
-
-* Mon Jul 20 2026 Siddhesh Poyarekar <siddhesh@redhat.com> 15.2.1-8
-- fix wrong optimization of conditional dynamic allocation (RHEL-192425)
-
-* Mon Jan 26 2026 Siddhesh Poyarekar <siddhesh@redhat.com> 15.2.1-7
-- update from releases/gcc-15 branch (RHEL-116507)
-  - PRs ada/68179, ada/123060, ada/123088, ada/123096, ada/123138, ada/123185,
-	ada/123289, ada/123302, ada/123306, ada/123371, ada/123589,
-	analyzer/122975, analyzer/123085, c/123156, c++/91388, c++/114764,
-	c++/116952, c++/120446, c++/121854, c++/121966, c++/122048,
-	c++/122070, c++/122550, c++/122668, c++/122752, c++/122772,
-	c++/122834, c++/122922, c++/123331, c++/123597, debug/121964,
-	diagnostics/120063, fortran/107406, libfortran/122936,
-	libstdc++/120446, libstdc++/122812, libstdc++/122907,
-	libstdc++/123147, middle-end/111817, middle-end/123107,
-	middle-end/123392, middle-end/123703, rtl-optimization/121773,
-	rtl-optimization/122215, rtl-optimization/123121,
-	rtl-optimization/123523, target/117575, target/119130,
-	target/120250, target/121192, target/121485, target/123022,
-	target/123092, target/123155, target/123217, target/123460,
-	target/123484, target/123489, target/123521, target/123607,
-	target/123742, testsuite/123353, tree-optimization/122793,
-	tree-optimization/122868, tree-optimization/123040,
-	tree-optimization/123300, tree-optimization/123351,
-	tree-optimization/123372, tree-optimization/123431,
-	tree-optimization/123513, tree-optimization/123602,
-	tree-optimization/123736, tree-optimization/123741
-
-* Tue Sep  9 2025 Siddhesh Poyarekar <siddhesh@redhat.com> 15.1.1-2.6
-- Fix glibc32 build dependency (RHEL-113183)
-
-* Wed Jul 30 2025 Siddhesh Poyarekar <siddhesh@redhat.com> 15.1.1-2.5
-- Drop the workaround for CVE-2025-5702 (RHEL-100161)
-
-* Fri Jun 20 2025 Siddhesh Poyarekar <siddhesh@redhat.com> 15.1.1-2.4
-- Require gcc-toolset-N-runtime (RHEL-94672)
-
-* Mon Jun 16 2025 Marek Polacek <polacek@redhat.com> 15.1.1-2.3
-- ship libstdc++.modules.json (RHEL-97043)
-- configure with --with-long-double-format=ieee (RHEL-97055)
-
-* Thu Jun 12 2025 Siddhesh Poyarekar <siddhesh@redhat.com> 15.1.1-2.2
-- Tune for z16 on s390x by default on RHEL10 and later (RHEL-94282)
-- Add AS_NEEDED libstdc++.so.6 when only needed through libstdc++_nonshared
-  (RHEL-84680)
-
-* Fri Jun  6 2025 Marek Polacek <polacek@redhat.com> 15.1.1-2.1
-- configure with --enable-host-pie --enable-host-bind-now (RHEL-95595)
-
-* Wed May 21 2025 Marek Polacek <polacek@redhat.com> 15.1.1-2
-- update from releases/gcc-15 branch
-  - PRs ada/112958, ada/120104, c/120057, c++/119863, c++/119864, c++/119938,
-   c++/119939, c++/119981, c++/119996, c++/120012, c++/120013,
-   c++/120023, c++/120125, c++/120161, c++/120350, fortran/102891,
-   fortran/102900, fortran/119928, fortran/119986, fortran/120049,
-   fortran/120107, fortran/120139, fortran/120163, fortran/120179,
-   fortran/120191, ipa/119852, ipa/119973, ipa/120006, ipa/120146,
-   libfortran/120152, libfortran/120153, libfortran/120158,
-   libfortran/120196, libstdc++/118260, libstdc++/119427,
-   libstdc++/119714, libstdc++/120029, libstdc++/120114,
-   libstdc++/120159, libstdc++/120187, libstdc++/120190,
-   libstdc++/120198, libstdc++/120293, modula2/115276, modula2/119914,
-   modula2/119915, modula2/120117, modula2/120188, preprocessor/116047,
-   preprocessor/120061, target/119610, testsuite/119909,
-   tree-optimization/111873, tree-optimization/119712,
-   tree-optimization/120043, tree-optimization/120048,
-   tree-optimization/120074, tree-optimization/120089,
-   tree-optimization/120143, tree-optimization/120211
-
-* Mon May 19 2025 Marek Polacek <polacek@redhat.com> 15.1.1-1
-- update from releases/gcc-15 branch
-  - GCC 15.1 release
-  - PRs fortran/119836, target/119327, target/119873, tree-optimization/118407
-
-* Mon May 12 2025 Siddhesh Poyarekar <siddhesh@redhat.com> 14.2.1-7.2
-- Fix GTS version in package name.
-
-* Mon Apr 14 2025 Marek Polacek <polacek@redhat.com> 14.2.1-7.1
-- new package (RHEL-81741)

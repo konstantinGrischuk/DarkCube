@@ -14,7 +14,6 @@ BuildRequires: automake
 BuildRequires: desktop-file-utils
 BuildRequires: gettext
 BuildRequires: intltool
-# glib2-devel is needed for gsettings.m4
 BuildRequires: glib2, glib2-devel
 BuildRequires: systemd-units
 BuildRequires: docbook-style-xsl
@@ -255,56 +254,3 @@ end
 %{_datadir}/icons/hicolor/*/apps/firewall-config*.*
 %{_datadir}/glib-2.0/schemas/org.fedoraproject.FirewallConfig.gschema.xml
 %{_mandir}/man1/firewall-config*.1*
-
-%changelog
-* Fri Jun 31 2026 Eric Garver <egarver@redhat.com> - 2.4.3-4
-- test(integration): podman-strict-forward-ports: expect fail with netavark
-
-* Fri Jun 31 2026 Eric Garver <egarver@redhat.com> - 2.4.3-3
-- fix(firewall-cmd): handle no options when not running
-
-* Fri Jun 26 2026 Eric Garver <egarver@redhat.com> - 2.4.3-2
-- rebuild to bump NVR; no changes
-
-* Wed Jun 24 2026 Eric Garver <egarver@redhat.com> - 2.4.3-1
-- rebase package to v2.4.3
-
-* Tue Jun 09 2026 Eric Garver <egarver@redhat.com> - 2.4.2-1
-- rebase package to v2.4.2
-
-* Fri Nov 07 2025 Eric Garver <egarver@redhat.com> - 2.4.0-1
-- rebase package to v2.4.0
-
-* Tue Jun 10 2025 Eric Garver <egarver@redhat.com> - 2.3.1-1
-- rebase package to v2.3.1
-
-* Wed Jan 15 2025 Eric Garver <egarver@redhat.com> - 2.3.0-2
-- revert RHEL only patch to default StrictForwardPorts=yes
-
-* Tue Nov 05 2024 Eric Garver <egarver@redhat.com> - 2.3.0-1
-- rebase package to v2.3.0
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.2.1-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Jul 24 2024 Eric Garver <egarver@redhat.com> - 2.2.1-1
-- rebase package to v2.2.1
-
-* Fri Jul 12 2024 Eric Garver <egarver@redhat.com> - 2.2.0-2
-- fix firewalld.conf when upgrading from old versions that had a symlink
-
-* Fri Jul 12 2024 Eric Garver <egarver@redhat.com> - 2.2.0-1
-- rebase package to v2.2.0
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2.1.2-3
-- Bump release for June 2024 mass rebuild
-
-* Wed Apr 17 2024 Eric Garver <egarver@redhat.com> - 2.1.2-2
-- fix missing policykit symlink
-
-* Tue Apr 16 2024 Eric Garver <egarver@redhat.com> - 2.1.2-1
-- rebase package to v2.1.2
-
-* Mon Jan 29 2024 Eric Garver <eric@garver.life> - 2.1.1-1
-- rebase package to v2.1.1

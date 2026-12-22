@@ -2,8 +2,6 @@
 %global python3_dbus_dir %(%{__python3} -c "import dbus.mainloop; print(dbus.mainloop.__path__[0])" 2>/dev/null || echo "%{python3_sitearch}/dbus/mainloop")
 %endif
 
-#define snap dev2404051544
-
 Summary: PyQt6 is Python bindings for Qt6
 Name:    python-pyqt6
 Version: 6.10.0
@@ -112,7 +110,6 @@ BuildArch: noarch
 %description doc
 %{summary}.
 
-
 %prep
 %autosetup -n pyqt6-%{version}%{?snap:.%{snap}} -p1
 
@@ -120,7 +117,6 @@ BuildArch: noarch
 
 PATH=%{_qt6_bindir}:$PATH ; export PATH
 
-# Python 3 build:
 sip-build \
   --no-make \
   --qt-shared \
@@ -138,21 +134,16 @@ sip-build \
 
 %install
 
-# Python 3 build:
 %make_install INSTALL_ROOT=%{buildroot} -C build
 if [ "%{_prefix}" != "/usr" ]; then
   cp -ru %{buildroot}/usr/* %{buildroot}%{_prefix}/ || echo "Nothing to copy"
   rm -rf %{buildroot}/usr/*
 fi
 
-# Explicitly byte compile as the automagic byte compilation doesn't work for
-# /app prefix in flatpak builds
 %py_byte_compile %{__python3} %{buildroot}%{python3_sitearch}/PyQt6
 
-# ensure .so modules are executable for proper -debuginfo extraction
 find %{buildroot} -type f -name '*.so' | xargs chmod a+rx
 
-# rpm macros
 install -p -m644 -D %{SOURCE1} \
   %{buildroot}%{_rpmmacrodir}/macros.pyqt6
 sed -i \
@@ -161,7 +152,6 @@ sed -i \
   -e "s|@@VERSION@@|%{version}|g" \
   -e "s|@@EVR@@|%{?epoch:%{epoch:}}%{version}-%{release}|g" \
   %{buildroot}%{_rpmmacrodir}/macros.pyqt6
-
 
 %files rpm-macros
 %{_rpmmacrodir}/macros.pyqt6
@@ -196,7 +186,6 @@ sed -i \
 %{python3_sitearch}/PyQt6/QtRemoteObjects.*
 %{python3_sitearch}/PyQt6/QtSpatialAudio.*
 
-
 %files -n python%{python3_pkgversion}-pyqt6-base
 %doc NEWS
 %license LICENSE
@@ -216,7 +205,6 @@ sed -i \
 %{python3_sitearch}/PyQt6/QtWidgets.*
 %{python3_sitearch}/PyQt6/QtXml.*
 
-# plugins
 %{_qt6_plugindir}/PyQt6/
 %{_qt6_plugindir}/designer/libpyqt6.so
 %{python3_sitearch}/PyQt6/uic/
@@ -229,130 +217,9 @@ sed -i \
 %files -n python%{python3_pkgversion}-pyqt6-devel
 %{python3_sitearch}/PyQt6/bindings/
 
-
 %files doc
-#doc doc/*
 %doc examples/
-# avoid dep on qscintilla-python, own %%_qt6_datadir/qsci/... here for now
 %dir %{_qt6_datadir}/qsci/
 %dir %{_qt6_datadir}/qsci/api/
 %dir %{_qt6_datadir}/qsci/api/python/
 %doc %{_qt6_datadir}/qsci/api/python/PyQt6.api
-
-
-%changelog
-* Tue Dec 02 2025 Jan Grulich <jgrulich@redhat.com> - 6.10.0-1
-- 6.10.0
-  Resolves: RHEL-109197
-
-* Mon Jun 09 2025 Jan Grulich <jgrulich@redhat.com> - 6.9.0-1
-- 6.9.0
-  Resolves: RHEL-78527
-
-* Tue Dec 10 2024 Jan Grulich <jgrulich@redhat.com> - 6.8.0-1
-- 6.8.0
-  Resolves: RHEL-53982
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 6.7.0-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 6.7.0-3
-- Bump release for June 2024 mass rebuild
-
-* Mon Jun 03 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-2
-- Rebuild (qt6)
-  Resolves: RHEL-36430
-
-* Thu May 09 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-1
-- Update to 6.7.0
-  Resolves: RHEL-34661
-
-* Wed Apr 24 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-0.1^dev2404051544
-- Update to snapshot of 6.7.0
-  Resolves: RHEL-31143
-
-* Mon Jan 29 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Dec 06 2023 Jonathan Wright <jonathan@almalinux.org> - 6.6.1-1
-- Update to 6.1.2 rhbz#2252735
-
-* Wed Nov 29 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.0-2
-- Rebuild (qt6)
-
-* Mon Oct 30 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.0-1
-- 6.6.0
-
-* Sat Oct 14 2023 Sandro Mani <manisandro@gmail.com> - 6.5.3-1
-- Update to 6.5.3
-
-* Fri Oct 13 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.2-4
-- Rebuild (qt6)
-
-* Thu Oct 05 2023 Justin Zobel <justin.zobel@gmail.com> - 6.5.2-3
-- Rebuild for Qt Private API
-
-* Tue Sep 05 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 6.5.2-2
-- Enable QtPdf and QtTextToSpeech bindings
-
-* Mon Jul 24 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.2-1
-- 6.5.2
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.5.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-5
-- Rebuild for qtbase private API version change
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-4
-- Rebuild for qtbase private API version change
-
-* Mon Jun 26 2023 Tomáš Hrnčiar <thrnciar@redhat.com> - 6.5.1-3
-- Rebuilt for Python 3.12 with patched python-pyqt6-sip
-
-* Thu Jun 15 2023 Python Maint <python-maint@redhat.com> - 6.5.1-2
-- Rebuilt for Python 3.12
-
-* Mon Jun 05 2023 Sandro Mani <manisandro@gmail.com> - 6.5.1-1
-- Update to 6.5.1
-
-* Fri May 26 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.0-2
-- Rebuild (qt6)
-
-* Thu May 18 2023 Miro Hrončok <mhroncok@redhat.com> - 6.5.0-1
-- Update to 6.5.0
-
-* Tue Apr 04 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.0-7
-- Rebuild (qt6)
-
-* Wed Mar 29 2023 Tomas Popela <tpopela@redhat.com> - 6.4.0-6
-- Rebuild to fix ELN build
-
-* Mon Mar 27 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.0-5
-- Rebuild (qt6)
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Tue Jan 17 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.0-3
-- Rebuild (qt6)
-
-* Thu Nov 24 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.0-2
-- Rebuild (qt6)
-
-* Tue Nov 08 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.0-1
-- 6.4.0
-
-* Tue Sep 06 2022 Onuralp Sezer <thunderbirdtr@fedoraproject.org> - 6.3.1-1
-- 6.3.1
-
-* Tue Sep 06 2022 Onuralp Sezer <thunderbirdtr@fedoraproject.org> - 6.3.0-1
-- Initial PyQt6
-

@@ -56,7 +56,6 @@ modprobe fuse > /dev/null 2>&1 || :
 
 %check
 
-#define license tag if not already defined
 %{!?_licensedir:%global license %doc}
 
 %files
@@ -65,29 +64,3 @@ modprobe fuse > /dev/null 2>&1 || :
 %{_bindir}/%{name}
 %{_mandir}/man1/*
 %{_modulesloaddir}/fuse-overlayfs.conf
-
-%changelog
-* Wed Jun 17 2026 Jindrich Novy <jnovy@redhat.com> - 1.17-1
-- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.17
-- Resolves: RHEL-185737
-* Thu May 28 2026 Jindrich Novy <jnovy@redhat.com> - 1.16-2
-- Enable tier0 gating tests
-
-* Fri Nov 14 2025 Jindrich Novy <jnovy@redhat.com> - 1.16-1
-- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.16
-- Resolves: RHEL-128521
-
-* Fri May 09 2025 Jindrich Novy <jnovy@redhat.com> - 1.15-1
-- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.15
-- Related: RHEL-80817
-
-* Fri Mar 14 2025 JasenChao <JasenChao@gmail.com> - 1.14-3
-- Add riscv64 arch
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.14-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jul 15 2024 Jindrich Novy <jnovy@redhat.com> - 1.14-1
-- update to https://github.com/containers/fuse-overlayfs/releases/tag/v1.14
-- Related: RHEL-39410

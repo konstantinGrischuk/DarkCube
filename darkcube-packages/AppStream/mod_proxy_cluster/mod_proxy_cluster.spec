@@ -1,7 +1,5 @@
-#no jars in this native build, so skip signing
 %define _jarsign_opts --nocopy
 
-# Update commitid and serial when new sources and release info is available
 %global commitid 42b64bbafb597df26b7c7441e922f295b238247c
 %global serial 2
 
@@ -11,9 +9,7 @@ Version:      1.3.22
 Release:      %{serial}%{?dist}
 Epoch:        0
 License:      LGPLv3
-Group:        Applications/System
 URL:          https://github.com/modcluster/mod_cluster
-# You can get the tarball from https://github.com/modcluster/mod_cluster/archive/45265ef9c1f53c71af5241f9deae19fd839263c8.tar.gz
 Source0:      mod_cluster-%{commitid}.tar.gz
 Source1:      %{name}.conf.sample
 Source2:      %{name}.te
@@ -21,7 +17,6 @@ Source3:      %{name}.fc
 
 BuildRoot:    %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
-# 64 bit natives only on RHEL 10
 ExcludeArch:      i686 i386
 
 BuildRequires:	  httpd-devel
@@ -72,7 +67,6 @@ install -d -m 755 $RPM_BUILD_ROOT%{_sysconfdir}/httpd/conf.d/
 install -p -m 644 %{SOURCE1} \
         $RPM_BUILD_ROOT%{_sysconfdir}/httpd/conf.d/mod_proxy_cluster.conf.sample
 
-# for SELinux
 install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/selinux/packages/%{name}
 mkdir selinux
 pushd selinux
@@ -110,34 +104,5 @@ fi
 %dir %{_localstatedir}/cache/httpd/mod_proxy_cluster
 %attr(0755,root,root) %{aplibdir}/*
 %{_sysconfdir}/httpd/conf.d/mod_proxy_cluster.conf.sample
-# for SELinux
 %dir %{_datadir}/selinux/packages/%{name}
 %{_datadir}/selinux/packages/%{name}/mod_proxy_cluster.pp
-
-
-%changelog
-* Wed Mar 05 2025 Sokratis Zappis <szappis@redhat.com> - 1.3.22-2.el10
-- Resolves: RHEL-82256 - Update deprecated misspeled EnableMCPMReceive directive
-
-* Mon Feb 24 2025 Vladimír Chlup <vchlup@redhat.com> - 1.3.22-1
-- Resolves: RHEL-80480 Rebase mod_proxy_cluster to upstream 1.3.22.Final release
-
-* Fri Jan 24 2025 Vladimír Chlup <vchlup@redhat.com> - 1.3.21-1
-- Resolves: RHEL-76000 Rebase mod_proxy_cluster to upstream 1.3.21.Final release
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0:1.3.20-1.1
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Aug 21 2024 Sokratis Zappis <szappis@redhat.com> - 1.3.20-1
-- Rebase mod_proxy_cluster to upstream 1.3.20.Final tag
-- Related: RHEL-55407 - Rebase mod_proxy_cluster to upstream 1.3.20.Final release
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.3.19-1.2
-- Bump release for June 2024 mass rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.19-1.1
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Sep 20 2023 Hui Wang <huwang@redhat.com> - 1.3.19-1
-- First build

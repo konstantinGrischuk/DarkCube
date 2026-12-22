@@ -1,7 +1,7 @@
 #!/bin/bash
 # -*- mode: shell-script; indent-tabs-mode: true; tab-width: 4; -*-
 
-# This script turns sysuser.d files into scriptlets mandated by Fedora
+# This script turns sysuser.d files into scriptlets mandated by DarkCube
 # packaging guidelines. The general idea is to define users using the
 # declarative syntax but to turn this into traditional scriptlets.
 

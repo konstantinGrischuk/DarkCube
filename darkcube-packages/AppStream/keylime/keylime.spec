@@ -1,13 +1,7 @@
-## START: Set by rpmautospec
-## (rpmautospec version 0.8.1)
-## RPMAUTOSPEC: autochangelog
-## END: Set by rpmautospec
 
 %global srcname keylime
 %global policy_version 44.1.0
 
-# Package is actually noarch, but it has an optional dependency that is
-# arch-specific.
 %global debug_package %{nil}
 %global with_selinux 1
 %global selinuxtype targeted
@@ -19,20 +13,14 @@ Summary: Open source TPM software for Bootstrapping and Maintaining Trust
 
 URL:            https://github.com/keylime/keylime
 Source0:        https://github.com/keylime/keylime/archive/refs/tags/v%{version}.tar.gz
-# The selinux policy for keylime is distributed via this repo: https://github.com/RedHat-SP-Security/keylime-selinux
 Source1:        https://github.com/RedHat-SP-Security/%{name}-selinux/archive/v%{policy_version}/keylime-selinux-%{policy_version}.tar.gz
 Source2:        %{srcname}.sysusers
 Source3:        %{srcname}.tmpfiles
 
-# Downstream-only: Fix efivar availability check in test_create_mb_policy
 Patch: 0001-Fix-efivar-availability-check-in-test_create_mb_poli.patch
 
-# RHEL-193538: Fix verifier crash on empty max_workers config value
-# Backport: https://github.com/keylime/keylime/pull/1930
 Patch: 0002-fix-crash-empty-max-workers-config.patch
 
-# Main program: Apache-2.0
-# Icons: MIT
 License: Apache-2.0 AND MIT
 
 BuildRequires: git-core
@@ -69,17 +57,13 @@ Requires: %{srcname}-registrar = %{version}-%{release}
 Requires: %{srcname}-tenant = %{version}-%{release}
 Requires: %{srcname}-tools = %{version}-%{release}
 
-# webapp was removed upstream in release 6.4.2.
 Obsoletes: %{srcname}-webapp < 6.4.2
 
-# python agent was removed upstream in release 7.0.0.
 Obsoletes: python3-%{srcname}-agent < 7.0.0
 
-# Agent.
 Requires: keylime-agent
 Suggests: %{srcname}-agent-rust
 
-# Conflicts with the monolithic versions of the package, before the split.
 Conflicts: keylime < 6.3.0-3
 
 %{?python_enable_dependency_generator}
@@ -91,7 +75,6 @@ and runtime integrity measurement solution.
 Summary: The base package contains the default configuration
 License: MIT
 
-# Conflicts with the monolithic versions of the package, before the split.
 Conflicts: keylime < 6.3.0-3
 
 Requires(pre): python3-jinja2
@@ -101,8 +84,6 @@ Requires: procps-ng
 Requires: openssl
 
 %if 0%{?with_selinux}
-# This ensures that the *-selinux package and all it’s dependencies are not pulled
-# into containers and other systems that do not use SELinux
 Recommends:       (%{srcname}-selinux if selinux-policy-%{selinuxtype})
 %endif
 
@@ -111,7 +92,6 @@ BuildRequires: efivar-libs
 Requires: efivar-libs
 %endif
 
-
 %description base
 The base package contains the Keylime default configuration
 
@@ -119,7 +99,6 @@ The base package contains the Keylime default configuration
 Summary: The Python Keylime module
 License: MIT
 
-# Conflicts with the monolithic versions of the package, before the split.
 Conflicts: keylime < 6.3.0-3
 
 Requires: %{srcname}-base = %{version}-%{release}
@@ -149,7 +128,6 @@ by Keylime components.
 Summary: The Python Keylime Verifier component
 License: MIT
 
-# Conflicts with the monolithic versions of the package, before the split.
 Conflicts: keylime < 6.3.0-3
 
 Requires: %{srcname}-base = %{version}-%{release}
@@ -163,7 +141,6 @@ of the machine that the agent is running on.
 Summary: The Keylime Registrar component
 License: MIT
 
-# Conflicts with the monolithic versions of the package, before the split.
 Conflicts: keylime < 6.3.0-3
 
 Requires: %{srcname}-base = %{version}-%{release}
@@ -174,7 +151,6 @@ The Keylime Registrar is a database of all agents registered
 with Keylime and hosts the public keys of the TPM vendors.
 
 %if 0%{?with_selinux}
-# SELinux subpackage
 %package selinux
 Summary:             keylime SELinux policy
 BuildArch:           noarch
@@ -191,12 +167,10 @@ Custom SELinux policy module
 Summary: The Python Keylime Tenant
 License: MIT
 
-# Conflicts with the monolithic versions of the package, before the split.
 Conflicts: keylime < 6.3.0-3
 
 Requires: %{srcname}-base = %{version}-%{release}
 Requires: python3-%{srcname} = %{version}-%{release}
-
 
 %description tenant
 The Keylime Tenant can be used to provision a Keylime Agent.
@@ -205,7 +179,6 @@ The Keylime Tenant can be used to provision a Keylime Agent.
 Summary: Keylime tools
 License: MIT
 
-# Conflicts with the monolithic versions of the package, before the split.
 Conflicts: keylime < 6.3.0-3
 
 Requires: %{srcname}-base = %{version}-%{release}
@@ -214,13 +187,10 @@ Requires: python3-%{srcname} = %{version}-%{release}
 %description tools
 The keylime tools package includes miscelaneous tools.
 
-
 %prep
 %autosetup -S git -n %{srcname}-%{version} -a1
 
 %if 0%{?with_selinux}
-# SELinux policy (originally from selinux-policy-contrib)
-# this policy module will override the production module
 
 make -f %{_datadir}/selinux/devel/Makefile %{srcname}.pp
 bzip2 -9 %{srcname}.pp
@@ -246,22 +216,18 @@ for comp in "verifier" "tenant" "registrar" "ca" "logging"; do
     install -Dpm 400 config/${comp}.conf %{buildroot}/%{_sysconfdir}/%{srcname}
 done
 
-# Do not ship a few scripts that are to be obsoleted soon.
-# The functionality they provide is now provided by keylime-policy.
 for s in keylime_convert_runtime_policy \
          keylime_create_policy \
          keylime_sign_runtime_policy; do
     rm -f %{buildroot}/%{_bindir}/"${s}"
 done
 
-# Ship the ek-openssl-verify script.
 mkdir -p %{buildroot}/%{_datadir}/%{srcname}/scripts
 for s in ek-openssl-verify keylime_oneshot_attestation; do
     install -Dpm 755 scripts/"${s}" \
             %{buildroot}/%{_datadir}/%{srcname}/scripts/"${s}"
 done
 
-# Ship configuration templates.
 cp -r ./templates %{buildroot}%{_datadir}/%{srcname}/templates/
 
 mkdir -p --mode=0755 %{buildroot}/%{_bindir}
@@ -278,18 +244,14 @@ install -Dpm 644 ./services/%{srcname}_verifier.service \
 install -Dpm 644 ./services/%{srcname}_registrar.service \
     %{buildroot}%{_unitdir}/%{srcname}_registrar.service
 
-# TPM cert store is deployed to both /usr/share/keylime/tpm_cert_store
-# and then /var/lib/keylime/tpm_cert_store.
 for cert_store_dir in %{_datadir} %{_sharedstatedir}; do
     mkdir -p %{buildroot}/"${cert_store_dir}"/%{srcname}
     cp -r ./tpm_cert_store %{buildroot}/"${cert_store_dir}"/%{srcname}/
 done
 
-# Install the sysusers + tmpfiles.d configuration.
 install -p -D -m 0644 %{SOURCE2} %{buildroot}/%{_sysusersdir}/%{srcname}.conf
 install -p -D -m 0644 %{SOURCE3} %{buildroot}/%{_tmpfilesdir}/%{name}.conf
 
-# Install manpages
 install -d %{buildroot}%{_mandir}/man1
 install -d %{buildroot}%{_mandir}/man8
 install -m 644 manpages/keylime_tenant.1 %{buildroot}%{_mandir}/man1/
@@ -298,9 +260,6 @@ install -m 644 manpages/keylime_registrar.8 %{buildroot}%{_mandir}/man8/
 install -m 644 manpages/keylime_verifier.8 %{buildroot}%{_mandir}/man8/
 
 %check
-# Create the default configuration files to be used by the tests.
-# Also set the associated environment variables so that the tests
-# will actually use them.
 CONF_TEMP_DIR="$(mktemp -d)"
 
 %{python3} -m keylime.cmd.convert_config --out "${CONF_TEMP_DIR}" --templates templates/
@@ -310,10 +269,8 @@ export KEYLIME_REGISTRAR_CONFIG="${CONF_TEMP_DIR}/registrar.conf"
 export KEYLIME_CA_CONFIG="${CONF_TEMP_DIR}/ca.conf"
 export KEYLIME_LOGGING_CONFIG="${CONF_TEMP_DIR}/logging.conf"
 
-# Run the tests.
 %pytest
 
-# Cleanup.
 [ "${CONF_TEMP_DIR}" ] && rm -rf "${CONF_TEMP_DIR}"
     for e in KEYLIME_VERIFIER_CONFIG \
         KEYLIME_TENANT_CONFIG \
@@ -363,8 +320,6 @@ fi
 exit 0
 
 %if 0%{?with_selinux}
-# SELinux contexts are saved so that only affected files can be
-# relabeled after the policy module installation
 %pre selinux
 %selinux_relabel_pre -s %{selinuxtype}
 
@@ -373,9 +328,6 @@ exit 0
 %selinux_relabel_post -s %{selinuxtype}
 
 if [ "$1" -le "1" ]; then # First install
-    # The services need to be restarted for the custom label to be
-    # applied in case they where already present in the system,
-    # restart fails silently in case they where not.
     for svc in registrar verifier; do
         [ -f "%{_unitdir}/%{srcname}_${svc}".service ] && \
             %systemd_postun_with_restart "%{srcname}_${svc}".service
@@ -444,7 +396,6 @@ fi
 %{_bindir}/keylime-policy
 %{_mandir}/man1/keylime-policy.1*
 
-
 %files tools
 %license LICENSE
 %{_bindir}/%{srcname}_userdata_encrypt
@@ -471,277 +422,3 @@ fi
 
 %files
 %license LICENSE
-
-%changelog
-## START: Generated by rpmautospec
-* Thu Jul 16 2026 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.14.3-1
-- Rebase to Keylime release v7.14.3
-
-* Wed May 27 2026 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.14.1-7
-- Add support for hashed qualifying data in IAK certification
-
-* Wed May 13 2026 Patrik Koncity <pkoncity@redhat.com> - 7.14.1-6
-- Add new Keylime SELinux release
-
-* Fri Apr 17 2026 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.14.1-5
-- Implement verifier graceful shutdown
-
-* Tue Apr 14 2026 Sergio Arroutbi <sarroutb@redhat.com> - 7.14.1-4
-- Fix verifier race condition on agent delete
-
-* Wed Apr 01 2026 Sergio Correia <scorreia@redhat.com> - 7.14.1-3
-- Remove unbounded functools.cache from latest_attestation
-
-* Mon Mar 23 2026 Sergio Arroutbi <sarroutb@redhat.com> - 7.14.1-2
-- Add patches to fix DB connection leaks
-
-* Fri Feb 13 2026 Sergio Correia <scorreia@redhat.com> - 7.14.1-1
-- Updating for Keylime release v7.14.1
-
-* Mon Feb 02 2026 Sergio Correia <scorreia@redhat.com> - 7.12.1-17
-- Change ownership of /usr/share/keylime/tpm_cert_store to root
-
-* Wed Oct 15 2025 Marek Safarik <msafarik@redhat.com> - 7.12.1-16
-- Added manpages for keylime services and the tenant
-- Added support for ECC attestation
-- Fixed man page RST formatting for rst2man compatibility
-
-* Mon Oct 06 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-15
-- Add support for ECC attestation
-
-* Mon Sep 15 2025 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.12.1-14
-- Properly fix malformed TPM certificates workaround
-
-* Thu Aug 28 2025 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.12.1-13
-- Avoid opening /dev/stdout when printing
-
-* Wed Aug 27 2025 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.12.1-12
-- Fix malformed TPM certificates workaround
-
-* Wed Aug 20 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-11
-- mba: normalize vendor_db in EV_EFI_VARIABLE_AUTHORITY events
-
-* Mon Aug 18 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-10
-- Fix for revocation notifier not closing TLS session correctly
-
-* Tue Aug 12 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-9
-- Support vendor_db as logged by newer shim versions
-
-* Fri Aug 08 2025 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.12.1-8
-- Fix DB connection leaks
-
-* Thu Jul 24 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-7
-- Fix tmpfiles.d configuration related to the cert store
-
-* Thu Jul 10 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-6
-- Populate cert_store_dir with tpmfiles.d
-
-* Thu Jul 10 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-5
-- Use tmpfiles.d for permissions in /var/lib/keylime and /etc/keylime
-
-* Wed Jul 09 2025 Patrik Koncity <pkoncity@redhat.com> - 7.12.1-4
-- Use the newest keylime-selinux release
-
-* Wed Jul 02 2025 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.12.1-3
-- Avoid changing the ownership of /var/log/keylime
-
-* Mon Feb 17 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-2
-- Drop old keylime policy related scripts
-
-* Fri Feb 14 2025 Sergio Correia <scorreia@redhat.com> - 7.12.1-1
-- Updating for Keylime release v7.12.1
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 7.9.0-8
-- Bump release for October 2024 mass rebuild:
-
-* Mon Aug 19 2024 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.9.0-7
-- Use TLS on revocation notification webhook
-- Include system installed CA certificates when verifying webhook server
-  certificate
-- Include the CA certificates added via configuration file option
-  'trusted_server_ca'
-
-* Fri Aug 16 2024 Anderson Toshiyuki Sasaki <ansasaki@redhat.com> - 7.9.0-6
-- Restore create_allowlist.sh to be the same as in RHEL-9
-
-* Mon Jun 24 2024 Karel Srot <ksrot@redhat.com> - 7.9.0-5
-- Add rhel-10 gating.yaml
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 7.9.0-4
-- Bump release for June 2024 mass rebuild
-
-* Thu May 09 2024 Karel Srot <ksrot@redhat.com> - 7.9.0-3
-- tests: Update CI test plan for C10S
-
-* Mon Feb 12 2024 Sergio Correia <scorreia@redhat.com> - 7.9.0-2
-- Fixes for rawhide
-
-* Tue Jan 30 2024 Sergio Correia <scorreia@redhat.com> - 7.9.0-1
-- Updating for Keylime release v7.9.0
-- Migrated license to SPDX
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 7.8.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 7.8.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Dec 05 2023 Sergio Correia <scorreia@redhat.com> - 7.8.0-1
-- Updating for Keylime release v7.8.0
-
-* Thu Nov 02 2023 Sergio Correia <scorreia@redhat.com> - 7.7.0-1
-- Updating for Keylime release v7.7.0
-
-* Thu Aug 24 2023 Sergio Correia <scorreia@redhat.com> - 7.5.0-1
-- Updating for Keylime release v7.5.0
-
-* Mon Jul 31 2023 Sergio Correia <scorreia@redhat.com> - 7.3.0-1
-- Updating for Keylime release v7.3.0
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.5-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jun 15 2023 Python Maint <python-maint@redhat.com> - 7.2.5-3
-- Rebuilt for Python 3.12
-
-* Tue Jun 06 2023 Sergio Correia <scorreia@redhat.com> - 7.2.5-2
-- Update test plan
-
-* Mon Jun 05 2023 Sergio Correia <scorreia@redhat.com> - 7.2.5-1
-- Updating for Keylime release v7.2.5
-
-* Fri Feb 03 2023 Sergio Correia <scorreia@redhat.com> - 6.6.0-1
-- Updating for Keylime release v6.6.0
-
-* Wed Jan 25 2023 Sergio Correia <scorreia@redhat.com> - 6.5.3-2
-- e2e tests: do not change the tpm hash alg to sha256
-
-* Wed Jan 25 2023 Sergio Correia <scorreia@redhat.com> - 6.5.3-1
-- Updating for Keylime release v6.5.3
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.3-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Dec 12 2022 Karel Srot <ksrot@redhat.com> - 6.4.3-7
-- Ignore non-keylime AVCs on Fedora Rawhide
-
-* Fri Dec 09 2022 Sergio Correia <scorreia@redhat.com> - 6.4.3-6
-- Proper exception handling in tornado_requests
-
-* Fri Dec 09 2022 Sergio Correia <scorreia@redhat.com> - 6.4.3-5
-- Do not remove tag-repository.repo
-
-* Thu Dec 01 2022 Karel Srot <ksrot@redhat.com> - 6.4.3-4
-- Add dynamic_ref reference to e2e_tests.fmf
-
-* Tue Oct 25 2022 Patrik Koncity <pkoncity@redhat.com> - 6.4.3-3
-- Add keylime selinux policy as subpackage and update CI
-
-* Wed Sep 14 2022 Sergio Correia <scorreia@redhat.com> - 6.4.3-2
-- Update tests branch to fedora-main
-
-* Thu Aug 25 2022 Sergio Correia <scorreia@redhat.com> - 6.4.3-1
-- Updating for Keylime release v6.4.3
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Jul 11 2022 Sergio Correia <scorreia@redhat.com> - 6.4.2-3
-- Wrap efivar-libs dependency in a "ifarch %%efi"
-
-* Fri Jul 08 2022 Sergio Correia <scorreia@redhat.com> - 6.4.2-2
-- Fix efivar-libs dependency
-- Some arches do not have efivar-libs, so let's require it conditionally.
-
-* Fri Jul 08 2022 Sergio Correia <scorreia@redhat.com> - 6.4.2-1
-- Updating for Keylime release v6.4.2
-- Remove keylime-webapp and mark package as obsolete
-- Configure tmpfiles.d
-- Move common python dependencies to python3-keylime
-- Change dependency from python3-gnupg to python3-gpg
-- Use sysusers.d for handling user creation
-
-* Fri Jul 08 2022 Sergio Correia <scorreia@redhat.com> - 6.4.1-4
-- Adjust Fedora CI test plan as per upstream
-
-* Thu Jul 07 2022 Sergio Correia <scorreia@redhat.com> - 6.4.1-3
-- Opt in to rpmautospec
-
-* Mon Jun 13 2022 Python Maint <python-maint@redhat.com> - 6.4.1-2
-- Rebuilt for Python 3.11
-
-* Mon Jun 06 2022 Sergio Correia <scorreia@redhat.com> - 6.4.1-1
-- Updating for Keylime release v6.4.1
-
-* Wed May 04 2022 Sergio Correia <scorreia@redhat.com> - 6.4.0-1
-- Updating for Keylime release v6.4.0
-
-* Wed Apr 06 2022 Sergio Correia <scorreia@redhat.com> - 6.3.2-1
-- Updating for Keylime release v6.3.2
-
-* Mon Feb 14 2022 Sergio Correia <scorreia@redhat.com> - 6.3.1-1
-- Updating for Keylime release v6.3.1
-
-* Tue Feb 08 2022 Sergio Correia <scorreia@redhat.com> - 6.0.3-4
-- Add Conflicts clauses for the subpackages
-
-* Mon Feb 07 2022 Sergio Correia <scorreia@redhat.com> - 6.3.0-3
-- Split keylime into subpackages
-  Related: rhbz#2045874 - Keylime subpackaging and agent alternatives
-
-* Thu Jan 27 2022 Sergio Correia <scorreia@redhat.com> - 6.3.0-2
-- Fix permissions of config file
-
-* Thu Jan 27 2022 Sergio Correia <scorreia@redhat.com> - 6.3.0-1
-- Updating for Keylime release v6.3.0
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.1.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 6.1.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Fri Jun 04 2021 Python Maint <python-maint@redhat.com> - 6.1.0-3
-- Rebuilt for Python 3.10
-
-* Thu Mar 25 2021 Luke Hinds <lhinds@redhat.com> 6.0.1-1
-- Updating for Keylime release v6.1.0
-
-* Wed Mar 03 2021 Luke Hinds <lhinds@redhat.com> 6.0.1-1
-- Updating for Keylime release v6.0.1
-
-* Tue Mar 02 2021 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 6.0.0-2
-- Rebuilt for updated systemd-rpm-macros
-  See https://pagure.io/fesco/issue/2583.
-
-* Wed Feb 24 2021 Luke Hinds <lhinds@redhat.com> 6.0.0-1
-- Updating for Keylime release v6.0.0
-
-* Tue Feb 02 2021 Luke Hinds <lhinds@redhat.com> 5.8.1-1
-- Updating for Keylime release v5.8.1
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 5.8.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Sat Jan 23 2021 Luke Hinds <lhinds@redhat.com> 5.8.0-1
-- Updating for Keylime release v5.8.0
-
-* Fri Jul 17 2020 Luke Hinds <lhinds@redhat.com> 5.7.2-1
-- Updating for Keylime release v5.7.2
-
-* Tue May 26 2020 Miro Hrončok <mhroncok@redhat.com> - 5.6.2-2
-- Rebuilt for Python 3.9
-
-* Fri May 01 2020 Luke Hinds <lhinds@redhat.com> 5.6.2-1
-- Updating for Keylime release v5.6.2
-
-* Thu Feb 06 2020 Luke Hinds <lhinds@redhat.com> 5.5.0-1
-- Updating for Keylime release v5.5.0
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 5.4.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Thu Dec 12 2019 Luke Hinds <lhinds@redhat.com> 5.4.1-1
-– Initial Packaging
-
-## END: Generated by rpmautospec

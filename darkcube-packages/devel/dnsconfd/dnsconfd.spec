@@ -33,7 +33,6 @@ Suggests:  %{name}-unbound
 %description
 Dnsconfd configures local DNS cache services.
 
-# SELinux subpackage
 %package selinux
 Summary:             dnsconfd SELinux policy
 BuildArch:           noarch
@@ -97,7 +96,6 @@ install -m 0644 -p distribution/dnsconfd-unbound-tmpfiles.conf %{buildroot}%{_tm
 touch %{buildroot}%{_rundir}/dnsconfd/unbound.conf
 chmod 0644 %{buildroot}%{_rundir}/dnsconfd/unbound.conf
 
-# hook to inform us about unbound stop
 install -m 0644 -p distribution/dnsconfd.service.d-unbound.conf %{buildroot}%{_unitdir}/unbound.service.d/dnsconfd.conf
 install -m 0644 -p distribution/dnsconfd.service.d-unbound-anchor.conf %{buildroot}%{_unitdir}/unbound-anchor.service.d/dnsconfd.conf
 
@@ -171,43 +169,3 @@ fi
 %config(noreplace) %attr(644,unbound,unbound) %{_sysconfdir}/unbound/conf.d/unbound.conf
 %attr(644,dnsconfd,dnsconfd) %{_rundir}/dnsconfd/unbound.conf
 %{_tmpfilesdir}/dnsconfd-unbound.conf
-
-%changelog
-* Fri Aug 16 2024 Tomas Korbar <tkorbar@redhat.com> - 1.2.0-1
-- Release 1.2.0
-
-* Tue Jul 30 2024 Tomas Korbar <tkorbar@redhat.com> - 1.1.2-1
-- Release 1.1.2
-
-* Fri Jun 28 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.2-2
-- Initial build
-
-* Thu Jun 27 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.2-1
-- Release 1.0.2
-
-* Wed Jun 26 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.1-2
-- Fix /var/run selinux rules
-
-* Wed Jun 26 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.1-1
-- Release 1.0.1
-
-* Fri Jun 07 2024 Python Maint <python-maint@redhat.com> - 1.0.0-2
-- Rebuilt for Python 3.13
-
-* Mon May 27 2024 Tomas Korbar <tkorbar@redhat.com> - 1.0.0-1
-- Release 1.0.0
-
-* Fri May 17 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.6-1
-- Release 0.0.6
-
-* Fri May 03 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.5-1
-- Release 0.0.5
-
-* Tue Apr 30 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.4-2
-- Fix dnsconfd user installation
-
-* Mon Apr 29 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.4-1
-- Release 0.0.4
-
-* Sun Jan 28 2024 Tomas Korbar <tkorbar@redhat.com> - 0.0.2-1
-- Initial version of the package

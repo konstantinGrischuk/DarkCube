@@ -4,13 +4,10 @@ Name:           libportal
 Version:        0.9.0
 Release:        3%{?dist}
 Summary:        Flatpak portal library
-# doc/urlmap.js is LGPL-2.1-or-later
-# everything else is LGPL-3.0-only
 License:        LGPL-3.0-only AND LGPL-2.1-or-later
 Url:            https://github.com/flatpak/libportal
 Source:         https://github.com/flatpak/libportal/releases/download/%{version}/%{name}-%{version}.tar.xz
 
-# https://github.com/flatpak/libportal/pull/200
 Patch0:         libportal-fix-build-with-qt-6_9.patch
 
 BuildRequires:  gcc
@@ -130,9 +127,6 @@ This package provides files for development with Qt 5 and %name.
 
 %package devel-doc
 Summary: Development documentation for libportal
-# Because web fonts from upstream are not bundled in the gi-docgen package,
-# packages containing documentation generated with gi-docgen should depend on
-# this metapackage to ensure the proper system fonts are present.
 Recommends: gi-docgen-fonts
 BuildArch: noarch
 
@@ -220,102 +214,3 @@ This package provides development documentations for libportal.
 
 %files devel-doc
 %{_datadir}/doc/libportal-1
-
-%changelog
-* Tue Dec 02 2025 Jan Grulich <jgrulich@redhat.com> - 0.9.0-3
-- Rebuild (qt6)
-  Resolves: RHEL-109197
-
-* Tue Jun 10 2025 Jan Grulich <jgrulich@redhat.com> - 0.9.0-2
-- Rebuild (qt6)
-  Resolves: RHEL-95936
-
-* Mon Jan 06 2025 Jan Grulich <jgrulich@redhat.com> - 0.9.0-1
-- Update to 0.9.0
-  Resolves: RHEL-72805
-
-* Wed Dec 11 2024 Jan Grulich <jgrulich@redhat.com> - 0.8.1-3
-- Rebuild (qt6)
-  Resolves: RHEL-53982
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.8.1-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Sun Sep 29 2024 Neal Gompa <ngompa@centosproject.org> - 0.8.1-1
-- Update to 0.8.1 and build Qt 6 bindings
-  Resolves: RHEL-60817
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 0.7.1-4
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Sep 21 2023 Kalev Lember <klember@redhat.com> - 0.7.1-1
-- Update to 0.7.1
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.6-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jun 22 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 0.6-7
-- Disable qt5 in RHEL 10 builds
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.6-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Jan 18 2023 Bastien Nocera <bnocera@redhat.com> - 0.6-5
-- Backport post-0.6 bug fixes
-
-* Thu Dec 15 2022 Benjamin A. Beasley <code@musicinmybrain.net> - 0.6-4
-- Ensure correct fonts are installed for HTML docs
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jun 09 2022 Bastien Nocera <bnocera@redhat.com> - 0.6-2
-+ libportal-0.6-2
-- Disable Qt tests, see https://github.com/flatpak/libportal/issues/86
-
-* Thu Jun 09 2022 Bastien Nocera <bnocera@redhat.com> - 0.6-1
-+ libportal-0.6-1
-- Update to 0.6
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Jan 07 2022 David King <amigadave@amigadave.com> - 0.5-1
-- Update to 0.5
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.4-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Apr 06 2021 David King <amigadave@amigadave.com> - 0.4-1
-- Update to 0.4
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.3-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.3-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.3-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Mon Jan 13 2020 Bastien Nocera <bnocera@redhat.com> - 0.3-3
-+ libportal-0.3-3
-- Add forgotten dist tag to Release (#1790258)
-
-* Mon Jan 06 2020 Bastien Nocera <bnocera@redhat.com> - 0.3-2
-+ libportal-0.3-2
-- Add COPYING file to package
-
-* Mon Jan 06 2020 Bastien Nocera <bnocera@redhat.com> - 0.3-1
-+ libportal-0.3-1
-- Update to 0.3
-
-* Wed Dec 11 2019 Bastien Nocera <bnocera@redhat.com> - 0.1-0.1.20191211git7355b1e
-+ libportal-0.1-0.20191211git7355b1e

@@ -1,15 +1,9 @@
 %bcond_with bootstrap
 
-# LTO triggers a compilation error for a source level issue.  Given that LTO should not
-# change the validity of any given source and the nature of the error (undefined enum), I
-# suspect a generator program is mis-behaving in some way.  This needs further debugging,
-# until that's done, disable LTO.  This has to happen before setting the flags below.
 %define _lto_cflags %{nil}
 
 %global dotnetver 8.0
 
-# Only the package for the latest dotnet version should provide RPMs like
-# dotnet-host and netstandard-targeting-pack-2.1
 %global is_latest_dotnet 0
 
 %global host_version 8.0.34
@@ -18,9 +12,7 @@
 %global sdk_version 8.0.134
 %global sdk_feature_band_version %(echo %{sdk_version} | cut -d '-' -f 1 | sed -e 's|[[:digit:]][[:digit:]]$|00|')
 %global templates_version %{runtime_version}
-#%%global templates_version %%(echo %%{runtime_version} | awk 'BEGIN { FS="."; OFS="." } {print $1, $2, $3+1 }')
 
-# upstream can produce releases with a different tag than the SDK or Runtime version
 %global upstream_tag v8.0.134
 %global upstream_tag_without_v %(echo %{upstream_tag} | sed -e 's|^v||')
 
@@ -60,21 +52,16 @@ Name:           dotnet%{dotnetver}
 Version:        %{sdk_rpm_version}
 Release:        2%{?dist}
 Summary:        .NET Runtime and SDK
-License:        0BSD AND Apache-2.0 AND (Apache-2.0 WITH LLVM-exception) AND APSL-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause AND BSL-1.0 AND bzip2-1.0.6 AND CC0-1.0 AND CC-BY-3.0 AND CC-BY-4.0 AND CC-PDDC AND CNRI-Python AND EPL-1.0 AND GPL-2.0-only AND (GPL-2.0-only WITH GCC-exception-2.0) AND GPL-2.0-or-later AND GPL-3.0-only AND ICU AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND LicenseRef-Fedora-Public-Domain AND LicenseRef-ISO-8879 AND MIT AND MIT-Wu AND MS-PL AND MS-RL AND NCSA AND OFL-1.1 AND OpenSSL AND Unicode-DFS-2015 AND Unicode-DFS-2016 AND W3C-19980720 AND X11 AND Zlib
+License:        0BSD AND Apache-2.0 AND (Apache-2.0 WITH LLVM-exception) AND APSL-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause AND BSL-1.0 AND bzip2-1.0.6 AND CC0-1.0 AND CC-BY-3.0 AND CC-BY-4.0 AND CC-PDDC AND CNRI-Python AND EPL-1.0 AND GPL-2.0-only AND (GPL-2.0-only WITH GCC-exception-2.0) AND GPL-2.0-or-later AND GPL-3.0-only AND ICU AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND Public-Domain AND LicenseRef-ISO-8879 AND MIT AND MIT-Wu AND MS-PL AND MS-RL AND NCSA AND OFL-1.1 AND OpenSSL AND Unicode-DFS-2015 AND Unicode-DFS-2016 AND W3C-19980720 AND X11 AND Zlib
 
 URL:            https://github.com/dotnet/
 
 %if %{with bootstrap}
 %global bootstrap_sdk_version 8.0.100-rc.1.23410.12
 %global tarball_name dotnet-%{upstream_tag}-x64-bootstrap
-# The source is generated on a Fedora box via:
-# ./build-dotnet-tarball --bootstrap %%{upstream_tag}
 Source0:        %{tarball_name}.tar.xz
-# Generated via ./build-arm64-bootstrap-tarball
 Source1:        dotnet-prebuilts-%{bootstrap_sdk_version}-arm64.tar.gz
-# Generated manually, same pattern as the arm64 tarball
 Source2:        dotnet-prebuilts-%{bootstrap_sdk_version}-ppc64le.tar.gz
-# Generated manually, same pattern as the arm64 tarball
 Source3:        dotnet-prebuilts-%{bootstrap_sdk_version}-s390x.tar.gz
 %else
 Source0:        https://github.com/dotnet/dotnet/archive/refs/tags/%{upstream_tag}.tar.gz#/dotnet-%{upstream_tag_without_v}.tar.gz
@@ -86,27 +73,14 @@ Source5:        https://github.com/dotnet/dotnet/releases/download/%{upstream_ta
 Source20:       check-debug-symbols.py
 Source21:       dotnet.sh.in
 
-# Disable apphost; there's no net6.0 apphost for ppc64le
 Patch1:         roslyn-analyzers-ppc64le-apphost.patch
-# https://github.com/dotnet/source-build/discussions/3481
 Patch2:         vstest-intent-net8.0.patch
-# https://github.com/dotnet/runtime/pull/95216#issuecomment-1842799314
 Patch3:         runtime-re-enable-implicit-rejection.patch
-# https://github.com/dotnet/msbuild/pull/9449
 Patch4:         msbuild-9449-exec-stop-setting-a-locale.patch
-# We disable checking the signature of the last certificate in a chain if the certificate is supposedly self-signed.
-# A side effect of not checking the self-signature of such a certificate is that disabled or unsupported message
-# digests used for the signature are not treated as fatal errors.
-# https://issues.redhat.com/browse/RHEL-25254
 Patch5:         runtime-openssl-sha1.patch
-# Backport of https://github.com/dotnet/runtime/pull/110554
-# Fixes apphost hash duplication under compiler optimizations
-# https://github.com/dotnet/runtime/issues/109611
 Patch6:         runtime-apphost-compare-noopt.patch
 
-
 ExclusiveArch:  aarch64 ppc64le s390x x86_64
-
 
 BuildRequires:  clang
 BuildRequires:  cmake
@@ -128,16 +102,12 @@ BuildRequires:  libunwind-devel
 %ifnarch s390x
 BuildRequires:  lld
 %else
-# lld is not supported/available/usable on s390x
 BuildRequires:  binutils
 %endif
-# If the build ever crashes, then having lldb installed might help the
-# runtime generate a backtrace for the crash
 BuildRequires:  lldb
 BuildRequires:  llvm
 BuildRequires:  lttng-ust-devel
 BuildRequires:  make
-#BuildRequires:  nodejs-devel
 BuildRequires:  openssl-devel
 BuildRequires:  python3
 BuildRequires:  tar
@@ -146,13 +116,8 @@ BuildRequires:  zlib-devel
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-
-# The tracing support in CoreCLR is optional. It has a run-time
-# dependency on some additional libraries like lttng-ust. The runtime
-# gracefully disables tracing if the dependencies are missing.
 %global __requires_exclude_from ^(%{_libdir}/dotnet/.*/libcoreclrtraceptprovider\\.so)$
 
-# Avoid generating provides and requires for private libraries
 %global privlibs             libhostfxr
 %global privlibs %{privlibs}|libclrgc
 %global privlibs %{privlibs}|libclrjit
@@ -170,7 +135,6 @@ BuildRequires: darkcube-release
 %global __provides_exclude ^(%{privlibs})\\.so
 %global __requires_exclude ^(%{privlibs})\\.so
 
-
 %description
 .NET is a fast, lightweight and modular platform for creating
 cross platform applications that work on Linux, macOS and Windows.
@@ -182,11 +146,6 @@ applications and micro-services.
 framework libraries, an SDK containing compilers and a 'dotnet'
 application to drive everything.
 
-# The `dotnet` package was a bit of historical mistake. Users
-# shouldn't be asked to install .NET without a version because .NET
-# code (source or build) is generally version specific. We have kept
-# it around in older versions of RHEL and Fedora. But no reason to
-# continue this mistake.
 %if ( 0%{?fedora} && 0%{?fedora} < 38 ) || ( 0%{?rhel} && 0%{?rhel} < 9 )
 
 %package -n dotnet
@@ -224,14 +183,11 @@ cross platform applications that work on Linux, Mac and Windows.
 It particularly focuses on creating console applications, web
 applications and micro-services.
 
-
 %package -n dotnet-hostfxr-%{dotnetver}
 
 Version:        %{host_rpm_version}
 Summary:        .NET command line host resolver
 
-# Theoretically any version of the host should work. But lets aim for the one
-# provided by this package, or from a newer version of .NET
 Requires:       dotnet-host%{?_isa} >= %{host_rpm_version}-%{release}
 
 %description -n dotnet-hostfxr-%{dotnetver}
@@ -244,7 +200,6 @@ cross platform applications that work on Linux, Mac and Windows.
 It particularly focuses on creating console applications, web
 applications and micro-services.
 
-
 %package -n dotnet-runtime-%{dotnetver}
 
 Version:        %{runtime_rpm_version}
@@ -252,13 +207,10 @@ Summary:        NET %{dotnetver} runtime
 
 Requires:       dotnet-hostfxr-%{dotnetver}%{?_isa} >= %{host_rpm_version}-%{release}
 
-# libicu is dlopen()ed
 Requires:       libicu%{?_isa}
 
-# See src/runtime/src/libraries/Native/AnyOS/brotli-version.txt
 Provides: bundled(libbrotli) = 1.0.9
 %if %{use_bundled_libunwind}
-# See src/runtime/src/coreclr/pal/src/libunwind/libunwind-version.txt
 Provides: bundled(libunwind) = 1.5.rc1.28.g9165d2a1
 %endif
 
@@ -273,7 +225,6 @@ cross platform applications that work on Linux, Mac and Windows.
 It particularly focuses on creating console applications, web
 applications and micro-services.
 
-
 %package -n dotnet-runtime-dbg-%{dotnetver}
 
 Version:        %{runtime_rpm_version}
@@ -284,7 +235,6 @@ Requires:       dotnet-runtime-%{dotnetver}%{?_isa} = %{runtime_rpm_version}-%{r
 %description -n dotnet-runtime-dbg-%{dotnetver}
 This package contains the managed symbol (pdb) files useful to debug the
 managed parts of the .NET runtime itself.
-
 
 %package -n aspnetcore-runtime-%{dotnetver}
 
@@ -304,7 +254,6 @@ cross platform web applications that work on Linux, Mac and Windows.
 It particularly focuses on creating console applications, web
 applications and micro-services.
 
-
 %package -n aspnetcore-runtime-dbg-%{dotnetver}
 
 Version:        %{aspnetcore_runtime_rpm_version}
@@ -316,14 +265,11 @@ Requires:       aspnetcore-runtime-%{dotnetver}%{?_isa} = %{aspnetcore_runtime_r
 This package contains the managed symbol (pdb) files useful to debug the
 managed parts of the ASP.NET Core runtime itself.
 
-
 %package -n dotnet-templates-%{dotnetver}
 
 Version:        %{sdk_rpm_version}
 Summary:        .NET %{dotnetver} templates
 
-# Theoretically any version of the host should work. But lets aim for the one
-# provided by this package, or from a newer version of .NET
 Requires:       dotnet-host%{?_isa} >= %{host_rpm_version}-%{release}
 
 %description -n dotnet-templates-%{dotnetver}
@@ -334,7 +280,6 @@ cross platform applications that work on Linux, Mac and Windows.
 
 It particularly focuses on creating console applications, web
 applications and micro-services.
-
 
 %package -n dotnet-sdk-%{dotnetver}
 
@@ -363,7 +308,6 @@ cross platform applications that work on Linux, Mac and Windows.
 It particularly focuses on creating console applications, web
 applications and micro-services.
 
-
 %package -n dotnet-sdk-dbg-%{dotnetver}
 
 Version:        %{sdk_rpm_version}
@@ -374,7 +318,6 @@ Requires:       dotnet-sdk-%{dotnetver}%{?_isa} = %{sdk_rpm_version}-%{release}
 %description -n dotnet-sdk-dbg-%{dotnetver}
 This package contains the managed symbol (pdb) files useful to debug the .NET
 Software Development Kit (SDK) itself.
-
 
 %global dotnet_targeting_pack() %{expand:
 %package -n %{1}
@@ -401,7 +344,6 @@ applications using the .NET SDK.
 %dotnet_targeting_pack netstandard-targeting-pack-2.1 %{sdk_rpm_version} NETStandard.Library 2.1 NETStandard.Library.Ref
 %endif
 
-
 %package -n dotnet-sdk-%{dotnetver}-source-built-artifacts
 
 Version:        %{sdk_rpm_version}
@@ -413,10 +355,8 @@ to build the .NET SDK itself.
 
 These are not meant for general use.
 
-
 %prep
 %if %{without bootstrap}
-# check gpg signatures only for non-bootstrap builds; bootstrap "sources" are hand-crafted
 %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %endif
 
@@ -429,7 +369,6 @@ fi
 %if %{without bootstrap}
 %setup -q -n dotnet-%{upstream_tag_without_v}
 
-# Remove all prebuilts
 find -iname '*.dll' -type f -delete
 find -iname '*.so' -type f -delete
 find -iname '*.tar.gz' -type f -delete
@@ -490,23 +429,18 @@ popd
 sed -i -E 's|( /p:BuildDebPackage=false)|\1 --cmakeargs -DCLR_CMAKE_USE_SYSTEM_LIBUNWIND=TRUE|' src/runtime/eng/SourceBuild.props
 %endif
 
-
 %build
 cat /etc/os-release
 
 %if %{without bootstrap}
-# We need to create a copy because we will mutate this
 cp -a %{_libdir}/dotnet previously-built-dotnet
 find previously-built-dotnet
 %endif
 
 %if 0%{?fedora} || 0%{?rhel} >= 9
-# Setting this macro ensures that only clang supported options will be
-# added to ldflags and cflags.
 %global toolchain clang
 %set_build_flags
 %else
-# Filter flags not supported by clang
 %global dotnet_cflags %(echo %optflags | sed -re 's/-specs=[^ ]*//g')
 %global dotnet_ldflags %(echo %{__global_ldflags} | sed -re 's/-specs=[^ ]*//g')
 export CFLAGS="%{dotnet_cflags}"
@@ -514,18 +448,15 @@ export CXXFLAGS="%{dotnet_cflags}"
 export LDFLAGS="%{dotnet_ldflags}"
 %endif
 
-# -fstack-clash-protection breaks CoreCLR
 CFLAGS=$(echo $CFLAGS  | sed -e 's/-fstack-clash-protection//' )
 CXXFLAGS=$(echo $CXXFLAGS  | sed -e 's/-fstack-clash-protection//' )
 
 %ifarch aarch64
-# -mbranch-protection=standard breaks unwinding in CoreCLR through libunwind
 CFLAGS=$(echo $CFLAGS | sed -e 's/-mbranch-protection=standard //')
 CXXFLAGS=$(echo $CXXFLAGS | sed -e 's/-mbranch-protection=standard //')
 %endif
 
 %ifarch s390x
-# -march=z13 -mtune=z14 makes clang crash while compiling .NET
 CFLAGS=$(echo $CFLAGS | sed -e 's/ -march=z13//')
 CFLAGS=$(echo $CFLAGS | sed -e 's/ -mtune=z14//')
 CXXFLAGS=$(echo $CXXFLAGS | sed -e 's/ -march=z13//')
@@ -533,21 +464,15 @@ CXXFLAGS=$(echo $CXXFLAGS | sed -e 's/ -mtune=z14//')
 %endif
 
 %if 0%{?rhel} >= 10
-# Workaround for https://github.com/dotnet/runtime/issues/109611
-# FIXME: Remove this, and replace with upstream fix
 CFLAGS=$(echo $CFLAGS | sed -e 's/-march=x86-64-v3 //')
 CXXFLAGS=$(echo $CXXFLAGS | sed -e 's/-march=x86-64-v3 //')
 LDFLAGS=$(echo $LDFLAGS | sed -e 's/-march=x86-64-v3 //')
 %endif
 
-
 export EXTRA_CFLAGS="$CFLAGS"
 export EXTRA_CXXFLAGS="$CXXFLAGS"
 export EXTRA_LDFLAGS="$LDFLAGS"
 
-# Disable tracing, which is incompatible with certain versions of
-# lttng See https://github.com/dotnet/runtime/issues/57784. The
-# suggested compile-time change doesn't work, unfortunately.
 export COMPlus_LTTng=0
 
 %ifarch ppc64le s390x
@@ -563,7 +488,6 @@ function retry_until_success {
     set +e
     while [[ $exit_code != 0 ]] && [[ $tries != 0 ]]; do
         (( tries = tries - 1 ))
-        # Clean stale build state so retries start fresh.
         rm -rf .packages $(find . -name artifacts -type d)
         "$@"
         exit_code=$?
@@ -572,28 +496,19 @@ function retry_until_success {
     return $exit_code
 }
 
-# Runs a command and kills it if it produces no output.
-# Use a longer timeout on machines with fewer cores since builds are slower.
 function output_timeout {
-    # 30m on machines with more than 4 cores, 60m on smaller machines where builds are slower.
-    # The aarch64 Neoverse N1 CI machines have 4 cores and need the longer timeout.
     local nprocs=$(nproc)
     local idle_timeout=1800
     if (( nprocs <= 4 )); then
         idle_timeout=3600
     fi
 
-    # Create a pipe we'll read the output from for timeout detection.
     local fifo=$(mktemp -u)
     mkfifo "$fifo"
 
-    # Create a process group so we can kill every process including children.
-    # And use a long timeout (5h) in (the unlikely) case output timeout detection continues to be triggered.
     setsid timeout --foreground 5h "$@" &> "$fifo" &
     local cmd_pid=$!
 
-    # Read lines from the output with a timeout.
-    # Disable tracing to avoid 'set -x' noise from the read loop appearing in the output.
     local timed_out=false
     local traceflags=$-
     set +x
@@ -614,24 +529,19 @@ function output_timeout {
     [[ $traceflags != *x* ]] || set -x
 
     if $timed_out; then
-        # Hang detected: kill the process group, then collect the exit code.
         kill -9 -- -$cmd_pid 2>/dev/null || true
         wait $cmd_pid 2>/dev/null
         local exit_code=$?
     else
-        # Normal exit: collect the real exit code, then clean up any orphaned processes.
         wait $cmd_pid 2>/dev/null
         local exit_code=$?
         kill -9 -- -$cmd_pid 2>/dev/null || true
     fi
 
-    # Cleanup.
     rm -f "$fifo"
 
     return $exit_code
 }
-
-
 
 cat >dotnet-rpm-build.sh <<EOF
 #!/bin/bash
@@ -664,23 +574,15 @@ VERBOSE=1 retry_until_success $max_attempts \
 
 sed -e 's|[@]LIBDIR[@]|%{_libdir}|g' %{SOURCE21} > dotnet.sh
 
-
 %install
 install -dm 0755 %{buildroot}%{_libdir}/dotnet
 ls artifacts/%{runtime_arch}/Release
 mkdir -p built-sdk
 tar xf artifacts/%{runtime_arch}/Release/dotnet-sdk-%{sdk_version}-%{runtime_id}.tar.gz -C built-sdk/
 
-# Convert hardlinks to actual copies. This takes up quite a bit of
-# extra disk space, but works around issues in post-rpmbuild tools
-# when they encounter hardlinks.
 cp -r --preserve=mode,ownership,timestamps built-sdk/* %{buildroot}%{_libdir}/dotnet/
 ls %{buildroot}%{_libdir}/dotnet
 
-# Delete bundled certificates: we want to use the system store only,
-# except for when we have no other choice and ca-certificates doesn't
-# provide it. Currently ca-ceritificates has no support for
-# timestamping certificates (timestamp.ctl).
 find %{buildroot}%{_libdir}/dotnet -name 'codesignctl.pem' -delete
 if [[ $(find %{buildroot}%{_libdir}/dotnet -name '*.pem' -print | wc -l) != 1 ]]; then
     find %{buildroot}%{_libdir}/dotnet -name '*.pem' -print
@@ -688,12 +590,10 @@ if [[ $(find %{buildroot}%{_libdir}/dotnet -name '*.pem' -print | wc -l) != 1 ]]
     exit 2
 fi
 
-# Install managed symbols
 tar xf artifacts/%{runtime_arch}/Release/dotnet-symbols-sdk-%{sdk_version}*-%{runtime_id}.tar.gz \
    -C %{buildroot}%{_libdir}/dotnet/
 find %{buildroot}%{_libdir}/dotnet/packs -iname '*.pdb' -delete
 
-# Fix executable permissions on files
 find %{buildroot}%{_libdir}/dotnet/ -type f -name 'apphost' -exec chmod +x {} \;
 find %{buildroot}%{_libdir}/dotnet/ -type f -name 'singlefilehost' -exec chmod +x {} \;
 find %{buildroot}%{_libdir}/dotnet/ -type f -name 'lib*so' -exec chmod +x {} \;
@@ -713,12 +613,7 @@ install -dm 0755 %{buildroot}%{_sysconfdir}/profile.d/
 install dotnet.sh %{buildroot}%{_sysconfdir}/profile.d/
 
 install -dm 0755 %{buildroot}/%{_datadir}/bash-completion/completions
-# dynamic completion needs the file to be named the same as the base command
 install src/sdk/scripts/register-completions.bash %{buildroot}/%{_datadir}/bash-completion/completions/dotnet
-
-# TODO: the zsh completion script needs to be ported to use #compdef
-#install -dm 755 %%{buildroot}/%%{_datadir}/zsh/site-functions
-#install src/cli/scripts/register-completions.zsh %%{buildroot}/%%{_datadir}/zsh/site-functions/_dotnet
 
 install -dm 0755 %{buildroot}%{_bindir}
 ln -s ../../%{_libdir}/dotnet/dotnet %{buildroot}%{_bindir}/
@@ -738,16 +633,10 @@ install install_location_%{runtime_arch} %{buildroot}%{_sysconfdir}/dotnet/
 install -dm 0755 %{buildroot}%{_libdir}/dotnet/source-built-artifacts
 install -m 0644 artifacts/%{runtime_arch}/Release/Private.SourceBuilt.Artifacts.*.tar.gz %{buildroot}/%{_libdir}/dotnet/source-built-artifacts/
 
-
-# Quick and dirty check for https://github.com/dotnet/source-build/issues/2731
 test -f %{buildroot}%{_libdir}/dotnet/sdk/%{sdk_version}/Sdks/Microsoft.NET.Sdk/Sdk/Sdk.props
 
-# Check debug symbols in all elf objects. This is not in %%check
-# because native binaries are stripped by rpm-build after %%install.
-# So we need to do this check earlier.
 echo "Testing build results for debug symbols..."
 %{SOURCE20} -v %{buildroot}%{_libdir}/dotnet/
-
 
 find %{buildroot}%{_libdir}/dotnet/shared/Microsoft.NETCore.App -type f -and -not -name '*.pdb' | sed -E 's|%{buildroot}||' > dotnet-runtime-non-dbg-files
 find %{buildroot}%{_libdir}/dotnet/shared/Microsoft.NETCore.App -type f -name '*.pdb'  | sed -E 's|%{buildroot}||' > dotnet-runtime-dbg-files
@@ -758,23 +647,17 @@ find %{buildroot}%{_libdir}/dotnet/sdk -type f -and -not -name '*.pdb' | sed -E 
 find %{buildroot}%{_libdir}/dotnet/sdk -type f -name '*.pdb'  | sed -E 's|%{buildroot}||' > dotnet-sdk-dbg-files
 
 %if %{is_latest_dotnet} == 0
-# If this is an older version, self-test now, before we delete files. After we
-# delete files, we will not have everything we need to self-test in %%check.
 %{buildroot}%{_libdir}/dotnet/dotnet --info
 %{buildroot}%{_libdir}/dotnet/dotnet --version
 
-# Provided by dotnet-host from another SRPM
 rm %{buildroot}%{_libdir}/dotnet/LICENSE.txt
 rm %{buildroot}%{_libdir}/dotnet/ThirdPartyNotices.txt
 rm %{buildroot}%{_libdir}/dotnet/dotnet
-# Provided by netstandard-targeting-pack-2.1 from another SRPM
 rm -rf %{buildroot}%{_libdir}/dotnet/packs/NETStandard.Library.Ref/2.1.0
 %endif
 
-
 %check
 %if 0%{?fedora} > 35
-# lttng in Fedora > 35 is incompatible with .NET
 export COMPlus_LTTng=0
 %endif
 
@@ -783,10 +666,8 @@ export COMPlus_LTTng=0
 %{buildroot}%{_libdir}/dotnet/dotnet --version
 %endif
 
-
 %if ( 0%{?fedora} && 0%{?fedora} < 38 ) || ( 0%{?rhel} && 0%{?rhel} < 9 )
 %files -n dotnet
-# empty package useful for dependencies
 %endif
 
 %if %{is_latest_dotnet}
@@ -845,506 +726,3 @@ export COMPlus_LTTng=0
 %files -n dotnet-sdk-%{dotnetver}-source-built-artifacts
 %dir %{_libdir}/dotnet
 %{_libdir}/dotnet/source-built-artifacts
-
-
-%changelog
-* Thu Oct 29 2026 Omair Majid <omajid@redhat.com> - 8.0.133-2
-- Update to .NET SDK 8.0.133 and Runtime 8.0.33
-- Resolves: RHEL-291720
-
-* Wed Oct 14 2026 Tom Deseyn <tdeseyn@redhat.com> - 8.0.132-2
-- Update to .NET SDK 8.0.132 and Runtime 8.0.32
-- Resolves: RHEL-277796
-
-* Mon Sep 14 2026 Dominik Rehák <drehak@redhat.com> - 8.0.131-2
-- Update to .NET SDK 8.0.131 and Runtime 8.0.31
-- Resolves: RHEL-252250
-
-* Fri Aug 14 2026 Omair Majid <omajid@redhat.com> - 8.0.130-2
-- Update to .NET SDK 8.0.130 and Runtime 8.0.30
-- Resolves: RHEL-235470
-
-* Thu Jul 23 2026 Satish Mane <satmane@redhat.com> - 8.0.129-2
-- Update to .NET SDK 8.0.129 and Runtime 8.0.29
-- Resolves: RHEL-192466
-
-* Thu Jul 02 2026 Tom Deseyn <tdeseyn@redhat.com> - 8.0.128-3
-- Reduce time to detect hanging builds
-- Resolves: RHEL-191648
-
-* Wed Jun 10 2026 Tom Deseyn <tdeseyn@redhat.com> - 8.0.128-2
-- Update to .NET SDK 8.0.128 and Runtime 8.0.28
-- Resolves: RHEL-181054
-
-* Thu May 28 2026 Omair Majid <omajid@redhat.com> - 8.0.127-2
-- Update to .NET SDK 8.0.127 and Runtime 8.0.27
-- Resolves: RHEL-173922
-
-* Fri Apr 17 2026 Omair Majid <omajid@redhat.com> - 8.0.126-2
-- Update to .NET SDK 8.0.126 and Runtime 8.0.26
-- Resolves: RHEL-163419
-
-* Thu Mar 26 2026 Dominik Rehák <drehak@redhat.com> - 8.0.125-2
-- Update to .NET SDK 8.0.125 and Runtime 8.0.25
-- Resolves: RHEL-152933
-
-* Wed Feb 11 2026 Omair Majid <omajid@redhat.com> - 8.0.124-2
-- Update to .NET SDK 8.0.124 and Runtime 8.0.24
-- Resolves: RHEL-144967
-
-* Wed Jan 14 2026 Omair Majid <omajid@redhat.com> - 8.0.123-2
-- Update to .NET SDK 8.0.123 and Runtime 8.0.23
-- Resolves: RHEL-138653
-
-* Wed Nov 12 2025 Omair Majid <omajid@redhat.com> - 8.0.122-2
-- Update to .NET SDK 8.0.122 and Runtime 8.0.22
-- Resolves: RHEL-125739
-
-* Tue Oct 14 2025 Omair Majid <omajid@redhat.com> - 8.0.121-2
-- Update to .NET SDK 8.0.121 and Runtime 8.0.21
-- Resolves: RHEL-116869
-
-* Wed Sep 10 2025 Omair Majid <omajid@redhat.com> - 8.0.120-2
-- Update to .NET SDK 8.0.120 and Runtime 8.0.20
-- Resolves: RHEL-112262
-
-* Mon Aug 11 2025 Omair Majid <omajid@redhat.com> - 8.0.119-2
-- Update to .NET SDK 8.0.119 and Runtime 8.0.19
-- Resolves: RHEL-106721
-
-* Tue Jul 08 2025 Omair Majid <omajid@redhat.com> - 8.0.118-2
-- Update to .NET SDK 8.0.118 and Runtime 8.0.18
-- Resolves: RHEL-100594
-
-* Wed Jun 11 2025 Omair Majid <omajid@redhat.com> - 8.0.117-2
-- Update to .NET SDK 8.0.117 and Runtime 8.0.17
-- Resolves: RHEL-94416
-
-* Tue May 13 2025 Omair Majid <omajid@redhat.com> - 8.0.116-2
-- Update to .NET SDK 8.0.116 and Runtime 8.0.16
-- Resolves: RHEL-89447
-
-* Wed Apr 09 2025 Omair Majid <omajid@redhat.com> - 8.0.115-2
-- Update to .NET SDK 8.0.115 and Runtime 8.0.15
-- Resolves: RHEL-85275
-
-* Tue Mar 11 2025 Omair Majid <omajid@redhat.com> - 8.0.114-2
-- Update to .NET SDK 8.0.114 and Runtime 8.0.14
-- Resolves: RHEL-81643
-
-* Mon Feb 17 2025 Omair Majid <omajid@redhat.com> - 8.0.113-2
-- Update to .NET SDK 8.0.113 and Runtime 8.0.13
-- Resolves: RHEL-76900
-
-* Thu Jan 16 2025 Omair Majid <omajid@redhat.com> - 8.0.112-2
-- Update to .NET SDK 8.0.112 and Runtime 8.0.12
-- Resolves: RHEL-71553
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 8.0.110-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Oct 21 2024 Omair Majid <omajid@redhat.com> - 8.0.110-3
-- Disable packages provided by another .NET version
-- Related: RHEL-60795
-
-* Wed Oct 16 2024 Omair Majid <omajid@redhat.com> - 8.0.110-2
-- Update to .NET SDK 8.0.110 and Runtime 8.0.10
-- Resolves: RHEL-60795
-
-* Mon Aug 19 2024 Omair Majid <omajid@redhat.com> - 8.0.108-2
-- Update to .NET SDK 8.0.108 and Runtime 8.0.8
-- Resolves: RHEL-52434
-
-* Wed Aug 07 2024 Omair Majid <omajid@redhat.com> - 8.0.107-5
-- Update to .NET SDK 8.0.107 and Runtime 8.0.7
-- Related: RHEL-25950
-- Related: RHEL-45214
-
-* Wed Jul 31 2024 Omair Majid <omajid@redhat.com> - 8.0.101-5
-- Fix build
-- Resolves: RHEL-25950
-- Resolves: RHEL-45214
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 8.0.101-5
-- Bump release for June 2024 mass rebuild
-
-* Fri Jan 26 2024 Omair Majid <omajid@redhat.com> - 8.0.101-4
-- Rebuild to add new -dbg subpackages
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 8.0.101-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 8.0.101-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Jan 09 2024 Omair Majid <omajid@redhat.com> - 8.0.101-1
-- Update to .NET SDK 8.0.101 and Runtime 8.0.1
-
-* Tue Dec 12 2023 Omair Majid <omajid@redhat.com> - 8.0.100-2
-- Enable gpg signature verification
-
-* Sat Dec 09 2023 Omair Majid <omajid@redhat.com> - 8.0.100-1
-- Update to .NET SDK 8.0.100 and Runtime 8.0.0
-
-* Fri Dec 08 2023 Omair Majid <omajid@redhat.com> - 8.0.100~rc.2-0.1
-- Update to .NET SDK 8.0.100 RC 2 and Runtime 8.0.0 RC 2
-
-* Fri Dec 08 2023 Omair Majid <omajid@redhat.com> - 8.0.100~rc.1-0.2
-- Add various fixes from CentOS Stream 9
-
-* Fri Sep 15 2023 Omair Majid <omajid@redhat.com> - 8.0.100~rc.1-0.1
-- Update to .NET SDK 8.0.100 RC 1 and Runtime 8.0.0 RC 1
-
-* Fri Aug 11 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.7-0.1
-- Update to .NET SDK 8.0.100 Preview 7 and Runtime 8.0.0 Preview 7
-
-* Tue Jul 18 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.6-0.2
-- Remove lttng and other tracing-specific dependencies from the runtime package
-
-* Mon Jul 17 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.6-0.1
-- Update to .NET SDK 8.0.100 Preview 6 and Runtime 8.0.0 Preview 6
-
-* Fri Jun 23 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.5-0.2
-- Fix release.json and sourcelink references
-
-* Mon Jun 19 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.5-0.1
-- Update to .NET SDK 8.0.100 Preview 5 and Runtime 8.0.0 Preview 5
-
-* Wed Apr 12 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.3-0.1
-- Update to .NET SDK 8.0.100 Preview 3 and Runtime 8.0.0 Preview 3
-
-* Wed Mar 15 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.2-0.1
-- Update to .NET SDK 8.0.100 Preview 2 and Runtime 8.0.0 Preview 2
-
-* Wed Feb 22 2023 Omair Majid <omajid@redhat.com> - 8.0.100~preview.1-0.1
-- Update to .NET SDK 8.0.100 Preview 1 and Runtime 8.0.0 Preview 1
-
-* Thu Jan 12 2023 Omair Majid <omajid@redhat.com> - 7.0.102-1
-- Update to .NET SDK 7.0.102 and Runtime 7.0.2
-
-* Wed Jan 11 2023 Omair Majid <omajid@redhat.com> - 7.0.101-1
-- Update to .NET SDK 7.0.101 and Runtime 7.0.1
-
-* Tue Jan 10 2023 Omair Majid <omajid@redhat.com> - 7.0.100-1
-- Update to .NET SDK 7.0.100 and Runtime 7.0.0
-
-* Thu Nov 10 2022 Omair Majid <omajid@redhat.com> - 7.0.100-0.1
-- Update to .NET 7 RC 2
-
-* Wed May 11 2022 Omair Majid <omajid@redhat.com> - 6.0.105-1
-- Update to .NET SDK 6.0.105 and Runtime 6.0.5
-
-* Tue Apr 12 2022 Omair Majid <omajid@redhat.com> - 6.0.104-1
-- Update to .NET SDK 6.0.104 and Runtime 6.0.4
-
-* Thu Mar 10 2022 Omair Majid <omajid@redhat.com> - 6.0.103-1
-- Update to .NET SDK 6.0.103 and Runtime 6.0.3
-
-* Mon Feb 14 2022 Omair Majid <omajid@redhat.com> - 6.0.102-1
-- Update to .NET SDK 6.0.102 and Runtime 6.0.2
-
-* Fri Jan 28 2022 Omair Majid <omajid@redhat.com> - 6.0.101-3
-- Update to .NET SDK 6.0.101 and Runtime 6.0.1
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.0.100-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Mon Dec 20 2021 Omair Majid <omajid@redhat.com> - 6.0.100-2
-- Disable bootstrap
-
-* Sun Dec 19 2021 Omair Majid <omajid@redhat.com> - 6.0.100-1
-- Update to .NET 6
-
-* Fri Oct 22 2021 Omair Majid <omajid@redhat.com> - 6.0.0-0.7.rc2
-- Update to .NET 6 RC2
-
-* Fri Oct 08 2021 Omair Majid <omajid@redhat.com> - 6.0.0-0.6.28be3e9a006d90d8c6e87d4353b77882829df718
-- Enable building on arm64
-- Related: RHBZ#1986017
-
-* Sun Oct 03 2021 Omair Majid <omajid@redhat.com> - 6.0.0-0.5.28be3e9a006d90d8c6e87d4353b77882829df718
-- Enable building on s390x
-- Related: RHBZ#1986017
-
-* Sun Oct 03 2021 Omair Majid <omajid@redhat.com> - 6.0.0-0.4.28be3e9a006d90d8c6e87d4353b77882829df718
-- Clean up tarball and add initial support for s390x
-- Related: RHBZ#1986017
-
-* Sun Sep 26 2021 Omair Majid <omajid@redhat.com> - 6.0.0-0.3.28be3e9a006d90d8c6e87d4353b77882829df718
-- Update to work-in-progress RC2 release
-
-* Wed Aug 25 2021 Omair Majid <omajid@redhat.com> - 6.0.0-0.2.preview6
-- Updated to build the latest source-build preview
-
-* Fri Jul 23 2021 Omair Majid <omajid@redhat.com> - 6.0.0-0.1.preview6
-- Initial package for .NET 6
-
-* Thu Jun 10 2021 Omair Majid <omajid@redhat.com> - 5.0.204-1
-- Update to .NET SDK 5.0.204 and Runtime 5.0.7
-
-* Wed May 12 2021 Omair Majid <omajid@redhat.com> - 5.0.203-1
-- Update to .NET SDK 5.0.203 and Runtime 5.0.6
-
-* Wed Apr 14 2021 Omair Majid <omajid@redhat.com> - 5.0.202-1
-- Update to .NET SDK 5.0.202 and Runtime 5.0.5
-
-* Tue Apr 06 2021 Omair Majid <omajid@redhat.com> - 5.0.104-2
-- Mark files under /etc/ as config(noreplace)
-- Add an rpm-inspect configuration file
-- Add an rpmlintrc file
-- Enable gating for release branches and ELN too
-
-* Tue Mar 16 2021 Omair Majid <omajid@redhat.com> - 5.0.104-1
-- Update to .NET SDK 5.0.104 and Runtime 5.0.4
-- Drop unneeded/upstreamed patches
-
-* Wed Feb 17 2021 Omair Majid <omajid@redhat.com> - 5.0.103-2
-- Add Fedora 35 RIDs
-
-* Thu Feb 11 2021 Omair Majid <omajid@redhat.com> - 5.0.103-1
-- Update to .NET SDK 5.0.103 and Runtime 5.0.3
-
-* Fri Jan 29 2021 Omair Majid <omajid@redhat.com> - 5.0.102-2
-- Disable bootstrap
-
-* Fri Dec 18 2020 Omair Majid <omajid@redhat.com> - 5.0.100-2
-- Update to .NET Core Runtime 5.0.0 and SDK 5.0.100 commit 9c4e5de
-
-* Fri Dec 04 2020 Omair Majid <omajid@redhat.com> - 5.0.100-1
-- Update to .NET Core Runtime 5.0.0 and SDK 5.0.100
-
-* Thu Dec 03 2020 Omair Majid <omajid@redhat.com> - 5.0.100-0.4.20201202git337413b
-- Update to latest 5.0 pre-GA commit
-
-* Tue Nov 24 2020 Omair Majid <omajid@redhat.com> - 5.0.100-0.4.20201123gitdee899c
-- Update to 5.0 pre-GA commit
-
-* Mon Sep 14 2020 Omair Majid <omajid@redhat.com> - 5.0.100-0.3.preview8
-- Update to Preview 8
-
-* Fri Jul 10 2020 Omair Majid <omajid@redhat.com> - 5.0.100-0.2.preview4
-- Fix building with custom CFLAGS/CXXFLAGS/LDFLAGS
-- Clean up patches
-
-* Mon Jul 06 2020 Omair Majid <omajid@redhat.com> - 5.0.100-0.1.preview4
-- Initial build
-
-* Sat Jun 27 2020 Omair Majid <omajid@redhat.com> - 3.1.105-4
-- Disable bootstrap
-
-* Fri Jun 26 2020 Omair Majid <omajid@redhat.com> - 3.1.105-3
-- Re-bootstrap aarch64
-
-* Fri Jun 19 2020 Omair Majid <omajid@redhat.com> - 3.1.105-3
-- Disable bootstrap
-
-* Thu Jun 18 2020 Omair Majid <omajid@redhat.com> - 3.1.105-1
-- Bootstrap aarch64
-
-* Tue Jun 16 2020 Chris Rummel <crummel@microsoft.com> - 3.1.105-1
-- Update to .NET Core Runtime 3.1.5 and SDK 3.1.105
-
-* Fri Jun 05 2020 Chris Rummel <crummel@microsoft.com> - 3.1.104-1
-- Update to .NET Core Runtime 3.1.4 and SDK 3.1.104
-
-* Thu Apr 09 2020 Chris Rummel <crummel@microsoft.com> - 3.1.103-1
-- Update to .NET Core Runtime 3.1.3 and SDK 3.1.103
-
-* Mon Mar 16 2020 Omair Majid <omajid@redhat.com> - 3.1.102-1
-- Update to .NET Core Runtime 3.1.2 and SDK 3.1.102
-
-* Fri Feb 28 2020 Omair Majid <omajid@redhat.com> - 3.1.101-4
-- Disable bootstrap
-
-* Fri Feb 28 2020 Omair Majid <omajid@redhat.com> - 3.1.101-3
-- Enable bootstrap
-- Add Fedora 33 runtime ids
-
-* Thu Feb 27 2020 Omair Majid <omajid@redhat.com> - 3.1.101-2
-- Disable bootstrap
-
-* Tue Jan 21 2020 Omair Majid <omajid@redhat.com> - 3.1.101-1
-- Update to .NET Core Runtime 3.1.1 and SDK 3.1.101
-
-* Thu Dec 05 2019 Omair Majid <omajid@redhat.com> - 3.1.100-1
-- Update to .NET Core Runtime 3.1.0 and SDK 3.1.100
-
-* Mon Nov 18 2019 Omair Majid <omajid@redhat.com> - 3.1.100-0.4.preview3
-- Fix apphost permissions
-
-* Fri Nov 15 2019 Omair Majid <omajid@redhat.com> - 3.1.100-0.3.preview3
-- Update to .NET Core Runtime 3.1.0-preview3.19553.2 and SDK
-  3.1.100-preview3-014645
-
-* Wed Nov 06 2019 Omair Majid <omajid@redhat.com> - 3.1.100-0.2
-- Update to .NET Core 3.1 Preview 2
-
-* Wed Oct 30 2019 Omair Majid <omajid@redhat.com> - 3.1.100-0.1
-- Update to .NET Core 3.1 Preview 1
-
-* Thu Oct 24 2019 Omair Majid <omajid@redhat.com> - 3.0.100-5
-- Add cgroupv2 support to .NET Core
-
-* Wed Oct 16 2019 Omair Majid <omajid@redhat.com> - 3.0.100-4
-- Include fix from coreclr for building on Fedora 32
-
-* Wed Oct 16 2019 Omair Majid <omajid@redhat.com> - 3.0.100-3
-- Harden built binaries to pass annocheck
-
-* Fri Oct 11 2019 Omair Majid <omajid@redhat.com> - 3.0.100-2
-- Export DOTNET_ROOT in profile to make apphost lookup work
-
-* Fri Sep 27 2019 Omair Majid <omajid@redhat.com> - 3.0.100-1
-- Update to .NET Core Runtime 3.0.0 and SDK 3.0.100
-
-* Wed Sep 25 2019 Omair Majid <omajid@redhat.com> - 3.0.100-0.18.rc1
-- Update to .NET Core Runtime 3.0.0-rc1-19456-20 and SDK 3.0.100-rc1-014190
-
-* Tue Sep 17 2019 Omair Majid <omajid@redhat.com> - 3.0.100-0.16.preview9
-- Fix files duplicated between dotnet-apphost-pack-3.0 and dotnet-targeting-pack-3.0
-- Fix dependencies between .NET SDK and the targeting packs
-
-* Mon Sep 16 2019 Omair Majid <omajid@redhat.com> - 3.0.100-0.15.preview9
-- Update to .NET Core Runtime 3.0.0-preview 9 and SDK 3.0.100-preview9
-
-* Mon Aug 19 2019 Omair Majid <omajid@redhat.com> - 3.0.100-0.11.preview8
-- Update to .NET Core Runtime 3.0.0-preview8-28405-07 and SDK
-  3.0.100-preview8-013656
-
-* Tue Jul 30 2019 Omair Majid <omajid@redhat.com> - 3.0.100-0.9.preview7
-- Update to .NET Core Runtime 3.0.0-preview7-27912-14 and SDK
-  3.0.100-preview7-012821
-
-* Fri Jul 26 2019 Omair Majid <omajid@redhat.com> - 3.0.100-0.8.preview7
-- Update to .NET Core Runtime 3.0.0-preview7-27902-19 and SDK
-  3.0.100-preview7-012802
-
-* Wed Jun 26 2019 Omair Majid <omajid@redhat.com> - 3.0.0-0.7.preview6
-- Obsolete dotnet-sdk-3.0.1xx
-- Add supackages for targeting packs
-- Add -fcf-protection to CFLAGS
-
-* Wed Jun 26 2019 Omair Majid <omajid@redhat.com> - 3.0.0-0.6.preview6
-- Update to .NET Core Runtime 3.0.0-preview6-27804-01 and SDK 3.0.100-preview6-012264
-- Set dotnet installation location in /etc/dotnet/install_location
-- Update targeting packs
-- Install managed symbols
-- Completely conditionalize libunwind bundling
-
-* Tue May 07 2019 Omair Majid <omajid@redhat.com> - 3.0.0-0.3.preview4
-- Update to .NET Core 3.0 preview 4
-
-* Tue Dec 18 2018 Omair Majid <omajid@redhat.com> - 3.0.0-0.1.preview1
-- Update to .NET Core 3.0 preview 1
-
-* Fri Dec 07 2018 Omair Majid <omajid@redhat.com> - 2.2.100
-- Update to .NET Core 2.2.0
-
-* Wed Nov 07 2018 Omair Majid <omajid@redhat.com> - 2.2.100-0.2.preview3
-- Update to .NET Core 2.2.0-preview3
-
-* Fri Nov 02 2018 Omair Majid <omajid@redhat.com> - 2.1.403-3
-- Add host-fxr-2.1 subpackage
-
-* Mon Oct 15 2018 Omair Majid <omajid@redhat.com> - 2.1.403-2
-- Disable telemetry by default
-- Users have to manually export DOTNET_CLI_TELEMETRY_OPTOUT=0 to enable
-
-* Tue Oct 02 2018 Omair Majid <omajid@redhat.com> - 2.1.403-1
-- Update to .NET Core Runtime 2.1.5 and SDK 2.1.403
-
-* Wed Sep 26 2018 Omair Majid <omajid@redhat.com> - 2.1.402-2
-- Add ~/.dotnet/tools to $PATH to make it easier to use dotnet tools
-
-* Thu Sep 13 2018 Omair Majid <omajid@redhat.com> - 2.1.402-1
-- Update to .NET Core Runtime 2.1.4 and SDK 2.1.402
-
-* Wed Sep 05 2018 Omair Majid <omajid@redhat.com> - 2.1.401-2
-- Use distro-standard flags when building .NET Core
-
-* Tue Aug 21 2018 Omair Majid <omajid@redhat.com> - 2.1.401-1
-- Update to .NET Core Runtime 2.1.3 and SDK 2.1.401
-
-* Mon Aug 20 2018 Omair Majid <omajid@redhat.com> - 2.1.302-1
-- Update to .NET Core Runtime 2.1.2 and SDK 2.1.302
-
-* Fri Jul 20 2018 Omair Majid <omajid@redhat.com> - 2.1.301-1
-- Update to .NET Core 2.1
-
-* Thu May 03 2018 Omair Majid <omajid@redhat.com> - 2.0.7-1
-- Update to .NET Core 2.0.7
-
-* Wed Mar 28 2018 Omair Majid <omajid@redhat.com> - 2.0.6-2
-- Enable bash completion for dotnet
-- Remove redundant buildrequires and requires
-
-* Wed Mar 14 2018 Omair Majid <omajid@redhat.com> - 2.0.6-1
-- Update to .NET Core 2.0.6
-
-* Fri Feb 23 2018 Omair Majid <omajid@redhat.com> - 2.0.5-1
-- Update to .NET Core 2.0.5
-
-* Wed Jan 24 2018 Omair Majid <omajid@redhat.com> - 2.0.3-5
-- Don't apply corefx clang warnings fix on clang < 5
-
-* Fri Jan 19 2018 Omair Majid <omajid@redhat.com> - 2.0.3-4
-- Add a test script to sanity check debug and symbol info.
-- Build with clang 5.0
-- Make main package real instead of using a virtual provides (see RHBZ 1519325)
-
-* Wed Nov 29 2017 Omair Majid <omajid@redhat.com> - 2.0.3-3
-- Add a Provides for 'dotnet'
-- Fix conditional macro
-
-* Tue Nov 28 2017 Omair Majid <omajid@redhat.com> - 2.0.3-2
-- Fix build on Fedora 27
-
-* Fri Nov 17 2017 Omair Majid <omajid@redhat.com> - 2.0.3-1
-- Update to .NET Core 2.0.3
-
-* Thu Oct 19 2017 Omair Majid <omajid@redhat.com> - 2.0.0-4
-- Add a hack to let omnisharp work
-
-* Wed Aug 30 2017 Omair Majid <omajid@redhat.com> - 2.0.0-3
-- Add a patch for building coreclr and core-setup correctly on Fedora >= 27
-
-* Fri Aug 25 2017 Omair Majid <omajid@redhat.com> - 2.0.0-2
-- Move libicu/libcurl/libunwind requires to runtime package
-- Make sdk depend on the exact version of the runtime package
-
-* Thu Aug 24 2017 Omair Majid <omajid@redhat.com> - 2.0.0-1
-- Update to 2.0.0 final release
-
-* Wed Jul 26 2017 Omair Majid <omajid@redhat.com> - 2.0.0-0.3.preview2
-- Add man pages
-
-* Tue Jul 25 2017 Omair Majid <omajid@redhat.com> - 2.0.0-0.2.preview2
-- Add Requires on libicu
-- Split into multiple packages
-- Do not repeat first-run message
-
-* Fri Jul 21 2017 Omair Majid <omajid@redhat.com> - 2.0.0-0.1.preview2
-- Update to .NET Core 2.0 Preview 2
-
-* Thu Mar 16 2017 Nemanja Milošević <nmilosevnm@gmail.com> - 1.1.0-7
-- rebuilt with latest libldb
-* Wed Feb 22 2017 Nemanja Milosevic <nmilosev@fedoraproject.org> - 1.1.0-6
-- compat-openssl 1.0 for F26 for now
-* Sun Feb 19 2017 Nemanja Milosevic <nmilosev@fedoraproject.org> - 1.1.0-5
-- Fix wrong commit id's
-* Sat Feb 18 2017 Nemanja Milosevic <nmilosev@fedoraproject.org> - 1.1.0-4
-- Use commit id's instead of branch names
-* Sat Feb 18 2017 Nemanja Milosevic <nmilosev@fedoraproject.org> - 1.1.0-3
-- Improper patch5 fix
-* Sat Feb 18 2017 Nemanja Milosevic <nmilosev@fedoraproject.org> - 1.1.0-2
-- SPEC cleanup
-- git removal (using all tarballs for reproducible builds)
-- more reasonable versioning
-* Thu Feb 09 2017 Nemanja Milosevic <nmilosev@fedoraproject.org> - 1.1.0-1
-- Fixed debuginfo going to separate package (Patch1)
-- Added F25/F26 RIL and fixed the version info (Patch2)
-- Added F25/F26 RIL in Microsoft.NETCore.App suported runtime graph (Patch3)
-- SPEC file cleanup
-* Wed Jan 11 2017 Nemanja Milosevic <nmilosev@fedoraproject.org> - 1.1.0-0
-- Initial RPM for Fedora 25/26.

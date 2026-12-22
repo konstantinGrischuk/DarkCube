@@ -2,23 +2,11 @@ Name:           msv
 Version:        2022.7
 Release:        6%{?dist}
 Summary:        Multi-Schema Validator Toolkit
-# License breakdown
-# Apache-1.1
-# * xsdlib/src/main/java/com/sun/msv/datatype/regexp - All files except for InternalImpl.java
-# BSD-3-Clause-Sun
-# * pom.xml
-# * xsdlib/src/main/java/com/sun/msv/datatype/regexp/InternalImpl.java
-# BSD-3-Clause-Sun implied by docs/xsdlib/license.txt of the original tarball
-# * xsdlib/src/main/java/com/sun/msv/datatype/xsd/CommandLineTester.java
-# * xsdlib/src/main/resources/com/sun/msv/datatype/xsd/Messages.properties
-# * xsdlib/src/main/resources/com/sun/msv/datatype/xsd/Messages_ja.properties
-# BSD-3-Clause - All other .java files
 License:        Apache-1.1 AND BSD-3-Clause AND BSD-3-Clause-Sun
 URL:            https://xmlark.github.io/msv/
 BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch
 
-# ./generate-tarball.sh
 Source0:        %{name}-%{version}.tar.gz
 
 Source1:        generate-tarball.sh
@@ -57,7 +45,6 @@ intended for use with applications that incorporate XML Schema Part 2.
 %prep
 %setup -q
 
-# Disable runtime dependency on Apache Xerces
 %patch 1 -p1
 rm xsdlib/src/main/java/com/sun/msv/datatype/xsd/regex/XercesImpl.java
 
@@ -72,7 +59,6 @@ rm xsdlib/src/main/java/com/sun/msv/datatype/xsd/regex/XercesImpl.java
 %pom_remove_plugin org.codehaus.mojo:flatten-maven-plugin
 %pom_remove_plugin -r :maven-javadoc-plugin
 
-# We only build xsdlib
 %mvn_package net.java.dev.msv:msv __noinstall
 
 %build
@@ -87,24 +73,3 @@ rm xsdlib/src/main/java/com/sun/msv/datatype/xsd/regex/XercesImpl.java
 %files xsdlib -f .mfiles-xsdlib
 %doc README.md README-xsdlib.md
 %license Apache-LICENSE-1.1.txt license.txt
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2022.7-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 2022.7-5
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 2022.7-4
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2022.7-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2022.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Aug 07 2023 Marian Koncek <mkoncek@redhat.com> - 2022.7-1
-- Package unretired
-- Update to upstream version 2022.7

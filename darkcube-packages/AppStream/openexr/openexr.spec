@@ -11,27 +11,15 @@ URL:            https://www.openexr.com/
 Source0:        https://github.com/AcademySoftwareFoundation/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 Patch0:         openexr-cstdint.patch
-# https://github.com/AcademySoftwareFoundation/openexr/pull/1507
 Patch1:         march-x86-64-v3.patch
-# Fix incompatible pointer types with GCC 14 on i686
 Patch2:         gcc14.patch
-# Fix CVE 2023 5841
-# https://github.com/AcademySoftwareFoundation/openexr/pull/1627
-# Backported to 3.1.10
 Patch3:         openexr-3.1.10-CVE-2023-5841.patch
-# Fix CVE 2026-27622
 Patch4:         openexr-CVE-2026-27622.patch
-# Fix CVE 2026-34588
 Patch5:         openexr-CVE-2026-34588.patch
-# Fix CVE-2026-41142
 Patch6:         openexr-CVE-2026-41142.patch
-# Fix CVE-2026-42216
 Patch7:         openexr-CVE-2026-42216.patch
-# Fix CVE-2026-68515
 Patch8:         openexr-CVE-2026-68515.patch
-# Fix CVE-2026-59982, CVE-2026-59184, CVE-2026-59189, CVE-2026-59981
 Patch9:         openexr-CVE-2026-59982.patch
-# Fix CVE-2026-34544
 Patch10:        openexr-CVE-2026-34544.patch
 
 BuildRequires:  cmake gcc gcc-c++
@@ -52,7 +40,6 @@ for high-quality image processing and storage. This document presents a brief
 overview of OpenEXR and explains concepts that are specific to this format.
 
 This package containes the binaries for OpenEXR.
-
 
 %package libs
 Summary:        OpenEXR Libraries
@@ -97,7 +84,6 @@ efficient representation of 2D and 3D vectors and matrices and other simple but
 useful mathematical objects, functions, and data types common in computer
 graphics applications, including the “half” 16-bit floating-point type.
 
-
 %package devel
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
@@ -114,32 +100,24 @@ Summary:        Development files for %{name}
 %description devel
 %{summary}.
 
-
 %prep
 %autosetup -p1
-
 
 %build
 %cmake
 %cmake_build
 
-
 %install
 %cmake_install
 
-
 %check
-# Some tests fail on particular architectures
 %ifarch aarch64
-# https://github.com/AcademySoftwareFoundation/openexr/issues/1460
 EXCLUDE_REGEX='DWA[AB]Compression'
 %endif
 %ifarch s390x
-# https://github.com/AcademySoftwareFoundation/openexr/issues/1175
 EXCLUDE_REGEX='ReadDeep|DWA[AB]Compression|testCompression|Rgba|SampleImages|SharedFrameBuffer'
 %endif
 %ctest --exclude-regex "$EXCLUDE_REGEX"
-
 
 %files
 %{_bindir}/exr2aces
@@ -171,132 +149,3 @@ EXCLUDE_REGEX='ReadDeep|DWA[AB]Compression|testCompression|Rgba|SampleImages|Sha
 %{_libdir}/libOpenEXRUtil{,-3_1}.so
 %{_libdir}/cmake/OpenEXR/
 %{_libdir}/pkgconfig/OpenEXR.pc
-
-
-%changelog
-* Mon Oct 05 2026 Josef Ridky <jridky@redhat.com> - 3.1.10-12.2
-- fix CVE-2026-59982
-- fix CVE-2026-59184
-- fix CVE-2026-59189
-- fix CVE-2026-59981
-- fix CVE-2026-34544
-
-* Wed Sep 02 2026 Josef Ridky <jridky@redhat.com> - 3.1.10-12.1
-- fix CVE-2026-68515
-
-* Thu Jun 25 2026 Josef Ridky <jridky@redhat.com> - 3.1.10-12
-- fix CVE-2026-41142
-- fix CVE-2026-42216
-
-* Tue Apr 28 2026 Josef Ridky <jridky@redhat.com> - 3.1.10-11
-- fix rpmspec error
-
-* Mon Apr 27 2026 Josef Ridky <jridky@redhat.com> - 3.1.10-10
-- fix CVE-2026-34588
-
-* Mon Mar 23 2026 Josef Ridky <jridky@redhat.com> - 3.1.10-9
-- fix CVE-2026-27622
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 3.1.10-8
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Wed Jun 26 2024 Josef Ridky <jridky@redhat.com> - 3.1.10-7
-- Add gating.yaml file
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 3.1.10-6
-- Bump release for June 2024 mass rebuild
-
-* Mon Feb 05 2024 Benjamin A. Beasley <code@musicinmybrain.net> - 3.1.10-5
-- Backport proposed fix for CVE-2023-5841 to 3.1.10 (fix RHBZ#2262406)
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.10-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.10-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Aug 04 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 3.1.10-2
-- Fix build for x86-64-v3
-- Run all tests on i686, ppc64le, x86_64
-
-* Fri Aug 04 2023 Richard Shaw <hobbes1069@gmail.com> - 3.1.10-1
-- Update to 3.1.10.
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.9-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jul 18 2023 Josef Ridky <jridky@redhat.com> - 3.1.9-2
-- Migrate to SPDX license format
-
-* Mon Jun 26 2023 Richard Shaw <hobbes1069@gmail.com> - 3.1.9-1
-- Upgrade to 3.1.9.
-
-* Mon Jun 19 2023 Florian Weimer <fweimer@redhat.com> - 3.1.8-2
-- Disable F16C intrinsics on x86-64 (#2212579)
-
-* Wed Jun 07 2023 Richard Shaw <hobbes1069@gmail.com> - 3.1.8-1
-- Update to 3.1.8.
-
-* Tue May 16 2023 Richard Shaw <hobbes1069@gmail.com> - 3.1.7-1
-- Update to 3.1.7.
-
-* Mon Mar 20 2023 Richard Shaw <hobbes1069@gmail.com> - 3.1.6-1
-- Update to 3.1.6.
-
-* Thu Feb 23 2023 Benjamin A. Beasley <code@musicinmybrain.net> - 3.1.5-4
-- Do not use broad globs in shared directories
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.5-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Tue Apr 12 2022 Richard Shaw <hobbes1069@gmail.com> - 3.1.5-1
-- Update to 3.1.5.
-
-* Thu Mar 10 2022 Josef Ridky <jridky@redhat.com> - 3.1.4-1
-- Update to 3.1.4
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Wed Nov 03 2021 Richard Shaw <hobbes1069@gmail.com> - 3.1.3-1
-- Update to 3.1.3.
-
-* Wed Oct 06 2021 Richard Shaw <hobbes1069@gmail.com> - 3.1.2-1
-- Update to 3.1.2.
-
-* Wed Aug 11 2021 Richard Shaw <hobbes1069@gmail.com> - 3.1.1-1
-- Update to 3.1.1.
-
-* Thu Aug 05 2021 Richard Shaw <hobbes1069@gmail.com> - 3.0.5-3
-- Remove Threads::Threads from link libraries in f35+
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jul 20 2021 Richard Shaw <hobbes1069@gmail.com> - 3.0.5-1
-- Update to 3.0.5.
-
-* Fri Jun 04 2021 Python Maint <python-maint@redhat.com> - 2.5.5-2
-- Rebuilt for Python 3.10
-
-* Mon Mar 15 2021 Richard Shaw <hobbes1069@gmail.com> - 2.5.5-1
-- Update to 2.5.5.
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.4-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Fri Jan 22 2021 Jonathan Wakely <jwakely@redhat.com> - 2.5.4-3
-- Rebuilt for Boost 1.75
-
-* Mon Jan 18 2021 Richard Shaw <hobbes1069@gmail.com> - 2.5.4-2
-- Fix Provides/Obsoletes of OpenEXR package.
-
-* Wed Jan 06 2021 Richard Shaw <hobbes1069@gmail.com> - 2.5.4-1
-- Update to 2.5.4.
-
-* Wed Dec  9 2020 Richard Shaw <hobbes1069@gmail.com> - 2.5.3-1
-- Repackaged due to massive changes in build system and inclusion of IlmBase.

@@ -30,7 +30,6 @@ interfaces, request new MPTCP subflows, handle requests for subflows, etc.
 
 %package devel
 Summary: MPTCP path manager header files
-Group: Development/Libraries
 Requires: pkgconfig
 Requires: %{name}%{?_isa} = %{version}-%{release}
 License: BSD-3-Clause
@@ -76,7 +75,6 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_unitdir}/mptcp.service
 %{_mandir}/man8/%{name}.8.gz
 %{_mandir}/man8/mptcpize.8.gz
-# todo add %doc
 %license COPYING
 
 %files devel
@@ -85,62 +83,3 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 %{_includedir}/mptcpd/*.h
 %{_libdir}/pkgconfig/mptcpd.pc
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.12-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 0.12-5
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.12-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.12-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.12-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Feb 22 2023 Davide Caratti <dcaratti@redhat.com> - 0.12-1
-- SPDX migration
-- update to version 0.12
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.11-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.10-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jun 30 2022 Davide Caratti <dcaratti@redhat.com> - 0.10-1
-- update to version 0.10
-- fix build caused by UAPI headers
-
-* Mon Feb 21 2022 Davide Caratti <dcaratti@redhat.com> - 0.9-1
-- update to version 0.9
-- fix reported FTBFS bug in rawhide
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.8-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Sep 30 2021 Davide Caratti <dcaratti@redhat.com> - 0.8-2
-- fix addr_adv plugin defaults
-
-* Mon Sep 27 2021 Davide Caratti <dcaratti@redhat.com> - 0.8-1
-- update to version 0.8
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Apr 19 2021 Davide Caratti <dcaratti@redhat.com> - 0.7-1
-- update to version 0.7
-
-* Tue Feb 23 2021 Davide Caratti <dcaratti@redhat.com> - 0.6-1
-- update to version 0.6
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Wed Jan 20 2021 Davide Caratti <dcaratti@redhat.com> - 0.5.1-1
-- initial build

@@ -1,43 +1,24 @@
-################################################################################
 Name:             dogtag-pki
-################################################################################
 
 %global           product_name IdM PKI
 %global           product_id idm-pki
 %undefine         theme
 
-# Upstream version number:
 %global           major_version 11
 %global           minor_version 9
 %global           update_version 0
 
-# Downstream release number:
-# - development/stabilization (unsupported): 0.<n> where n >= 1
-# - GA/update (supported): <n> where n >= 1
 %global           release_number 9
-
-# Development phase:
-# - development (unsupported): alpha<n> where n >= 1
-# - stabilization (unsupported): beta<n> where n >= 1
-# - GA/update (supported): <none>
-#global           phase beta2
 
 %undefine         timestamp
 %undefine         commit_id
 
 Summary:          %{product_name} Package
 URL:              https://www.dogtagpki.org
-# The entire source code is GPLv2 except for 'pki-tps' which is LGPLv2
 License:          GPL-2.0-only AND LGPL-2.0-only
 Version:          %{major_version}.%{minor_version}.%{update_version}
 Release:          %{release_number}%{?phase:.}%{?phase}%{?timestamp:.}%{?timestamp}%{?commit_id:.}%{?commit_id}%{?dist}
 
-# To create a tarball from a version tag:
-# $ git archive \
-#     --format=tar.gz \
-#     --prefix pki-<version>/ \
-#     -o pki-<version>.tar.gz \
-#     <version tag>
 Source: https://github.com/dogtagpki/pki/archive/v%{version}%{?phase:-}%{?phase}/pki-%{version}%{?phase:-}%{?phase}.tar.gz
 
 Source1: jakarta.activation-api-2.1.2.jar
@@ -56,19 +37,10 @@ Source13: resteasy-client-3.0.26.Final.jar
 Source14: resteasy-jackson2-provider-3.0.26.Final.jar
 Source15: resteasy-servlet-initializer-3.0.26.Final.jar
 
-# To create a patch for all changes since a version tag:
-# $ git format-patch \
-#     --stdout \
-#     <version tag> \
-#     > pki-VERSION-RELEASE.patch
-# Patch: pki-VERSION-RELEASE.patch
-#Patch1: FixBuild.patch
-
 Patch: 0001-Fix-bundled-jackson-version-mismatch.patch
 Patch: pki-ftweedal-0000-Add-ExternalProcessConstraint-executable-allow-list.patch
 Patch: 0001-Fix-CVE-2026-80110.patch
 
-# DarkCube Patch
 Patch: 1000-fix-build-sh-recognize-darkcube.patch
 
 %if 0%{?java_arches:1}
@@ -77,20 +49,7 @@ ExclusiveArch: %{java_arches}
 ExcludeArch: i686
 %endif
 
-################################################################################
-# PKCS #11 Kit Trust
-################################################################################
-
 %global p11_kit_trust /usr/lib64/pkcs11/p11-kit-trust.so
-
-################################################################################
-# Java
-################################################################################
-
-# use Java 17 on Fedora 39 or older and RHEL 9 or older
-# otherwise, use Java 21
-
-# maven-local is a subpackage of javapackages-tools
 
 %if 0%{?fedora} && 0%{?fedora} <= 39 || 0%{?rhel} && 0%{?rhel} <= 9
 
@@ -110,31 +69,15 @@ ExcludeArch: i686
 
 %endif
 
-################################################################################
-# Application Server
-################################################################################
-
 %global app_server tomcat-9.0
 
-################################################################################
-# PKI
-################################################################################
-
-# Use bundled build dependencies unless --with build_deps is specified.
 %bcond_with build_deps
 
-# Use bundled runtime dependencies unless --with runtime_deps is specified.
 %bcond_with runtime_deps
 
-# Don't build with Maven unless --with maven is specified.
 %bcond_with maven
 
-# Execute unit tests unless --without test is specified.
 %bcond_without test
-
-# Build the package unless --without <package> is specified.
-# For idm-pki do not build the following packages:
-# esc, est, ocsp, tks, tps, javadoc, theme, tests, debug
 
 %bcond_without base
 %bcond_without server
@@ -152,29 +95,19 @@ ExcludeArch: i686
 %bcond_with tests
 %bcond_without debug
 
-# Don't build console unless --with console is specified.
 %bcond_with console
 
 %if ! %{with debug}
 %define debug_package %{nil}
 %endif
 
-# ignore unpackaged files from native 'tpsclient'
-# REMINDER:  Remove this '%%define' once 'tpsclient' is rewritten as a Java app
 %define _unpackaged_files_terminate_build 0
 
-# The PKI UID and GID are preallocated, see:
-# https://bugzilla.redhat.com/show_bug.cgi?id=476316
-# https://bugzilla.redhat.com/show_bug.cgi?id=476782
-# https://pagure.io/setup/blob/master/f/uidgid
-# /usr/share/doc/setup/uidgid
 %define pki_username pkiuser
 %define pki_uid 17
 %define pki_groupname pkiuser
 %define pki_gid 17
 
-# Create a home directory for PKI user at /home/pkiuser
-# to store rootless Podman container.
 %define pki_homedir /home/%{pki_username}
 
 %global saveFileContext() \
@@ -195,10 +128,6 @@ if [ $? == 0  -a "${SELINUXTYPE}" == %1 -a -f ${FILE_CONTEXT}.%{name} ]; then \
      rm -f ${FILE_CONTEXT}.%name; \
 fi;
 
-################################################################################
-# Build Dependencies
-################################################################################
-
 BuildRequires:    make
 BuildRequires:    cmake
 BuildRequires:    gcc-c++
@@ -211,7 +140,6 @@ BuildRequires:    openldap-devel
 BuildRequires:    pkgconfig
 BuildRequires:    policycoreutils
 
-# Java build dependencies
 BuildRequires:    %{java_devel}
 BuildRequires:    %{maven_local}
 %if 0%{?fedora}
@@ -240,7 +168,6 @@ BuildRequires:    mvn(org.slf4j:slf4j-api)
 BuildRequires:    mvn(xml-apis:xml-apis)
 BuildRequires:    mvn(xml-resolver:xml-resolver)
 BuildRequires:    mvn(org.junit.jupiter:junit-jupiter-api)
-
 
 %if %{with build_deps}
 BuildRequires:    mvn(jakarta.activation:jakarta.activation-api)
@@ -286,7 +213,6 @@ BuildRequires:    mvn(org.dogtagpki.jss:jss-base) >= 5.9
 BuildRequires:    mvn(org.dogtagpki.jss:jss-tomcat) >= 5.9
 BuildRequires:    mvn(org.dogtagpki.ldap-sdk:ldapjdk) >= 5.6.0
 
-# Python build dependencies
 BuildRequires:    python3 >= 3.6
 BuildRequires:    python3-devel
 BuildRequires:    python3-setuptools
@@ -300,31 +226,25 @@ BuildRequires:    python3-sphinx
 
 BuildRequires:    systemd-units
 
-# additional build requirements needed to build native 'tpsclient'
-# REMINDER:  Revisit these once 'tpsclient' is rewritten as a Java app
 BuildRequires:    apr-devel
 BuildRequires:    apr-util-devel
 BuildRequires:    cyrus-sasl-devel
 BuildRequires:    httpd-devel >= 2.4.2
 BuildRequires:    systemd
 
-# build dependency to build man pages
 BuildRequires:    golang-github-cpuguy83-md2man
 
-# pki-healthcheck depends on the following library
 %if 0%{?rhel}
 BuildRequires:    ipa-healthcheck-core
 %else
 BuildRequires:    freeipa-healthcheck-core
 %endif
 
-# PKICertImport depends on certutil and openssl
 BuildRequires:    nss-tools
 BuildRequires:    openssl
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-# description for top-level package (if there is a separate meta package)
 %if "%{name}" != "%{product_id}"
 %description
 
@@ -345,9 +265,7 @@ to manage enterprise Public Key Infrastructure deployments.
 
 %if %{with meta}
 %if "%{name}" != "%{product_id}"
-################################################################################
 %package -n       %{product_id}
-################################################################################
 
 Summary:          %{product_name} Package
 %endif
@@ -482,8 +400,6 @@ Requires:         %{product_id}-tests = %{version}-%{release}
 %endif
 
 %if %{with esc}
-# Make certain that this 'meta' package requires the latest version(s)
-# of ALL PKI clients -- except for s390/s390x where 'esc' is not built
 %ifnarch s390 s390x
 Requires:         esc >= 1.1.2
 %endif
@@ -492,7 +408,6 @@ Obsoletes:        esc <= 1.1.2
 Conflicts:        esc <= 1.1.2
 %endif
 
-# description for top-level package (unless there is a separate meta package)
 %if "%{name}" == "%{product_id}"
 %description
 %else
@@ -512,13 +427,10 @@ to manage enterprise Public Key Infrastructure deployments.
 * Automatic Certificate Management Environment (ACME) Responder
 * Enrollment over Secure Transport (EST) Responder
 
-# with meta
 %endif
 
 %if %{with base}
-################################################################################
 %package -n       %{product_id}-base
-################################################################################
 
 Summary:          %{product_name} Base Package
 BuildArch:        noarch
@@ -531,7 +443,6 @@ Requires:         nss >= 3.101
 Requires:         python3-pki = %{version}-%{release}
 Requires(post):   python3-pki = %{version}-%{release}
 
-# Ensure we end up with a useful installation
 Conflicts:        pki-javadoc < %{version}
 Conflicts:        pki-server-theme < %{version}
 Conflicts:        %{product_id}-theme < %{version}
@@ -539,9 +450,7 @@ Conflicts:        %{product_id}-theme < %{version}
 %description -n   %{product_id}-base
 This package provides default configuration files for %{product_name} client.
 
-################################################################################
 %package -n       python3-%{product_id}
-################################################################################
 
 Summary:          %{product_name} Python 3 Package
 BuildArch:        noarch
@@ -565,9 +474,7 @@ Requires:         python3-six
 %description -n   python3-%{product_id}
 This package provides common and client library for Python 3.
 
-################################################################################
 %package -n       %{product_id}-java
-################################################################################
 
 Summary:          %{product_name} Base Java Package
 BuildArch:        noarch
@@ -632,9 +539,7 @@ Requires:         %{product_id}-base = %{version}-%{release}
 %description -n   %{product_id}-java
 This package provides common and client libraries for Java.
 
-################################################################################
 %package -n       %{product_id}-tools
-################################################################################
 
 Summary:          %{product_name} Tools Package
 
@@ -647,7 +552,6 @@ Requires:         %{product_id}-java = %{version}-%{release}
 Requires:         p11-kit-trust
 Requires:         file
 
-# PKICertImport depends on certutil and openssl
 Requires:         nss-tools
 Requires:         openssl
 
@@ -658,13 +562,10 @@ This package provides tools that can be used to help make
 The utility "tpsclient" is a test tool that interacts with TPS.
 This tool is useful to test TPS server without risking an actual smart card.
 
-# with base
 %endif
 
 %if %{with server}
-################################################################################
 %package -n       %{product_id}-server
-################################################################################
 
 Summary:          %{product_name} Server Package
 BuildArch:        noarch
@@ -712,14 +613,12 @@ Requires(post):   systemd-units
 Requires(postun): systemd-units
 Requires(pre):    shadow-utils
 
-# pki-healthcheck depends on the following library
 %if 0%{?rhel}
 Requires:         ipa-healthcheck-core
 %else
 Requires:         freeipa-healthcheck-core
 %endif
 
-# https://pagure.io/freeipa/issue/7742
 %if 0%{?rhel}
 Conflicts:        ipa-server < 4.7.1
 %else
@@ -736,13 +635,10 @@ Provides:         bundled(js-underscore) = 1.13.7
 %description -n   %{product_id}-server
 This package provides libraries and utilities needed by %{product_name} services.
 
-# with server
 %endif
 
 %if %{with acme}
-################################################################################
 %package -n       %{product_id}-acme
-################################################################################
 
 Summary:          %{product_name} ACME Package
 BuildArch:        noarch
@@ -756,13 +652,10 @@ Requires:         %{product_id}-server = %{version}-%{release}
 %{product_name} ACME responder is a service that provides an automatic certificate
 management via ACME v2 protocol defined in RFC 8555.
 
-# with acme
 %endif
 
 %if %{with ca}
-################################################################################
 %package -n       %{product_id}-ca
-################################################################################
 
 Summary:          %{product_name} CA Package
 BuildArch:        noarch
@@ -783,13 +676,10 @@ The Certificate Authority can be configured as a self-signing Certificate
 Authority, where it is the root CA, or it can act as a subordinate CA,
 where it obtains its own signing certificate from a public CA.
 
-# with ca
 %endif
 
 %if %{with est}
-################################################################################
 %package -n       %{product_id}-est
-################################################################################
 
 Summary:          %{product_name} EST Package
 BuildArch:        noarch
@@ -803,13 +693,10 @@ Requires:         %{product_id}-server = %{version}-%{release}
 %{product_name} EST subsystem provides an Enrollment over
 Secure Transport (RFC 7030) service.
 
-# with est
 %endif
 
 %if %{with kra}
-################################################################################
 %package -n       %{product_id}-kra
-################################################################################
 
 Summary:          %{product_name} KRA Package
 BuildArch:        noarch
@@ -836,13 +723,10 @@ protection of the public encryption keys for the users in the PKI deployment.
 Note that the KRA archives encryption keys; it does NOT archive signing keys,
 since such archival would undermine non-repudiation properties of signing keys.
 
-# with kra
 %endif
 
 %if %{with ocsp}
-################################################################################
 %package -n       %{product_id}-ocsp
-################################################################################
 
 Summary:          %{product_name} OCSP Package
 BuildArch:        noarch
@@ -876,13 +760,10 @@ When an instance of OCSP Manager is set up with an instance of CA, and
 publishing is set up to this OCSP Manager, CRLs are published to it
 whenever they are issued or updated.
 
-# with ocsp
 %endif
 
 %if %{with tks}
-################################################################################
 %package -n       %{product_id}-tks
-################################################################################
 
 Summary:          %{product_name} TKS Package
 BuildArch:        noarch
@@ -910,13 +791,10 @@ TKS.  Tokens with older keys will get new token keys.
 Because of the sensitivity of the data that TKS manages, TKS should be set up
 behind the firewall with restricted access.
 
-# with tks
 %endif
 
 %if %{with tps}
-################################################################################
 %package -n       %{product_id}-tps
-################################################################################
 
 Summary:          %{product_name} TPS Package
 BuildArch:        noarch
@@ -927,9 +805,6 @@ Provides:         pki-tps = %{version}-%{release}
 Requires:         %{product_id}-server = %{version}-%{release}
 Requires(post):   systemd-units
 Requires(postun): systemd-units
-
-# additional runtime requirements needed to run native 'tpsclient'
-# REMINDER:  Revisit these once 'tpsclient' is rewritten as a Java app
 
 Requires:         nss-tools >= 3.101
 Requires:         openldap-clients
@@ -950,13 +825,10 @@ Token Key Service (TKS)) to fulfill the user's requests.
 TPS also interacts with the token database, an LDAP server that stores
 information about individual tokens.
 
-# with tps
 %endif
 
 %if %{with javadoc}
-################################################################################
 %package -n       %{product_id}-javadoc
-################################################################################
 
 Summary:          %{product_name} Javadoc Package
 BuildArch:        noarch
@@ -964,7 +836,6 @@ BuildArch:        noarch
 Obsoletes:        pki-javadoc < %{version}-%{release}
 Provides:         pki-javadoc = %{version}-%{release}
 
-# Ensure we end up with a useful installation
 Conflicts:        pki-base < %{version}
 Conflicts:        pki-server-theme < %{version}
 Conflicts:        %{product_id}-theme < %{version}
@@ -972,13 +843,10 @@ Conflicts:        %{product_id}-theme < %{version}
 %description -n   %{product_id}-javadoc
 This package provides %{product_name} API documentation.
 
-# with javadoc
 %endif
 
 %if %{with console}
-################################################################################
 %package -n       %{product_id}-console
-################################################################################
 
 Summary:          %{product_name} Console Package
 BuildArch:        noarch
@@ -990,21 +858,16 @@ Requires:         %{java_runtime}
 Requires:         %{product_id}-java = %{version}-%{release}
 Requires:         %{product_id}-console-theme = %{version}-%{release}
 
-# IDM Console Framework has been merged into PKI Console.
-# This will remove installed IDM Console Framework packages.
 Obsoletes:        idm-console-framework <= 2.1
 Conflicts:        idm-console-framework <= 2.1
 
 %description -n   %{product_id}-console
 %{product_name} Console is a Java application used to administer %{product_name} Server.
 
-# with console
 %endif
 
 %if %{with theme}
-################################################################################
 %package -n       %{product_id}-theme
-################################################################################
 
 Summary:          %{product_name} Server Theme Package
 BuildArch:        noarch
@@ -1023,7 +886,6 @@ BuildRequires:    fontawesome-fonts-web
 Requires:         fontawesome-fonts-web
 %endif
 
-# Ensure we end up with a useful installation
 Conflicts:        pki-base < %{version}
 Conflicts:        pki-javadoc < %{version}
 
@@ -1031,9 +893,7 @@ Conflicts:        pki-javadoc < %{version}
 This package provides theme files for %{product_name}.
 
 %if %{with console}
-################################################################################
 %package -n       %{product_id}-console-theme
-################################################################################
 
 Summary:          %{product_name} Console Theme Package
 BuildArch:        noarch
@@ -1041,7 +901,6 @@ BuildArch:        noarch
 Obsoletes:        pki-console-theme < %{version}-%{release}
 Provides:         pki-console-theme = %{version}-%{release}
 
-# Ensure we end up with a useful installation
 Conflicts:        pki-base < %{version}
 Conflicts:        pki-server-theme < %{version}
 Conflicts:        pki-javadoc < %{version}
@@ -1050,16 +909,12 @@ Conflicts:        %{product_id}-theme < %{version}
 %description -n   %{product_id}-console-theme
 This package provides theme files for %{product_name} Console.
 
-# with console
 %endif
 
-# with theme
 %endif
 
 %if %{with tests}
-################################################################################
 %package -n       %{product_id}-tests
-################################################################################
 
 Summary:          %{product_name} Tests
 BuildArch:        noarch
@@ -1073,18 +928,14 @@ Requires:         python3-flake8
 %description -n   %{product_id}-tests
 This package provides test suite for %{product_name}.
 
-# with tests
 %endif
 
-################################################################################
 %prep
-################################################################################
 
 %autosetup -n pki-%{version}%{?phase:-}%{?phase} -p 1
 
 %if %{without build_deps}
 
-# import common libraries from dist-git
 mkdir -p base/common/lib
 pushd base/common/lib
 
@@ -1106,7 +957,6 @@ cp %{SOURCE14} .
 ls -l
 popd
 
-# import server libraries from dist-git
 mkdir -p base/server/lib
 pushd base/server/lib
 
@@ -1118,7 +968,6 @@ popd
 %endif
 
 %if 0%{?fedora} && 0%{?fedora} >= 44 || 0%{?rhel} && 0%{?rhel} >= 10
-#migrate the source first because we are starting with tomcat 9 code, so we can build against either tomcat 9 or 10.1, based on the build platform
 /usr/bin/javax2jakarta -profile=EE -exclude=./base/tomcat-9.0 ./base ./base 
 %endif
 
@@ -1126,7 +975,6 @@ popd
 
 if [ ! -d base/common/lib ]
 then
-    # import common libraries from RPMs
 
     mkdir -p base/common/lib
     pushd base/common/lib
@@ -1198,7 +1046,6 @@ then
 
     ls -l
     
-    #migrate necessary files being copied around to jakarta 9.0 ee, for >= f43 and rhel10
 
     %if 0%{?fedora} && 0%{?fedora} >= 44 || 0%{?rhel} && 0%{?rhel} >= 10
     echo "Doing the tomcat 10 version..."
@@ -1218,19 +1065,12 @@ then
     /usr/bin/javax2jakarta  -profile=EE   jakarta.annotation-api-$JAKARTA_ANNOTATION_API_VERSION.jar jakarta.annotation-api-$JAKARTA_ANNOTATION_API_VERSION.jar  
     /usr/bin/javax2jakarta  -profile=EE   jakarta.xml.bind-api-$JAXB_API_VERSION.jar jakarta.xml.bind-api-$JAXB_API_VERSION.jar 
 
-     # Now migrate the required rest easy jars, in case we are using an existing resteasy version.
-
     /usr/bin/javax2jakarta  -profile=EE resteasy-client-$RESTEASY_VERSION.jar  resteasy-client-$RESTEASY_VERSION.jar
     /usr/bin/javax2jakarta  -profile=EE resteasy-jackson2-provider-$RESTEASY_VERSION.jar resteasy-jackson2-provider-$RESTEASY_VERSION.jar
     /usr/bin/javax2jakarta  -profile=EE resteasy-jaxrs-$RESTEASY_VERSION.jar  resteasy-jaxrs-$RESTEASY_VERSION.jar
 
-    # Add local artifact so we can compile against the migrated jboss-jaxrs-api_2.0_spec-$JAXRS_VERSION.jar
-    # We could have used the maven install plugin but it's not available with standard rpms.
-
     %endif
-    # Create the local artifact structure for either tomcat 9 or tomcat 10. tomcat 9 doesn't get the file imgrated
     mkdir -p ~/.m2/repository/pki-local/jboss-jaxrs-api_2.0_spec/$JAXRS_VERSION
-    # Copy over the jaxrs api so we can compile
     cp jboss-jaxrs-api_2.0_spec-$JAXRS_VERSION.jar  ~/.m2/repository/pki-local/jboss-jaxrs-api_2.0_spec/$JAXRS_VERSION/jboss-jaxrs-api_2.0_spec-$JAXRS_VERSION.jar
 
     popd
@@ -1238,7 +1078,6 @@ fi
 
 if [ ! -d base/server/lib ]
 then
-    # import server libraries from RPMs
 
     mkdir -p base/server/lib
     pushd base/server/lib
@@ -1252,7 +1091,6 @@ then
     %if 0%{?fedora} && 0%{?fedora} >= 44 || 0%{?rhel} && 0%{?rhel} >= 10
     /usr/bin/javax2jakarta  -profile=EE resteasy-servlet-initializer-$RESTEASY_VERSION.jar resteasy-servlet-initializer-$RESTEASY_VERSION.jar
     %endif
-
 
     ls -l
     popd
@@ -1308,12 +1146,10 @@ fi
 %pom_disable_module console base
 %endif
 
-# remove plugins not needed to build RPM
 %pom_remove_plugin org.codehaus.mojo:flatten-maven-plugin
 %pom_remove_plugin org.apache.maven.plugins:maven-deploy-plugin
 %pom_remove_plugin com.github.github:site-maven-plugin
 
-# specify Maven artifact locations
 %mvn_file org.dogtagpki.pki:pki-common            pki/pki-common
 %mvn_file org.dogtagpki.pki:pki-tools             pki/pki-tools
 %mvn_file org.dogtagpki.pki:pki-server            pki/pki-server
@@ -1337,7 +1173,6 @@ fi
 %mvn_file org.dogtagpki.pki:pki-console           pki/pki-console
 %endif
 
-# specify Maven artifact packages
 %mvn_package org.dogtagpki.pki:pki-common         pki-java
 %mvn_package org.dogtagpki.pki:pki-tools          pki-tools
 %mvn_package org.dogtagpki.pki:pki-server         pki-server
@@ -1362,18 +1197,13 @@ fi
 %mvn_package org.dogtagpki.pki:pki-console        pki-console
 %endif
 
-################################################################################
 %build
-################################################################################
 
-# Set build flags for CMake
-# (see /usr/lib/rpm/macros.d/macros.cmake)
 %set_build_flags
 
 export JAVA_HOME=%{java_home}
 
 %if %{with maven}
-# build Java binaries and run unit tests with Maven
 
 %if 0%{?fedora} >= 44 || 0%{?rhel} >= 10
 %pom_disable_module tomcat-9.0 base
@@ -1385,7 +1215,6 @@ export JAVA_HOME=%{java_home}
 
 %mvn_build %{!?with_test:-f} -j
 
-# create links to Maven-built JAR files for CMake
 mkdir -p %{_vpath_builddir}/dist
 pushd %{_vpath_builddir}/dist
 
@@ -1441,10 +1270,8 @@ ln -sf ../../base/console/target/pki-console.jar
 
 popd
 
-# with maven
 %endif
 
-# Remove all symbol table and relocation information from the executable.
 C_FLAGS="%{optflags}"
 CXX_FLAGS="%{optflags}"
 
@@ -1463,7 +1290,6 @@ pkgs=base\
 %{?with_tests:,tests}\
 %{?with_debug:,debug}
 
-# build PKI console, Javadoc, and native binaries with CMake
 ./build.sh \
     %{?_verbose:-v} \
     --product-name="%{product_name}" \
@@ -1492,21 +1318,13 @@ pkgs=base\
     --without-test \
     dist
 
-################################################################################
 %install
-################################################################################
 
 %if %{with maven}
-# install Java binaries
 %mvn_install
 
-# Normally JAR files are installed in /usr/share/java/pki.
-# Since pki-tools.jar uses JNI Maven might install it in
-# /usr/lib/java/pki or /usr/share/java/pki depending on the
-# build environment.
 find %{buildroot} -name "*.jar"
 
-# Create link to ensure pki-tools.jar is available at both locations.
 if [ -e %{buildroot}%{_jnidir}/pki/pki-tools.jar ]; then
    ln -sf ../../../..%{_jnidir}/pki/pki-tools.jar %{buildroot}%{_javadir}/pki
 else
@@ -1514,10 +1332,8 @@ else
    ln -sf ../../../..%{_javadir}/pki/pki-tools.jar %{buildroot}%{_jnidir}/pki
 fi
 
-# with maven
 %endif
 
-# install PKI console, Javadoc, and native binaries
 ./build.sh \
     %{?_verbose:-v} \
     --work-dir=%{_vpath_builddir} \
@@ -1692,25 +1508,20 @@ xmlstarlet edit --inplace \
     %{buildroot}%{_datadir}/maven-metadata/%{name}-pki-est.xml
 %endif
 
-# with maven
 %endif
 
-# without runtime_deps
 %endif
 
 %if %{with server}
 
 %pre -n %{product_id}-server
 
-# create PKI group if it doesn't exist
 getent group %{pki_groupname} >/dev/null || groupadd -f -g %{pki_gid} -r %{pki_groupname}
 
-# create PKI user if it doesn't exist
 if ! getent passwd %{pki_username} >/dev/null ; then
     useradd -r -u %{pki_uid} -g %{pki_groupname} -d %{pki_homedir} -s /sbin/nologin -c "Certificate System" %{pki_username}
 fi
 
-# create PKI home directory if it doesn't exist
 if [ ! -d %{pki_homedir} ] ; then
     cp -ar /etc/skel %{pki_homedir}
     chown -R %{pki_username}:%{pki_groupname} %{pki_homedir}
@@ -1720,7 +1531,6 @@ fi
 
 exit 0
 
-# with server
 %endif
 
 %if %{with base}
@@ -1729,11 +1539,9 @@ exit 0
 
 if [ $1 -eq 1 ]
 then
-    # On RPM installation create system upgrade tracker
     echo "Configuration-Version: %{version}" > %{_sysconfdir}/pki/pki.version
 
 else
-    # On RPM upgrade run system upgrade
     echo "Upgrading PKI system configuration at `/bin/date`." >> /var/log/pki/pki-upgrade-%{version}.log
     /sbin/pki-upgrade 2>&1 | tee -a /var/log/pki/pki-upgrade-%{version}.log
     echo >> /var/log/pki/pki-upgrade-%{version}.log
@@ -1743,27 +1551,21 @@ fi
 
 if [ $1 -eq 0 ]
 then
-    # On RPM uninstallation remove system upgrade tracker
     rm -f %{_sysconfdir}/pki/pki.version
 fi
 
-# with base
 %endif
 
 %if %{with server}
 
 %post -n %{product_id}-server
-# CVE-2021-3551
-# Remove world access from existing installation logs
 find /var/log/pki -maxdepth 1 -type f -exec chmod o-rwx {} \;
 
-# Reload systemd daemons on upgrade only
 if [ "$1" == "2" ]
 then
     systemctl daemon-reload
 fi
 
-# Update the fapolicy rules for each PKI server instance
 for instance in $(ls /var/lib/pki)
 do
     target="/etc/fapolicyd/rules.d/61-pki-$instance.rules"
@@ -1776,34 +1578,27 @@ do
     chmod 644 $target
 done
 
-# Restart fapolicy daemon if it's active
 status=$(systemctl is-active fapolicyd)
 if [ "$status" = "active" ]
 then
     systemctl restart fapolicyd
 fi
 
-# with server
 %endif
 
 %if %{with meta}
 %if "%{name}" != "%{product_id}"
-################################################################################
 %files -n %{product_id} %{?with_maven:-f .mfiles}
-################################################################################
 %else
 %files %{?with_maven:-f .mfiles}
 %endif
 
 %doc %{_datadir}/doc/pki/README
 
-# with meta
 %endif
 
 %if %{with base}
-################################################################################
 %files -n %{product_id}-base
-################################################################################
 
 %license base/common/LICENSE
 %license base/common/LICENSE.LESSER
@@ -1827,9 +1622,7 @@ fi
 %{_mandir}/man5/pki-logging.5.gz
 %{_mandir}/man8/pki-upgrade.8.gz
 
-################################################################################
 %files -n %{product_id}-java %{?with_maven:-f .mfiles-pki-java}
-################################################################################
 
 %license base/common/LICENSE
 %license base/common/LICENSE.LESSER
@@ -1840,9 +1633,7 @@ fi
 %{_datadir}/java/pki/pki-common.jar
 %endif
 
-################################################################################
 %files -n python3-%{product_id}
-################################################################################
 
 %license base/common/LICENSE
 %license base/common/LICENSE.LESSER
@@ -1851,9 +1642,7 @@ fi
 %endif
 %{python3_sitelib}/pki
 
-################################################################################
 %files -n %{product_id}-tools %{?with_maven:-f .mfiles-pki-tools}
-################################################################################
 
 %license base/tools/LICENSE
 %doc base/tools/doc/README
@@ -1921,13 +1710,10 @@ fi
 %{_javadir}/pki/pki-tools.jar
 %{_jnidir}/pki/pki-tools.jar
 
-# with base
 %endif
 
 %if %{with server}
-################################################################################
 %files -n %{product_id}-server %{?with_maven:-f .mfiles-pki-server}
-################################################################################
 
 %license base/common/THIRD_PARTY_LICENSES
 %license base/server/LICENSE
@@ -1989,16 +1775,12 @@ fi
 %{_datadir}/java/pki/pki-tomcat-9.0.jar
 %endif
 
-#without maven
 %endif
 
-# with server
 %endif
 
 %if %{with acme}
-################################################################################
 %files -n %{product_id}-acme %{?with_maven:-f .mfiles-pki-acme}
-################################################################################
 
 %{_datadir}/pki/acme/
 
@@ -2006,13 +1788,10 @@ fi
 %{_datadir}/java/pki/pki-acme.jar
 %endif
 
-# with acme
 %endif
 
 %if %{with ca}
-################################################################################
 %files -n %{product_id}-ca %{?with_maven:-f .mfiles-pki-ca}
-################################################################################
 
 %license base/ca/LICENSE
 %{_datadir}/pki/ca/
@@ -2021,13 +1800,10 @@ fi
 %{_datadir}/java/pki/pki-ca.jar
 %endif
 
-# with ca
 %endif
 
 %if %{with est}
-################################################################################
 %files -n %{product_id}-est %{?with_maven:-f .mfiles-pki-est}
-################################################################################
 
 %{_datadir}/pki/est/
 
@@ -2035,13 +1811,10 @@ fi
 %{_datadir}/java/pki/pki-est.jar
 %endif
 
-# with est
 %endif
 
 %if %{with kra}
-################################################################################
 %files -n %{product_id}-kra %{?with_maven:-f .mfiles-pki-kra}
-################################################################################
 
 %license base/kra/LICENSE
 %{_datadir}/pki/kra/
@@ -2050,13 +1823,10 @@ fi
 %{_datadir}/java/pki/pki-kra.jar
 %endif
 
-# with kra
 %endif
 
 %if %{with ocsp}
-################################################################################
 %files -n %{product_id}-ocsp %{?with_maven:-f .mfiles-pki-ocsp}
-################################################################################
 
 %license base/ocsp/LICENSE
 %{_datadir}/pki/ocsp/
@@ -2065,13 +1835,10 @@ fi
 %{_datadir}/java/pki/pki-ocsp.jar
 %endif
 
-# with ocsp
 %endif
 
 %if %{with tks}
-################################################################################
 %files -n %{product_id}-tks %{?with_maven:-f .mfiles-pki-tks}
-################################################################################
 
 %license base/tks/LICENSE
 %{_datadir}/pki/tks/
@@ -2080,13 +1847,10 @@ fi
 %{_datadir}/java/pki/pki-tks.jar
 %endif
 
-# with tks
 %endif
 
 %if %{with tps}
-################################################################################
 %files -n %{product_id}-tps %{?with_maven:-f .mfiles-pki-tps}
-################################################################################
 
 %license base/tps/LICENSE
 %{_datadir}/pki/tps/
@@ -2097,23 +1861,17 @@ fi
 %{_datadir}/java/pki/pki-tps.jar
 %endif
 
-# with tps
 %endif
 
 %if %{with javadoc}
-################################################################################
 %files -n %{product_id}-javadoc
-################################################################################
 
 %{_javadocdir}/pki/
 
-# with javadoc
 %endif
 
 %if %{with console}
-################################################################################
 %files -n %{product_id}-console %{?with_maven:-f .mfiles-pki-console}
-################################################################################
 
 %license base/console/LICENSE
 %{_bindir}/pkiconsole
@@ -2122,13 +1880,10 @@ fi
 %{_datadir}/java/pki/pki-console.jar
 %endif
 
-# with console
 %endif
 
 %if %{with theme}
-################################################################################
 %files -n %{product_id}-theme
-################################################################################
 
 %license themes/%{theme}/common-ui/LICENSE
 %dir %{_datadir}/pki
@@ -2146,124 +1901,21 @@ fi
 %{_datadir}/pki/server/webapps/pki/pki.properties
 %{_datadir}/pki/server/webapps/pki/tks
 
-# with server
 %endif
 
 %if %{with console}
-################################################################################
 %files -n %{product_id}-console-theme
-################################################################################
 
 %license themes/%{theme}/console-ui/LICENSE
 %{_javadir}/pki/pki-console-theme.jar
 
-# with console
 %endif
 
-# with theme
 %endif
 
 %if %{with tests}
-################################################################################
 %files -n %{product_id}-tests
-################################################################################
 
 %{_datadir}/pki/tests/
 
-# with tests
 %endif
-
-################################################################################
-%changelog
-* Fri Nov 13 2026 Eduard Abdullin <eabdullin@almalinux.org> - 11.9.0-9.1.alma.1
-- Fix build.sh to recognize AlmaLinux as RHEL-compatible
-
-* Fri Nov 13 2026 Eduard Abdullin <eabdullin@almalinux.org> - 11.9.0-9.1
-- Bump release
-
-* Wed Sep 30 2026 IDM PKI Team <ipa-pki-team@redhat.com> - 11.9.0-9
-- Update jackson bundled to 2.21.6
-- Resolves: RHEL-259221
-
-* Wed Jul 29 2026 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.9.0-5
-- Upgrade to tomcat 10
-- Resolves: RHEL-210971
-
-* Thu Jul 16 2026 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.9.0-4
-- Update jackson bundled to 2.21.4 
-- Resolves: RHEL-188290
-- Resolves: RHEL-190906
-
-* Fri Mar 13 2026 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.9.0-3
-- Revert to tomcat 9
-- Resolves: RHEL-155406
-
-* Tue Mar 10 2026 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.9.0-2
-- Rebuilt for exception target
-
-* Fri Mar 06 2026 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.9.0-1
-- Rebase to PKI 11.9.0
-- Resolves: RHEL-150666
-
-* Fri Feb 06 2026 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.9.0-0.1-beta2
-- Rebase to PKI 11.9.0-beta1
-- Resolves: RHEL-143038
-- Resolves: RHEL-79552
-- Resolves: RHEL-75980
-
-* Thu Jan 22 2026 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.9.0-0.1-beta1
-- Rebase to PKI 11.9.0-beta1
-- Resolves: RHEL-143038
-- Resolves: RHEL-79552
-
-* Mon Nov 17 2025 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.7.1-1
-- Rebase to PKI 11.7.1
-- Resolves: RHEL-76752
-- Resolves: RHEL-108293
-- Resolves: RHEL-27181
-
-* Wed Aug 6 2025 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.7.0-2
-- Rebase to PKI 11.7.0
-- Resolves: RHEL-99832
-
-* Sun Feb 16 2025 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.6.0-1
-- Rebase to PKI 11.6.0
-- Resolves: RHEL-70108
-- Resolves: RHEL-75585
-- Resolves: RHEL-75546
-- Resolves: RHEL-74371
-- Resolves: RHEL-63015
-
-* Wed Feb  5 2025 Joe Orton <jorton@redhat.com> - 11.6.0-0.3.alpha2
-- update to use tomcat9
-  Resolves: RHEL-78038
-- fix FTBFS
-
-* Mon Dec 09 2024 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.6.0-alpha2
-- Rebase to PKI 11.6.0-alpha2
-
-* Thu Aug 22 2024 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.5.4-3
-- Fix JAXB library filename
-
-* Fri Aug 16 2024 Andrew Hughes <gnu.andrew@redhat.com> - 11.5.4-2
-- Rebuilt with java-21-openjdk as default JDK:
-  https://issues.redhat.com/browse/RHEL-34597
-- Resolves: RHEL-54649
-
-* Thu Aug 08 2024 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.5.4-1
-- Rebase to PKI 11.5.4
-- Bundle Jakarta libraries
-
-* Tue Jul 16 2024 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.5.3-1
-- Rebase to PKI 11.5.3
-- Bundle RESTEasy and Jackson libraries
-
-* Wed Jul 03 2024 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.5.2-1
-- Rebase to PKI 11.5.2
-- CVE-2023-4727 pki-core: dogtag ca: token authentication bypass vulnerability
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 11.5.0-2.1
-- Bump release for June 2024 mass rebuild
-
-* Fri May 10 2024 Red Hat PKI Team <rhcs-maint@redhat.com> - 11.5.0-2
-- Rebase to PKI 11.5.0

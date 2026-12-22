@@ -1,28 +1,19 @@
 %global         majorminor 1.0
 %global         _gobject_introspection  1.31.1
 
-# Only have extras package on fedora
 %bcond aom %{defined fedora}
 %bcond extras %{defined fedora}
 %bcond opencv %{defined fedora}
 %bcond openh264 %{defined fedora}
 %bcond svtav1 %{defined fedora}
-# requires new webrtc-audio-processing-1
 %bcond webrtcdsp %[ %{defined fedora} || 0%{?rhel} >= 10 ]
-# The 1394 stack is not built on s390x
-# libldac is not built on s390x, see rhbz#1677491
 %ifnarch s390x
 %bcond dc1394 %{defined fedora}
 %bcond ldac %{defined fedora}
 %endif
-# VPL runtimes (intel-mediasdk/intel-vpl-gpu-rt) are x86_64 only
 %ifarch x86_64
 %bcond qsv %{defined fedora}
 %endif
-
-#global gitrel     140
-#global gitcommit  4ca3a22b6b33ad8be4383063e76f79c4d346535d
-#global shortcommit %(c=%{gitcommit}; echo ${c:0:5})
 
 Name:           gstreamer1-plugins-bad-free
 Version:        1.26.7
@@ -32,45 +23,28 @@ Summary:        GStreamer streaming media framework "bad" plugins
 License:        LGPLv2+ and LGPLv2
 URL:            http://gstreamer.freedesktop.org/
 %if 0%{?gitrel}
-# git clone git://anongit.freedesktop.org/gstreamer/gst-plugins-bad
-# cd gst-plugins-bad; git reset --hard %{gitcommit}; ./autogen.sh; make; make distcheck
 Source0:        gst-plugins-bad-%{version}.tar.xz
 %else
 Source:         https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-%{version}.tar.xz
 %endif
 
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/5622
 Patch:          openh264-add-license-file.patch
 Patch:          0001-dvbsuboverlay-Mark-parsed-byte-array-as-const.patch
 Patch:          0002-dvbsuboverlay-Add-missing-bounds-checks-to-the-parse.patch
 Patch:          0003-dvbsuboverlay-Avoid-integer-overflows-and-unreasonab.patch
 Patch:          0004-libs-jpegparser-boundary-checks-before-copying-it.patch
-# https://issues.redhat.com/browse/RHEL-184463
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/1ca88138fb0f8562861956b66a0c98406bcb7370
 Patch:          gstreamer1-plugins-bad-free-1.26.7-CVE-2026-52720.patch
-# https://issues.redhat.com/browse/RHEL-193549
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/12054
 Patch:          gstreamer1-plugins-bad-free-1.26.7-CVE-2026-59691.patch
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/12053
 Patch:          0005-dtlsconnection-Allocate-large-enough-buffer-for-the-.patch
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/11869
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/6c146775d784bbe91ff7afc6701ba351306282ce
 Patch:          gstreamer1-plugins-bad-free-1.26.7-CVE-2026-52722.patch
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/c97cce5f187fa40d389256ce6c6da68f159bb8bd
 Patch:          gstreamer1-plugins-bad-free-1.26.7-CVE-2026-52719.patch
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/11829
 Patch:          0005-av1parser-Fix-bytes-bits-confusion-when-parsing-tile.patch
-# https://issues.redhat.com/browse/RHEL-235501
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/12235
 Patch:          gstreamer1-plugins-bad-free-1.26.7-CVE-2026-19387.patch
-# https://issues.redhat.com/browse/RHEL-297930
-# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/11241
 Patch:          gstreamer1-plugins-bad-free-1.26.7-CVE-2026-119777.patch
 
 BuildRequires:  meson >= 0.48.0
 BuildRequires:  gcc-c++
 %ifarch x86_64
-# work around https://bugzilla.redhat.com/show_bug.cgi?id=2352531
 BuildRequires:  libatomic
 %endif
 BuildRequires:  gstreamer1-devel >= %{version}
@@ -171,9 +145,7 @@ BuildRequires:  pkgconfig(zxing)
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
-# dvdspu, faad used to be shipped in -freeworld
 Conflicts: gstreamer1-plugins-bad-freeworld < 1:1.26.2-2
-# Plugins get moved around from time to time
 Conflicts: %{name}-extras < %{version}-%{release}
 
 %description
@@ -182,7 +154,6 @@ operate on media data.
 
 This package contains plug-ins that aren't tested well enough, or the code
 is not of good enough quality.
-
 
 %if %{with extras}
 %package extras
@@ -201,7 +172,6 @@ extra "bad" plugins for sources (mythtv), sinks (fbdev) and
 effects (pitch) which are not used very much and require additional
 libraries to be installed.
 
-
 %package zbar
 Summary:         GStreamer "bad" plugins zbar plugin
 Requires:        %{name}%{?_isa} = %{version}-%{release}
@@ -215,7 +185,6 @@ or the code is not of good enough quality.
 
 This package (%{name}-zbar) contains the zbar
 plugin which allows decode bar codes.
-
 
 %package fluidsynth
 Summary:         GStreamer "bad" plugins fluidsynth plugin
@@ -232,7 +201,6 @@ or the code is not of good enough quality.
 This package (%{name}-fluidsynth) contains the fluidsynth
 plugin which allows playback of midi files.
 
-
 %package lv2
 Summary:         GStreamer "bad" plugins LV2 plugin
 Requires:        %{name}%{?_isa} = %{version}-%{release}
@@ -248,7 +216,6 @@ or the code is not of good enough quality.
 This package (%{name}-lv2) contains the lv2 plugin which allows using
 LV2 audio plugins (which need to be installed separately).
 
-
 %package wildmidi
 Summary:         GStreamer "bad" plugins wildmidi plugin
 Requires:        %{name}%{?_isa} = %{version}-%{release}
@@ -263,7 +230,6 @@ or the code is not of good enough quality.
 This package (%{name}-wildmidi) contains the wildmidi
 plugin which allows playback of midi files.
 %endif
-
 
 %if %{with opencv}
 %package opencv
@@ -281,13 +247,10 @@ or the code is not of good enough quality.
 This package (%{name}-opencv) contains the OpenCV plugins.
 %endif
 
-
 %if %{with openh264}
 %package -n gstreamer1-plugin-openh264
 Summary:        GStreamer OpenH264 plugin
-# Automatically converted from old format: LGPL-2.0-or-later AND BSD-2-Clause - review is highly recommended.
 License:        LGPL-2.0-or-later AND BSD-2-Clause
-# Prefer actual openh264 library over the noopenh264 stub
 Suggests:       openh264%{_isa}
 
 %description -n gstreamer1-plugin-openh264
@@ -296,7 +259,6 @@ operate on media data.
 
 This package contains the OpenH264 plugin.
 %endif
-
 
 %package libs
 Summary:        Runtime libraries for the GStreamer media framework "bad" plug-ins
@@ -307,7 +269,6 @@ operate on media data.
 
 This package contains the runtime libraries for plugins that
 aren't tested well enough, or the code is not of good enough quality.
-
 
 %package devel
 Summary:        Development files for the GStreamer media framework "bad" plug-ins
@@ -320,7 +281,6 @@ operate on media data.
 
 This package contains the development files for the plug-ins that
 aren't tested well enough, or the code is not of good enough quality.
-
 
 %prep
 %autosetup -n gst-plugins-bad-%{version} -p3
@@ -434,18 +394,10 @@ aren't tested well enough, or the code is not of good enough quality.
 %meson_install
 
 %if %{with opencv}
-# no pkgconfig file or GIR, nothing aside from the plugin uses the library
 rm -f $RPM_BUILD_ROOT%{_includedir}/gstreamer-%{majorminor}/gst/opencv/*
 rm -f $RPM_BUILD_ROOT%{_libdir}/libgstopencv-%{majorminor}.so
 %endif
 
-# Register as an AppStream component to be visible in the software center
-#
-# NOTE: It would be *awesome* if this file was maintained by the upstream
-# project, translated and installed into the right place during `make install`.
-#
-# See http://www.freedesktop.org/software/appstream/docs/ for more details.
-#
 mkdir -p $RPM_BUILD_ROOT%{_metainfodir}
 cat > $RPM_BUILD_ROOT%{_metainfodir}/gstreamer-bad-free.appdata.xml <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -533,7 +485,6 @@ EOF
 %{_metainfodir}/gstreamer-bad-free.appdata.xml
 %{_bindir}/gst-transcoder-%{majorminor}
 
-# presets
 %dir %{_datadir}/gstreamer-%{majorminor}/
 %dir %{_datadir}/gstreamer-%{majorminor}/presets/
 %{_datadir}/gstreamer-%{majorminor}/presets/GstFreeverb.prs
@@ -553,7 +504,6 @@ EOF
 %dir %{_datadir}/gstreamer-%{majorminor}/encoding-profiles/online-services/
 %{_datadir}/gstreamer-%{majorminor}/encoding-profiles/online-services/youtube.gep
 
-# Plugins without external dependencies
 %{_libdir}/gstreamer-%{majorminor}/libgstaccurip.so
 %{_libdir}/gstreamer-%{majorminor}/libgstadpcmdec.so
 %{_libdir}/gstreamer-%{majorminor}/libgstadpcmenc.so
@@ -628,7 +578,6 @@ EOF
 %{_libdir}/gstreamer-%{majorminor}/libgstmse.so
 %{_libdir}/gstreamer-%{majorminor}/libgstunixfd.so
 
-# System (Linux) specific plugins
 %{_libdir}/gstreamer-%{majorminor}/libgstbluez.so
 %{_libdir}/gstreamer-%{majorminor}/libgstdvb.so
 %if %{with extras}
@@ -641,8 +590,6 @@ EOF
 %{_libdir}/gstreamer-%{majorminor}/libgstuvcgadget.so
 %{_libdir}/gstreamer-%{majorminor}/libgstuvch264.so
 %{_libdir}/gstreamer-%{majorminor}/libgstv4l2codecs.so
-
-# Plugins with external dependencies
 
 %{_libdir}/gstreamer-%{majorminor}/libgstaes.so
 %{_libdir}/gstreamer-%{majorminor}/libgstanalyticsoverlay.so
@@ -687,16 +634,12 @@ EOF
 %{_libdir}/gstreamer-%{majorminor}/libgstwebrtc.so
 %endif
 
-#debugging plugin
 %{_libdir}/gstreamer-%{majorminor}/libgstdebugutilsbad.so
-
 
 %if %{with extras}
 %files extras
-# presets
 %{_datadir}/gstreamer-%{majorminor}/presets/GstVoAmrwbEnc.prs
 
-# Plugins with external dependencies
 %{_libdir}/gstreamer-%{majorminor}/libgstassrender.so
 %{_libdir}/gstreamer-%{majorminor}/libgstavtp.so
 %{_libdir}/gstreamer-%{majorminor}/libgstbs2b.so
@@ -725,25 +668,20 @@ EOF
 %{_libdir}/gstreamer-%{majorminor}/libgstzxing.so
 
 %files lv2
-# Plugins with external dependencies
 %{_libdir}/gstreamer-%{majorminor}/libgstlv2.so
 
 %files zbar
-# Plugins with external dependencies
 %{_libdir}/gstreamer-%{majorminor}/libgstzbar.so
 
 %files fluidsynth
-# Plugins with external dependencies
 %{_libdir}/gstreamer-%{majorminor}/libgstfluidsynthmidi.so
 
 %files wildmidi
-# Plugins with external dependencies
 %{_libdir}/gstreamer-%{majorminor}/libgstwildmidi.so
 %endif
 
 %if %{with opencv}
 %files opencv
-# Plugins with external dependencies
 %{_libdir}/gstreamer-%{majorminor}/libgstopencv.so
 %{_libdir}/libgstopencv-%{majorminor}.so.0{,.*}
 %endif
@@ -870,7 +808,6 @@ EOF
 %{_includedir}/gstreamer-%{majorminor}/gst/wayland/
 %{_includedir}/gstreamer-%{majorminor}/gst/webrtc/
 
-# pkg-config files
 %{_libdir}/pkgconfig/gstreamer-analytics-%{majorminor}.pc
 %{_libdir}/pkgconfig/gstreamer-bad-audio-%{majorminor}.pc
 %{_libdir}/pkgconfig/gstreamer-cuda-%{majorminor}.pc
@@ -892,777 +829,3 @@ EOF
 %if %{with extras}
 %{_libdir}/pkgconfig/gstreamer-webrtc-nice-%{majorminor}.pc
 %endif
-
-
-%changelog
-* Sat Oct 31 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-9.1
-- CVE-2026-119777 gstreamer1-plugins-bad-free: gstreamer1-plugins-bad-free: stack buffer overflow in H.266/VVC parser
-  Resolves: RHEL-297930
-
-* Tue Aug 18 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-9
-- Fix CVE-2026-19387: ADPCM decoder input validation fixes
-  Resolves: RHEL-235501
-
-* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-8
-- Fix bytes/bits confusion in AV1 parser when parsing tile data size
-  Resolves: RHEL-184392
-
-* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-7
-- Fix CVE-2026-52719: out-of-bounds read in VA JPEG decoder
-  Resolves: RHEL-184407
-
-* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-6
-- Fix integer overflows in vmnc decoder (CVE-2026-52722)
-  Resolves: RHEL-184427
-
-* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-5
-- Fix CVE-2026-59692: DTLS connection buffer overflow in certificate DN
-  Resolves: RHEL-193566
-
-* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-4
-- Fix CVE-2026-59691: rfbsrc bpp handling in hextile and color reads
-  Resolves: RHEL-193549
-
-* Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-3
-- Fix for CVE-2026-52720 in librfb plugin
-  Resolves: RHEL-184463
-
-* Tue Mar 31 2026 Wim Taymans <wtaymans@redhat.com> - 1.26.7-2
-- Add patches for CVE-2026-2923 and CVE-2026-3082
-  Resolves: RHEL-156118, RHEL-156189
-
-* Tue Nov 04 2025 Wim Taymans <wtaymans@redhat.com> - 1.26.7-1
-- Update to 1.26.7
-  Resolves: RHEL-126057
-
-* Tue Jun 17 2025 Wim Taymans <wtaymans@redhat.com> - 1.26.2-1
-- Update to 1.26.2
-  Resolves: DESKTOP-1858
-
-* Mon May 26 2025 Wim Taymans <wtaymans@redhat.com> - 1.24.11-2
-- fix for CVE-2025-3887
-  Resolves: RHEL-93045
-
-* Tue Jan 14 2025 Wim Taymans <wtaymans@redhat.com> - 1.24.11-1
-- Update to 1.24.11
-  Resolves: RHEL-73674
-
-* Thu Dec 12 2024 Wim Taymans <wtaymans@redhat.com> - 1.24.10-1
-- Update to 1.24.10
-  Resolves: RHEL-70406
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.24.6-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jul 29 2024 Gwyn Ciesla <gwync@protonmail.com> - 1.24.6-1
-- 1.24.6
-
-* Thu Jul 25 2024 Sérgio Basto <sergio@serjux.com> - 1.24.5-3
-- Rebuild for opencv 4.10.0
-
-* Thu Jul 18 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.24.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
-
-* Fri Jun 21 2024 Gwyn Ciesla <gwync@protonmail.com> - 1.24.5-1
-- 1.24.5
-
-* Thu May 30 2024 Robert-André Mauchin <zebob.m@gmail.com> - 1.24.4-2
-- Rebuild for svt-av1 2.1.0
-
-* Wed May 29 2024 Gwyn Ciesla <gwync@protonmail.com> - 1.24.4-1
-- 1.24.4
-
-* Tue Apr 30 2024 Gwyn Ciesla <gwync@protonmail.com> - 1.24.3-1
-- 1.24.3
-
-* Mon Apr 22 2024 Gwyn Ciesla <gwync@protonmail.com> - 1.24.0-3
-- openexr rebuild
-
-* Wed Mar 13 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 1.24.0-2
-- Re-enable webrtcdsp for f40+ and ELN
-
-* Tue Mar 05 2024 Wim Taymans <wtaymans@redhat.com> - 1.24.0-1
-- Update to 1.24.0
-
-* Thu Feb 08 2024 Kalev Lember <klember@redhat.com> - 1.22.9-3
-- Add gstreamer1-plugin-openh264 subpackage with the openh264 plugin
-
-* Tue Feb 06 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 1.22.9-2
-- Rebuilt for opencv-4.9.0
-
-* Thu Jan 25 2024 Gwyn Ciesla <gwync@protonmail.com> - 1.22.9-1
-- 1.22.9
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.22.8-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jan 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.22.8-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 08 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 1.22.8-3
-- Backport of "va: fixes for Mesa driver"
-- Resolves: rhbz#2256693
-
-* Wed Dec 20 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 1.22.8-2
-- Enable dvbsuboverlay and siren plugins
-- Enable avtp, dtsdec, and flite plugins in extras
-
-* Mon Dec 18 2023 Gwyn Ciesla <gwync@protonmail.com> - 1.22.8-1
-- 1.22.8
-
-* Tue Nov 21 2023 Michael Catanzaro <mcatanzaro@redhat.com> - 1.22.7-2
-- Move gstva from extras into main package
-
-* Tue Nov 14 2023 Gwyn Ciesla <gwync@protonmail.com> - 1.22.7-1
-- 1.22.7
-
-* Fri Sep 22 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 1.22.5-2
-- Separate libs subpackage
-- Enable opencv as separate subpackage
-
-* Fri Jul 21 2023 Wim Taymans <wtaymans@redhat.com> - 1.22.5-1
-- Update to 1.22.5
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.22.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu May 25 2023 Wim Taymans <wtaymans@redhat.com> - 1.22.3-1
-- Update to 1.22.3
-
-* Sun May 21 2023 Sérgio Basto <sergio@serjux.com> - 1.22.2-4
-- Remove obsolete of plugins-bad-freeworld to workaround a dnf bug
-  https://bugzilla.redhat.com/show_bug.cgi?id=1867376#c9
-
-* Thu Apr 27 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 1.22.2-3
-- Fix migration of musepack and voamrwbenc to -bad-free-extras
-
-* Mon Apr 24 2023 Yaakov Selkowitz <yselkowi@redhat.com> - 1.22.2-2
-- Enable musepack and voamrwbenc in extras
-
-* Thu Apr 13 2023 Wim Taymans <wtaymans@redhat.com> - 1.22.2-1
-- Update to 1.22.2
-
-* Mon Mar 13 2023 Wim Taymans <wtaymans@redhat.com> - 1.22.1-1
-- Update to 1.22.1
-
-* Tue Jan 24 2023 Wim Taymans <wtaymans@redhat.com> - 1.22.0-1
-- Update to 1.22.0
-
-* Fri Jan 20 2023 Wim Taymans <wtaymans@redhat.com> - 1.21.90-1
-- Update to 1.21.90
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.20.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Jan 11 2023 Wim Taymans <wtaymans@redhat.com> - 1.20.5-1
-- Update to 1.20.5
-- Remove unwanted crypto dependencies.
-
-* Mon Nov 14 2022 Stephen Gallagher <sgallagh@redhat.com> - 1.20.4-2
-- Drop vdpau configure option
-- The libgstva plugin is now excluded from file listings when disabled
-- Resolves: rhbz#2141093
-
-* Thu Oct 13 2022 Wim Taymans <wtaymans@redhat.com> - 1.20.4-1
-- Update to 1.20.4
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.20.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Jul 18 2022 Wim Taymans <wtaymans@redhat.com> - 1.20.3-1
-- Update to 1.20.3
-
-* Wed Jun 22 2022 Robert-André Mauchin <zebob.m@gmail.com> - 1.20.0-4
-- Rebuilt for new aom
-
-* Sat Jun 18 2022 Scott Talbert <swt@techie.net> - 1.20.0-3
-- Rebuild for srt-1.5.0 (#2097636, #2098341)
-
-* Fri May 20 2022 Sandro Mani <manisandro@gmail.com> - 1.20.0-2
-- Rebuild for gdal-3.5.0 and/or openjpeg-2.5.0
-
-* Fri Feb 4 2022 Wim Taymans <wtaymans@redhat.com> - 1.20.0-1
-- Update to 1.20.0
-
-* Thu Feb 03 2022 Scott Talbert <swt@techie.net> - 1.19.3-6
-- Enable rtmp2 plugin (#1915517)
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.19.3-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Mon Jan 10 2022 Scott Talbert <swt@techie.net> - 1.19.3-4
-- Fix GstPlayer with GstPlayerVideoOverlayVideoRenderer (#2035937)
-
-* Mon Jan 10 2022 Scott Talbert <swt@techie.net> - 1.19.3-3
-- Add BR for wayland-protocols-devel to fix another FTBFS
-
-* Mon Nov 22 2021 Scott Talbert <swt@techie.net> - 1.19.3-2
-- Fix FTBFS with meson 0.60.1 (#2025782)
-
-* Thu Nov 11 2021 Wim Taymans <wtaymans@redhat.com> - 1.19.3-1
-- Update to 1.19.3
-- Remove ofa plugin, is was removed
-
-* Thu Sep 23 2021 Wim Taymans <wtaymans@redhat.com> - 1.19.2-1
-- Update to 1.19.2
-
-* Tue Sep 14 2021 Sahana Prasad <sahana@redhat.com> - 1.19.1-8
-- Rebuilt with OpenSSL 3.0.0
-
-* Sat Aug 21 2021 Richard Shaw <hobbes1069@gmail.com> - 1.19.1-7
-- Rebuild for OpenEXR/Imath 3.1.
-
-* Tue Aug 10 2021 Richard Shaw <hobbes1069@gmail.com> - 1.19.1-6
-- Rebuild for OpenEXR 3.
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.19.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Jul 19 2021 Wim Taymans <wtaymans@redhat.com> - 1.19.1-4
-- Enable sctp plugin
-
-* Mon Jun 21 2021 Gwyn Ciesla <gwync@protonmail.com> - 1.19.1-3
-- Fluidsynth rebuild.
-
-* Sun Jun 13 2021 Robert-André Mauchin <zebob.m@gmail.com> - 1.19.1-2
-- Rebuilt for aom v3.1.1
-
-* Thu Jun 03 2021 Wim Taymans <wtaymans@redhat.com> - 1.19.1-1
-- Update to 1.19.1
-
-* Wed May 26 2021 Nicolas Chauvet <kwizart@gmail.com> - 1.18.4-3
-- Rebuilt for srt
-
-* Tue Apr 6 2021 Wim Taymans <wtaymans@redhat.com> - 1.18.4-2
-- Add patch to fix multilib issues with vulkan (#1915341)
-
-* Tue Mar 16 2021 Wim Taymans <wtaymans@redhat.com> - 1.18.4-1
-- Update to 1.18.4
-
-* Tue Mar 09 2021 Wim Taymans <wtaymans@redhat.com> - 1.18.2-9
-- Fix typo when disabling microdns
-
-* Thu Feb 25 2021 Wim Taymans <wtaymans@redhat.com> - 1.18.2-8
-- Move ladspa, microdns, openmpt, srt and zvbi to extras
-
-* Mon Feb 08 2021 Wim Taymans <wtaymans@redhat.com> - 1.18.2-7
-- Rebuild for updated libmicrodns
-
-* Wed Jan 20 2021 Wim Taymans <wtaymans@redhat.com> - 1.18.2-6
-- Move libaom to extras
-- Remove unused musepack buildreq
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.18.2-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Sun Jan 24 2021 Leigh Scott <leigh123linux@gmail.com> - 1.18.2-4
-- Rebuild for new libmicrodns .so version
-
-* Tue Jan 12 2021 Wim Taymans <wtaymans@redhat.com> - 1.18.2-3
-- Move libnice and webrtc to extras
-
-* Fri Jan 01 2021 Richard Shaw <hobbes1069@gmail.com> - 1.18.2-2
-- Rebuild for OpenEXR 2.5.3.
-
-* Thu Dec 10 2020 Wim Taymans <wtaymans@redhat.com> - 1.18.2-1
-- Update to 1.18.2
-
-* Fri Oct 30 2020 Wim Taymans <wtaymans@redhat.com> - 1.18.1-1
-- Update to 1.18.1
-- Remove COPYING.LIB
-
-* Mon Oct 19 2020 Troy Dawson <tdawson@redhat.com> - 1.18.0-5
-- Do not run va tests when va is disabled
-
-* Sat Oct 17 2020 Dominik Mierzejewski <rpm@greysector.net> - 1.18.0-4
-- rebuild for libdvdread-6.1 ABI bump
-
-* Tue Sep 22 2020 Gwyn Ciesla <gwync@protonmail.com> - 1.18.0-3
-- Obsolete/Provide gst-transcoder
-
-* Thu Sep 10 2020 Adam Williamson <awilliam@redhat.com> - 1.18.0-2
-- Disable opencv again (pulls in huge number of deps)
-
-* Tue Sep 8 2020 Wim Taymans <wtaymans@redhat.com> - 1.18.0-1
-- Update to 1.18.0
-- Enable opencv
-
-* Fri Aug 21 2020 Wim Taymans <wtaymans@redhat.com> - 1.17.90-1
-- Update to 1.17.90
-- Remove obsolete -bad-transcoder .pc file
-- Add vulkan wayland
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.17.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Tue Jul 07 2020 Robert-André Mauchin <zebob.m@gmail.com> - 1.17.2-2
-- Rebuilt for aom 2.0.0
-
-* Mon Jul 6 2020 Wim Taymans <wtaymans@redhat.com> - 1.17.2-1
-- Update to 1.17.2
-- Add new libva plugin
-- Add new pkgconfig files
-
-* Mon Jun 22 2020 Wim Taymans <wtaymans@redhat.com> - 1.17.1-1
-- Update to 1.17.1
-- Add sources
-- Disable wpe for now
-
-* Fri Mar 20 2020 Debarshi Ray <rishi@fedoraproject.org> - 1.16.2-4
-- Enable the spandsp plugin
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.16.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Tue Jan 7 2020 Tom Callaway <spot@fedoraproject.org> - 1.16.2-2
-- rebuild for libsrtp2
-
-* Thu Jan 2 2020 Wim Taymans <wtaymans@redhat.com> - 1.16.2-1
-- Update to 1.16.2
-
-* Fri Nov 15 2019 Dominik 'Rathann' Mierzejewski <rpm@greysector.net> - 1.16.1-3
-- rebuild for libdvdread ABI bump
-
-* Fri Oct 04 2019 Kalev Lember <klember@redhat.com> - 1.16.1-2
-- Bump gstreamer1-plugins-bad-nonfree obsoletes version
-
-* Tue Sep 24 2019 Wim Taymans <wtaymans@redhat.com> - 1.16.1-1
-- Update to 1.16.1
-
-* Mon Sep 23 2019 Kalev Lember <klember@redhat.com> - 1.16.0-4
-- Enable AAC support through fdk-aac-free
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.16.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Mon Jun 24 2019 Rex Dieter <rdieter@fedoraproject.org> - 1.16.0-2
-- BR: lilv-devel, enables lv2 plugin
-- use %%_metainfodir macro
-
-* Tue Apr 23 2019 Wim Taymans <wtaymans@redhat.com> - 1.16.0-1
-- Update to 1.16.0
-
-* Fri Mar 01 2019 Wim Taymans <wtaymans@redhat.com> - 1.15.2-1
-- Update to 1.15.2
-- The vcdsrc plugin was removed
-
-* Thu Feb 28 2019 Pete Walter <pwalter@fedoraproject.org> - 1.15.1-3
-- Update wayland deps
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.15.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Fri Jan 25 2019 Wim Taymans <wtaymans@redhat.com> - 1.15.1-1
-- Update to 1.15.1
-- Remove dependency on removed package
-- Add sctp and closedcaption plugins
-
-* Wed Oct 03 2018 Wim Taymans <wtaymans@redhat.com> - 1.14.4-1
-- Update to 1.14.4
-
-* Tue Sep 18 2018 Wim Taymans <wtaymans@redhat.com> - 1.14.3-1
-- Update to 1.14.3
-
-* Wed Aug 15 2018 Rex Dieter <rdieter@fedoraproject.org> - 1.14.2-2
-- Enable LV2 plugin support (#1616070)
-
-* Mon Jul 23 2018 Wim Taymans <wtaymans@redhat.com> - 1.14.2-1
-- Update to 1.14.2
-
-* Tue Jul 17 2018 Wim Taymans <wtaymans@redhat.org> - 1.14.1-7
-- Only build extras on Fedora
-- bluez is not in extras
-- vdpau is in extras
-
-* Tue Jul 17 2018 Wim Taymans <wtaymans@redhat.org> - 1.14.1-6
-- remove unused liboil BR
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.14.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Thu Jun 14 2018 Simone Caronni <negativo17@gmail.com> - 1.14.1-4
-- Rebuild for updated libass.
-
-* Fri May 25 2018 Wim Taymans <wtaymans@redhat.com> - 1.14.1-3
-- rebuild (#1581325) to update Provides
-
-* Tue May 22 2018 Rex Dieter <rdieter@fedoraproject.org> - 1.14.1-2
-- rebuild (file)
-
-* Mon May 21 2018 Wim Taymans <wtaymans@redhat.com> - 1.14.1-1
-- Update to 1.14.1
-- Use openjpeg2 instead of openjpeg (#1553079)
-
-* Thu May 10 2018 Wim Taymans <wtaymans@redhat.com> - 1.14.0-2
-- Add libnice-devel to get webrtc plugin (#1575244)
-
-* Tue Mar 20 2018 Wim Taymans <wtaymans@redhat.com> - 1.14.0-1
-- Update to 1.14.0
-- add webrtc gir and typelib
-
-* Wed Mar 14 2018 Wim Taymans <wtaymans@redhat.com> - 1.13.91-1
-- Update to 1.13.91
-
-* Mon Mar 5 2018 Wim Taymans <wtaymans@redhat.com> - 1.13.90-1
-- Update to 1.13.90
-- Add audiolatency
-- Schrodinger element was removed
-
-* Tue Feb 27 2018 Rex Dieter <rdieter@fedoraproject.org> - 1.13.1-2
-- drop -gtk subpkg, moved to gst1-plugins-good
-
-* Fri Feb 23 2018 Rex Dieter <rdieter@fedoraproject.org> - 1.13.1-1
-- 1.13.1
-- use %%ldconfig_scriptlets %%make_build %%make_install
-- fix rpath in gst-p-bad-cleanup.sh
-- tighten subpkg deps with %%{?_isa}
-- -gtk subpkg now empty.  FIXME
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.4-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Mon Jan 8 2018 Wim Taymans <wtaymans@redhat.com> - 1.12.4-2
-- Rebuild for chromaprint .so change
-
-* Mon Dec 11 2017 Wim Taymans <wtaymans@redhat.com> - 1.12.4-1
-- Update to 1.12.4
-
-* Fri Oct 13 2017 Troy Dawson <tdawson@redhat.com> - 1.12.3-3
-- Cleanup spec file conditionals
-
-* Sat Sep 30 2017 Jerry James <loganjerry@gmail.com> - 1.12.3-2
-- Rebuild for soundtouch 2.0.0
-
-* Tue Sep 19 2017 Wim Taymans <wtaymans@redhat.com> - 1.12.3-1
-- Update to 1.12.3
-
-* Wed Aug 02 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.2-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
-
-* Sun Jul 30 2017 Florian Weimer <fweimer@redhat.com> - 1.12.2-4
-- Rebuild with binutils fix for ppc64le (#1475636)
-
-* Thu Jul 27 2017 Jan Horak <jhorak@redhat.com> - 1.12.2-3
-- Added missing buildrequire on EGL
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Mon Jul 17 2017 Wim Taymans <wtaymans@redhat.com> - 1.12.2-1
-- Update to 1.12.2
-
-* Tue Jun 20 2017 Wim Taymans <wtaymans@redhat.com> - 1.12.1-1
-- Update to 1.12.1
-
-* Wed May 10 2017 Wim Taymans <wtaymans@redhat.com> - 1.12.0-1
-- Update to 1.12.0
-
-* Fri Apr 28 2017 Wim Taymans <wtaymans@redhat.com> - 1.11.91-1
-- Update to 1.11.91
-
-* Tue Apr 11 2017 Wim Taymans <wtaymans@redhat.com> - 1.11.90-1
-- Update to 1.11.90
-- Update plugin names
-- Remove old rawparse plugin
-- Add new allocator lib and legacyrawparse
-
-* Fri Feb 24 2017 Wim Taymans <wtaymans@redhat.com> - 1.11.2-1
-- Update to 1.11.2
-- add audiomixmatrix
-
-* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.11.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Wed Feb 01 2017 Sandro Mani <manisandro@gmail.com> - 1.11.1-2
-- Rebuild (libwebp)
-
-* Fri Jan 13 2017 Wim Taymans <wtaymans@redhat.com> - 1.11.1-1
-- Update to 1.11.1
-- Add audiobuffersplit
-- Dataurisrc was moved to core
-- Add ttmlsubs plugin
-
-* Mon Dec 05 2016 Wim Taymans <wtaymans@redhat.com> - 1.10.2-1
-- Update to 1.10.2
-
-* Mon Nov 28 2016 Wim Taymans <wtaymans@redhat.com> - 1.10.1-1
-- Update to 1.10.1
-
-* Thu Nov 03 2016 Wim Taymans <wtaymans@redhat.com> - 1.10.0-1
-- Update to 1.10.0
-
-* Sat Oct 01 2016 Wim Taymans <wtaymans@redhat.com> - 1.9.90-1
-- Update to 1.9.90
-
-* Fri Sep 02 2016 Wim Taymans <wtaymans@redhat.com> - 1.9.2-2
-- Rebuild
-
-* Thu Sep 01 2016 Wim Taymans <wtaymans@redhat.com> - 1.9.2-1
-- Update to 1.9.2
-
-* Fri Aug 26 2016 Hans de Goede <hdegoede@redhat.com> - 1.9.1-3
-- Rebuild for new wildmidi
-
-* Wed Aug 10 2016 Wim Taymans <wtaymans@redhat.com> - 1.9.1-2
-- Merge patches from Kevin Kofler (#1267665)
-- Split gtksink into a -gtk subpackage (#1295444)
-- Split wildmidi plugin into a -wildmidi subpackage (#1267665)
-- BR mesa-libGLES-devel to enable OpenGL ES 2 support in GstGL (#1308290)
-
-* Thu Jul 07 2016 Wim Taymans <wtaymans@redhat.com> - 1.9.1-1
-- Update to 1.9.1
-- add musepack plugin
-- add kmssink plugin
-
-* Thu Jun 09 2016 Wim Taymans <wtaymans@redhat.com> - 1.8.2-1
-- Update to 1.8.2
-
-* Sun May 08 2016 Wim Taymans <wtaymans@redhat.com> - 1.8.1-2
-- Rebuild for opencv
-- Disable opencv, the version is too new
-
-* Thu Apr 21 2016 Wim Taymans <wtaymans@redhat.com> - 1.8.1-1
-- Update to 1.8.1
-
-* Thu Mar 24 2016 Wim Taymans <wtaymans@redhat.com> - 1.8.0-1
-- Update to 1.8.0
-
-* Wed Mar 16 2016 Wim Taymans <wtaymans@redhat.com> - 1.7.91-1
-- Update to 1.7.91
-- The opus parse was not moved so we still need opus-devel and we still
-  ship a plugin.
-- the plugin was renamed to opusparse
-
-* Wed Mar 02 2016 Wim Taymans <wtaymans@redhat.com> - 1.7.90-1
-- Update to 1.7.90
-- the opus plugin was moved to -base.
-
-* Thu Feb 25 2016 Wim Taymans <wtaymans@redhat.com> - 1.7.2-2
-- Rebuild for soundtouch ABI break (#1311323)
-
-* Fri Feb 19 2016 Wim Taymans <wtaymans@redhat.com> - 1.7.2-1
-- Update to 1.7.2
-- remove rtpbad plugin, it was moved
-- add new libraries and netsim plugin
-
-* Tue Feb 16 2016 Wim Taymans <wtaymans@redhat.com> - 1.7.1-5
-- add chromaprint plugin
-
-* Thu Feb 04 2016 Ralf Corsépius <corsepiu@fedoraproject.org> - 1.7.1-4
-- Append --disable-fatal-warnings to %%configure to prevent
-  building from aborting for negligible warnings (Fix F24FTBFS)
-- Append --disable-silent-rules to %%configure to make
-  building verbose.
-- Don't remove buildroot before installing.
-
-* Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Tue Jan 5 2016 Wim Taymans <wtaymans@redhat.com> - 1.7.1-2
-- remove rpath from gtksink and mxf
-- Fix description line too long
-
-* Tue Jan 5 2016 Wim Taymans <wtaymans@redhat.com> - 1.7.1-1
-- Update to 1.7.1
-- rename fragmented -> hls
-- remove liveadder
-- add gstplayer
-- add teletextdec and videoframe_audiolevel
-
-* Mon Dec 28 2015 Rex Dieter <rdieter@fedoraproject.org> 1.6.2-2
-- rebuild (libwebp)
-
-* Tue Dec 15 2015 Wim Taymans <wtaymans@redhat.com> - 1.6.2-1
-- Update to 1.6.2
-
-* Mon Nov 9 2015 Wim Taymans <wtaymans@redhat.com> - 1.6.1-2
-- Enable more plugins: gtksink, webp, bluez, bs2b, gme, ofa, openal,
-  opencv, openjpeg
-
-* Mon Nov 2 2015 Wim Taymans <wtaymans@redhat.com> - 1.6.1-1
-- Update to 1.6.1
-
-* Sat Sep 26 2015 Kalev Lember <klember@redhat.com> - 1.6.0-1
-- Update to 1.6.0
-- Remove lib64 rpaths from a few more libraries
-- Use license macro for COPYING and COPYING.LIB
-
-* Mon Sep 21 2015 Wim Taymans <wtaymans@redhat.com> - 1.5.91-1
-- Update to 1.5.91
-
-* Fri Sep 18 2015 Richard Hughes <rhughes@redhat.com> - 1.5.90-3
-- Add optional data to AppStream metadata.
-
-* Mon Aug 24 2015 Wim Taymans <wtaymans@redhat.com> - 1.5.90-2
-- Enable uvch264
-
-* Wed Aug 19 2015 Wim Taymans <wtaymans@redhat.com> - 1.5.90-1
-- Update to 1.5.90
-
-* Thu Jun 25 2015 Wim Taymans <wtaymans@redhat.com> - 1.5.2-1
-- Update to 1.5.2
-
-* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.5.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
-
-* Mon Jun 08 2015 Wim Taymans <wtaymans@redhat.com> - 1.5.1-1
-- Update to 1.5.1
-- Drop old patch
-
-* Mon May 04 2015 Kalev Lember <kalevlember@gmail.com> - 1.4.5-5
-- Rebuilt for nettle soname bump
-
-* Sat May 02 2015 Kalev Lember <kalevlember@gmail.com> - 1.4.5-4
-- Rebuilt for GCC 5 C++11 ABI change
-
-* Wed Mar 25 2015 Richard Hughes <rhughes@redhat.com> - 1.4.5-3
-- Register as an AppStream component.
-
-* Fri Mar 06 2015 David Woodhouse <dwmw2@infradead.org> - 1.4.5-2
-- Fix RTP/RTCP muxing (#1199578)
-
-* Tue Feb 03 2015 Wim Taymans <wtaymans@redhat.com> - 1.4.5-1
-- Update to 1.4.5
-
-* Tue Nov 25 2014 Rex Dieter <rdieter@fedoraproject.org> 1.4.4-2
-- rebuild (openexr)
-
-* Fri Nov 14 2014 Kalev Lember <kalevlember@gmail.com> - 1.4.4-1
-- Update to 1.4.4
-
-* Fri Nov 14 2014 Tom Callaway <spot@fedoraproject.org> - 1.4.2-3
-- Rebuild for new libsrtp
-
-* Mon Sep 22 2014 Wim Taymans <wtaymans@redhat.com> - 1.4.2-2
-- Remove celt buildreq, the plugin was removed and so is celt-devel
-
-* Mon Sep 22 2014 Wim Taymans <wtaymans@redhat.com> - 1.4.2-1
-- Update to 1.4.2.
-
-* Fri Aug 29 2014 Wim Taymans <wtaymans@redhat.com> - 1.4.1-1
-- Update to 1.4.1.
-
-* Sat Aug 16 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.4.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
-
-* Tue Jul 22 2014 Wim Taymans <wtaymans@redhat.com> - 1.4.0-1
-- Update to 1.4.0.
-
-* Fri Jul 11 2014 Wim Taymans <wtaymans@redhat.com> - 1.3.91-1
-- Update to 1.3.91.
-- Remove old libraries
-
-* Tue Jun 17 2014 Wim Taymans <wtaymans@redhat.com> - 1.2.4-1
-- Update to 1.2.4.
-
-* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.2.3-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
-
-* Thu Mar 20 2014 Hans de Goede <hdegoede@}redhat.com> - 1.2.3-3
-- Put the fluidsynth plugin in its own subpackage and make it require
-  soundfont2-default (rhbz#1078925)
-
-* Wed Mar 19 2014 Peter Robinson <pbrobinson@fedoraproject.org> 1.2.3-2
-- Bump (libass)
-
-* Mon Feb 10 2014 Brian Pepple <bpepple@fedoraproject.org> - 1.2.3-1
-- Update to 1.2.3.
-
-* Thu Feb  6 2014 Brian Pepple <bpepple@fedoraproject.org> - 1.2.2-2
-- Build the srtp plugin. (#1055669)
-
-* Fri Dec 27 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.2.2-1
-- Update to 1.2.2.
-
-* Fri Nov 15 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.2.1-4
-- Build fluidsynth plugin. (#1024906)
-
-* Thu Nov 14 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.2.1-3
-- Add BR on gnutls-devel for HLS support. (#1030491)
-
-* Mon Nov 11 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.2.1-2
-- Build ladspa, libkate, and wildmidi plugins.
-
-* Mon Nov 11 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.2.1-1
-- Update to 1.2.1.
-
-* Fri Nov  8 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.2.0-3
-- Build gobject-introspection support. (#1028156)
-
-* Fri Oct 04 2013 Bastien Nocera <bnocera@redhat.com> 1.2.0-2
-- Build the wayland video output plugin
-
-* Tue Sep 24 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.2.0-1
-- Update to 1.2.0.
-
-* Thu Sep 19 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.1.90-1
-- Update to 1.1.90.
-
-* Wed Aug 28 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.1.4-1
-- Update to 1.1.4.
-
-* Mon Jul 29 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.1.3-1
-- Update to 1.1.3.
-
-* Fri Jul 12 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.1.2-1
-- Update to 1.1.2.
-
-* Tue May 07 2013 Colin Walters <walters@verbum.org> - 1.0.7-2
-- Move libgstdecklink to its correct place in extras; needed for RHEL
-
-* Fri Apr 26 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.0.7-1
-- Update to 1.0.7.
-
-* Sun Mar 24 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.0.6-1
-- Update to 1.0.6.
-- Drop BR on PyXML.
-
-* Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.0.5-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
-
-* Tue Jan  8 2013 Brian Pepple <bpepple@fedoraproject.org> - 1.0.5-1
-- Update to 1.0.5
-
-* Wed Dec 19 2012 Brian Pepple <bpepple@fedoraproject.org> - 1.0.4-1
-- Update to 1.0.4
-
-* Wed Nov 21 2012 Brian Pepple <bpepple@fedoraproject.org> - 1.0.3-1
-- Update to 1.0.3
-
-* Thu Oct 25 2012 Brian Pepple <bpepple@fedoraproject.org> - 1.0.2-1
-- Update to 1.0.2
-
-* Sun Oct  7 2012 Brian Pepple <bpepple@fedoraproject.org> - 1.0.1-1
-- Update to 1.0.1
-- Add frei0r plugin to file list.
-
-* Mon Oct  1 2012 Peter Robinson <pbrobinson@fedoraproject.org> - 1.0.0-3
-- Enable verbose build
-
-* Wed Sep 26 2012 Brian Pepple <bpepple@fedoraproject.org> - 1.0.0-2
-- Build opus plugin.
-
-* Mon Sep 24 2012 Brian Pepple <bpepple@fedoraproject.org> - 1.0.0-1
-- Update to 1.0.0.
-
-* Thu Sep 20 2012 Bastien Nocera <bnocera@redhat.com> 0.11.99-2
-- The soundtouch-devel BR should be on, even with extras disabled
-
-* Wed Sep 19 2012 Brian Pepple <bpepple@fedoraproject.org> - 0.11.99-1
-- Update to 0.11.99
-
-* Fri Sep 14 2012 Brian Pepple <bpepple@fedoraproject.org> - 0.11.94-1
-- Update to 0.11.94.
-
-* Sat Aug 18 2012 Brian Pepple <bpepple@fedoraproject.org> - 0.11.93-2
-- Fix permission on tarball clean-up script.
-- Re-enable soundtouch-devel.
-- Add COPYING.LIB to package.
-- Use %%global instead of %%define.
-
-* Wed Aug 15 2012 Brian Pepple <bpepple@fedoraproject.org> - 0.11.93-1
-- Update to 0.11.93.
-
-* Fri Jul 20 2012 Brian Pepple <bpepple@fedoraproject.org> - 0.11.92-1
-- Initial Fedora spec file.

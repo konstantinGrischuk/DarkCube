@@ -1,29 +1,19 @@
-# Plain package name for cases, where %%{name} differs (e.g. for versioned packages)
 %global majorname mariadb
 %global package_version 11.8.8
 %global majorversion %(echo %{package_version} | cut -d'.' -f1-2 )
 
-# Set if this package will be the default one in distribution
 %{!?mariadb_default:%global mariadb_default 0}
 
-# Regression tests may take a long time (many cores recommended), skip them by
 %{!?runselftest:%global runselftest 1}
 
-# Set this to 1 to see which tests fail, but 0 on production ready build
 %global ignore_testsuite_result 0
 
-# The last version on which the full testsuite has been run
-# In case of further rebuilds of that version, don't require full testsuite to be run
-# run only "main" suite
 %global last_tested_version 11.8.8
-# Set to 1 to force run the testsuite even if it was already tested in current version
 %global force_run_testsuite 0
 
-# Filtering: https://docs.fedoraproject.org/en-US/packaging-guidelines/AutoProvidesAndRequiresFiltering/
 %global __requires_exclude ^perl\\((hostnames|lib::mtr|lib::v1|mtr_|My::|wsrep)
 %global __provides_exclude_from ^(%{_datadir}/(mysql|mariadb-test)/.*|%{_libdir}/%{majorname}/plugin/.*\\.so)$
 
-# For some use cases we do not need some parts of the package. Set to "...with" to exclude
 %bcond_with    clibrary
 %bcond_with    config
 %bcond_without embedded
@@ -33,7 +23,6 @@
 %bcond_without errmsg
 %bcond_without backup
 
-# Package 'galera' (which is a run-time requirement for 'mariadb-server-galera') is no longer built for i686 architecture in Fedora
 %ifarch %{ix86}
 %bcond_with galera
 %else
@@ -44,7 +33,6 @@
 %bcond_without test
 %endif
 
-# Page compression algorithms for various storage engines
 %bcond_without lz4
 %bcond_without bzip2
 %bcond_without lzo
@@ -56,31 +44,22 @@
 %bcond_with lzma
 %endif
 
-# Aditional SELinux rules from a standalone package 'mysql-selinux' (that holds rules shared between MariaDB and MySQL)
 %bcond_without require_mysql_selinux
 
-# For deep debugging we need to build binaries with extra debug info
 %bcond_with    debug
 
-# Authentication plugins
 %bcond_without gssapi
 %if !0%{?flatpak}
 %bcond_without pam
 %endif
 %if 0%{?fedora}
-# MariaDB upstream packages this as a separate subpackage
 %bcond_without hashicorp
 %else
 %bcond_with hashicorp
 %endif
 
-# The Open Query GRAPH engine (OQGRAPH) is a computation engine allowing
-# hierarchies and more complex graph structures to be handled in a relational fashion
 %bcond_without oqgraph
 
-# Other plugins
-# S3 storage engine
-#   https://mariadb.com/kb/en/s3-storage-engine/
 %if 0%{?fedora}
 %bcond_without cracklib
 %bcond_without connect
@@ -93,14 +72,6 @@
 %bcond_with s3
 %endif
 
-# Mroonga engine
-#   https://mariadb.com/kb/en/mariadb/about-mroonga/
-#   Current version in MariaDB, 7.07, only supports the x86_64
-#   Mroonga upstream warns about using 32-bit package: http://mroonga.org/docs/install.html
-# RocksDB engine
-#   https://mariadb.com/kb/en/library/about-myrocks-for-mariadb/
-#   RocksDB engine is available only for x86_64
-#   RocksDB may be built with jemalloc, if specified in CMake
 %ifarch x86_64
 %if 0%{?fedora}
 %bcond_without mroonga
@@ -111,12 +82,8 @@
 %endif
 %endif
 
-
 %global selinuxtype targeted
 
-# MariaDB 10.0 and later requires pcre >= 10.34, otherwise we need to use
-# the bundled library, since the package cannot be build with older version
-#   https://mariadb.com/kb/en/pcre/
 %bcond bundled_pcre 1
 %if %{with bundled_pcre}
 %global pcre_bundled_version 10.47
@@ -125,10 +92,6 @@
 %global pcre_patch_dir ""
 %endif
 
-# To avoid issues with a breaking change in FMT library, bundle it on systems where FMT wasn't fixed yet
-# See mariadb-libfmt.patch for detailed description.
-# As the breaking issues are no longer present in fedora 41
-# and higher, this issue only remains in rhel
 %if 0%{?rhel}
 %bcond bundled_fmt 1
 %else
@@ -139,18 +102,13 @@
 %global fmt_bundled_version 12.1.0
 %endif
 
-# Include systemd files
 %global daemon_name      %{majorname}
 %global daemon_no_prefix %{majorname}
 
-# We define some system's well known locations here so we can use them easily
-# later when building to another location (like SCL)
 %global logrotateddir    %{_sysconfdir}/logrotate.d
 %global logfiledir       %{_localstatedir}/log/%{daemon_name}
 %global logfile          %{logfiledir}/%{daemon_name}.log
-# Directory for storing pid file
 %global pidfiledir       %{_rundir}/%{daemon_name}
-# Defining where database data live
 %global dbdatadir        %{_localstatedir}/lib/mysql
 
 %global sysusersd_contents $(echo "u mysql 27 'MariaDB and MySQL Server' %{dbdatadir} -")
@@ -161,14 +119,9 @@
     echo $TEMPFILE \
 )
 
-
-# Set explicit conflicts with 'mysql' packages
 %bcond_without conflicts_mysql
-# Set explicit conflicts with 'community-mysql' names, provided by 'mysql' packages
-#   'community-mysql' names are deprecated and to be removed in future Fedora
 %bcond_without conflicts_community_mysql
 
-# Make long macros shorter
 %global sameevr   %{epoch}:%{version}-%{release}
 
 Name:             %{majorname}%{majorversion}
@@ -202,57 +155,29 @@ Source50:         rh-skipped-tests-base.list
 Source51:         rh-skipped-tests-arm.list
 Source52:         rh-skipped-tests-s390.list
 Source53:         rh-skipped-tests-ppc.list
-# Red Hat OpenStack scripts:
-#   Clustercheck:
-#     Maintainer:
-#       Damien Ciabrini <dciabrin@redhat.com>
-#     Source / Upstream:
-#       Damien; based on https://github.com/olafz/percona-clustercheck
-#       not updated in 5 years; low-effort maintenance
-#     Purpose:
-#       In Openstack, galera is accessed like an A/P database, we have a
-#       load balancer (haproxy) that drives traffic to a single node and
-#       performs failover when the galera node monitor fails.
-#       clustercheck.sh is the monitoring script that is being called remotely
-#       by haproxy. It is a glue between haproxy and the local galera node that
-#       can run SQL commands to check whether the local galera is connected to the galera cluster.
-#     Proposed to MariaDB upstream: https://jira.mariadb.org/browse/MDEV-12442
-#       General upstream response was slightly positive
 Source70:         clustercheck.sh
 Source71:         LICENSE.clustercheck
 
-# Upstream said: "Generally MariaDB has more allows to allow for xtradb sst mechanism".
-# https://jira.mariadb.org/browse/MDEV-12646
 Source72:         mariadb-server-galera.cil
 
-# Script to support encrypted rsync transfers when SST is required between nodes.
-# https://github.com/dciabrin/wsrep_sst_rsync_tunnel/blob/master/wsrep_sst_rsync_tunnel
 Source73:         wsrep_sst_rsync_tunnel
 
-#   Patch4: Use the correct log file pathname for Red Hat installations
 Patch4:           %{majorname}-logrotate.patch
-#   Patch7: add to the CMake file all files where we want macros to be expanded
 Patch7:           %{majorname}-scripts.patch
-#   Patch9: pre-configure to comply with guidelines
 Patch9:           %{majorname}-ownsetup.patch
-#   Patch13: bundle the FMT library
 Patch13:          %{majorname}-libfmt.patch
-#   Patch14: make MTR port calculation reasonably predictable
 Patch14:          %{majorname}-mtr.patch
 
 Patch16:          %{majorname}-federated.patch
 Patch18:          pcre_bundling.patch
-#   Patch19: fix default Galera configuation file
 Patch19:          upstream_0a66c466f1772945d46b12bd340e1bd9adff4e9b.patch
 
 Patch20:          %{majorname}-pcre-CVE-2026-103111.patch
 Patch21:          %{majorname}-pcre-CVE-2026-86145.patch
 Patch22:          %{majorname}-pcre-CVE-2026-89161.patch
 
-# DarkCube Patch
 Patch1001: MDEV-40470-grant-proxy-empty-password-privilege-check.patch
 
-# This macro is used for package/sub-package names in the entire specfile
 %if %?mariadb_default
 %global pkgname %{majorname}
 %package -n %{pkgname}
@@ -267,7 +192,6 @@ BuildRequires:    multilib-rpm-config
 BuildRequires:    selinux-policy-devel
 BuildRequires:    systemd systemd-devel
 
-# Page compression algorithms for various storage engines
 BuildRequires:    zlib-devel
 %{?with_lz4:BuildRequires:    lz4-devel >= 1.6}
 %{?with_bzip2:BuildRequires:    bzip2-devel}
@@ -276,32 +200,23 @@ BuildRequires:    zlib-devel
 %{?with_snappy:BuildRequires:    snappy-devel}
 %{?with_zstd:BuildRequires:    libzstd-devel}
 
-# asynchornous operations stuff; needed also for wsrep API
 BuildRequires:    libaio-devel
-# commands history features
 BuildRequires:    libedit-devel
-# CLI graphic; needed also for wsrep API
 BuildRequires:    ncurses-devel
-# debugging stuff
 BuildRequires:    systemtap-sdt-devel
 %if 0%{?fedora} >= 41 || 0%{?rhel} >= 11
 BuildRequires:    systemtap-sdt-dtrace
 %endif
-# Bison SQL parser; needed also for wsrep API
 BuildRequires:    bison >= 2.4
 BuildRequires:    bison-devel >= 2.4
 
 %{?with_debug:BuildRequires:    valgrind-devel}
 
-# use either new enough version of pcre2 or provide bundles(pcre2)
 %{?with_bundled_pcre:Provides: bundled(pcre2) = %{pcre_bundled_version}}
 %{!?with_bundled_pcre:BuildRequires: pcre2-devel >= 10.34 pkgconf}
-# Few utilities needs Perl
 BuildRequires:    perl-interpreter
 BuildRequires:    perl-generators
-# Some tests requires python
 BuildRequires:    python3
-# Tests requires time and ps and some perl modules
 BuildRequires:    procps
 BuildRequires:    time
 BuildRequires:    perl(base)
@@ -337,7 +252,6 @@ BuildRequires:    perl(Test::More)
 BuildRequires:    perl(Time::HiRes)
 BuildRequires:    perl(Time::localtime)
 BuildRequires:    perl(warnings)
-# for running some openssl tests rhbz#1189180
 BuildRequires:    openssl openssl-devel
 
 BuildRequires:      systemd-rpm-macros
@@ -351,21 +265,17 @@ Requires:         bash coreutils grep
 Requires:         %{pkgname}-common = %{sameevr}
 
 %if %{with clibrary}
-# Explicit EVR requirement for -libs is needed for RHBZ#1406320
 Requires:         %{pkgname}-libs%{?_isa} = %{sameevr}
 %else
-# If not built with client library in this package, use connector-c
 Requires:         mariadb-connector-c >= 3.0
 %endif
 
-# Recommend additional client utils that require Perl
 Recommends:       %{pkgname}-client-utils
 
 Suggests:         %{pkgname}-server%{?_isa} = %{sameevr}
 
 %{?with_conflicts_mysql:Conflicts: mysql-any}
 %{?with_conflicts_community_mysql:Conflicts: community-mysql}
-# Explicitly disallow combination mariadb + mysql-server
 %{?with_conflicts_mysql:Conflicts: mysql-server-any}
 %{?with_conflicts_community_mysql:Conflicts: community-mysql-server}
 
@@ -374,7 +284,6 @@ Provides: %{majorname}%{?1:-%{1}}-any\
 Conflicts: %{majorname}%{?1:-%{1}}-any\
 }
 
-# Provide also mariadbXX.XX if default
 %if %?mariadb_default
 %define mariadbXX_if_default() %{expand:\
 Provides: mariadb%{majorversion}%{?1:-%{1}} = %{sameevr}\
@@ -413,8 +322,6 @@ Summary:          Non-essential client utilities for MariaDB/MySQL applications
 Requires:         %{pkgname} = %{sameevr}
 Requires:         perl(DBI)
 
-# Only conflicts, provides would add %%{_isa} provides for noarch,
-# which is not wanted
 %conflict_with_other_streams client-utils
 
 %description      -n %{pkgname}-client-utils
@@ -422,7 +329,6 @@ This package contains all non-essential client utilities and scripts for
 managing databases. It also contains all utilities requiring Perl and it is the
 only MariaDB sub-package with the corresponding server-utils one, except test
 subpackage, that depends on Perl.
-
 
 %if %{with clibrary}
 %package          -n %{pkgname}-libs
@@ -441,16 +347,6 @@ package to use any other MariaDB package or any clients that need to connect
 to a MariaDB/MySQL server.
 %endif
 
-
-# At least main config file /etc/my.cnf is shared for client and server part
-# Since we want to support combination of different client and server
-# implementations (e.g. mariadb library and community-mysql server),
-# we need the config file(s) to be in a separate package, so no extra packages
-# are pulled, because these would likely conflict.
-# More specifically, the dependency on the main configuration file (/etc/my.cnf)
-# is supposed to be defined as Requires: /etc/my.cnf rather than requiring
-# a specific package, so installer app can choose whatever package fits to
-# the transaction.
 %if %{with config}
 %package          -n %{pkgname}-config
 Summary:          The config files required by server and client
@@ -464,7 +360,6 @@ other MariaDB or MySQL package if the config files are not provided in the
 package itself.
 %endif
 
-
 %if %{with common}
 %package          -n %{pkgname}-common
 Summary:          The shared files required by server and client
@@ -475,8 +370,6 @@ Requires:         mariadb-connector-c-config
 Requires:         %{_sysconfdir}/my.cnf
 %endif
 
-# Only conflicts, provides would add %%{_isa} provides for noarch,
-# which is not wanted
 %conflict_with_other_streams common
 
 %description      -n %{pkgname}-common
@@ -484,15 +377,12 @@ The package provides the essential shared files for any MariaDB program.
 You will need to install this package to use any other MariaDB package.
 %endif
 
-
 %if %{with errmsg}
 %package          -n %{pkgname}-errmsg
 Summary:          The error messages files required by server and embedded
 BuildArch:        noarch
 Requires:         %{pkgname}-common = %{sameevr}
 
-# Only conflicts, provides would add %%{_isa} provides for noarch,
-# which is not wanted
 %conflict_with_other_streams errmsg
 
 %description      -n %{pkgname}-errmsg
@@ -500,7 +390,6 @@ The package provides error messages files for the MariaDB daemon and the
 embedded server. You will need to install this package to use any of those
 MariaDB packages.
 %endif
-
 
 %if %{with galera}
 %package          -n %{pkgname}-server-galera
@@ -513,9 +402,7 @@ Requires:         selinux-policy-%{selinuxtype}
 Requires(post):   (libselinux-utils if selinux-policy-%{selinuxtype})
 Requires(post):   (policycoreutils if selinux-policy-%{selinuxtype})
 Requires(post):   (policycoreutils-python-utils if selinux-policy-%{selinuxtype})
-# wsrep requirements
 Requires:         lsof
-# Default wsrep_sst_method
 Requires:         rsync
 
 %virtual_conflicts_and_provides server-galera
@@ -527,7 +414,6 @@ and many different client programs and libraries. This package contains
 added files to allow MariaDB server to operate as a Galera cluster
 member. MariaDB is a community developed fork originally from MySQL.
 %endif
-
 
 %package          -n %{pkgname}-server
 Summary:          The MariaDB server and related files
@@ -565,28 +451,18 @@ Requires:         %{_sysconfdir}/my.cnf.d
 
 %virtual_conflicts_and_provides server
 
-# Additional SELinux rules (common for MariaDB & MySQL) shipped in a separate package
-# For cases, where we want to fix a SELinux issues in MariaDB sooner than patched selinux-policy-targeted package is released
 %if %{with require_mysql_selinux}
-# The *-selinux package should only be required on SELinux enabled systems. Therefore the following rich dependency syntax should be used:
 Requires:         (mysql-selinux >= 1.0.10 if selinux-policy-%{selinuxtype})
-# This ensures that the *-selinux package and all its dependencies are not pulled into containers and other systems that do not use SELinux.
-# https://fedoraproject.org/wiki/SELinux/IndependentPolicy#Adding_dependency_to_the_spec_file_of_corresponding_package
 %endif
 
 Requires:         coreutils
-# We require this to be present for %%{_tmpfilesdir}
 Requires:         systemd
-# Make sure it's there when scriptlets run, too
 %{?systemd_requires}
-# RHBZ#1496131; use 'iproute' instead of 'net-tools'
 Requires:         iproute
-# The 'wsrep_sst_common' and 'wsrep_sst_rsync_tunnel' calls 'which' utility
 %{?with_galera:Requires: which}
 
 %{?with_conflicts_mysql:Conflicts: mysql-server-any}
 %{?with_conflicts_community_mysql:Conflicts: community-mysql-server}
-# Explicitly disallow combination mariadb-server + mysql
 %{?with_conflicts_mysql:Conflicts: mysql-any}
 %{?with_conflicts_community_mysql:Conflicts: community-mysql}
 
@@ -597,12 +473,10 @@ and many different client programs and libraries. This package contains
 the MariaDB server and some accompanying files and directories.
 MariaDB is a community developed fork from MySQL.
 
-
 %if %{with oqgraph}
 %package          -n %{pkgname}-oqgraph-engine
 Summary:          The Open Query GRAPH engine for MariaDB
 Requires:         %{pkgname}-server%{?_isa} = %{sameevr}
-# boost and Judy required for oograph
 BuildRequires:    boost-devel >= 1.40.0
 BuildRequires:    Judy-devel
 
@@ -616,13 +490,11 @@ tree structures and friend-of-a-friend style searches can now be done using
 standard SQL syntax, and results joined onto other tables.
 %endif
 
-
 %if %{with connect}
 %package          -n %{pkgname}-connect-engine
 Summary:          The CONNECT storage engine for MariaDB
 Requires:         %{pkgname}-server%{?_isa} = %{sameevr}
 
-# As per https://jira.mariadb.org/browse/MDEV-21450
 BuildRequires:    libxml2-devel
 
 %virtual_conflicts_and_provides connect-engine
@@ -634,7 +506,6 @@ types, in particular files in various formats, data extracted from other DBMS
 or products (such as Excel), or data retrieved from the environment
 (for example DIR, WMI, and MAC tables).
 %endif
-
 
 %if %{with backup}
 %package          -n %{pkgname}-backup
@@ -650,20 +521,10 @@ physical online backups of InnoDB, Aria and MyISAM tables.
 For InnoDB, "hot online" backups are possible.
 %endif
 
-
 %if %{with rocksdb}
 %package          -n %{pkgname}-rocksdb-engine
 Summary:          The RocksDB storage engine for MariaDB
 Requires:         %{pkgname}-server%{?_isa} = %{sameevr}
-# The version of rocksdb provided is not specified because the mariadb
-# upstream provides it as a submodule, which is linked in their github
-# https://github.com/MariaDB/server/ inside storage/rocksdb
-# the commits linked here don't match the releases made by the rocksdb
-# upstream: https://github.com/facebook/rocksdb/
-# therefore the release specified here would be rough at best.
-# A rough release can also be found inside the source tarball
-# inside the storage/rocksdb/rocksdb/include/rocksdb/version.h file
-# but it does not match the real release every time
 Provides:         bundled(rocksdb)
 Conflicts:        rocksdb-tools
 
@@ -672,7 +533,6 @@ Conflicts:        rocksdb-tools
 %description      -n %{pkgname}-rocksdb-engine
 The RocksDB storage engine is used for high performance servers on SSD drives.
 %endif
-
 
 %if %{with cracklib}
 %package          -n %{pkgname}-cracklib-password-check
@@ -696,7 +556,6 @@ Now, with the cracklib_password_check password validation plugin, one can
 also use it to check MariaDB account passwords.
 %endif
 
-
 %if %{with gssapi}
 %package          -n %{pkgname}-gssapi-server
 Summary:          GSSAPI authentication plugin for server
@@ -710,13 +569,11 @@ GSSAPI authentication server-side plugin for MariaDB for passwordless login.
 This plugin includes support for Kerberos on Unix.
 %endif
 
-
 %if %{with pam}
 %package          -n %{pkgname}-pam
 Summary:          PAM authentication plugin for the MariaDB server
 
 Requires:         %{pkgname}-server%{?_isa} = %{sameevr}
-# This subpackage NEED the 'mysql' user/group (created during mariadb-server %%pre) to be available prior installation
 Requires(pre):    %{pkgname}-server%{?_isa} = %{sameevr}
 
 BuildRequires:    pam-devel
@@ -727,9 +584,7 @@ BuildRequires:    pam-devel
 PAM authentication server-side plugin for MariaDB.
 %endif
 
-
 %if %{with sphinx}
-# MariaDB upstream packages this inside the client sub-package
 %package          -n %{pkgname}-sphinx-engine
 Summary:          The Sphinx storage engine for MariaDB
 Requires:         %{pkgname}-server%{?_isa} = %{sameevr}
@@ -741,7 +596,6 @@ Requires:         sphinx libsphinxclient
 %description      -n %{pkgname}-sphinx-engine
 The Sphinx storage engine for MariaDB.
 %endif
-
 
 %if %{with s3}
 %package          -n %{pkgname}-s3-engine
@@ -758,16 +612,12 @@ or any third-party public or private cloud that implements S3 API,
 but still have them accessible for reading in MariaDB.
 %endif
 
-
 %package          -n %{pkgname}-server-utils
 BuildArch:        noarch
 Summary:          Non-essential server utilities for MariaDB/MySQL applications
 Requires:         %{pkgname}-server = %{sameevr}
-# mysqlhotcopy needs DBI/DBD support
 Requires:         perl(DBI) perl(DBD::MariaDB)
 
-# Only conflicts, provides would add %%{_isa} provides for noarch,
-# which is not wanted
 %conflict_with_other_streams server-utils
 
 %{?with_conflicts_mysql:Conflicts: mysql-server-any}
@@ -778,7 +628,6 @@ This package contains all non-essential server utilities and scripts for
 managing databases. It also contains all utilities requiring Perl and it is
 the only MariaDB sub-package with the corresponding client-utils one, except
 test subpackage, that depends on Perl.
-
 
 %if %{with devel}
 %package          -n %{pkgname}-devel
@@ -807,7 +656,6 @@ mariadb-connector-c package.
 %endif
 %endif
 
-
 %if %{with embedded}
 %package          -n %{pkgname}-embedded
 Summary:          MariaDB as an embeddable library
@@ -822,12 +670,10 @@ package contains a version of the MariaDB server that can be embedded
 into a client application instead of running as a separate process.
 MariaDB is a community developed fork from MySQL.
 
-
 %package          -n %{pkgname}-embedded-devel
 Summary:          Development files for MariaDB as an embeddable library
 Requires:         %{pkgname}-embedded%{?_isa} = %{sameevr}
 Requires:         %{pkgname}-devel%{?_isa} = %{sameevr}
-# embedded-devel should require libaio-devel (rhbz#1290517)
 Requires:         libaio-devel
 
 %virtual_conflicts_and_provides embedded-devel
@@ -838,7 +684,6 @@ MariaDB is a community developed fork from MySQL.
 This package contains files needed for developing and testing with
 the embedded version of the MariaDB server.
 %endif
-
 
 %if %{with test}
 %package          -n %{pkgname}-test
@@ -871,12 +716,9 @@ This package contains the regression test suite distributed with the MariaDB
 sources.
 %endif
 
-
 %prep
 %setup -q -n %{majorname}-%{version}
 
-# Remove bundled code that is unused (all cases in which we use the system version of the library instead)
-# as required by https://docs.fedoraproject.org/en-US/packaging-guidelines/#bundling
 rm -r zlib libmariadb/external/zlib
 rm -r win libmariadb/win
 rm -r extra/wolfssl
@@ -896,14 +738,11 @@ mv %{PATCH21} %{pcre_patch_dir}
 mv %{PATCH22} %{pcre_patch_dir}
 %endif
 
-# Remove JAR files that upstream puts into tarball
 find . -name "*.jar" -type f -exec rm --verbose -f {} \;
-# Remove testsuite for the mariadb-connector-c
 rm -r libmariadb/unittest
 %if %{without rocksdb}
 rm -r storage/rocksdb/
 %endif
-
 
 %patch -P4 -p1
 %patch -P7 -p1
@@ -919,13 +758,10 @@ rm -r storage/rocksdb/
 %endif
 %patch -P19 -p1
 
-# Applying DarkCube Patch
 %patch -P1001 -p1 -b .MDEV-40470-grant-proxy-empty-password-privilege-check
 
-# generate a list of tests that fail, but are not disabled by upstream
 cat %{SOURCE50} | tee -a mysql-test/unstable-tests
 
-# disable some tests failing on different architectures
 %ifarch %{arm} aarch64
 cat %{SOURCE51} | tee -a mysql-test/unstable-tests
 %endif
@@ -941,27 +777,20 @@ cat %{SOURCE53} | tee -a mysql-test/unstable-tests
 cp %{SOURCE2} %{SOURCE3} %{SOURCE10} %{SOURCE11} %{SOURCE12} \
    %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE18} %{SOURCE70} %{SOURCE73} scripts
 
-# Create a sysusers.d config file
-# We no longer enforce the hardcoded UID/GID 27.
 echo "%{sysusersd_contents}" > support-files/%{majorname}.sysusers.conf
 
 %if %{with galera}
-# prepare selinux policy
 sed 's/mariadb-server-galera/%{majorname}-server-galera/' %{SOURCE72} > %{majorname}-server-galera.cil
 %endif
 
-
-# Get version of PCRE, that upstream use
 pcre_version=`grep -e "URL \"" cmake/pcre.cmake | sed -r "s;.*pcre2-([[:digit:]]+\.[[:digit:]]+).*;\1;" `
 
-# Check if the PCRE version in macro 'pcre_bundled_version', used in Provides: bundled(...), is the same version as upstream actually bundles
 %if %{with bundled_pcre}
 if [ %{pcre_bundled_version} != "$pcre_version" ] ; then
   echo -e "\n Error: Bundled PCRE version is not correct. \n\tBundled version number: %{pcre_bundled_version} \n\tUpstream version number: $pcre_version\n"
   exit 1
 fi
 %else
-# Check if the PCRE version that upstream use, is the same as the one present in system
 pcre_system_version=`pkgconf /usr/%{_lib}/pkgconfig/libpcre2-*.pc --modversion 2>/dev/null | head -n 1`
 
 if [ "$pcre_system_version" != "$pcre_version" ] ; then
@@ -969,10 +798,7 @@ if [ "$pcre_system_version" != "$pcre_version" ] ; then
 fi
 %endif
 
-
-
 %build
-# fail quickly and obviously if user tries to build as root
 %if %runselftest
     if [ x"$(id -u)" = "x0" ]; then
         echo "mysql's regression tests fail if run as root."
@@ -982,29 +808,18 @@ fi
     fi
 %endif
 
-
-# Adjust the compliation flags:
-# First initialize the distribution default values
 %{set_build_flags}
-# Add custom tweaks
 CFLAGS="$CFLAGS -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE"
-# Force the 'PIC' mode so that we can build libmysqld.so
 CFLAGS="$CFLAGS -fPIC"
 
-# When making a debug build, remove all optimizations
 %if %{with debug}
-# -D_FORTIFY_SOURCE requires optimizations enabled. Disable the fortify.
 %undefine _fortify_level
 CFLAGS=`echo "$CFLAGS" | sed -r 's/-O[0123]//'`
 CFLAGS="$CFLAGS -O0 -g"
 %endif
 
-# Apply the updated values
 CXXFLAGS="$CFLAGS"; CPPFLAGS="$CFLAGS"; export CFLAGS CXXFLAGS CPPFLAGS
 
-
-# The INSTALL_xxx macros have to be specified relative to CMAKE_INSTALL_PREFIX
-# so we can't use %%{_datadir} and so forth here.
 %cmake \
          -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
          -DBUILD_CONFIG=mysql_release \
@@ -1077,48 +892,32 @@ CXXFLAGS="$CFLAGS"; CPPFLAGS="$CFLAGS"; export CFLAGS CXXFLAGS CPPFLAGS
          -DPLUGIN_HASHICORP_KEY_MANAGEMENT=%{?with_hashicorp:DYNAMIC}%{!?with_hashicorp:NO} \
 %{?with_debug: -DCMAKE_BUILD_TYPE=Debug -DWITH_ASAN=OFF -DWITH_INNODB_EXTRA_DEBUG=ON -DWITH_VALGRIND=ON}
 
-# The -DSECURITY_HARDENED is used to force a set of compilation flags for hardening
-# The issue is that the MariaDB upstream level of hardening is lower than expected by Red Hat
-# We disable this option to the default compilation flags (which have higher level of hardening) will be used
-
-# Print all cached CMake options values; "-N" means to run in read-only mode; "-LAH" means "List Advanced Help" for each option
 cmake -B %{_vpath_builddir} -N -LAH
 
 %cmake_build
 
-
 %install
 %cmake_install
 
-# multilib header support #1625157
 for header in mysql/server/my_config.h mysql/server/private/config.h; do
 %multilib_fix_c_header --file %{_includedir}/$header
 done
 
 ln -s mysql_config.1.gz %{buildroot}%{_mandir}/man1/mariadb_config.1.gz
 
-# multilib support for shell scripts
-# we only apply this to known Red Hat multilib arches, per bug #181335
 if [ %multilib_capable ]
 then
 mv %{buildroot}%{_bindir}/mysql_config %{buildroot}%{_bindir}/mysql_config-%{__isa_bits}
 install -p -m 0755 %{_vpath_builddir}/scripts/mysql_config_multilib %{buildroot}%{_bindir}/mysql_config
-# Copy manual page for multilib mysql_config; https://jira.mariadb.org/browse/MDEV-11961
 ln -s mysql_config.1 %{buildroot}%{_mandir}/man1/mysql_config-%{__isa_bits}.1
 fi
 
-# Logfile creation
 mkdir -p %{buildroot}%{logfiledir}
 chmod 0750 %{buildroot}%{logfiledir}
 touch %{buildroot}%{logfile}
 
-# PID file directory
-# current setting in my.cnf is to use /var/run/mariadb for creating pid file,
-# however since my.cnf is not updated by RPM if changed, we need to create mysqld
-# as well because users can have odd settings in their /etc/my.cnf
 mkdir -p %{buildroot}%{pidfiledir}
 
-# DB datadir
 install -p -m 0755 -d %{buildroot}%{dbdatadir}
 
 %if %{with config}
@@ -1128,31 +927,23 @@ rm %{_vpath_builddir}/scripts/my.cnf
 rm %{buildroot}%{_sysconfdir}/my.cnf
 %endif
 
-# use different config file name for each variant of server (mariadb / mysql)
 mv %{buildroot}%{_sysconfdir}/my.cnf.d/server.cnf %{buildroot}%{_sysconfdir}/my.cnf.d/%{majorname}-server.cnf
 
-# Remove upstream SysV init script and a symlink to that, we use systemd
 rm %{buildroot}%{_libexecdir}/rcmysql
-# Remove upstream Systemd service files
 rm -r %{buildroot}%{_datadir}/%{majorname}/systemd
 
-# install systemd unit files and scripts for handling server startup
 install -D -p -m 644 %{_vpath_builddir}/scripts/mysql.service %{buildroot}%{_unitdir}/%{daemon_name}.service
 install -D -p -m 644 %{_vpath_builddir}/scripts/mysql@.service %{buildroot}%{_unitdir}/%{daemon_name}@.service
 
-# helper scripts for service starting
 install -p -m 755 %{_vpath_builddir}/scripts/mariadb-prepare-db-dir %{buildroot}%{_libexecdir}/mariadb-prepare-db-dir
 install -p -m 755 %{_vpath_builddir}/scripts/mariadb-check-socket %{buildroot}%{_libexecdir}/mariadb-check-socket
 install -p -m 755 %{_vpath_builddir}/scripts/mariadb-check-upgrade %{buildroot}%{_libexecdir}/mariadb-check-upgrade
 install -p -m 644 %{_vpath_builddir}/scripts/mariadb-scripts-common %{buildroot}%{_libexecdir}/mariadb-scripts-common
 
-# Install downstream version of tmpfiles
 install -D -p -m 0644 %{_vpath_builddir}/scripts/mariadb.tmpfiles.d %{buildroot}%{_tmpfilesdir}/%{majorname}.conf
 
-# Install downstream version of sysusers.d config
 install -m0644 -D support-files/%{majorname}.sysusers.conf %{buildroot}%{_sysusersdir}/%{majorname}.conf
 
-# Install additional cracklib selinux policy
 %if %{with cracklib}
 mkdir -p %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype}/
 mv %{buildroot}%{_datadir}/mariadb/policy/selinux/mariadb-plugin-cracklib-password-check.pp %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype}/%{majorname}-plugin-cracklib-password-check.pp
@@ -1160,82 +951,54 @@ rm %{buildroot}%{_datadir}/mariadb/policy/selinux/mariadb-plugin-cracklib-passwo
 %endif
 
 %if %{with test}
-# mariadb-test includes one executable that doesn't belong under /usr/share, so move it and provide a symlink
 mv %{buildroot}%{_datadir}/mariadb-test/lib/My/SafeProcess/my_safe_process %{buildroot}%{_bindir}
 ln -s ../../../../../bin/my_safe_process %{buildroot}%{_datadir}/mariadb-test/lib/My/SafeProcess/my_safe_process
-# Provide symlink expected by RH QA tests
 ln -s unstable-tests %{buildroot}%{_datadir}/mariadb-test/rh-skipped-tests.list
 %endif
 
-# Static libraries
 rm %{buildroot}%{_libdir}/*.a
-# This script creates the MySQL system tables and starts the server.
-# Upstream says:
-#   It looks like it's just "mysql_install_db && mysqld_safe"
-#   I've never heard of anyone using it, I'd say, no need to pack it.
 rm %{buildroot}%{_datadir}/%{majorname}/binary-configure
-# FS files first-bytes recoginiton
-# Not updated by upstream since nobody realy use that
 rm %{buildroot}%{_datadir}/%{majorname}/magic
 
-# Upstream ships them because of, https://jira.mariadb.org/browse/MDEV-10797
-# In Fedora we use our own systemd unit files and scripts
 rm %{buildroot}%{_datadir}/%{majorname}/mysql.server
 rm %{buildroot}%{_datadir}/%{majorname}/mysqld_multi.server
 
-# Binary for monitoring MySQL performance
-# Shipped as a standalone package in Fedora
 rm %{buildroot}%{_bindir}/mytop
 rm %{buildroot}%{_mandir}/man1/mytop.1*
 
-# Should be shipped with mariadb-connector-c
 rm %{buildroot}%{_mandir}/man1/mariadb_config.1*
 
-# for compatibility with upstream RPMs, create mysqld symlink in sbin
 mkdir -p %{buildroot}%{_sbindir}
 ln -s %{_libexecdir}/mysqld %{buildroot}%{_sbindir}/mysqld
 ln -s %{_libexecdir}/mariadbd %{buildroot}%{_sbindir}/mariadbd
 
-# copy additional docs into build tree so %%doc will find them
 install -p -m 0644 %{SOURCE6} %{basename:%{SOURCE6}}
 install -p -m 0644 %{SOURCE16} %{basename:%{SOURCE16}}
 
 %if %{with galera}
-# Add wsrep_sst_rsync_tunnel script
 install -p -m 0755 scripts/wsrep_sst_rsync_tunnel %{buildroot}%{_bindir}/wsrep_sst_rsync_tunnel
 install -p -m 0644 %{SOURCE8} %{basename:%{SOURCE8}}
 
-# install the clustercheck script
 mkdir -p %{buildroot}%{_sysconfdir}/sysconfig
 touch %{buildroot}%{_sysconfdir}/sysconfig/clustercheck
 install -p -m 0755 %{_vpath_builddir}/scripts/clustercheck %{buildroot}%{_bindir}/clustercheck
-# clustercheck license
 install -p -m 0644 %{SOURCE71} %{basename:%{SOURCE71}}
 
-# install galera config file
 sed -i -r 's|^wsrep_provider=none|wsrep_provider=%{_libdir}/galera/libgalera_smm.so|' %{_vpath_builddir}/support-files/wsrep.cnf
 install -p -m 0644 %{_vpath_builddir}/support-files/wsrep.cnf %{buildroot}%{_sysconfdir}/my.cnf.d/galera.cnf
 
-# install additional galera selinux policy
 install -p -m 644 -D %{majorname}-server-galera.cil %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype}/%{majorname}-server-galera.cil
 
-# Fix Galera Replication config file
-#   The replication requires cluster address upon startup (which is end-user specific).
-#   Disable it entirely, rather than have it failing out-of-the-box.
 sed -i 's/^wsrep_on=1/wsrep_on=0/' %{buildroot}%{_sysconfdir}/my.cnf.d/galera.cnf
 %endif
 
-# remove duplicate logrotate script
 rm %{buildroot}%{_datadir}/mariadb/mariadb.logrotate
-# Remove AppArmor files
 rm -r %{buildroot}%{_datadir}/%{majorname}/policy/apparmor
 
-# Buildroot does not have symlink /lib64 --> /usr/lib64
 %if %{with pam}
 mv %{buildroot}/%{_lib}/security %{buildroot}%{_libdir}
 %endif
 
-# Disable plugins
 %if %{with gssapi}
 sed -i 's/^plugin-load-add/#plugin-load-add/' %{buildroot}%{_sysconfdir}/my.cnf.d/auth_gssapi.cnf
 %endif
@@ -1249,19 +1012,15 @@ rm %{buildroot}%{_mandir}/man1/{mariadb-client-test-embedded,mariadb-test-embedd
 rm %{buildroot}%{_mandir}/man1/{mariadb-,mysql_}embedded.1*
 %endif
 
-
 %if %{without clibrary}
-# Client part should be included in package 'mariadb-connector-c'
 rm %{buildroot}%{_libdir}/pkgconfig/libmariadb.pc
 
 rm %{buildroot}%{_sysconfdir}/my.cnf.d/client.cnf
-# Client library and links
 rm %{buildroot}%{_libdir}/libmariadb.so.*
 unlink %{buildroot}%{_libdir}/libmysqlclient.so
 unlink %{buildroot}%{_libdir}/libmysqlclient_r.so
 unlink %{buildroot}%{_libdir}/libmariadb.so
 rm %{buildroot}%{_mandir}/man3/*
-# Client plugins
 rm %{buildroot}%{_libdir}/%{majorname}/plugin/{dialog.so,mysql_clear_password.so,sha256_password.so,parsec.so}
 %if %{with gssapi} || %{with hashicorp}
 rm %{buildroot}%{_libdir}/%{majorname}/plugin/auth_gssapi_client.so
@@ -1276,7 +1035,6 @@ rm %{buildroot}%{_mandir}/man1/mysql_config*.1*
 %endif
 
 %if %{without clibrary} && %{with devel}
-# This files are already included in mariadb-connector-c
 rm %{buildroot}%{_includedir}/mysql/mysql_version.h
 rm %{buildroot}%{_includedir}/mysql/{errmsg.h,ma_list.h,ma_pvio.h,mariadb_com.h,\
 mariadb_ctype.h,mariadb_dyncol.h,mariadb_stmt.h,mariadb_version.h,ma_tls.h,mysqld_error.h,mysql.h,mariadb_rpl.h}
@@ -1331,12 +1089,10 @@ rm %{buildroot}%{_bindir}/{mysql_client_test_embedded,mysqltest_embedded}
 rm %{buildroot}%{_bindir}/{mariadb-client-test-embedded,mariadb-test-embedded}
 rm %{buildroot}%{_mandir}/man1/{mysql_client_test_embedded,mysqltest_embedded}.1*
 rm %{buildroot}%{_mandir}/man1/{mariadb-client-test-embedded,mariadb-test-embedded}.1*
-# endif embedded
 %endif
 %if %{with pam}
 rm %{buildroot}/suite/plugins/pam/mariadb_mtr
 rm %{buildroot}/suite/plugins/pam/pam_mariadb_mtr.so
-# endif pam
 %endif
 rm %{buildroot}%{_bindir}/{mysql_client_test,mysqltest}
 rm %{buildroot}%{_bindir}/{mariadb-client-test,mariadb-test}
@@ -1372,21 +1128,6 @@ rm %{buildroot}%{_mandir}/man1/mbstream.1*
 %check
 %if %{with test}
 %if %runselftest
-# The cmake build scripts don't provide any simple way to control the
-# options for mysql-test-run, so ignore the make target and just call it
-# manually.  Nonstandard options chosen are:
-# --force to continue tests after a failure
-# no retries please
-# test SSL with --ssl
-# skip tests that are listed in rh-skipped-tests.list
-# avoid redundant test runs with --binlog-format=mixed
-# increase timeouts to prevent unwanted failures during mass rebuilds
-
-# Usefull arguments:
-#    --do-test=mysql_client_test_nonblock \
-#    --skip-rpl
-#    --suite=roles
-#    --mem for running in the RAM; Not enough space in KOJI for this
 
 (
   set -ex
@@ -1394,15 +1135,12 @@ rm %{buildroot}%{_mandir}/man1/mbstream.1*
 
   export common_testsuite_arguments=" --port-base=$(( $(date +%s) % 20000 + 10000 )) --parallel=auto --force --retry=2 --suite-timeout=900 --testcase-timeout=30 --mysqld=--binlog-format=mixed --force-restart --shutdown-timeout=60 --max-test-fail=5 "
 
-  # If full testsuite has already been run on this version and we don't explicitly want the full testsuite to be run
   if [[ "%{last_tested_version}" == "%{version}" ]] && [[ %{force_run_testsuite} -eq 0 ]]
   then
-    # in further rebuilds only run the basic "main" suite (~800 tests)
     echo -e "\n\nRunning just the base testsuite\n\n"
     perl ./mysql-test-run.pl $common_testsuite_arguments --ssl --suite=main --mem --skip-test-list=unstable-tests
   fi
 
-  # If either this version wasn't marked as tested yet or I explicitly want to run the testsuite, run everything we have (~4000 test)
   if [[ "%{last_tested_version}" != "%{version}" ]] || [[ %{force_run_testsuite} -ne 0 ]]
   then
     echo -e "\n\nRunning the advanced testsuite\n\n"
@@ -1413,9 +1151,7 @@ rm %{buildroot}%{_mandir}/man1/mbstream.1*
       --skip-test-list=unstable-tests
     %endif
 
-    # Spider tests can't be run in the Fedora KOJI at this moment, see #2291227
     %if 0
-    # Second run for the SPIDER suites that fail with SCA (ssl self signed certificate)
     perl ./mysql-test-run.pl $common_testsuite_arguments --skip-ssl --big-test --suite=spider,spider/bg,spider/bugfix \
     %if %{ignore_testsuite_result}
       --max-test-fail=999 || :
@@ -1423,21 +1159,14 @@ rm %{buildroot}%{_mandir}/man1/mbstream.1*
       --skip-test-list=unstable-tests
     %endif
     %endif
-  # blank line
   fi
 
-  # There might be a dangling symlink left from the testing, remove it to not be installed
   rm -rf ./var
-  # Remove temporary files created by the testsuite execution
   find ./ -type f -name '*~' -exec rm {} +
 )
 
-# NOTE: the Spider SE has 2 more hidden testsuites "oracle" and "oracle2".
-#       however, all of the tests fail with: "failed: 12521: Can't use wrapper 'oracle' for SQL connection"
-
 %endif
 %endif
-
 
 %pre -n %{pkgname}-server
 %sysusers_create_compat %{temp_sysusers_file}
@@ -1455,16 +1184,10 @@ rm %{buildroot}%{_mandir}/man1/mbstream.1*
 %post -n %{pkgname}-server-galera
 %selinux_modules_install -s %{selinuxtype} %{_datadir}/selinux/packages/%{selinuxtype}/%{majorname}-server-galera.cil
 
-# Allow ports needed for the replication:
-# https://fedoraproject.org/wiki/SELinux/IndependentPolicy#Port_Labeling
 if [ $1 -eq 1 ]; then
-  # https://mariadb.com/kb/en/library/configuring-mariadb-galera-cluster/#network-ports
-  #   Galera Replication Port
   semanage port -a -t mysqld_port_t -p tcp 4567 >/dev/null 2>&1 || :
   semanage port -a -t mysqld_port_t -p udp 4567 >/dev/null 2>&1 || :
-  #   IST Port
   semanage port -a -t mysqld_port_t -p tcp 4568 >/dev/null 2>&1 || :
-  #   SST Port
   semanage port -a -t mysqld_port_t -p tcp 4444 >/dev/null 2>&1 || :
 fi
 
@@ -1472,8 +1195,6 @@ fi
 if [ $1 -eq 0 ]; then
     %selinux_modules_uninstall -s %{selinuxtype} %{majorname}-server-galera
 
-    # Delete port labeling when the package is removed
-    # https://fedoraproject.org/wiki/SELinux/IndependentPolicy#Port_Labeling
     semanage port -d -t mysqld_port_t -p tcp 4567 >/dev/null 2>&1 || :
     semanage port -d -t mysqld_port_t -p udp 4567 >/dev/null 2>&1 || :
     semanage port -d -t mysqld_port_t -p tcp 4568 >/dev/null 2>&1 || :
@@ -1490,8 +1211,6 @@ if [ $1 -eq 0 ]; then
     %selinux_modules_uninstall -s %{selinuxtype} %{majorname}-plugin-cracklib-password-check
 fi
 %endif
-
-
 
 %if %{with client}
 %files -n %{pkgname}
@@ -1526,8 +1245,6 @@ fi
 
 %if %{with config}
 %files -n %{pkgname}-config
-# although the default my.cnf contains only server settings, we put it in the
-# common package because it can be used for client settings too.
 %dir %{_sysconfdir}/my.cnf.d
 %config(noreplace) %{_sysconfdir}/my.cnf
 %endif
@@ -1616,7 +1333,6 @@ fi
 %{_mandir}/man1/{innochecksum,perror,resolve_stack_dump,resolveip}.1*
 
 %if %{with galera}
-# wsrep_sst_common should be moved to /usr/share/mariadb: https://jira.mariadb.org/browse/MDEV-14296
 %{_bindir}/wsrep_*
 %{_mandir}/man1/wsrep_*.1*
 %doc README.wsrep_sst_rsync_tunnel
@@ -1703,8 +1419,6 @@ fi
 %{_datadir}/%{majorname}/policy/selinux/mariadb-server.*
 %{_datadir}/%{majorname}/policy/selinux/mariadb.*
 
-# More on socket activation or extra port service at
-# https://mariadb.com/kb/en/systemd/
 %{_unitdir}/%{daemon_name}.service
 %{_unitdir}/mysql{,d}.service
 %{_unitdir}/%{daemon_name}@.service
@@ -1719,12 +1433,9 @@ fi
 %{_libexecdir}/mariadb-check-upgrade
 %{_libexecdir}/mariadb-scripts-common
 
-# Remember to also update the mariadb.tmpfiles.d.in file when updating these permissions
 %attr(0755,mysql,mysql) %dir %{pidfiledir}
 %attr(0755,mysql,mysql) %dir %{dbdatadir}
 %attr(0750,mysql,mysql) %dir %{logfiledir}
-# This does what it should.
-# RPMLint error "conffile-without-noreplace-flag /var/log/mariadb/mariadb.log" is false positive.
 %attr(0660,mysql,mysql) %config %ghost %verify(not md5 size mtime) %{logfile}
 %config(noreplace) %{logrotateddir}/%{daemon_name}
 
@@ -1768,7 +1479,6 @@ fi
 %files -n %{pkgname}-pam
 %{_libdir}/%{majorname}/plugin/{auth_pam_v1.so,auth_pam.so}
 %attr(0755,root,root) %dir %{_libdir}/%{majorname}/plugin/auth_pam_tool_dir
-# SUID-to-root binary. Access MUST be restricted (https://jira.mariadb.org/browse/MDEV-25126)
 %attr(4750,root,mysql) %{_libdir}/%{majorname}/plugin/auth_pam_tool_dir/auth_pam_tool
 %{_libdir}/security/pam_user_map.so
 %config(noreplace) %{_sysconfdir}/security/user_map.conf
@@ -1800,7 +1510,6 @@ fi
 %endif
 
 %files -n %{pkgname}-server-utils
-# Perl utilities
 %{_bindir}/mysql{_fix_extensions}
 %{_bindir}/mariadb-{fix-extensions}
 %{_bindir}/{mysqld_,mariadbd-}multi
@@ -1850,7 +1559,6 @@ fi
 %{_bindir}/{mysql_client_test,mysqltest,mariadb-client-test,mariadb-test}
 %{_bindir}/my_safe_process
 %dir %{_libdir}/%{majorname}/plugin
-# shared objects required for testing
 %{_libdir}/%{majorname}/plugin/adt_null.so
 %{_libdir}/%{majorname}/plugin/auth_0x0100.so
 %{_libdir}/%{majorname}/plugin/auth_test_plugin.so
@@ -1878,44 +1586,3 @@ fi
 %{_mandir}/man1/mysql-stress-test.pl.1*
 %{_mandir}/man1/mysql-test-run.pl.1*
 %endif
-
-%changelog
-* Wed Oct 21 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 3:11.8.8-2.alma.2
-- Fix MDEV-40470 GRANT PROXY with empty password incorrectly checks grantor's
-  privileges
-
-* Tue Oct 06 2026 Pavol Sloboda <psloboda@redhat.com> - 3:11.8.8-2
-- Release bump for pcre2 CVE fixes
-- Resolves: CVE-2026-103111, CVE-2026-86145, CVE-2026-89161
-
-* Wed Jun 03 2026 Pavol Sloboda <psloboda@redhat.com> - 3:11.8.8-1
-- Rebase to 11.8.8
-
-* Wed May 20 2026 Michal Schorm <mschorm@redhat.com> - 3:11.8.7-1
-- Rebase to 11.8.7
-
-* Wed Feb 18 2026 Pavol Sloboda <psloboda@redhat.com> - 3:11.8.6-2
-- Added a fix for SIGSEGV when using skip-grant-tables
-- Resolves: RHBZ#2438390
-
-* Fri Feb 06 2026 Michal Schorm <mschorm@redhat.com> - 3:11.8.6-1
-- Rebase to 11.8.6
-
-* Mon Dec 1 2025 Pavol Sloboda <psloboda@redhat.com> - 3:11.8.5-1
-- Rebase to 11.8.5
-
-* Wed Nov 26 2025 Pavol Sloboda <psloboda@redhat.com> - 3:11.8.3-7
-- Bump release for rebuild
-
-* Thu Nov 13 2025 Pavol Sloboda <psloboda@redhat.com> - 3:11.8.3-6
-- Bump release for rebuild
-
-* Wed Oct 29 2025 Lukas Javorsky <ljavorsk@redhat.com> - 3:11.8.3-5
-- Revert to soft static allocation of MariaDB and MySQL sysusers.d files
-
-* Wed Oct 29 2025 Nikola Davidova <ndavidov@redhat.com> - 3:11.8.3-4
-- Bump release for tmpfiles.d change
-
-* Thu Oct 16 2025 Pavol Sloboda <psloboda@redhat.com> - 3:11.8.3-1
-- Initial commit on c10s
-- Resolves: RHEL-115468

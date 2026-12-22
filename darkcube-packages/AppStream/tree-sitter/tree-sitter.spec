@@ -14,7 +14,6 @@ BuildRequires: make
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-
 %description
 Tree-sitter is a parser generator tool and an incremental parsing
 library. It can build a concrete syntax tree for a source file
@@ -48,19 +47,16 @@ developing applications that use %{name}.
 %prep
 %autosetup -p1
 
-
 %build
 %set_build_flags
 export PREFIX='%{_prefix}' LIBDIR='%{_libdir}'
 %make_build
-
 
 %install
 export PREFIX='%{_prefix}' LIBDIR='%{_libdir}' INCLUDEDIR='%{_includedir}'
 %make_install
 
 find %{buildroot}%{_libdir} -type f \( -name "*.la" -o -name "*.a" \) -delete -print
-
 
 %files -n lib%{name}
 %license LICENSE
@@ -71,55 +67,3 @@ find %{buildroot}%{_libdir} -type f \( -name "*.la" -o -name "*.a" \) -delete -p
 %{_includedir}/tree_sitter
 %{_libdir}/libtree-sitter.so
 %{_libdir}/pkgconfig/tree-sitter.pc
-
-
-%changelog
-* Tue Nov 19 2024 Jacek Migacz <jmigacz@redhat.com> - 0.23.0-3
-- Bump release (RHEL-66937)
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.23.0-2
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Tue Sep 24 2024 Jacek Migacz <jmigacz@redhat.com> - 0.23.0-1
-- Update to version 0.23.0 (RHEL-56996)
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 0.20.9-2
-- Bump release for June 2024 mass rebuild
-
-* Fri Jan 26 2024 Andreas Schneider <asn@redhat.com> - 0.20.9-1
-- Update to version 0.20.9
-  https://github.com/tree-sitter/tree-sitter/releases/tag/v0.20.9
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.20.8-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Apr 04 2023 Andreas Schneider <asn@redhat.com> - 0.20.8-1
-- Update to version 0.20.8
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.20.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sat Sep 03 2022 Andreas Schneider <asn@redhat.com> - 0.20.7-1
-- Update to version 0.20.7
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.20.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Apr 04 2022 Andreas Schneider <asn@redhat.com> - 0.20.6-1
-- Update to version 0.20.6
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.20.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Wed Dec 01 2021 Andreas Schneider <asn@redhat.com> - 0.20.1-1
-- Update to version 0.20.1
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.20.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Sat Jul 03 2021 Andreas Schneider <asn@redhat.com> - 0.20.0-2
-- Fixed libtree-sitter Require of devel package
-
-* Fri Jul 02 2021 Andreas Schneider <asn@redhat.com> - 0.20.0-1
-- Initial package

@@ -1,7 +1,6 @@
 
 %global qt_module qtquick3d
 
-#global unstable 1
 %if 0%{?unstable}
 %global prerelease rc2
 %endif
@@ -32,8 +31,6 @@ Source0: https://download.qt.io/development_releases/qt/%{majmin}/%{qt_version}/
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
 %endif
 Patch0:  qtquick3d-fix-build-with-gcc11.patch
-# CVE-2025-11277: Add overflow check for texture dimensions in Q3DLoader
-# https://github.com/assimp/assimp/commit/0978918f7148fbcd3d05cc6573dae7859975a895
 Patch1:  qtquick3d-assimp-fix-CVE-2025-11277.patch
 
 BuildRequires: cmake
@@ -61,8 +58,6 @@ BuildRequires: openxr-devel
 Provides:      bundled(openxr)
 %endif
 
-# Bundled embree is only used on aarch64 and x86_64
-# Could be potentially unbundled
 %ifarch aarch64 x86_64
 Provides:      bundled(embree3) = 3.13.3
 %endif
@@ -82,7 +77,6 @@ Requires: qt6-qtdeclarative-devel%{?_isa}
 %package examples
 Summary: Programming examples for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
-# BuildRequires: qt6-qtquick3d-devel >= %{version}
 %description examples
 %{summary}.
 %endif
@@ -99,21 +93,13 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %prep
 %autosetup -n %{qt_module}-everywhere-src-%{qt_version}%{?unstable:-%{prerelease}} -p1
 
-
 %build
 %if 0%{?rhel} >= 10
 %ifarch x86_64
-# The bundled embree attempts to limit optimization to SSE4.1 and disable AVX,
-# but RHEL 10 defaults to -march=x86-64-v3 which includes AVX, resulting in
-# build failures due to missing symbols from the AVX code which is not built.
 CXXFLAGS="$CXXFLAGS -mno-avx"
 %endif
 %endif
 
-# QT is known not to work properly with LTO at this point.  Some of the issues
-# are being worked on upstream and disabling LTO should be re-evaluated as
-# we update this change.  Until such time...
-# Disable LTO
 %define _lto_cflags %{nil}
 
 %cmake_qt6 \
@@ -123,7 +109,6 @@ CXXFLAGS="$CXXFLAGS -mno-avx"
   -DFEATURE_system_openxr=%{?system_openxr:ON}%{!?system_openxr:OFF}
 
 %cmake_build
-
 
 %install
 %if 0%{?build_tests}
@@ -136,7 +121,6 @@ CXXFLAGS="$CXXFLAGS -mno-avx"
 %qt6_install_tests
 %endif
 
-# hardlink files to %{_bindir}, add -qt6 postfix to not conflict
 mkdir %{buildroot}%{_bindir}
 pushd %{buildroot}%{_qt6_bindir}
 for i in * ; do
@@ -151,8 +135,6 @@ for i in * ; do
 done
 popd
 
-## .prl/.la file love
-# nuke .prl reference(s) to %%buildroot, excessive (.la-like) libs
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in libQt6*.prl ; do
   sed -i -e "/^QMAKE_PRL_BUILD_DIR/d" ${prl_file}
@@ -162,7 +144,6 @@ for prl_file in libQt6*.prl ; do
   fi
 done
 popd
-
 
 %ldconfig_scriptlets
 
@@ -324,163 +305,3 @@ popd
 %files tests
 %{_qt6_archdatadir}/tests
 %endif
-
-%changelog
-* Tue Feb 10 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.10.1-1.alma.1
-- Disable tests for i686 architecture
-
-* Mon Nov 24 2025 Jan Grulich <jgrulich@redhat.com> - 6.10.1-1
-- 6.10.1
-  Resolves: RHEL-109197
-- Fix CVE-2025-11277 in bundled assimp library
-  Resolves: RHEL-120979
-
-* Wed May 14 2025 Jan Grulich <jgrulich@redhat.com> - 6.9.1-1
-- 6.9.1
-  Resolves: RHEL-78543
-
-* Wed Jan 15 2025 Jan Grulich <jgrulich@redhat.com> - 6.8.1-2
-- Fix directory ownership
-  Resolves: RHEL-74027
-
-* Fri Dec 06 2024 Jan Grulich <jgrulich@redhat.com> - 6.8.1-1
-- 6.8.1
-  Resolves: RHEL-53982
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-4
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 6.7.1-3
-- Bump release for June 2024 mass rebuild
-
-* Tue Jun 04 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-2
-- Add rpminspect.yaml
-  Resolves: RHEL-36430
-
-* Fri May 31 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.1-1
-- 6.7.1
-  Resolves: RHEL-36430
-
-* Fri Apr 19 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.0-1
-- 6.7.0
-  Resolves: RHEL-27845
-  Resolves: RHEL-31159
-
-* Thu Mar 28 2024 Jan Grulich <jgrulich@redhat.com> - 6.6.1-4
-- Add -tests subpackage with unit tests that can run in CI
-  Resolves: RHEL-28239
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.6.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Nov 27 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.1-1
-- 6.6.1
-
-* Tue Oct 10 2023 Jan Grulich <jgrulich@redhat.com> - 6.6.0-1
-- 6.6.0
-
-* Sun Oct 01 2023 Justin Zobel <justin.zobel@gmail.com> - 6.5.3-1
-- new version
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.5.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Fri Jul 21 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.2-1
-- 6.5.2
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-3
-- Rebuild for qtbase private API version change
-
-* Wed Jul 12 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-2
-- Rebuild for qtbase private API version change
-
-* Mon May 22 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.1-1
-- 6.5.1
-
-* Tue Apr 04 2023 Jan Grulich <jgrulich@redhat.com> - 6.5.0-1
-- 6.5.0
-
-* Thu Mar 23 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.3-1
-- 6.4.3
-
-* Tue Jan 31 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.2-3
-- migrated to SPDX license
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Jan 16 2023 Jan Grulich <jgrulich@redhat.com> - 6.4.2-1
-- 6.4.2
-
-* Wed Nov 23 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.1-1
-- 6.4.1
-
-* Mon Oct 31 2022 Jan Grulich <jgrulich@redhat.com> - 6.4.0-1
-- 6.4.0
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Wed Jul 13 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.1-1
-- 6.3.1
-
-* Wed May 25 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.0-2
-- Enable examples
-
-* Wed Apr 13 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.0-1
-- 6.3.0
-
-* Fri Feb 25 2022 Jan Grulich <jgrulich@redhat.com> - 6.2.3-2
-- Enable s390x builds
-
-* Mon Jan 31 2022 Jan Grulich <jgrulich@redhat.com> - 6.2.3-1
-- 6.2.3
-
-* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 6.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Dec 14 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.2-1
-- 6.2.2
-
-* Fri Oct 29 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.1-1
-- 6.2.1
-
-* Thu Sep 30 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0-1
-- 6.2.0
-
-* Mon Sep 27 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc2-1
-- 6.2.0 - rc2
-
-* Sat Sep 18 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc-1
-- 6.2.0 - rc
-
-* Mon Sep 13 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~beta4-1
-- 6.2.0 - beta4
-
-* Thu Aug 12 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.2-1
-- 6.1.2
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 6.1.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon Jun 07 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.1-1
-- 6.1.1
-
-* Thu May 06 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.0-1
-- 6.1.0
-
-* Mon Apr 05 2021 Jan Grulich <jgrulich@redhat.com> - 6.0.3-1
-- 6.0.3
-
-* Thu Feb 04 2021 Jan Grulich <jgrulich@redhat.com> - 6.0.1-1
-- 6.0.1
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 6.0.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Thu Jan 14 2021 Jan Grulich <jgrulich@redhat.com> - 6.0.0-1
-- 6.0.0

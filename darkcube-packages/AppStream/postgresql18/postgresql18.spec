@@ -1,15 +1,4 @@
-# This is the PostgreSQL Global Development Group Official RPMset spec file,
-# or a derivative thereof.
 
-# This spec file and ancillary files are licensed in accordance with
-# The PostgreSQL license.
-
-# In this file you can find the default build package list macros.
-# These can be overridden by defining on the rpm command line:
-# rpm --define 'packagename 1' .... to force the package to build.
-# rpm --define 'packagename 0' .... to force the package NOT to build.
-# The base package, the libs package, the devel package, and the server package
-# always get built.
 
 %{!?test:%global test 1}
 %{!?llvmjit:%global llvmjit 0}
@@ -34,15 +23,10 @@
 %global majorname postgresql
 %global majorversion 18
 
-# By default, patch(1) creates backup files when chunks apply with offsets.
-# Turn that off to ensure such files don't get included in RPMs.
 %global _default_patch_flags --no-backup-if-mismatch
 
-# https://fedoraproject.org/wiki/Packaging:Guidelines#Packaging_of_Additional_RPM_Macros
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
-# Don't create note file, added package_note_flags to linker by redhat-rpm-config
-# will cause issue during extension build because it'll be inherited.
 %undefine _package_note_file
 
 Summary: PostgreSQL client programs
@@ -50,15 +34,9 @@ Name: %{majorname}%{majorversion}
 Version: 18.6
 Release: 1%{?dist}
 
-# The PostgreSQL license is very similar to other MIT licenses, but the OSI
-# recognizes it as an independent license, so we do as well.
 License: PostgreSQL
 Url: http://www.postgresql.org/
 
-# This SRPM includes a copy of the previous major release, which is needed for
-# in-place upgrade of an old database.  In most cases it will not be critical
-# that this be kept up with the latest minor release of the previous series;
-# but update when bugs affecting pg_dump output are fixed.
 %global prevmajorversion 16
 %global prevversion %{prevmajorversion}.15
 %global prev_prefix %{_libdir}/pgsql/postgresql-%{prevmajorversion}
@@ -75,28 +53,19 @@ Source9: postgresql.tmpfiles.d
 Source10: postgresql.pam
 Source11: postgresql-bashprofile
 
-
-# git: https://github.com/devexp-db/postgresql-setup
 Source12: https://github.com/devexp-db/postgresql-setup/releases/download/v%{setup_version}/postgresql-setup-%{setup_version}.tar.gz
 
-# Those here are just to enforce packagers check that the tarball was downloaded
-# correctly.  Also, this allows us check that packagers-only tarballs do not
-# differ with publicly released ones.
 Source16: https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.bz2.sha256
 Source17: https://ftp.postgresql.org/pub/source/v%{prevversion}/postgresql-%{prevversion}.tar.bz2.sha256
 
-# Comments for these patches are in the patch files.
 Patch1: rpm-pgsql.patch
 Patch2: postgresql-logging.patch
 Patch5: postgresql-var-run-socket.patch
 Patch8: postgresql-external-libpq.patch
 Patch9: postgresql-server-pg_config.patch
-# Upstream bug #16971: https://www.postgresql.org/message-id/16971-5d004d34742a3d35%40postgresql.org
-# rhbz#1940964
 Patch10: postgresql-datalayout-mismatch-on-s390.patch
 Patch12: postgresql-no-libecpg.patch
 
-# This macro is used for package names in the files section
 %if %?postgresql_default
 %global pkgname %{majorname}
 %package -n %{pkgname}
@@ -124,7 +93,6 @@ BuildRequires: libpq-devel >= %version
 %endif
 BuildRequires: docbook-style-xsl
 
-# postgresql-setup build requires
 BuildRequires: m4 elinks docbook-utils help2man
 
 %if %plpython3
@@ -201,8 +169,6 @@ Provides: %{pkgname}%{?_isa} = %precise_version
 
 %virtual_conflicts_and_provides
 
-# https://bugzilla.redhat.com/1464368
-# and do not provide pkgconfig RPM provides (RHBZ#1980992) and #2121696
 %global __provides_exclude_from %{_libdir}/(pgsql|pkgconfig)
 
 %description
@@ -223,12 +189,9 @@ PostgreSQL server, or on a remote machine that accesses a PostgreSQL server
 over a network connection.  The PostgreSQL server can be found in the
 postgresql-server sub-package.
 
-
 %if ! %external_libpq
 %package -n %{pkgname}-private-libs
 Summary: The shared libraries required only for this build of PostgreSQL server
-Group: Applications/Databases
-# for /sbin/ldconfig
 Requires(post): glibc
 Requires(postun): glibc
 Provides: %{pkgname}-private-libs = %precise_version
@@ -242,12 +205,9 @@ build of PostgreSQL server and plugins build with this version of server.
 For shared libraries used by client packages that need to connect to a
 PostgreSQL server, install libpq package instead.
 
-
 %package -n %{pkgname}-private-devel
 Summary: PostgreSQL development header files for this build of PostgreSQL server
-Group: Development/Libraries
 Requires: %{pkgname}-private-libs%{?_isa} = %precise_version
-# Conflict is desired here, a user must pick one or another
 Conflicts: libpq-devel
 Provides: %{pkgname}-devel = %precise_version
 Provides: %{pkgname}-devel%{?_isa} = %precise_version
@@ -262,31 +222,19 @@ You need to install this package if you want to develop applications which
 will interact with a PostgreSQL server.
 %endif
 
-
 %package -n %{pkgname}-server
 Summary: The programs needed to create and run a PostgreSQL server
 Requires: %{pkgname}%{?_isa} = %precise_version
-# We require this to be present for %%{_prefix}/lib/tmpfiles.d
 Requires: systemd
-# Make sure it's there when scriptlets run, too
 %{?systemd_requires}
-# We require this to be present for /usr/sbin/runuser when using --initdb (rhbz#2071437)
 Requires: util-linux
-# postgresql setup requires runuser from util-linux package
 BuildRequires: util-linux
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-# Packages which provide postgresql plugins should build-require
-# postgresql-server-devel and require
-# postgresql-server(:MODULE_COMPAT_%%{postgresql_major}).
-# This will automatically guard against incompatible server & plugin
-# installation (#1008939, #1007840)
 Provides: %{pkgname}-server(:MODULE_COMPAT_%{majorversion})
 Provides: bundled(postgresql-setup) = %setup_version
 Provides: %{pkgname}-server = %precise_version
 Provides: %{pkgname}-server%{?_isa} = %precise_version
-# Provide symbol regardless version. This symbol is present in every single
-# postgresql stream
 
 %virtual_conflicts_and_provides server
 
@@ -295,7 +243,6 @@ PostgreSQL is an advanced Object-Relational database management system (DBMS).
 The postgresql-server package contains the programs needed to create
 and run a PostgreSQL server, which will in turn allow you to create
 and maintain PostgreSQL databases.
-
 
 %package -n %{pkgname}-docs
 Summary: Extra documentation for PostgreSQL
@@ -310,7 +257,6 @@ The postgresql-docs package contains some additional documentation for
 PostgreSQL.  Currently, this includes the main documentation in PDF format
 and source files for the PostgreSQL tutorial.
 
-
 %package -n %{pkgname}-contrib
 Summary: Extension modules distributed with PostgreSQL
 Requires: %{pkgname}%{?_isa} = %precise_version
@@ -322,7 +268,6 @@ Provides: %{pkgname}-contrib%{?_isa} = %precise_version
 %description -n %{pkgname}-contrib
 The postgresql-contrib package contains various extension modules that are
 included in the PostgreSQL distribution.
-
 
 %package -n %{pkgname}-server-devel
 Summary: PostgreSQL development header files and libraries
@@ -336,9 +281,6 @@ Requires: krb5-devel
 Requires: clang-devel llvm-devel
 %endif
 %if %external_libpq
-# Some extensions require libpq
-# Do not make them care about whether server uses private or system-wide
-# libpq, simply let the server pull the correct one
 Requires: libpq-devel
 %else
 Requires: %{pkgname}-private-devel
@@ -364,7 +306,6 @@ Provides: %{pkgname}-test-rpm-macros = %precise_version
 This package is meant to be added as BuildRequires: dependency of other packages
 that want to run build-time testsuite against running PostgreSQL server.
 
-
 %package -n %{pkgname}-static
 Summary: Statically linked PostgreSQL libraries
 Requires: %{pkgname}-server-devel%{?_isa} = %precise_version
@@ -376,7 +317,6 @@ Provides: %{pkgname}-static%{?_isa} = %precise_version
 %description -n %{pkgname}-static
 Statically linked PostgreSQL libraries that do not have dynamically linked
 counterparts.
-
 
 %if %upgrade
 %package -n %{pkgname}-upgrade
@@ -393,7 +333,6 @@ The postgresql-upgrade package contains the pg_upgrade utility and supporting
 files needed for upgrading a PostgreSQL database from the previous major
 version of PostgreSQL.
 
-
 %package -n %{pkgname}-upgrade-devel
 Summary: Support for build of extensions required for upgrade process
 Requires: %{pkgname}-upgrade%{?_isa} = %precise_version
@@ -407,7 +346,6 @@ The postgresql-devel package contains the header files and libraries
 needed to compile C or C++ applications which are necessary in upgrade
 process.
 %endif
-
 
 %if %plperl
 %package -n %{pkgname}-plperl
@@ -429,7 +367,6 @@ which is an extension to the PostgreSQL database server.
 Install this if you want to write database functions in Perl.
 %endif
 
-
 %if %plpython3
 %package -n %{pkgname}-plpython3
 Summary: The Python3 procedural language for PostgreSQL
@@ -445,7 +382,6 @@ which is an extension to the PostgreSQL database server.
 Install this if you want to write database functions in Python 3.
 %endif
 
-
 %if %pltcl
 %package -n %{pkgname}-pltcl
 Summary: The Tcl procedural language for PostgreSQL
@@ -460,7 +396,6 @@ The postgresql-pltcl package contains the PL/Tcl procedural language,
 which is an extension to the PostgreSQL database server.
 Install this if you want to write database functions in Tcl.
 %endif
-
 
 %if %test
 %package -n %{pkgname}-test
@@ -523,7 +458,6 @@ goal of accelerating analytics queries.
 %patch 9 -p1
 %patch 10 -p1
 
-
 %if ! %external_libpq
 %global private_soname private%{majorversion}
 find . -type f -name Makefile -exec sed -i -e "s/SO_MAJOR_VERSION=\s\?\([0-9]\+\)/SO_MAJOR_VERSION= %{private_soname}-\1/" {} \;
@@ -532,19 +466,14 @@ find . -type f -name Makefile -exec sed -i -e "s/SO_MAJOR_VERSION=\s\?\([0-9]\+\
 %if %upgrade
 tar xfj %{SOURCE3}
 
-# libpq from this upgrade-only build is dropped and the libpq from the main
-# version is used. Use the same major hack therefore.
 %if ! %external_libpq
 find . -type f -name Makefile -exec sed -i -e "s/SO_MAJOR_VERSION=\s\?\([0-9]\+\)/SO_MAJOR_VERSION= %{private_soname}-\1/" {} \;
 %endif
 
-# apply once SOURCE3 is extracted
 %endif
 
-# remove .gitignore files to ensure none get into the RPMs (bug #642210)
 find . -type f -name .gitignore | xargs rm
 
-# Create a sysusers.d config file
 cat > postgresql18.sysusers.conf <<EOF
 u postgres 26 'PostgreSQL Server' /var/lib/pgsql /bin/bash
 EOF
@@ -555,11 +484,9 @@ f /var/lib/pgsql/.bash_profile 0644 postgres postgres - "[ -f /etc/profile ] && 
 EOF
 
 %build
-# Avoid LTO on armv7hl as it runs out of memory
 %ifarch armv7hl s390x
 %define _lto_cflags %{nil}
 %endif
-# fail quickly and obviously if user tries to build as root
 %if %runselftest
 	if [ x"`id -u`" = x0 ]; then
 		echo "postgresql's regression tests fail if run as root."
@@ -568,8 +495,6 @@ EOF
 		exit 1
 	fi
 %endif
-
-# Building postgresql-setup
 
 cd postgresql-setup-%{setup_version}
 
@@ -582,11 +507,8 @@ cd postgresql-setup-%{setup_version}
 make %{?_smp_mflags}
 cd ..
 
-# Fiddling with CFLAGS.
-
 CFLAGS="${CFLAGS:-%optflags}"
 CFLAGS="$CFLAGS -DOPENSSL_NO_ENGINE -std=c18"
-# Strip out -ffast-math from CFLAGS....
 CFLAGS=`echo $CFLAGS|xargs -n 1|grep -v ffast-math|xargs -n 100`
 export CFLAGS
 
@@ -645,24 +567,16 @@ common_configure_options='
 
 export PYTHON=/usr/bin/python3
 
-# These configure options must match main build
 %configure $common_configure_options
 
 %make_build world
 
-# Have to hack makefile to put correct path into tutorial scripts
 sed "s|C=\`pwd\`;|C=%{_libdir}/pgsql/tutorial;|" < src/tutorial/Makefile > src/tutorial/GNUmakefile
 make %{?_smp_mflags} -C src/tutorial NO_PGXS=1 all
 rm -f src/tutorial/GNUmakefile
 
-# The object files shouldn't be copied to rpm bz#1187514
 rm -f src/tutorial/*.o
 
-# run_testsuite WHERE
-# -------------------
-# Run 'make check' in WHERE path.  When that command fails, return the logs
-# given by PostgreSQL build system and set 'test_failure=1'.  This function
-# never exits directly nor stops rpmbuild where `set -e` is enabled.
 run_testsuite()
 {
 	make -k -C "$1" MAX_CONNECTIONS=5 check && return 0 || test_failure=1
@@ -686,33 +600,18 @@ test_failure=0
 	run_testsuite "contrib"
 %endif
 
-# "assert(ALL_TESTS_OK)"
 test "$test_failure" -eq 0
 
 %if %test
-	# undo the "make clean" above
 	make all -C src/test/regress
 %endif
 
 %if %upgrade
 	pushd postgresql-%{prevversion}
 
-	# The upgrade build can be pretty stripped-down, but make sure that
-	# any options that affect on-disk file layout match the previous
-	# major release!
-
-	# The set of built server modules here should ideally create superset
-	# of modules we used to ship in %%prevversion (in the installation
-	# the user will upgrade from), including *-contrib or *-pl*
-	# subpackages.  This increases chances that the upgrade from
-	# %%prevversion will work smoothly.
-
 upgrade_configure ()
 {
-	# Note we intentionally do not use %%configure here, because we *don't* want
-	# its ideas about installation paths.
 
-	# The -fno-aggressive-loop-optimizations is hack for #993532
 	CFLAGS="$CFLAGS -fno-aggressive-loop-optimizations -DOPENSSL_NO_ENGINE" ./configure \
 		--build=%{_build} \
 		--host=%{_host} \
@@ -770,17 +669,13 @@ upgrade_configure ()
 	make %{?_smp_mflags} all
 	make -C contrib %{?_smp_mflags} all
 	popd
-# endif upgrade
 %endif
-
 
 %install
 cd postgresql-setup-%{setup_version}
 make install DESTDIR=$RPM_BUILD_ROOT
 cd ..
 
-# For some reason, having '%%doc %%{_pkgdocdir}/README.rpm-dist' in %%files
-# causes FTBFS (at least on RHEL6), see rhbz#1250006.
 mv $RPM_BUILD_ROOT/%{_pkgdocdir}/README.rpm-dist ./
 
 cat > $RPM_BUILD_ROOT%{_sysconfdir}/postgresql-setup/upgrade/postgresql.conf <<EOF
@@ -795,7 +690,6 @@ EOF
 
 make DESTDIR=$RPM_BUILD_ROOT install-world
 
-# We ship pg_config through libpq-devel
 mv $RPM_BUILD_ROOT/%_mandir/man1/pg_{,server_}config.1
 %if %external_libpq
 rm $RPM_BUILD_ROOT/%_includedir/pg_config*.h
@@ -807,11 +701,9 @@ ln -s pg_server_config $RPM_BUILD_ROOT/%_bindir/pg_config
 rm $RPM_BUILD_ROOT/%{_libdir}/libpq.a
 %endif
 
-# make sure these directories exist even if we suppressed all contrib modules
 install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/pgsql/contrib
 install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/pgsql/extension
 
-# multilib header hack
 for header in \
 	%{_includedir}/pgsql/server/pg_config.h
 do
@@ -829,13 +721,10 @@ install -m 644 %{SOURCE10} $RPM_BUILD_ROOT/etc/pam.d/postgresql
 mkdir -p $RPM_BUILD_ROOT%{_tmpfilesdir}
 install -m 0644 %{SOURCE9} $RPM_BUILD_ROOT%{_tmpfilesdir}/postgresql.conf
 
-# PGDATA needs removal of group and world permissions due to pg_pwd hole.
 install -d -m 700 $RPM_BUILD_ROOT%{?_localstatedir}/lib/pgsql/data
 
-# backups of data go here...
 install -d -m 700 $RPM_BUILD_ROOT%{?_localstatedir}/lib/pgsql/backups
 
-# postgres' .bash_profile
 install -m 644 %{SOURCE11} $RPM_BUILD_ROOT%{?_localstatedir}/lib/pgsql/.bash_profile
 
 rm $RPM_BUILD_ROOT/%{_datadir}/man/man1/ecpg.1
@@ -846,7 +735,6 @@ rm $RPM_BUILD_ROOT/%{_datadir}/man/man1/ecpg.1
 	make -C contrib DESTDIR=$RPM_BUILD_ROOT install
 	popd
 
-	# remove stuff we don't actually need for upgrade purposes
 	pushd $RPM_BUILD_ROOT%{_libdir}/pgsql/postgresql-%{prevmajorversion}
 	rm bin/clusterdb
 	rm bin/createdb
@@ -867,10 +755,7 @@ rm $RPM_BUILD_ROOT/%{_datadir}/man/man1/ecpg.1
 	rm -rf share/man
 	rm -rf share/tsearch_data
 	rm lib/*.a
-	# Drop libpq.  This might need some tweaks once there's
-	# soname bump between %%prevversion and %%version.
 	rm lib/libpq.so*
-	# Drop libraries.
 	rm lib/lib{ecpg,ecpg_compat,pgtypes}.so*
 	rm share/*.bki
 	rm share/*.sample
@@ -884,19 +769,13 @@ rm $RPM_BUILD_ROOT/%{_datadir}/man/man1/ecpg.1
 EOF
 %endif
 
-# Let plugins use the same llvmjit settings as server has
 cat <<EOF >> $RPM_BUILD_ROOT%macrosdir/macros.postgresql
 %%postgresql_server_llvmjit %llvmjit
 EOF
 
 %if %test
-	# tests. There are many files included here that are unnecessary,
-	# but include them anyway for completeness.  We replace the original
-	# Makefiles, however.
 	mkdir -p $RPM_BUILD_ROOT%{_libdir}/pgsql/test
 	cp -a src/test/regress $RPM_BUILD_ROOT%{_libdir}/pgsql/test
-	# pg_regress binary should be only in one subpackage,
-	# there will be a symlink from -test to -devel
 	rm -f $RPM_BUILD_ROOT%{_libdir}/pgsql/test/regress/pg_regress
 	rm -f $RPM_BUILD_ROOT%{_libdir}/pgsql/test/regress/refint.so
 	rm -f $RPM_BUILD_ROOT%{_libdir}/pgsql/test/regress/autoinc.so
@@ -917,14 +796,12 @@ rm -rf doc/html # HACK! allow 'rpmbuild -bi --short-circuit'
 mv $RPM_BUILD_ROOT%{_docdir}/pgsql/html doc
 rm -rf $RPM_BUILD_ROOT%{_docdir}/pgsql
 
-# remove files not to be packaged
 rm $RPM_BUILD_ROOT%{_libdir}/libpgfeutils.a
 
 %if !%plperl
 rm -f $RPM_BUILD_ROOT%{_bindir}/pgsql/hstore_plperl.so
 %endif
 
-# no python2, yet installed, remove
 rm -f $RPM_BUILD_ROOT%{_datadir}/pgsql/extension/*_plpythonu*
 rm -f $RPM_BUILD_ROOT%{_datadir}/pgsql/extension/*_plpython2u*
 
@@ -970,25 +847,20 @@ install -m0644 -D postgresql18.tmpfiles.conf %{buildroot}%{_tmpfilesdir}/postgre
 /usr/sbin/useradd -M -N -g postgres -o -r -d /var/lib/pgsql -s /bin/bash \
  -c "PostgreSQL Server" -u 26 postgres >/dev/null 2>&1 || :
 
-
 %post -n %{pkgname}-server
 %systemd_post %service_name
-
 
 %preun -n %{pkgname}-server
 %systemd_preun %service_name
 
-
 %postun -n %{pkgname}-server
 %systemd_postun_with_restart %service_name
-
 
 %check
 %if %runselftest
 make -C postgresql-setup-%{setup_version} check
 %endif
 
-# FILES sections.
 %files -f main.lst -n %{pkgname}
 %doc doc/KNOWN_BUGS doc/MISSING_FEATURES doc/TODO
 %doc COPYRIGHT HISTORY
@@ -1021,22 +893,17 @@ make -C postgresql-setup-%{setup_version} check
 %{_mandir}/man1/vacuumdb.*
 %{_mandir}/man7/*
 %if %llvmjit
-# Install bitcode directory along with the main package,
-# so that extensions can use this dir.
 %dir %{_libdir}/pgsql/bitcode
 %endif
-
 
 %if ! %external_libpq
 %files -n %{pkgname}-private-libs
 %{_libdir}/libpq.so.*
 %endif
 
-
 %files -n %{pkgname}-docs
 %doc doc/html
 %{_libdir}/pgsql/tutorial/
-
 
 %files -n %{pkgname}-contrib -f contrib.lst
 %doc contrib/spi/*.example
@@ -1280,7 +1147,6 @@ make -C postgresql-setup-%{setup_version} check
 %{_mandir}/man3/SPI_*
 %{macrosdir}/macros.postgresql
 
-
 %if ! %external_libpq
 %files -n %{pkgname}-private-devel
 %{_bindir}/pg_config
@@ -1298,18 +1164,15 @@ make -C postgresql-setup-%{setup_version} check
 %{_includedir}/pg_config*.h
 %endif
 
-
 %files -n %{pkgname}-test-rpm-macros
 %{_datadir}/postgresql-setup/postgresql_pkg_tests.sh
 %{macrosdir}/macros.postgresql-test
-
 
 %files -n %{pkgname}-static
 %{_libdir}/libpgcommon.a
 %{_libdir}/libpgport.a
 %{_libdir}/libpgcommon_shlib.a
 %{_libdir}/libpgport_shlib.a
-
 
 %if %upgrade
 %files -n %{pkgname}-upgrade
@@ -1319,7 +1182,6 @@ make -C postgresql-setup-%{setup_version} check
 %exclude %{_libdir}/pgsql/postgresql-%{prevmajorversion}/lib/pgxs
 %exclude %{_libdir}/pgsql/postgresql-%{prevmajorversion}/lib/pkgconfig
 %{_libdir}/pgsql/postgresql-%{prevmajorversion}/share
-
 
 %files -n %{pkgname}-upgrade-devel
 %{_libdir}/pgsql/postgresql-%{prevmajorversion}/bin/pg_config
@@ -1345,13 +1207,11 @@ make -C postgresql-setup-%{setup_version} check
 %{_libdir}/pgsql/plperl.so
 %endif
 
-
 %if %pltcl
 %files -n %{pkgname}-pltcl -f pltcl.lst
 %{_datadir}/pgsql/extension/pltcl*
 %{_libdir}/pgsql/pltcl.so
 %endif
-
 
 %if %plpython3
 %files -n %{pkgname}-plpython3 -f plpython3.lst
@@ -1359,42 +1219,7 @@ make -C postgresql-setup-%{setup_version} check
 %{_libdir}/pgsql/plpython3.so
 %endif
 
-
 %if %test
 %files -n %{pkgname}-test
 %attr(-,postgres,postgres) %{_libdir}/pgsql/test
 %endif
-
-
-%changelog
-* Sun Sep 07 2026 Filip Janus <fjanus@redhat.com> - 18.6-1
-- Update to 18.6
-- Fix CVE-2026-18408
-- Fix CVE-2026-6464
-
-* Wed May 28 2026 Filip Janus <fjanus@redhat.com> - 18.4-1
-- Update to 18.4
-- Fix CVE-2026-6478
-
-* Fri Feb 27 2026 Filip Janus <fjanus@redhat.com> - 18.3-1
-- Update to 18.3
-- Enable pltcl
-- Update gating configuration
-- Fix CVE-2026-2004: PostgreSQL intarray missing validation of type of input to selectivity estimator executes arbitrary code
-- Fix CVE-2026-2005: PostgreSQL pgcrypto heap buffer overflow executes arbitrary code
-- Fix CVE-2026-2006: PostgreSQL missing validation of multibyte character length executes arbitrary code
-- Fix CVE-2026-2007: PostgreSQL libpq read out-of-bound buffer error
-
-* Wed Jan 28 2026 Filip Janus <fjanus@redhat.com> - 18.1-2
-- create user and group using useradd/groupadd
-
-* Wed Dec 03 2025 Filip Janus <fjanus@redhat.com> - 18.1-1
-- Update to 18.1
-
-* Wed Nov 12 2025 Nikola Davidova <ndavidov@redhat.com> - 18.0-2
-- Bump release for gating
-
-* Mon Oct 27 2025 Nikola Davidova <ndavidov@redhat.com> - 18.0-1
-- Initial commit on c10s
-- Resolves: RHEL-116546
-

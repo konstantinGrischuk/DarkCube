@@ -1,15 +1,12 @@
-# SPDX-License-Identifier: MIT
 %global forgeurl https://pagure.io/fonts-rpm-macros
 Epoch: 1
 Version: 2.0.5
 %forgemeta
 
-#https://src.fedoraproject.org/rpms/redhat-rpm-config/pull-request/51
 %global _spectemplatedir %{_datadir}/rpmdevtools/fedora
 %global _docdir_fmt     %{name}
 %global ftcgtemplatedir %{_datadir}/fontconfig/templates
 
-# Master definition that will be written to macro files
 %global _fontbasedir            %{_datadir}/fonts
 %global _fontconfig_masterdir   %{_sysconfdir}/fonts
 %global _fontconfig_confdir     %{_sysconfdir}/fonts/conf.d
@@ -33,20 +30,16 @@ Requires:  fonts-filesystem  = %{?epoch:%{epoch}:}%{version}-%{release}
 
 Provides:  fontpackages-devel = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes: fontpackages-devel < %{?epoch:%{epoch}:}%{version}-%{release}
-# Tooling dropped for now as no one was willing to maintain it
 Obsoletes: fontpackages-tools < %{?epoch:%{epoch}:}%{version}-%{release}
 
 Requires:  fontconfig
 Requires:  libappstream-glib
 Requires:  uchardet
 
-# For the experimental generator
 %if 0%{?fedora} || 0%{?rhel} < 10
 Requires:  python3-ruamel-yaml
 %endif
 Requires:  python3-lxml
-
-
 
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -60,9 +53,6 @@ will pull it in for fonts packages only.
 %package -n fonts-srpm-macros
 Summary:   Source-stage rpm automation for fonts packages
 Requires:  redhat-rpm-config
-# macros.forge and forge.lua were split into a separate package.
-# redhat-rpm-config pulls in forge-srpm-macros but better to explicitly Require
-# it.
 %if (0%{?fedora} >= 40 || 0%{?rhel} >= 10)
 Requires:  forge-srpm-macros
 %endif
@@ -166,110 +156,3 @@ install -m 0755 -vp   bin/* %{buildroot}%{_bindir}
 %dir %{ftcgtemplatedir}
 %doc %{ftcgtemplatedir}/*conf
 %doc %{ftcgtemplatedir}/*txt
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1:2.0.5-18
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Tue Aug 13 2024 Akira TAGOH <tagoh@redhat.com> - 1:2.0.5-17
-- Add exact binary name in the file list.
-- Do not package backup files.
-  Resolves: RHEL-54049
-
-* Wed Jun 19 2024 Akira TAGOH <tagoh@redhat.com> - 1:2.0.5-16
-- Add %%{epoch} in Requires line if needed
-- Support fontpkgheader macro for meta packages.
-
-* Mon Jun  3 2024 Akira TAGOH <tagoh@redhat.com> - 1:2.0.5-15
-- Drop YAML support in gen-fontconf for RHEL10 or later.
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1:2.0.5-15
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-14
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-13
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-12
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Dec 08 2022 Parag Nemade <pnemade AT redhat DOT com> - 1:2.0.5-10
-- Update license tag to SPDX format
-
-* Fri Aug 19 2022 Akira TAGOH <tagoh@redhat.com> - 1:2.0.5-9
-- Omit foundry name in family name.
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.0.5-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Sat May 23 17:00:05 CEST 2020 Igor Raits <ignatenkobrain@fedoraproject.org> - 1:2.0.5-3
-- Insert Epoch in Requires/Provides/Obsoletes
-
-* Sat May 23 09:03:10 CEST 2020 Igor Raits <ignatenkobrain@fedoraproject.org> - 1:2.0.5-2
-- Revert to 2.0.5
-
-* Tue Apr 28 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 3.0.3-1
-🐞 Fix bugs in the 3.0.2 refactoring
-- 3.0.2-1
-🐞 Workaround Fedora problems created by rpm commit 93604e2
-   harder
-
-* Mon Apr 27 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 3.0.1-1
-🐞 Workaround Fedora problems created by rpm commit 93604e2
-
-* Fri Apr  3 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 2.0.5-1
-✅ do not add empty urls to appstream files
-
-* Thu Apr  2 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 2.0.4-2
-✅ validate fontconfig files by default
-
-* Sat Feb 29 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 2.0.3-1
-✅ minor rpmlint-oriented fixlets
-
-* Sat Feb 22 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 2.0.2-1
-✅ improve experimental fontconfig configuration generator
-
-* Thu Feb 20 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 2.0.1-3
-✅ limit descriptions to 80 columns
-
-* Fri Feb 14 2020 Nicolas Mailhot <nim@fedoraproject.org>
-- 2.0.1-2
-✅ use fonts packaging guidelines as URL
-- 2.0.1-1
-✅ first 2.x version proposed to Fedora, after FPC approval
-   https://meetbot-raw.fedoraproject.org/fedora-meeting-1/2020-02-13/fpc.2020-02-13-17.00.txt
-
-* Mon Nov 11 2019 Nicolas Mailhot <nim@fedoraproject.org>
-- 2.0.0-1
-✅ transform into fonts-rpm-macros
-✅ major rpm macro and rpm spec template rework
-
-
-* Mon Nov 10 2008 Nicolas Mailhot <nim@fedoraproject.org>
-- 1.0-1
-✅ initial release

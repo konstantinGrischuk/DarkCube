@@ -20,7 +20,6 @@ Requires: emacs-filesystem coreutils ed
 Requires: xemacs-filesystem
 %endif
 
-# upstream commits from https://sourceforge.net/p/cscope/cscope/commit_browser
 Patch1: cscope-1-modified-from-patch-81-Fix-reading-include-files-in-.patch
 Patch2: cscope-2-Cull-extraneous-declaration.patch
 Patch3: cscope-3-Avoid-putting-directories-found-during-header-search.patch
@@ -32,7 +31,6 @@ Patch8: cscope-8-emacs-plugin-fixup-GNU-Emacs-27.1-removes-function-p.patch
 Patch9: cscope-9-fix-access-beyond-end-of-string.patch
 Patch10: cscope-a-docs-typo-fixes-in-man-page-and-comments.patch
 
-# distrubution patches which were not upstreamed
 Patch11: dist-1-coverity-fixes.patch
 Patch12: dist-2-cscope-indexer-help.patch
 Patch13: dist-3-add-selftests.patch
@@ -118,32 +116,3 @@ rm -f %{emacs_lisp_path}/xcscope.el
 %triggerun -- vim-filesystem
 [ $2 -gt 0 ] && exit 0
 rm -f %{vim_plugin_path}/cctree.vim
-
-%changelog
-* Wed Mar 25 2026 Vladislav Dronov <vdronov@redhat.com> - 15.9-31
-- Add two latest distribution patches (RHEL-158207)
-- Correct the erroneous brace count caused by the unbalanced { }
-- Make it possible to add the new keywords
-
-* Thu Oct 31 2024 Vladis Dronov <vdronov@redhat.com> - 15.9-26
-- Update cscope to 15.9-26 from Fedora (RHEL-65464)
-- Fix signal handling at exit
-- Add emacs-nw and emacs-gtk+x11 to supported emacs flavors
-- Minor edits in the rpm scripts
-- Make xemacs a bcond
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 15.9-25
-- Bump release for October 2024 mass rebuild (RHEL-64018)
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 15.9-24
-- Bump release for June 2024 mass rebuild
-
-* Mon Apr 01 2024 Vladis Dronov <vdronov@redhat.com> - 15.9-23
-- Add OSCI harness
-- Add self-tests
-
-* Thu Feb 01 2024 Vladis Dronov <vdronov@redhat.com> - 15.9-22
-- Use proper SPDX license identifiers (RHEL-30639)
-
-* Fri Jan 26 2024 Vladis Dronov <vdronov@redhat.com> - 15.9-21
-- Initial import from Fedora 40

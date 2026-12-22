@@ -1,4 +1,3 @@
-#global commit 13a0dd86874b5d7558a0e131f3deaa42cd7d9d23
 %{?commit:%global shortcommit %(c=%{commit}; echo ${c:0:7})}
 %{?commit:%global commitdate 20200828}
 %{?commit:%global scmsnap %{commitdate}git%{shortcommit}}
@@ -8,10 +7,6 @@
 %global enable_mod_block_dm_mpath 1
 %global enable_mod_type_dm 1
 %global enable_mod_type_dm__lvm 1
-
-##############################################################################
-# SID
-##############################################################################
 
 Name: sid
 %if 0%{?rhel}
@@ -130,10 +125,6 @@ rm -f %{buildroot}/%{_libdir}/sid/modules/ucmd/type/dm/*.{a,la}
 %postun
 %systemd_postun sid.service sid.socket
 
-##############################################################################
-# SID-BASE-LIBS
-##############################################################################
-
 %package base-libs
 Summary: Libraries for Storage Instantiation Daemon (SID) base
 License: GPL-2.0-or-later AND BSD-3-Clause
@@ -147,11 +138,6 @@ functions.
 %dir %{_libdir}/sid
 %{_libdir}/sid/libsidbase.so.*
 %doc README.md
-
-
-##############################################################################
-# SID-BASE-LIBS-DEVEL
-##############################################################################
 
 %package base-libs-devel
 Summary: Development files for Storage Instantiation Daemon (SID) base
@@ -174,11 +160,6 @@ base libraries.
 %{_includedir}/sid/base/util.h
 %doc README.md
 
-
-##############################################################################
-# SID-INTERNAL-LIBS
-##############################################################################
-
 %package internal-libs
 Summary: Development files for Storage Instantiation Daemon (SID) internal
 License: GPL-2.0-or-later AND BSD-3-Clause
@@ -194,10 +175,6 @@ functions.
 %{_libdir}/sid/libsidinternal.so.*
 %doc README.md
 
-
-##############################################################################
-# SID-INTERNAL-LIBS-DEVEL
-##############################################################################
 %package internal-libs-devel
 Summary: Development files for Storage Instantiation Daemon (SID) internal
 License: GPL-2.0-or-later AND BSD-3-Clause
@@ -218,11 +195,6 @@ internal libraries.
 %{_includedir}/sid/internal/util.h
 %{_libdir}/sid/libsidinternal.so
 
-
-##############################################################################
-# SID-LOG-LIBS
-##############################################################################
-
 %package log-libs
 Summary: Libraries for Storage Instantiation Daemon (SID) logging
 License: GPL-2.0-or-later
@@ -234,11 +206,6 @@ Instantiation daemon (SID), its modules and related tools.
 %dir %{_libdir}/sid
 %{_libdir}/sid/libsidlog.so.*
 %doc README.md
-
-
-##############################################################################
-# SID-LOG-LIBS-DEVEL
-##############################################################################
 
 %package log-libs-devel
 Summary: Development files for Storage Instantiation Daemon (SID) logging
@@ -256,11 +223,6 @@ logging libraries.
 %{_includedir}/sid/log/log.h
 %doc README.md
 
-
-##############################################################################
-# SID-IFACE-LIBS
-##############################################################################
-
 %package iface-libs
 Summary: Libraries for Storage Instantiation Daemon (SID) interfaces
 License: GPL-2.0-or-later
@@ -275,11 +237,6 @@ Instantiation Daemon (SID), its modules and related tools.
 %{_libdir}/sid/libsidiface_servicelink.so.*
 %{_libdir}/sid/libsidiface.so.*
 %doc README.md
-
-
-##############################################################################
-# SID-IFACE-LIBS-DEVEL
-##############################################################################
 
 %package iface-libs-devel
 Summary: Development files for Storage Instantiation Daemon (SID) interfaces
@@ -300,17 +257,11 @@ interface libraries.
 %{_includedir}/sid/iface/iface_internal.h
 %doc README.md
 
-
-##############################################################################
-# SID-RESOURCE-LIBS
-##############################################################################
-
 %package resource-libs
 Summary: Libraries for Storage Instantiation Daemon (SID) resources
 License: GPL-2.0-or-later
 Requires: %{name}-internal-libs%{?_isa} = %{?epoch}:%{version}-%{release}
 Requires: %{name}-iface-libs%{?_isa} = %{?epoch}:%{version}-%{release}
-# Systemd supports event loop since v221
 Requires: systemd-libs >= 221
 %description resource-libs
 This package contains shared libraries to support high-level resources that
@@ -323,11 +274,6 @@ control, bridging SID core and udev and creating an instance of SID as a whole.
 %dir %{_libdir}/sid
 %{_libdir}/sid/libsidresource.so.*
 %doc README.md
-
-
-##############################################################################
-# SID-RESOURCE-LIBS-DEVEL
-##############################################################################
 
 %package resource-libs-devel
 Summary: Development files for Storage Instantiation Daemon (SID) resources
@@ -352,11 +298,6 @@ resource libraries.
 %{_includedir}/sid/resource/worker-control.h
 %doc README.md
 
-
-##############################################################################
-# SID-TOOLS
-##############################################################################
-
 %package tools
 Summary: Storage Instantiation Daemon (SID) supporting tools
 Requires: %{name}-iface-libs%{?_isa} = %{?epoch}:%{version}-%{release}
@@ -364,16 +305,10 @@ Requires: systemd-udev
 %description tools
 This package contains tools to support Storage Instantiation Daemon (SID).
 
-
 %files tools
 %{_sbindir}/sidctl
 %{_udevrulesdir}/../usid
 %doc README.md
-
-
-##############################################################################
-# SID-MOD-DUMMIES
-##############################################################################
 
 %if %{enable_mod_dummies}
 
@@ -397,11 +332,6 @@ execution.
 
 %endif
 
-
-##############################################################################
-# SID-MOD-BLOCK-BLKID
-##############################################################################
-
 %if %{enable_mod_block_blkid}
 
 %package mod-block-blkid
@@ -419,11 +349,6 @@ This package contains blkid block module for Storage Instantiation Daemon (SID).
 %doc README.md
 
 %endif
-
-
-##############################################################################
-# SID-MOD-BLOCK-DM_MPATH
-##############################################################################
 
 %if %{enable_mod_block_dm_mpath}
 
@@ -445,11 +370,6 @@ Instantiation Daemon (SID).
 
 %endif
 
-
-##############################################################################
-# SID-MOD-TYPE-DM
-##############################################################################
-
 %if %{enable_mod_type_dm}
 
 %package mod-type-dm
@@ -470,11 +390,6 @@ Daemon (SID).
 
 %endif
 
-
-##############################################################################
-# SID-MOD-TYPE-DM-LVM
-##############################################################################
-
 %if %{enable_mod_type_dm__lvm}
 
 %package mod-type-dm-lvm
@@ -490,44 +405,3 @@ Daemon (SID).
 %doc README.md
 
 %endif
-
-
-%changelog
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 9:0.0.6-2
-- Bump release for June 2024 mass rebuild
-
-* Fri Feb 9 2024 Peter Rajnoha <prajnoha@redhat.com> - 0.0.6-1
-- Update to latest upstream release.
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.5-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.5-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.5-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Tue Jan 03 2023 Peter Rajnoha <prajnoha@redhat.com> - 0.0.5-6
-- Use SPDX values for License fields in RPM spec file.
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.5-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.5-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.5-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Fri May 14 2021 Timm Bäder <tbaeder@redhat.com> - 0.0.5-2
-- Use make_install macro
-
-* Tue Apr 06 2021 Peter Rajnoha <prajnoha@redhat.com> - 0.0.5-1
-- Update to latest upstream release.
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.4-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Oct 06 2020 Peter Rajnoha <prajnoha@redhat.com> - 0.0.4-1
-- Initial release.

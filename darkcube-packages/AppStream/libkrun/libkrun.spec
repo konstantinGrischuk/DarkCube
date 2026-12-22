@@ -1,5 +1,3 @@
-# libkrun tests require access to "/dev/kvm", which is usually not be available
-# on build sandboxes.
 %bcond_with check
 
 %if 0%{?rhel}
@@ -17,36 +15,17 @@ License:        Apache-2.0
 URL:            https://github.com/containers/libkrun
 Source:         https://github.com/containers/libkrun/archive/refs/tags/v%{version}.tar.gz
 %if 0%{?bundled_rust_deps}
-# Generated with:
-#  cargo vendor-filterer --platform=*-unknown-linux-gnu --features blk,net,gpu,snd,amd-sev
 Source1:        %{name}-%{version}-vendor.tar.xz
 %else
-# Remove references to unused deps so we don't need to install them for
-# building this package
 Patch0:         libkrun-remove-unused-deps.diff
-# Disable nitro until the dependencies are packaged.
 Patch1:         libkrun-remove-nitro-deps.diff
-# Disable TDX untile the dependencies are packaged.
 Patch2:         libkrun-remove-tdx-deps.diff
-# Bump bzip2 dependency to match the version packaged in Fedora.
 Patch3:         libkrun-bump-bzip-dep.diff
-# For aarch64, remove references to SEV and TDX deps which are only available on x86_64
 Patch4:         libkrun-remove-sev-deps.diff
 %endif
 
-# libkrun only supports x86_64 and aarch64
 ExclusiveArch:  x86_64 aarch64
 
-# While this project is composed mostly of Rust code, this is not a
-# conventional Rust crate. The root of the project is a workspace, there's a C
-# file that also needs to be compiled, and the resulting binary a dynamic
-# library providing a C-compatible ABI.
-#
-# As a result, we can't fully rely on rust-packaging for managing this package.
-# Instead, we use some of its tasks (cargo_prep and cargo_test) and combine
-# them with using the Makefile provided by the project. We also need to manage
-# BuildRequires manually, as rust-packaging gets confused trying to generate
-# them dynamically.
 BuildRequires:  rust-toolset
 BuildRequires:  clang
 BuildRequires:  llvm-devel
@@ -98,7 +77,6 @@ BuildRequires:  (crate(thiserror/default) >= 2.0.0 with crate(thiserror/default)
 BuildRequires:  (crate(capng/default) >= 0.2.3 with crate(capng/default) < 0.3.0~)
 
 %if 0%{?build_sev}
-# SEV variant dependencies
 BuildRequires:  (crate(kbs-types/default) >= 0.14.0 with crate(kbs-types/default) < 0.15.0~)
 BuildRequires:  (crate(codicon/default) >= 3.0.0 with crate(codicon/default) < 4.0.0~)
 BuildRequires:  (crate(curl/default) >= 0.4.0 with crate(curl/default) < 0.5.0~)
@@ -123,8 +101,6 @@ The libkrun-devel package containes the libraries and headers needed to
 develop programs that use libkrun Virtualization-based process isolation
 capabilities.
 
-# SEV is a feature provided by AMD EPYC processors, so only it's only
-# available on x86_64.
 %if 0%{?build_sev}
 %package sev
 Summary: Dynamic library providing Virtualization-based process isolation capabilities (SEV variant)
@@ -220,8 +196,3 @@ capabilities.
 %check
 %cargo_test
 %endif
-
-%changelog
-* Mon Feb 23 2026 Jake Correnti <jcorrent@redhat.com> - 1.17.4-1
-- Initial commit on c10s
-- Resolves: RHEL-139928

@@ -94,14 +94,12 @@ DVD-RAM, BD-R and BD-RE.
 %patch0 -p1 -b .multilib
 %patch1 -p1 -b .rpath
 
-# Use libisofs1 and libburn1 on EPEL
 %if 0%{?rhel} == 7 || (0%{?rhel} && "%{name}" != "%{pkgname}")
 sed -e 's@\(libisofs\|libburn\)-1.pc@\11-1.pc@g' -i configure.ac
 sed -e 's@\(libisofs\|libburn\)/@\11/@g' -i configure.ac */*.[hc] */*/*.cpp
 sed -e 's@\(lisofs\|lburn\)@\11@g' -i Makefile.am
 touch NEWS; autoreconf --force --install
 
-# Rename from libisoburn to libisoburn1 for EPEL >= 8
 %if 0%{?rhel} >= 8
 sed -e 's@libisoburn_libisoburn@libisoburn_libisoburn1@g' \
     -e 's@libisoburn/libisoburn.la@libisoburn/libisoburn1.la@g' \
@@ -124,19 +122,15 @@ autoreconf --force --install
 %install
 %make_install
 
-# Don't install any libtool .la files
 rm -f $RPM_BUILD_ROOT%{_libdir}/%{name}.la
 
-# Clean up for later usage in documentation
 rm -rf $RPM_BUILD_ROOT%{_defaultdocdir}
 
-# Install the KDE service menu handler
 %if 0%{!?_without_kde:1} && (0%{?fedora} || 0%{?rhel} == 7 || (0%{?rhel} && "%{name}" != "%{pkgname}"))
 install -D -p -m 644 %{SOURCE3} $RPM_BUILD_ROOT%{_datadir}/kde4/services/ServiceMenus/xorriso_extract_iso_image.desktop
 install -D -p -m 644 %{SOURCE3} $RPM_BUILD_ROOT%{_datadir}/kservices5/ServiceMenus/xorriso_extract_iso_image.desktop
 %endif
 
-# RHEL ships a xorriso package already
 %if 0%{?rhel} && "%{name}" != "%{pkgname}"
 mv -f $RPM_BUILD_ROOT%{_bindir}/osirrox{,%{?variant}}
 mv -f $RPM_BUILD_ROOT%{_bindir}/xorrecord{,%{?variant}}
@@ -158,13 +152,10 @@ touch -c -r %{SOURCE3} $RPM_BUILD_ROOT%{_datadir}/{kde4/services,kservices5}/Ser
 %endif
 %endif
 
-# Prepare alternatives handling for cdrecord -> xorrecord and mkisofs -> xorriso
 touch $RPM_BUILD_ROOT{%{_bindir}/{cdrecord,mkisofs},%{_mandir}/man1/{cdrecord,mkisofs}.1.gz}
 
-# Some file cleanups
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 
-# Don't ship proof of concept for the moment
 rm -f $RPM_BUILD_ROOT{%{_bindir},%{_infodir},%{_mandir}/man1}/xorriso-tcltk*
 
 %check
@@ -236,181 +227,3 @@ fi
 %{_datadir}/kde4/services/ServiceMenus/xorriso_extract_iso_image.desktop
 %{_datadir}/kservices5/ServiceMenus/xorriso_extract_iso_image.desktop
 %endif
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.5.6-6
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.5.6-5
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.6-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jun 20 2023 Robert Scheck <robert@fedoraproject.org> 1.5.6-1
-- Upgrade to 1.5.6 (#2216134)
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.4-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.4-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.4-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.4-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Fri Apr 09 2021 Robert Scheck <robert@fedoraproject.org> 1.5.4-2
-- Make xorrecord a cdrecord alternative (thanks to Jiri Kucera)
-
-* Mon Feb 08 2021 Robert Scheck <robert@fedoraproject.org> 1.5.4-1
-- Upgrade to 1.5.4 (#1926005)
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.2-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Mon Dec 28 2020 Robert Scheck <robert@fedoraproject.org> 1.5.2-5
-- Don't ship API docs twice (devel and doc subpackages)
-- Reworked spec file to build libisoburn1 for RHEL >= 8
-
-* Mon Sep 28 2020 Troy Dawson <tdawson@redhat.com> - 1.5.2-4
-- No kde or kf5 filesystem for RHEL 8 or above.
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Sun Oct 27 2019 Robert Scheck <robert@fedoraproject.org> 1.5.2-1
-- Upgrade to 1.5.2 (#1765954)
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Sun Feb 17 2019 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 1.5.0-3
-- Rebuild for readline 8.0
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Sat Dec 08 2018 Robert Scheck <robert@fedoraproject.org> 1.5.0-1
-- Upgrade to 1.5.0
-- Provide KDE service menu entry for KDE 4 and 5 (#1633872)
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.8-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.8-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Fri Sep 15 2017 Robert Scheck <robert@fedoraproject.org> 1.4.8-1
-- Upgrade to 1.4.8 (#1491482)
-
-* Thu Aug 24 2017 Robert Scheck <robert@fedoraproject.org> 1.4.6-7
-- Move large documentation into -doc subpackage
-
-* Sun Aug 13 2017 Robert Scheck <robert@fedoraproject.org> 1.4.6-6
-- Added upstream patch to avoid %%check failure due to tput error
-
-* Thu Aug 03 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.6-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.6-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Thu Jan 12 2017 Igor Gnatenko <ignatenko@redhat.com> - 1.4.6-2
-- Rebuild for readline 7.x
-
-* Sun Sep 18 2016 Robert Scheck <robert@fedoraproject.org> 1.4.6-1
-- Upgrade to 1.4.6 (#1377002)
-
-* Tue Jul 05 2016 Robert Scheck <robert@fedoraproject.org> 1.4.4-1
-- Upgrade to 1.4.4 (#1352345)
-
-* Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Thu Dec 24 2015 Robert Scheck <robert@fedoraproject.org> 1.4.2-1
-- Upgrade to 1.4.2 (#1287353)
-- Add symlink handling via alternatives for mkisofs (#1256240)
-
-* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.4.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
-
-* Mon May 18 2015 Robert Scheck <robert@fedoraproject.org> 1.4.0-1
-- Upgrade to 1.4.0 (#1222525)
-
-* Sun Aug 17 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.3.8-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
-
-* Sun Jun 29 2014 Robert Scheck <robert@fedoraproject.org> 1.3.8-1
-- Upgrade to 1.3.8 (#1078719)
-
-* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.3.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
-
-* Wed Mar 05 2014 Robert Scheck <robert@fedoraproject.org> 1.3.6-1
-- Upgrade to 1.3.6 (#1072838)
-
-* Sat Dec 14 2013 Robert Scheck <robert@fedoraproject.org> 1.3.4-1
-- Upgrade to 1.3.4 (#1043070)
-
-* Sun Aug 25 2013 Robert Scheck <robert@fedoraproject.org> 1.3.2-1
-- Upgrade to 1.3.2 (#994920)
-
-* Sat Aug 03 2013 Robert Scheck <robert@fedoraproject.org> 1.3.0-1
-- Upgrade to 1.3.0 (#965233)
-- Run autoreconf to recognize aarch64
-
-* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.2.8-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
-
-* Tue Mar 19 2013 Robert Scheck <robert@fedoraproject.org> 1.2.8-1
-- Upgrade to 1.2.8
-
-* Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.2.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
-
-* Sat Jan 12 2013 Robert Scheck <robert@fedoraproject.org> 1.2.6-1
-- Upgrade to 1.2.6 (#893693)
-
-* Sat Aug 11 2012 Robert Scheck <robert@fedoraproject.org> 1.2.4-1
-- Upgrade to 1.2.4 (#842078)
-
-* Thu Jul 19 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_18_Mass_Rebuild
-
-* Sun May 13 2012 Robert Scheck <robert@fedoraproject.org> 1.2.2-1
-- Upgrade to 1.2.2
-
-* Fri Jan 13 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.1.8-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
-
-* Sun Nov 27 2011 Robert Scheck <robert@fedoraproject.org> 1.1.8-1
-- Upgrade to 1.1.8
-
-* Sun Oct 09 2011 Robert Scheck <robert@fedoraproject.org> 1.1.6-1
-- Upgrade to 1.1.6
-
-* Sun Jul 10 2011 Robert Scheck <robert@fedoraproject.org> 1.1.2-1
-- Upgrade to 1.1.2
-
-* Mon May 02 2011 Robert Scheck <robert@fedoraproject.org> 1.0.8-2
-- Added forgotten documentation files to %%files (#697326 #c1)
-
-* Sun Apr 17 2011 Robert Scheck <robert@fedoraproject.org> 1.0.8-1
-- Upgrade to 1.0.8
-- Initial spec file for Fedora and Red Hat Enterprise Linux

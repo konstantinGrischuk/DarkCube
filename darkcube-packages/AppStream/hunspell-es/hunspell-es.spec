@@ -61,8 +61,6 @@ Requires: hunspell-es-US = %{epoch}:%{version}-%{release}
 Requires: hunspell-es-VE = %{epoch}:%{version}-%{release}
 Supplements: (hunspell and langpacks-es)
 
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -236,7 +234,6 @@ done
 %install
 mkdir -p $RPM_BUILD_ROOT/%{_datadir}/%{dict_dirname}
 
-# supported Spanish language regions:
 for REGION in %{es_REGIONS}; do
     cp -p $REGION.dic $RPM_BUILD_ROOT/%{_datadir}/%{dict_dirname}/
     cp -p $REGION.aff $RPM_BUILD_ROOT/%{_datadir}/%{dict_dirname}/
@@ -249,269 +246,107 @@ done
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_ES.*
 
-
 %files AR
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_AR.*
-
 
 %files BO
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_BO.*
 
-
 %files CL
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_CL.*
-
 
 %files CO
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_CO.*
 
-
 %files CR
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_CR.*
-
 
 %files CU
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_CU.*
 
-
 %files DO
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_DO.*
-
 
 %files EC
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_EC.*
 
-
 %files GQ
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_GQ.*
-
 
 %files GT
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_GT.*
 
-
 %files HN
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_HN.*
-
 
 %files MX
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_MX.*
 
-
 %files NI
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_NI.*
-
 
 %files PA
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_PA.*
 
-
 %files PE
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_PE.*
-
 
 %files PR
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_PR.*
 
-
 %files PY
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_PY.*
-
 
 %files SV
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_SV.*
 
-
 %files US
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_US.*
-
 
 %files UY
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_UY.*
 
-
 %files VE
 %doc README.txt Changelog.txt
 %license GPLv3.txt MPL-1.1.txt LGPLv3.txt
 %{_datadir}/%{dict_dirname}/es_VE.*
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1:2.8-5
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1:2.8-4
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.8-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jan 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.8-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Tue Aug 22 2023 Ismeel Olea <ismael@olea.org> - 1:2.8-1
-* Update to v2.8. Now includes variants for Equatorial Guinea.
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-16
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Feb 22 2023 Caolán McNamara <caolanm@redhat.com> - 1:2.2-15
-- migrated to SPDX license
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-14
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-13
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Tue Mar 22 2022 Parag Nemade <pnemade AT redhat DOT com> - 1:2.3-12
-- Revert typo in previous commit
-
-* Tue Mar 22 2022 Parag Nemade <pnemade AT redhat DOT com> - 1:2.3-11
-- Add conditional for new hunspell dir path and update to Requires:
-  hunspell-filesystem
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Mon Jan 8 2018 Ismael Olea <ismael@olea.org> - 1:2.3-1
-- update to v2.3
-- using license tag
-
-* Tue Jan 2 2018 Ismael Olea <ismael@olea.org> - 1:2.2-3
-- use upstream all Spanish variants supported by RLA-ES project
-
-* Fri Aug 18 2017 Caolán McNamara <caolanm@redhat.com> - 1:2.2-2
-- use upstream es_MX for Mexican variant
-
-* Thu Aug 17 2017 Caolán McNamara <caolanm@redhat.com> - 1:2.2-1
-- update to 2.2
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1:0.7-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1:0.7-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Fri Feb 19 2016 Parag Nemade <pnemade AT redhat DOT com> - 1:0.7-6
-- Add Supplements: tag for langpacks naming guidelines
-- Clean the specfile to follow current packaging guidelines
-
-* Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 1:0.7-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:0.7-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
-
-* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:0.7-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
-
-* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:0.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
-
-* Wed Jul 17 2013 Caolán McNamara <caolanm@redhat.com> - 1:0.7-1
-- update to 0.7
-
-* Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:0.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
-
-* Thu Jul 19 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:0.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_18_Mass_Rebuild
-
-* Fri Jun 15 2012 Ismael Olea <ismael@olea.org> - 1:0.6-1
-- update to 0.6
-
-* Fri Jan 13 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.20081215-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
-
-* Wed Feb 09 2011 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.20081215-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_15_Mass_Rebuild
-
-* Fri Jul 24 2009 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.20081215-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_12_Mass_Rebuild
-
-* Tue Feb 24 2009 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.20081215-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_11_Mass_Rebuild
-
-* Tue Dec 16 2008 Caolan McNamara <caolanm@redhat.com> - 0.20081215-1
-- latest version
-
-* Mon Sep 29 2008 Caolan McNamara <caolanm@redhat.com> - 0.20051031-3
-- add es_CU as Cuba for OOo
-
-* Tue Jul 08 2008 Caolan McNamara <caolanm@redhat.com> - 0.20051031-2
-- add es_US
-
-* Mon Aug 20 2007 Caolan McNamara <caolanm@redhat.com> - 0.20051031-1
-- latest version
-- clarify license version
-
-* Thu Aug 09 2007 Caolan McNamara <caolanm@redhat.com> - 0.20050510-2
-- clarify license version
-
-* Thu Dec 07 2006 Caolan McNamara <caolanm@redhat.com> - 0.20050510-1
-- initial version

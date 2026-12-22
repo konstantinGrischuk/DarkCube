@@ -1,6 +1,5 @@
 %global sdl3_minver 3.2.4
 
-# Features disabled for RHEL
 %if 0%{?rhel}
 %bcond_with static
 %else
@@ -15,19 +14,12 @@ Summary:        SDL 2.0 runtime compatibility library using SDL 3.0
 License:        Zlib
 URL:            https://github.com/libsdl-org/sdl2-compat
 Source0:        %{url}/archive/release-%{version}/%{name}-%{version}.tar.gz
-# Multilib aware-header stub
 Source1:        SDL2_config.h
 Source2:        SDL2_revision.h
 
-# Backports from upstream (0001~0500)
-## Sync env vars properly
 Patch0001:      f58c132840b51aac184d17593ab60d41b54c9ba9.patch
-## Fix strlen
 Patch0002:      2347d5c89752c43107f9a0a8108a6b6ac46bbfa0.patch
 
-# Proposed patches (0501~1000)
-
-# Fedora specific patches (1001+)
 Patch1001:      sdl2-compat-sdlconfig-multilib.patch
 
 BuildRequires:  cmake
@@ -39,12 +31,10 @@ BuildRequires:  mesa-libGL-devel
 BuildRequires:  mesa-libGLU-devel
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-# This replaces SDL2
 Obsoletes:      SDL2 < 2.30.11-2
 Conflicts:      SDL2 < 2.32.50~
 Provides:       SDL2 = %{version}
 Provides:       SDL2%{?_isa} = %{version}
-# This dlopens SDL3 (?!), so manually depend on it
 Requires:       SDL3%{?_isa} >= %{sdl3_minver}
 
 %description
@@ -59,24 +49,18 @@ this layer.
 
 %package devel
 Summary:        Files to develop SDL 2.0 applications using SDL 3.0
-# License of SDL-2.0 headers
 License:        Zlib and Apache-2.0 and MIT and BSD-3-Clause
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-# This replaces SDL2-devel
 Obsoletes:      SDL2-devel < 2.30.11-2
 Conflicts:      SDL2-devel < 2.32.50~
 Provides:       SDL2-devel = %{version}
 Provides:       SDL2-devel%{?_isa} = %{version}
 %if ! %{with static}
-# We don't provide the static library, but we want to replace SDL2-static anyway
 Obsoletes:      SDL2-static < 2.30.11-2
 Conflicts:      SDL2-static < 2.30.50~
 %endif
-# Add deps required to compile SDL apps
-## For SDL_opengl.h
 Requires:       pkgconfig(gl)
 Requires:       pkgconfig(glu)
-## For SDL_syswm.h
 Requires:       pkgconfig(x11)
 Requires:       pkgconfig(xproto)
 
@@ -90,12 +74,10 @@ programs written against SDL 2.0, but it uses SDL 3.0 behind the scenes.
 If you are writing new code, please target SDL 3.0 directly and do not use
 this layer.
 
-
 %if %{with static}
 %package static
 Summary:        Static library to develop SDL 2.0 applications using SDL 3.0
 Requires:       %{name}-devel%{?_isa} = %{version}-%{release}
-# This replaces SDL2-static
 Obsoletes:      SDL2-static < 2.30.11-2
 Conflicts:      SDL2-static < 2.32.50~
 Provides:       SDL2-static = %{version}
@@ -118,30 +100,21 @@ this layer.
 %prep
 %autosetup -n %{name}-release-%{version} -S git_am
 
-
 %build
 %cmake %{?with_static:-DSDL2COMPAT_STATIC=ON}
 %cmake_build
 
-
 %install
 %cmake_install
 
-# Rename SDL_config.h to SDL_config-<arch>.h to avoid file conflicts on
-# multilib systems and install SDL_config.h wrapper
 mv %{buildroot}%{_includedir}/SDL2/SDL_config.h %{buildroot}%{_includedir}/SDL2/SDL_config-%{_arch}.h
 install -p -m 644 %{SOURCE1} %{buildroot}%{_includedir}/SDL2/SDL_config.h
 
-# Rename SDL_revision.h to SDL_revision-<arch>.h to avoid file conflicts on
-# multilib systems and install SDL_revision.h wrapper
-# TODO: Figure out how in the hell the SDL_REVISION changes between architectures on the same SRPM.
 mv %{buildroot}%{_includedir}/SDL2/SDL_revision.h %{buildroot}%{_includedir}/SDL2/SDL_revision-%{_arch}.h
 install -p -m 644 %{SOURCE2} %{buildroot}%{_includedir}/SDL2/SDL_revision.h
 
-
 %check
 %ctest
-
 
 %files
 %license LICENSE.txt
@@ -163,22 +136,8 @@ install -p -m 644 %{SOURCE2} %{buildroot}%{_includedir}/SDL2/SDL_revision.h
 %{_libdir}/libSDL2_test.a
 %{_libdir}/cmake/SDL2/SDL2_testTargets*.cmake
 
-
 %if %{with static}
 %files static
 %{_libdir}/libSDL2.a
 %{_libdir}/cmake/SDL2/SDL2-staticTargets*.cmake
 %endif
-
-
-%changelog
-* Mon Feb 10 2025 Neal Gompa <ngompa@fedoraproject.org> - 2.32.50-1
-- Update to 2.32.50
-- Backport fixes from upstream
-  + Correctly handle SDL environment variables
-  + Fix to avoid over optimizing away internal strlen
-  Resolves: RHEL-77078
-
-* Mon Feb 10 2025 Wim Taymans <wtaymans@redhat.com> - 2.30.52-1
-  Initial commit on c10s
-  Resolves: RHEL-77078

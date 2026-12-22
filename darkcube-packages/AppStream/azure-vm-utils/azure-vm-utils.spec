@@ -7,7 +7,6 @@ License:        MIT
 URL:            https://github.com/Azure/%{name}
 Source:         %{url}/archive/v%{version}/%{name}-v%{version}.tar.gz
 
-# It only supports x86_64 and aarch64 on Azure currently
 ExclusiveArch:    x86_64 aarch64
 
 BuildRequires:  cmake
@@ -68,15 +67,3 @@ rm %{buildroot}%{_mandir}/man8/azure-vm-utils-selftest.8
 %{_mandir}/man8/azure-ephemeral-disk-setup.8.*
 %{_mandir}/man8/azure-nvme-id.8.*
 %config(noreplace) %{_sysconfdir}/azure-ephemeral-disk-setup.conf
-
-%changelog
-* Wed Oct 22 2025 Huijuan Zhao <huzhao@redhat.com> - 0.7.0-1
-- Rebase to 0.7.0 [RHEL-99444]
-- Resolves: RHEL-99444
-  ([Azure][rhel-10] azure-vm-utils rebase)
-
-* Thu Apr 17 2025 Huijuan Zhao <huzhao@redhat.com> - 0.5.2-2
-- Enable gating for azure-vm-utils
-
-* Thu Apr 17 2025 Huijuan Zhao <huzhao@redhat.com> - 0.5.2-1
-- Initial commit on c10s

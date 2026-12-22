@@ -8,7 +8,6 @@ License:        Apache-2.0
 URL:            http://bytebuddy.net/
 Source0:        https://github.com/raphw/byte-buddy/archive/refs/tags/byte-buddy-%{version}.tar.gz
 
-# Patch the build to avoid bundling inside shaded jars
 Patch1:         0001-Avoid-bundling-asm.patch
 Patch2:         0002-Remove-dependencies.patch
 Patch3:         0003-Fix-broken-modular-jars.patch
@@ -91,15 +90,12 @@ rm byte-buddy-agent/src/test/java/net/bytebuddy/agent/VirtualMachineAttachmentTe
    byte-buddy-agent/src/test/java/net/bytebuddy/test/utility/JnaRule.java\
 ;
 
-# Don't ship android or benchmark modules
 %pom_disable_module byte-buddy-android
 %pom_disable_module byte-buddy-android-test
 %pom_disable_module byte-buddy-benchmark
 
-# Don't ship gradle plugin
 %pom_disable_module byte-buddy-gradle-plugin
 
-# Remove check plugins unneeded by RPM builds
 %pom_remove_plugin :jacoco-maven-plugin
 %pom_remove_plugin :license-maven-plugin
 %pom_remove_plugin :pitest-maven
@@ -109,13 +105,10 @@ rm byte-buddy-agent/src/test/java/net/bytebuddy/agent/VirtualMachineAttachmentTe
 %pom_remove_plugin :maven-release-plugin
 %pom_remove_plugin :nexus-staging-maven-plugin
 
-# Avoid circural dependency
 %pom_remove_plugin :byte-buddy-maven-plugin byte-buddy-dep
 
-# Not interested in shading sources (causes NPE on old versions of shade plugin)
 %pom_xpath_set "pom:createSourcesJar" "false" byte-buddy
 
-# Drop build dep on findbugs annotations, used only by the above check plugins
 %pom_remove_dep -r :findbugs-annotations
 %java_remove_annotations byte-buddy-agent byte-buddy-dep byte-buddy-maven-plugin -n SuppressFBWarnings
 
@@ -128,12 +121,7 @@ rm byte-buddy-agent/src/test/java/net/bytebuddy/agent/VirtualMachineAttachmentTe
 %mvn_package :byte-buddy-parent __noinstall
 
 %build
-# Ignore test failures, there seems to be something different about the
-# bytecode of our recompiled test resources, expect 6 test failures in
-# the byte-buddy-dep module
 
-# NOTE you can obtain valid profiles for precompilation by:
-# xmllint --xpath '//*[local-name()="profile"]/*[local-name()="id"]/text()' byte-buddy-dep/pom.xml | grep 'precompile$' | grep -v 'no-precompile$' | sed 's/\(.*\)/-P\1/'
 profiles='-Pjava-8-precompile -Pjava-8-parameters-precompile -Pjava-11-precompile -Pjava-16-precompile -Pjava-17-precompile'
 %mvn_build -s -- -P'java8,!checks' "${profiles}" -Dsourcecode.main.version=8 -Dsourcecode.test.version=8 -Dmaven.test.failure.ignore=true
 
@@ -151,139 +139,3 @@ profiles='-Pjava-8-precompile -Pjava-8-parameters-precompile -Pjava-11-precompil
 
 %files javadoc -f .mfiles-javadoc
 %license LICENSE NOTICE
-
-%changelog
-* Wed Nov 13 2024 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.14.2-10
-- Rebuild to fix main-class attribute of module-info
-
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.14.2-9
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Aug 05 2024 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.14.2-8
-- Port to OpenJDK 21
-- Resolves: RHEL-52717
-
-* Thu Aug 01 2024 Troy Dawson <tdawson@redhat.com> - 1.14.2-8
-- Bump release for Aug 2024 java mass rebuild
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.14.2-7
-- Bump release for June 2024 mass rebuild
-
-* Tue Jan 23 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.14.2-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.14.2-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Sep 01 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.14.2-4
-- Convert License tag to SPDX format
-
-* Wed Aug 30 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.14.2-3
-- Build with Jurand instead of deprecated javapackages-extra
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.14.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Feb 23 2023 Marian Koncek <mkoncek@redhat.com> - 1.14.2-1
-- Update to upstream version 1.14.2
-
-* Tue Feb 21 2023 Marian Koncek <mkoncek@redhat.com> - 1.12.10-4
-- Enable modulemaker-maven-plugin
-
-* Wed Jan 18 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.10-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Jul 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.10-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon May 09 2022 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.12.10-1
-- Update to upstream version 1.12.10
-
-* Sat Feb 05 2022 Jiri Vanek <jvanek@redhat.com> - 1.12.0-3
-- Rebuilt for java-17-openjdk as system jdk
-
-* Wed Jan 19 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Nov 09 2021 Marian Koncek <mkoncek@redhat.com> - 1.12.0-1
-- Update to upstream version 1.12.0
-
-* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.10.20-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Mon May 17 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.10.20-2
-- Bootstrap build
-- Non-bootstrap build
-
-* Thu Feb 04 2021 Marian Koncek <mkoncek@redhat.com> - 1.10.20-1
-- Update to upstream version 1.10.20
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.10.14-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Sep 29 2020 Marian Koncek <mkoncek@redhat.com> - 1.10.16-1
-- Update to upstram version 1.10.16
-
-* Fri Aug 14 2020 Jerry James <loganjerry@gmail.com> - 1.10.14-1
-- Version 1.10.14
-- Remove no longer needed no-unixsocket.patch
-- Add workaround for compiling tests with JDK 11
-
-* Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.5-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Fri Jul 10 2020 Jiri Vanek <jvanek@redhat.com> - 1.9.5-8
-- Rebuilt for JDK-11, see https://fedoraproject.org/wiki/Changes/Java11
-
-* Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.5-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Tue Jan 21 2020 Marian Koncek <mkoncek@redhat.com> - 1.10.7-1
-- Update to upstream version 1.10.7
-
-* Thu Nov 21 2019 Marian Koncek <mkoncek@redhat.com> - 1.10.3-1
-- Update to upstream version 1.10.3
-
-* Tue Nov 05 2019 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.10.1-2
-- Mass rebuild for javapackages-tools 201902
-
-* Thu Sep 12 2019 Marian Koncek <mkoncek@redhat.com> - 1.10.1-1
-- Update to upstream version 1.10.1
-
-* Wed Jul 24 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.5-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Wed Jul 10 2019 Marian Koncek <mkoncek@redhat.com> - 1.9.13-2
-- Remove the dependency on maven-shade-plugin
-
-* Thu Jun 06 2019 Marian Koncek <mkoncek@redhat.com> - 1.9.13-1
-- Update to upstream version 1.9.13
-
-* Fri May 24 2019 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.9.5-5
-- Mass rebuild for javapackages-tools 201901
-
-* Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.5-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Thu Dec 06 2018 Mat Booth <mat.booth@redhat.com> - 1.9.5-4
-- Prevent NPE in maven-shade-plugin
-
-* Wed Dec 05 2018 Mat Booth <mat.booth@redhat.com> - 1.9.5-3
-- Enable test suites
-
-* Tue Dec 04 2018 Mat Booth <mat.booth@redhat.com> - 1.9.5-2
-- Full, non-bootstrap build
-
-* Fri Nov 30 2018 Mat Booth <mat.booth@redhat.com> - 1.9.5-1
-- Update to latest upstream release
-- Add a bootstrap mode to break circular self-dependency
-- Patch out use of optional external unixsocket library that is not present
-  in Fedora
-- Patch to avoid bundling ASM inside the shaded jar
-
-* Wed May 25 2016 gil cattaneo <puntogil@libero.it> 1.3.19-1
-- update to 1.3.19
-
-* Tue Dec 22 2015 gil cattaneo <puntogil@libero.it> 0.7.7-1
-- initial rpm

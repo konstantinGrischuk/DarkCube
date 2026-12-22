@@ -1,9 +1,7 @@
-# lmdb is not supported on 32 bit architectures
 %ifarch aarch64 ppc64le s390x x86_64
 %bcond_without lmdb
 %else
 %bcond_with lmdb
-#endif arch
 %endif
 
 %global talloc_version 2.4.2
@@ -12,7 +10,7 @@
 
 Name: libldb
 Version: 2.9.1
-Release: %autorelease
+Release:        1%{?dist}
 Summary: A schema-less, ldap like, API and database
 Requires: libtalloc%{?_isa} >= %{talloc_version}
 Requires: libtdb%{?_isa} >= %{tdb_version}
@@ -21,7 +19,6 @@ License: LGPL-3.0-or-later
 URL: http://ldb.samba.org/
 Source0: https://www.samba.org/ftp/ldb/ldb-%{version}.tar.gz
 Source1: https://www.samba.org/ftp/ldb/ldb-%{version}.tar.asc
-# gpg2 --no-default-keyring --keyring ./ldb.keyring --recv-keys 9147A339719518EE9011BCB54793916113084025
 Source2: ldb.keyring
 
 BuildRequires: docbook-style-xsl
@@ -50,7 +47,6 @@ Provides: bundled(libreplace)
 Obsoletes: python2-ldb < 2.0.5-1
 Obsoletes: python2-ldb-devel < 2.0.5-1
 Obsoletes: pyldb < 1.1.26-2
-
 
 %description
 An extensible library that implements an LDAP like API to access remote LDAP
@@ -124,17 +120,13 @@ doxygen Doxyfile
 %if %{with lmdb}
 %check
 make %{?_smp_mflags} check
-#endif with lmdb
 %endif
 
 %install
 %make_install
 
-# Install API docs
 cp -a apidocs/man/* %{buildroot}%{_mandir}
 
-# bug: remove manpage named after full file path
-# not needed with el8+ and fc28+
 rm -f %{buildroot}%{_mandir}/man3/_*
 
 %files
@@ -193,6 +185,3 @@ rm -f %{buildroot}%{_mandir}/man3/_*
 
 %ldconfig_scriptlets
 %ldconfig_scriptlets -n python3-ldb
-
-%changelog
-%autochangelog

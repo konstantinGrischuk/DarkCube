@@ -5,7 +5,6 @@
 
 %global generatorsdir %{_prefix}/lib/systemd/system-generators
 
-# Disable automatic compilation of Python files in extra directories
 %global _python_bytecompile_extra 0
 
 Summary: SELinux policy core utilities
@@ -13,7 +12,6 @@ Name:    policycoreutils
 Version: 3.11
 Release: 1%{?dist}
 License: GPL-2.0-or-later
-# https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-%{version}.tar.gz
 Source1: https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-%{version}.tar.gz.asc
 Source2: https://github.com/bachradsusi.gpg
@@ -27,19 +25,10 @@ Source16: selinux-autorelabel.service
 Source17: selinux-autorelabel-mark.service
 Source18: selinux-autorelabel.target
 Source19: selinux-autorelabel-generator.sh
-# Drop this when upstream updates translations and the package is rebased
-# wlc --key <apikey> --url https://translate.fedoraproject.org/api/ download selinux/policycoreutils --output ./
 Source20: selinux-policycoreutils.zip
-# wlc --key <apikey> --url https://translate.fedoraproject.org/api/ download selinux/python --output ./
 Source21: selinux-python.zip
-# wlc --key <apikey> --url https://translate.fedoraproject.org/api/ download selinux/gui --output ./
 Source22: selinux-gui.zip
-# wlc --key <apikey> --url https://translate.fedoraproject.org/api/ download selinux/sandbox --output ./
 Source23: selinux-sandbox.zip
-# https://github.com/fedora-selinux/selinux
-# $ git format-patch -N 3.11 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
-# $ for j in [0-9]*.patch; do printf "Patch%s: %s\n" ${j/-*/} $j; done
-# Patch list start
 Patch0001: 0001-Don-t-be-verbose-if-you-are-not-on-a-tty.patch
 Patch0002: 0002-sepolicy-generate-Handle-more-reserved-port-types.patch
 Patch0003: 0003-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
@@ -48,14 +37,11 @@ Patch0005: 0005-python-sepolicy-Fix-spec-file-dependencies.patch
 Patch0006: 0006-sepolicy-Fix-detection-of-writeable-locations.patch
 Patch0007: 0007-Revert-libselinux-python-Use-system-Python3-build-mo.patch
 Patch0008: 0008-Revert-python-sepolicy-update-for-modern-python-buil.patch
-# Patch list end
 
-# gen_changelog
 %{load:%{SOURCE4}}
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
-# initscripts < 9.66 shipped fedora-autorelabel services which are renamed to selinux-relabel
 Conflicts: initscripts < 9.66
 Provides: /sbin/fixfiles
 Provides: /sbin/restorecon
@@ -94,20 +80,6 @@ to switch roles.
 cp %{SOURCE13} gui/
 tar -xvf %{SOURCE14} -C python/sepolicy/
 
-# Temporary disabled since upstream updated translations in this release
-# Since patches containing translation changes were too big, translations were moved to separate tarballs
-# For more information see README.translations
-# First remove old translation files
-# rm -f policycoreutils/po/*.po python/po/*.po gui/po/*.po sandbox/po/*.po
-# unzip %{SOURCE20}
-# cp -r selinux/policycoreutils/po policycoreutils
-# unzip %{SOURCE21}
-# cp -r selinux/python/po python
-# unzip %{SOURCE22}
-# cp -r selinux/gui/po gui
-# unzip %{SOURCE23}
-# cp -r selinux/sandbox/po sandbox
-
 %build
 %set_build_flags
 export PYTHON=%{__python3}
@@ -142,10 +114,8 @@ mkdir -p %{buildroot}%{_mandir}/man8
 
 %make_install -C restorecond PYTHON=%{__python3} SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a"
 
-# Fix perms on newrole so that objcopy can process it
 chmod 0755 %{buildroot}%{_bindir}/newrole
 
-# Systemd
 rm -rf %{buildroot}/%{_sysconfdir}/rc.d/init.d/restorecond
 
 rm -f %{buildroot}/usr/share/man/man8/open_init_pty.8
@@ -161,8 +131,6 @@ install -m 644 -p %{SOURCE18} %{buildroot}/%{_unitdir}/
 install -m 755 -p %{SOURCE19} %{buildroot}/%{generatorsdir}/
 install -m 755 -p %{SOURCE15} %{buildroot}/%{_libexecdir}/selinux/
 
-# Manually invoke the python byte compile macro for each path that needs byte
-# compilation.
 %py_byte_compile %{__python3} %{buildroot}%{_datadir}/system-config-selinux
 
 %find_lang policycoreutils
@@ -170,7 +138,6 @@ install -m 755 -p %{SOURCE15} %{buildroot}/%{_libexecdir}/selinux/
 %find_lang selinux-gui
 %find_lang selinux-sandbox
 
-# Install changelog to %{_docdir}/%{name}
 install -m 644 -p %{SOURCE3} %{buildroot}/%{_docdir}/%{name}
 
 %package python-utils
@@ -217,14 +184,12 @@ an SELinux environment.
 
 %package -n python3-policycoreutils
 %{?python_provide:%python_provide python3-policycoreutils}
-# Remove before F31
 Provides: %{name}-python3 = %{version}-%{release}
 Provides: %{name}-python3 = %{version}-%{release}
 Obsoletes: %{name}-python3 < %{version}-%{release}
 Summary: SELinux policy core python3 interfaces
 Requires:policycoreutils = %{version}-%{release}
 Requires:python3-libsemanage >= %{libsemanagever} python3-libselinux
-# no python3-audit-libs yet
 Requires:audit-libs-python3 >=  %{libauditver}
 Requires: checkpolicy
 Requires: python3-setools >= 4.4.0
@@ -281,7 +246,6 @@ The policycoreutils-devel package contains the management tools use to develop p
 %{_mandir}/man8/sepolicy-manpage.8*
 %{_mandir}/man8/sepolicy-transition.8*
 %{_usr}/share/bash-completion/completions/sepolicy
-
 
 %package sandbox
 Summary: SELinux sandbox utilities
@@ -366,7 +330,6 @@ system-config-selinux is a utility for managing the SELinux environment
 %{_sbindir}/setsebool
 %{_sbindir}/semodule
 %{_sbindir}/unsetfiles
-# symlink to %%{_bindir}/sestatus
 %{_sbindir}/sestatus
 %{_bindir}/secon
 %{_bindir}/semodule_expand
@@ -440,6 +403,3 @@ The policycoreutils-restorecond package contains the restorecond service.
 
 %postun restorecond
 %systemd_postun_with_restart restorecond.service
-
-%changelog
-%add_changelog %SOURCE3

@@ -13,7 +13,6 @@ Source0:        %{url}/archive/v%{version}/%{name}-rs-%{version}.tar.gz
 Source1:        %{name}-rs-%{version}-vendor-patched.tar.xz
 Patch1:         0001-use-released-aws-nitro-enclaves-cose-version.patch
 
-# Because nobody cares
 ExcludeArch: %{ix86}
 
 %if 0%{?rhel}
@@ -76,18 +75,15 @@ install -D -m 0755 -t %{buildroot}%{_bindir} target/release/fdo-owner-tool
 install -D -m 0755 -t %{buildroot}%{_bindir} target/release/fdo-admin-tool
 install -D -m 0644 -t %{buildroot}%{_unitdir} examples/systemd/*
 install -D -m 0644 -t %{buildroot}%{_docdir}/fdo examples/config/*
-# db sql files
 install -D -m 0644 -t %{buildroot}%{_docdir}/fdo/migrations/migrations_manufacturing_server_postgres  migrations/migrations_manufacturing_server_postgres/2023-10-03-152801_create_db/*
 install -D -m 0644 -t %{buildroot}%{_docdir}/fdo/migrations/migrations_manufacturing_server_sqlite  migrations/migrations_manufacturing_server_sqlite/2023-10-03-152801_create_db/*
 install -D -m 0644 -t %{buildroot}%{_docdir}/fdo/migrations/migrations_owner_onboarding_server_postgres  migrations/migrations_owner_onboarding_server_postgres/2023-10-03-152801_create_db/*
 install -D -m 0644 -t %{buildroot}%{_docdir}/fdo/migrations/migrations_owner_onboarding_server_sqlite  migrations/migrations_owner_onboarding_server_sqlite/2023-10-03-152801_create_db/*
 install -D -m 0644 -t %{buildroot}%{_docdir}/fdo/migrations/migrations_rendezvous_server_postgres  migrations/migrations_rendezvous_server_postgres/2023-10-03-152801_create_db/*
 install -D -m 0644 -t %{buildroot}%{_docdir}/fdo/migrations/migrations_rendezvous_server_sqlite  migrations/migrations_rendezvous_server_sqlite/2023-10-03-152801_create_db/*
-# duplicates as needed by AIO command so link them
 mkdir -p %{buildroot}%{_bindir}
 ln -sr %{buildroot}%{_bindir}/fdo-owner-tool  %{buildroot}%{_libexecdir}/fdo/fdo-owner-tool
 ln -sr %{buildroot}%{_bindir}/fdo-admin-tool %{buildroot}%{_libexecdir}/fdo/fdo-admin-tool
-# Create directories needed by the various services so we own them
 mkdir -p %{buildroot}%{_sysconfdir}/fdo
 mkdir -p %{buildroot}%{_sysconfdir}/fdo/keys
 mkdir -p %{buildroot}%{_sysconfdir}/fdo/stores
@@ -103,7 +99,6 @@ mkdir -p %{buildroot}%{_sysconfdir}/fdo/owner-onboarding-server.conf.d
 mkdir -p %{buildroot}%{_sysconfdir}/fdo/rendezvous-server.conf.d
 mkdir -p %{buildroot}%{_sysconfdir}/fdo/serviceinfo-api-server.conf.d
 mkdir -p %{buildroot}%{_localstatedir}/lib/fdo
-# Dracut manufacturing service
 install -D -m 0755 -t %{buildroot}%{dracutlibdir}/modules.d/52fdo dracut/52fdo/module-setup.sh
 install -D -m 0755 -t %{buildroot}%{dracutlibdir}/modules.d/52fdo dracut/52fdo/manufacturing-client-generator
 install -D -m 0755 -t %{buildroot}%{dracutlibdir}/modules.d/52fdo dracut/52fdo/manufacturing-client-service
@@ -312,109 +307,3 @@ Requires: fdo-init = %{version}-%{release}
 
 %postun -n fdo-admin-cli
 %systemd_postun_with_restart fdo-aio.service
-
-%changelog
-* Thu Aug 20 2026 Kenneth Giusti <kgiusti@redhat.com> - 0.5.6-1
-## What's Changed
- * chore: bump wagoid/commitlint-github-action from 5 to 6 by @dependabot[bot] in https://github.com/fdo-rs/fido-device-onboard-rs/pull/655
- * chore: bump actions/labeler from 4 to 5 by @dependabot[bot] in https://github.com/fdo-rs/fido-device-onboard-rs/pull/585
- * chore: bump actions/setup-node from 3 to 4 by @dependabot[bot] in https://github.com/fdo-rs/fido-device-onboard-rs/pull/568
- * fix: clippy warning by @pcdubs in https://github.com/fdo-rs/fido-device-onboard-rs/pull/776
- * ci: add spellcheck exceptions by @mcattamoredhat in https://github.com/fdo-rs/fido-device-onboard-rs/pull/782
- * ci: add ci fixes by @mcattamoredhat in https://github.com/fdo-rs/fido-device-onboard-rs/pull/784
- * ci(mergify): upgrade configuration to current format by @mergify[bot] in https://github.com/fdo-rs/fido-device-onboard-rs/pull/767
- * ci: add Image Mode test automation without Packit by @mcattamoredhat in https://github.com/fdo-rs/fido-device-onboard-rs/pull/770
- * chore(README): add deprecation notice by @runcom in https://github.com/fdo-rs/fido-device-onboard-rs/pull/802
- * Update nix dependency from 0.26 to 0.31 by @musicinmybrain in https://github.com/fdo-rs/fido-device-onboard-rs/pull/803
- * fix(.packit.yaml): use explicit distros mapping for CentOS Stream tests by @mmartinv in https://github.com/fdo-rs/fido-device-onboard-rs/pull/809
- * fix: update bindgen for LLVM 22 compatibility by @knecasov in https://github.com/fdo-rs/fido-device-onboard-rs/pull/808
- * chore: bump for 0.5.6 release by @runcom in https://github.com/fdo-rs/fido-device-onboard-rs/pull/810
-
-## New Contributors
- * @mcattamoredhat made their first contribution in https://github.com/fdo-rs/fido-device-onboard-rs/pull/782
- * @musicinmybrain made their first contribution in https://github.com/fdo-rs/fido-device-onboard-rs/pull/803
- * @knecasov made their first contribution in https://github.com/fdo-rs/fido-device-onboard-rs/pull/808
-
- **Full Changelog**: https://github.com/fdo-rs/fido-device-onboard-rs/compare/v0.5.5...v0.5.6
-- Resolves: RHEL-168479
-
-* Mon Feb 17 2025 Miguel Martín <mmartinv@redhat.com> - 0.5.3-2
-- Fix vendored sources.
-
-* Fri Feb 07 2025 Miguel Martín <mmartinv@redhat.com> - 0.5.3-1
-## What's Changed
- * chore: update CONTRIBUTING with additional deps by @miabbott in https://github.com/fdo-rs/fido-device-onboard-rs/pull/721
- * Fix the aws-nitro-enclaves patches and serveral problems reported by clippy by @mmartinv in https://github.com/fdo-rs/fido-device-onboard-rs/pull/722
- * New makefile targets by @mmartinv in https://github.com/fdo-rs/fido-device-onboard-rs/pull/725
- * Packit changes by @mmartinv in https://github.com/fdo-rs/fido-device-onboard-rs/pull/726
- * chore: bump openssl from 0.10.66 to 0.10.70 by @dependabot in https://github.com/fdo-rs/fido-device-onboard-rs/pull/733
- * chore: bump for 0.5.3 release by @mmartinv in https://github.com/fdo-rs/fido-device-onboard-rs/pull/738
-
-
- **Full Changelog**: https://github.com/fdo-rs/fido-device-onboard-rs/compare/v0.5.2...v0.5.3
-- Resolves: RHEL-77724
-
-* Thu Nov 21 2024 Antonio Murdaca <amurdaca@redhat.com> - 0.5.1-1
-- Update to 0.5.1
-
-* Tue Feb 20 2024 Peter Robinson <pbrobinson@fedoraproject.org> - 0.5.0-1
-- Update to 0.5.0
-
-* Thu Jan 25 2024 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.13-1
-- Update to 0.4.13
-
-* Wed Jul 26 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.12-1
-- Update to 0.4.12
-
-* Mon Jul 03 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.11-1
-- Update to 0.4.11
-
-* Mon Jul 03 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.10-2
-- Updates for eln/c9s building
-
-* Fri Jun 23 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.10-1
-- Update to 0.4.10
-
-* Wed Jun 14 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.9-5
-- More spec updates
-
-* Wed Jun 14 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.9-4
-- Add patch for libcryptsetup-rs 0.8 API changes
-
-* Tue Jun 13 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.9-3
-- Updates for licenses
-
-* Tue May 30 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.9-2
-- Review feedback
-- Patch for libcryptsetup-rs 0.7
-
-* Thu May 11 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.9-1
-- Update to 0.4.9
-
-* Mon Feb 20 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.7-3
-- Fix services start
-
-* Wed Feb 15 2023 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.7-2
-- Upstream fix for rhbz#2168089
-
-* Wed Nov 30 2022 Peter Robinson <pbrobinson@fedoraproject.org> - 0.4.7-1
-- Update to 0.4.7
-- Package updates and cleanup
-
-* Tue Mar 29 2022 Antonio Murdaca <runcom@linux.com> - 0.4.5-1
-- bump to 0.4.5
-
-* Mon Feb 28 2022 Antonio Murdaca <runcom@linux.com> - 0.4.0-2
-- fix runtime requirements to use openssl-libs and not -devel
-
-* Thu Feb 24 2022 Antonio Murdaca <runcom@linux.com> - 0.4.0-1
-- upgrade to 0.4.0
-
-* Tue Feb 01 2022 Antonio Murdaca <runcom@linux.com> - 0.3.0-1
-- bump to 0.3.0
-
-* Tue Jan 11 2022 Antonio Murdaca <runcom@linux.com> - 0.2.0-2
-- use patched vendor w/o win files and rename license
-
-* Mon Dec 13 2021 Antonio Murdaca <runcom@linux.com> - 0.2.0-1
-- import fido-device-onboard

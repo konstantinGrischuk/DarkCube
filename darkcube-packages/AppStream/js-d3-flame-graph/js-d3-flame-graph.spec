@@ -12,8 +12,6 @@ License:        Apache-2.0
 URL:            %{github}
 
 Source0:        %{github}/archive/%{version}/%{pkgname}-%{version}.tar.gz
-# Note: In case there were no changes to this tarball, the NVR of this tarball
-# lags behind the NVR of this package.
 Source1:        js-d3-flame-graph-vendor-%{version}-1.tar.xz
 Source2:        Makefile
 Source3:        list_bundled_nodejs_packages.py
@@ -29,7 +27,6 @@ BuildRequires: darkcube-release
 Requires:       web-assets-filesystem
 %endif
 
-# Bundled npm packages
 Provides: bundled(npm(babel-preset-env)) = 1.7.0
 Provides: bundled(npm(clean-webpack-plugin)) = 3.0.0
 Provides: bundled(npm(copy-webpack-plugin)) = 5.1.1
@@ -62,13 +59,11 @@ Provides: bundled(npm(webpack-dev-server)) = 3.10.3
 %description
 A D3.js plugin that produces flame graphs from hierarchical data.
 
-
 %package doc
 Summary: Documentation and example files for js-d3-flame-graph
 
 %description doc
 Documentation and example files for js-d3-flame-graph.
-
 
 %prep
 %setup -q -T -D -b 0 -n %{pkgname}-%{version}
@@ -76,10 +71,8 @@ Documentation and example files for js-d3-flame-graph.
 
 %patch1 -p1
 
-
 %build
 ./node_modules/.bin/webpack --mode production
-
 
 %install
 install -d -m 755 %{buildroot}/%{_datadir}/%{pkgname}
@@ -89,10 +82,8 @@ rmdir dist/templates
 install -d -m 755 %{buildroot}/%{_jsdir}/%{pkgname}
 cp -a dist/* %{buildroot}/%{_jsdir}/%{pkgname}
 
-
 %check
 ./node_modules/.bin/jest
-
 
 %files
 %{_jsdir}/%{pkgname}
@@ -101,55 +92,5 @@ cp -a dist/* %{buildroot}/%{_jsdir}/%{pkgname}
 %license LICENSE
 %doc README.md
 
-
 %files doc
 %doc README.md examples
-
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 4.0.7-10
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 4.0.7-9
-- Bump release for June 2024 mass rebuild
-
-* Wed Jan 24 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.7-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jan 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.7-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.7-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Jul 12 2023 Nathan Scott <nathans@redhat.com> - 4.0.7-5
-- Switch to SPDX license string
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.7-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.7-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.7-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Oct 01 2021 Andreas Gerstmayr <agerstmayr@redhat.com> - 4.0.7-1
-- update to 4.0.7 tagged upstream community sources, see CHANGELOG
-
-* Wed Sep 29 2021 Andreas Gerstmayr <agerstmayr@redhat.com> - 3.0.2-5
-- change webpack hash function to sha256
-- remove unused cryptographic implementations
-
-* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Fri Mar 20 2020 Andreas Gerstmayr <agerstmayr@redhat.com> 3.0.2-1
-- initial version

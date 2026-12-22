@@ -1,14 +1,4 @@
-## START: Set by rpmautospec
-## (rpmautospec version 0.6.5)
-## RPMAUTOSPEC: autorelease
-%define autorelease(e:s:pb:n) %{?-p:0.}%{lua:
-    release_number = 8;
-    base_release_number = tonumber(rpm.expand("%{?-b*}%{!?-b:1}"));
-    print(release_number + base_release_number - 1);
-}%{?-e:.%{-e*}}%{?-s:.%{-s*}}%{!?-n:%{?dist}}
-## END: Set by rpmautospec
 
-# -*- rpm-spec -*-
 
 %define with_mingw 0
 %if 0%{?fedora}
@@ -18,12 +8,11 @@
 Summary: Tools for managing the osinfo database
 Name: osinfo-db-tools
 Version: 1.11.0
-Release: %autorelease
+Release:        8%{?dist}
 License: GPL-2.0-or-later
 Source: https://releases.pagure.org/libosinfo/%{name}-%{version}.tar.xz
 URL: https://libosinfo.org
 
-# Fix build for libxml2-2.12
 Patch:  https://gitlab.com/libosinfo/osinfo-db-tools/-/merge_requests/80.patch
 
 BuildRequires: meson
@@ -42,7 +31,6 @@ BuildRequires: libarchive-devel
 BuildRequires: json-glib-devel
 BuildRequires: /usr/bin/pod2man
 
-#Required for testing purposes
 BuildRequires: python3
 BuildRequires: python3-pytest
 BuildRequires: python3-requests
@@ -120,7 +108,6 @@ information about operating systems for use with virtualization
 %if %{with_mingw}
 %mingw_ninja_install
 
-# Manpages don't need to be bundled
 rm -rf $RPM_BUILD_ROOT%{mingw32_datadir}/man
 rm -rf $RPM_BUILD_ROOT%{mingw64_datadir}/man
 
@@ -158,5 +145,3 @@ rm -rf $RPM_BUILD_ROOT%{mingw64_datadir}/man
 %{mingw64_bindir}/osinfo-db-path.exe
 %{mingw64_bindir}/osinfo-db-validate.exe
 %endif
-
-%changelog

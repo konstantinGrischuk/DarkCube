@@ -1,15 +1,12 @@
-# Created by pyp2rpm-3.2.2
 %global pypi_name asn1crypto
 
 %if 0%{?fedora} || 0%{?rhel} > 7
-# Enable python3 build by default
 %bcond_without python3
 %else
 %bcond_with python3
 %endif
 
 %if 0%{?fedora} > 31 || 0%{?rhel} > 7
-# Disable python2 build by default
 %bcond_with python2
 %else
 %bcond_without python2
@@ -35,7 +32,6 @@ BuildRequires:  python2-setuptools
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 %endif
-
 
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -68,7 +64,6 @@ PKCS#12, PKCS#5, X.509 and TSP.
 
 %prep
 %autosetup -n %{pypi_name}-%{version}
-# Remove bundled egg-info
 rm -rf %{pypi_name}.egg-info
 
 %build
@@ -87,12 +82,8 @@ rm -rf %{pypi_name}.egg-info
 %py3_install
 %endif
 
-
 %check
-# asn1crypto source distribution doesn't come with tests
-# {__python2} setup.py test
 %if 0%{?with_python3}
-# {__python3} setup.py test
 %endif
 
 %if 0%{?with_python2}
@@ -108,114 +99,3 @@ rm -rf %{pypi_name}.egg-info
 %{python3_sitelib}/%{pypi_name}
 %{python3_sitelib}/%{pypi_name}-%{version}-py%{python3_version}.egg-info
 %endif
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.5.1-10
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.5.1-9
-- Bump release for June 2024 mass rebuild
-
-* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Tue Jun 13 2023 Python Maint <python-maint@redhat.com> - 1.5.1-5
-- Rebuilt for Python 3.12
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Mon Jun 13 2022 Python Maint <python-maint@redhat.com> - 1.5.1-2
-- Rebuilt for Python 3.11
-
-* Wed May 04 2022 Major Hayden <major@mhtx.net> - 1.5.1-1
-- Update to 1.5.1 (#2062397)
-
-* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Thu Jun 03 2021 Python Maint <python-maint@redhat.com> - 1.4.0-3
-- Rebuilt for Python 3.10
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Thu Jan 21 11:20:16 CET 2021 Christian Heimes <cheimes@redhat.com> - 1.4.0-1
-- Upstream release 1.4.0 (#1861548)
-
-* Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Sat May 23 2020 Miro Hrončok <mhroncok@redhat.com> - 1.3.0-3
-- Rebuilt for Python 3.9
-
-* Thu Jan 30 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Mon Jan 13 2020 Christian Heimes <cheimes@redhat.com> - 1.3.0-1
-- Update to 1.3.0 (#1758089)
-
-* Sat Oct 12 2019 Christian Heimes <cheimes@redhat.com> - 0.24.0-10
-- Drop Python 2 package
-- Resolves: rhbz#1761084
-
-* Thu Oct 03 2019 Miro Hrončok <mhroncok@redhat.com> - 0.24.0-9
-- Rebuilt for Python 3.8.0rc1 (#1748018)
-
-* Thu Aug 15 2019 Miro Hrončok <mhroncok@redhat.com> - 0.24.0-8
-- Rebuilt for Python 3.8
-
-* Fri Jul 26 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.24.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Sat Feb 02 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.24.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.24.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Mon Jul 02 2018 Miro Hrončok <mhroncok@redhat.com> - 0.24.0-4
-- Rebuilt for Python 3.7
-
-* Tue Jun 19 2018 Christian Heimes <cheimes@redhat.com> - 0.24.0-3
-- Build Python 2 package conditionally
-
-* Fri Jun 15 2018 Miro Hrončok <mhroncok@redhat.com> - 0.24.0-2
-- Rebuilt for Python 3.7
-
-* Wed Mar 21 2018 Christian Heimes <cheimes@redhat.com> - 0.24.0-1
-- New upstream release 0.24.0
-
-* Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.23.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Thu Oct 12 2017 Christian Heimes <cheimes@redhat.com> - 0.23-1
-- New upstream release 0.23.0
-
-* Fri Aug 04 2017 Christian Heimes <cheimes@redhat.com> - 0.22.0-5
-- Use python2-setuptools, add with_python3
-
-* Thu Aug 03 2017 Christian Heimes <cheimes@redhat.com> - 0.22.0-4
-- Modernize spec
-
-* Thu Jul 27 2017 Fedora Release Engineering <releng@fedoraproject.org> - 0.22.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Tue Jun 27 2017 Christian Heimes <cheimes@redhat.com> - 0.22.0-2
-- Address rpmlint issues
-
-* Tue Jun 27 2017 Christian Heimes <cheimes@redhat.com> - 0.22.0-1
-- Initial package.

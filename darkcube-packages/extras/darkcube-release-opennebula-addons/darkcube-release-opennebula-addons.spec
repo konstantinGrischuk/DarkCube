@@ -8,8 +8,6 @@ URL:            https://wiki.darkcube.org/sigs/Cloud
 Source0:        darkcube-opennebula-addons.repo
 Requires:       darkcube-release
 
-
-
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 %description
@@ -30,7 +28,3 @@ sed -i '/^mirrorlist=/ s|$|?arch=x86_64_v2|g' %{buildroot}%{_sysconfdir}/yum.rep
 
 %files
 %config(noreplace) %{_sysconfdir}/yum.repos.d/darkcube-opennebula-addons.repo
-
-%changelog
-* Thu May 22 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10-1
-- Initial package

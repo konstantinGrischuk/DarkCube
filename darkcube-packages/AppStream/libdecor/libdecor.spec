@@ -33,19 +33,15 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-
 %prep
 %autosetup -p1
-
 
 %build
 %meson -Ddemo=false
 %meson_build
 
-
 %install
 %meson_install
-
 
 %files
 %license LICENSE
@@ -60,48 +56,3 @@ developing applications that use %{name}.
 %{_includedir}/libdecor-0/
 %{_libdir}/libdecor-0.so
 %{_libdir}/pkgconfig/libdecor-0.pc
-
-
-%changelog
-* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.2.2-5
-- Bump release for October 2024 mass rebuild:
-  Resolves: RHEL-64018
-
-* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 0.2.2-4
-- Bump release for June 2024 mass rebuild
-
-* Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.2.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sun Jan 21 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.2.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Mon Jan 15 2024 Jonas Ådahl <jadahl@redhat.com> - 0.2.2-1
-- Bump version to 0.2.2
-
-* Wed Dec 06 2023 Jonas Ådahl <jadahl@redhat.com> - 0.2.1-2
-- Fix crash when hiding/showing
-
-* Fri Dec 01 2023 Jonas Ådahl <jadahl@redhat.com> - 0.2.1-1
-- Bump version to 0.2.1
-
-* Mon Sep 25 2023 Jonas Ådahl <jadahl@redhat.com> - 0.2.0-1
-- Bump version to 0.2.0
-
-* Thu Jul 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Mon Oct 31 2022 Jonas Ådahl <jadahl@redhat.com> - 0.1.1-1
-- Bump version to 0.1.1
-
-* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Fri Jul 23 2021 Jonas Ådahl <jadahl@redhat.com> - 0.1.0-1
-- Initial Fedora packaging

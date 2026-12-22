@@ -1,6 +1,5 @@
 %{!?_httpd_apxs: %{expand: %%global _httpd_apxs %%{_sbindir}/apxs}}
 %{!?_httpd_mmn: %{expand: %%global _httpd_mmn %%(cat %{_includedir}/httpd/.mmn || echo 0-0)}}
-# /etc/httpd/conf.d with httpd < 2.4 and defined as /etc/httpd/conf.modules.d with httpd >= 2.4
 %{!?_httpd_modconfdir: %{expand: %%global _httpd_modconfdir %%{_sysconfdir}/httpd/conf.d}}
 %{!?_httpd_confdir:    %{expand: %%global _httpd_confdir    %%{_sysconfdir}/httpd/conf.d}}
 %{!?_httpd_moddir:    %{expand: %%global _httpd_moddir    %%{_libdir}/httpd/modules}}
@@ -24,12 +23,8 @@ Patch2: mod_security-2.9.3-remote-rules-timeout.patch
 Patch3: mod_security-2.9.7-send_error_bucket.patch
 Patch4: mod_security-2.9.7-pipedlogs.patch
 
-# Security patches
-# Patch100: mod_security-2.9.13-.....patch
-
 Requires: httpd httpd-mmn = %{_httpd_mmn}
 %if 0%{?fedora} || 0%{?rhel} > 7
-# Ensure apache user exists for file ownership
 Requires(pre): httpd-filesystem
 %endif
 
@@ -60,7 +55,6 @@ as a powerful umbrella - shielding web applications from attacks.
 Summary:        ModSecurity Audit Log Collector
 Requires:       mod_security
 %if 0%{?fedora} || 0%{?rhel} > 7
-# Ensure apache user exists for file ownership
 Requires(pre):  httpd-filesystem
 %endif
 
@@ -82,17 +76,12 @@ This package contains the ModSecurity Audit Log Collector.
            --with-pcre2 \
            --disable-static
 
-# remove rpath
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 
 make %{_smp_mflags}
 
 %check
-# Test suite does not start because of some issue in shipped httpd config (fix upstreamed in PR #669)
-# After the fix, the test suite starts but still fails
-#make test
-#make test-regression
 
 %install
 install -d %{buildroot}%{_sbindir}
@@ -105,21 +94,17 @@ install -d %{buildroot}%{_sysconfdir}/httpd/modsecurity.d/local_rules
 install -m0755 apache2/.libs/mod_security2.so %{buildroot}%{_httpd_moddir}/mod_security2.so
 
 %if "%{_httpd_modconfdir}" != "%{_httpd_confdir}"
-# 2.4-style
 install -Dp -m0644 %{SOURCE2} %{buildroot}%{_httpd_modconfdir}/10-mod_security.conf
 install -Dp -m0644 %{SOURCE1} %{buildroot}%{_httpd_confdir}/mod_security.conf
 sed  -i 's/Include/IncludeOptional/'  %{buildroot}%{_httpd_confdir}/mod_security.conf
 %else
-# 2.2-style
 install -d -m0755 %{buildroot}%{_httpd_confdir}
 cat %{SOURCE2} %{SOURCE1} > %{buildroot}%{_httpd_confdir}/mod_security.conf
 %endif
 install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/%{name}
 
-# Local rules example
 install -Dp -m0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/httpd/modsecurity.d/local_rules/
 
-# mlogc
 %if %{with mlogc}
 install -d %{buildroot}%{_localstatedir}/log/mlogc
 install -d %{buildroot}%{_localstatedir}/log/mlogc/data
@@ -127,7 +112,6 @@ install -m0755 mlogc/mlogc %{buildroot}%{_bindir}/mlogc
 install -m0755 mlogc/mlogc-batch-load.pl %{buildroot}%{_bindir}/mlogc-batch-load
 install -m0644 mlogc/mlogc-default.conf %{buildroot}%{_sysconfdir}/mlogc.conf
 %endif
-
 
 %files
 %doc CHANGES LICENSE README.* NOTICE
@@ -151,7 +135,3 @@ install -m0644 mlogc/mlogc-default.conf %{buildroot}%{_sysconfdir}/mlogc.conf
 %attr(0755,root,root) %{_bindir}/mlogc
 %attr(0755,root,root) %{_bindir}/mlogc-batch-load
 %endif
-
-%changelog
-* Wed Jul 22 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.9.14-1
-- Resolves: RHEL-172046 - add mod_security

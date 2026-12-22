@@ -24,7 +24,7 @@ Patch1: 0001-Fix-testsuite-failures-with-bash-5.2.patch
 %endif
 Summary:    Meta package to include latest version of autoconf
 %else
-%bcond_without autoconf_enables_emacs
+%bcond_with autoconf_enables_emacs
 %global autoconf %{name}
 Summary:    A GNU tool for automatically configuring source code
 Provides:   autoconf-latest = %{version}-%{release}

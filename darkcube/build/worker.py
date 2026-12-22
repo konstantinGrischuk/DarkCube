@@ -1175,6 +1175,12 @@ def _package_in_repo(task, log=None):
             version = m.group(1)
             break
 
+    # если версию не удалось определить — это, скорее всего, ДРУГОЙ
+    # пакет, начинающийся с того же имени (perl-* модули для perl,
+    # java-*-openjdk для java и т.п.). Такой «пакет» не считаем собранным.
+    if not version:
+        return None
+
     return {"found": True, "version": version, "files": files}
 
 

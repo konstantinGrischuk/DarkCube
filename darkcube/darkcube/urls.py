@@ -16,9 +16,11 @@ from build import views_log as lviews
 urlpatterns = [
     path("", iviews.index, name="index"),
     path("login/", iviews.login_view, name="login"),
+    path("env/install/", iviews.env_install, name="env_install"),
     path("logout/", iviews.logout_view, name="logout"),
 
     path("build/", include("build.urls")),
+    path("iso/<str:fn>", rviews.iso_file, name="iso_file"),
     path("log/", lviews.log_page, name="log_page"),
     path("log/raw/", lviews.log_raw, name="log_raw"),
     path("audit/", lviews.audit_page, name="audit_page"),

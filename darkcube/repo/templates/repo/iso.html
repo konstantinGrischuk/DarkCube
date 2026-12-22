@@ -1,0 +1,59 @@
+{% extends "build/base.html" %}
+{% block content %}
+<h1>ISO</h1>
+<p class="sub">Установочные образы DarkCube и сборка нового через lorax.</p>
+
+<div class="card" style="margin-bottom:14px">
+  <h3>Собрать установочный ISO</h3>
+  <form method="post" class="row" style="align-items:flex-end;margin-top:8px">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="build">
+    <div class="field" style="max-width:160px">
+      <label>Версия</label>
+      <input class="inp mono" name="version" value="10">
+    </div>
+    <div class="field" style="max-width:220px">
+      <label>Редакция</label>
+      <select class="inp mono" name="edition">
+        {% for e in editions %}
+        <option value="{{ e.id }}">{{ e.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Собрать ISO</button>
+    <span class="sub" style="margin-left:8px">
+      из наших деревьев через lorax · 20–40 минут
+    </span>
+  </form>
+  <p class="sub" style="margin-top:8px">
+    Сборка идёт в фоне. Лог — <span class="mono">storage/dcrepo-data/iso/build.log</span>.
+  </p>
+</div>
+
+<h1 style="font-size:18px">Готовые образы ({{ images|length }})</h1>
+{% if images %}
+<table>
+  <thead><tr><th>Файл</th><th>Размер</th><th>Создан</th><th>Скачать</th><th></th></tr></thead>
+  <tbody>
+  {% for i in images %}
+  <tr>
+    <td class="mono"><b>{{ i.name }}</b></td>
+    <td>{{ i.size|filesizeformat }}</td>
+    <td class="mono" style="font-size:11.5px">{{ i.mtime }}</td>
+    <td><a class="btn" href="{{ i.url }}">скачать</a></td>
+    <td>
+      <form method="post" style="display:inline" onsubmit="return confirm('Удалить {{ i.name }}?')">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="name" value="{{ i.name }}">
+        <button class="btn" type="submit" style="background:#7a2230;border-color:#7a2230">удалить</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="sub">Готовых ISO пока нет.</p>
+{% endif %}
+{% endblock %}

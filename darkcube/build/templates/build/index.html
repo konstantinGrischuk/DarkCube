@@ -37,4 +37,48 @@
         <td class="mono">{{ django_version }}</td></tr>
   </tbody>
 </table>
+
+<h1 style="font-size:18px;margin-top:26px">Окружение панели
+  {% if env_ok == env_total %}<span class="badge ok">{{ env_ok }}/{{ env_total }}</span>{% else %}<span class="badge err">{{ env_ok }}/{{ env_total }}</span>{% endif %}
+</h1>
+
+{% if env_missing %}
+<form method="post" action="/env/install/" style="margin:10px 0">
+  {% csrf_token %}
+  <button class="btn" type="submit">Установить недостающее ({{ env_missing|length }})</button>
+</form>
+{% endif %}
+
+<table>
+  <thead><tr><th>Компонент</th><th>Статус</th><th>Версия</th><th>Для чего</th><th></th></tr></thead>
+  <tbody>
+  {% for it in env %}
+    <tr>
+      <td><span class="mono">{{ it.title }}</span></td>
+      <td>{% if it.ok %}<span class="badge ok">OK</span>{% else %}<span class="badge err">нет</span>{% endif %}</td>
+      <td class="mono">{{ it.version|default:"—" }}</td>
+      <td class="hint">{{ it.desc }}</td>
+      <td>{% if not it.ok %}
+        <form method="post" action="/env/install/" style="display:inline">
+          {% csrf_token %}
+          <input type="hidden" name="req_id" value="{{ it.id }}">
+          <button class="btn" type="submit" title="Установить {{ it.pkg }}">Установить</button>
+        </form>
+      {% else %}<span class="hint">—</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<table style="margin-top:12px">
+  <thead><tr><th>Сервис</th><th>Статус</th></tr></thead>
+  <tbody>
+  {% for s in services %}
+    <tr>
+      <td><span class="mono">{{ s.name }}</span> — {{ s.title }}</td>
+      <td>{% if s.active %}<span class="badge ok">active</span>{% else %}<span class="badge err">{{ s.status }}</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
 {% endblock %}

@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 
 from django.conf import settings
 from django.contrib import messages
@@ -1494,4 +1495,140 @@ def repo_to_build(request, rid):
             f"{repo.url_path}: новых пакетов нет (уже {skipped} в очереди)")
 
     return redirect("repo_page")
+
+
+# ── ISO ───────────────────────────────────────────────────────────────────
+ISO_DIR = os.path.join(store_root(), "iso")
+
+
+def _iso_list():
+    """Список готовых ISO в storage/dcrepo-data/iso."""
+    out = []
+    if os.path.isdir(ISO_DIR):
+        for fn in sorted(os.listdir(ISO_DIR)):
+            # служебный установочный ISO (нужен ВМ-сборке) — в списке не показываем
+            if fn.startswith("DarkCube-") and "-p10." in fn and fn.endswith(".iso"):
+                continue
+            if fn.endswith((".iso", ".tar", ".tar.gz", ".qcow2", ".img")):
+                p = os.path.join(ISO_DIR, fn)
+                try:
+                    st = os.stat(p)
+                except OSError:
+                    continue
+                out.append({
+                    "name": fn,
+                    "size": st.st_size,
+                    "mtime": time.strftime("%Y-%m-%d %H:%M",
+                                           time.localtime(st.st_mtime)),
+                    "url": "/iso/" + fn,
+                })
+    return out
+
+
+def iso_file(request, fn):
+    """Скачать готовый образ из storage/dcrepo-data/iso (Range поддерживается)."""
+    from django.http import FileResponse, Http404
+    fn = os.path.basename(fn or "")
+    full = os.path.join(ISO_DIR, fn)
+    if not fn or not os.path.isfile(full):
+        raise Http404("образ не найден")
+    resp = FileResponse(open(full, "rb"), as_attachment=True, filename=fn)
+    resp["Content-Length"] = str(os.path.getsize(full))
+    return resp
+
+
+def _editions():
+    """Читает редакции из repo/images/editions.json."""
+    import json
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "images", "editions.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f).get("editions", [])
+    except Exception:
+        return []
+
+
+@login_required
+def iso_page(request):
+    """Сборка образа (ISO/ВМ/контейнер) по редакции (кнопка в панели)."""
+    import threading
+    editions = _editions()
+    log = os.path.join(ISO_DIR, "build.log")
+
+    if request.method == "POST" and request.POST.get("action") == "delete":
+        fn = os.path.basename((request.POST.get("name") or "").strip())
+        if fn:
+            p = os.path.join(ISO_DIR, fn)
+            if os.path.isfile(p):
+                try:
+                    os.remove(p)
+                    # sha256 рядом
+                    for suf in (".sha256",):
+                        sp = p + suf
+                        if os.path.isfile(sp):
+                            os.remove(sp)
+                    # symlink в trees/iso (если не удалось — не критично)
+                    sl = os.path.join(os.path.dirname(ISO_DIR), "trees", "iso", fn)
+                    try:
+                        if os.path.islink(sl):
+                            os.remove(sl)
+                    except OSError:
+                        pass
+                    audit(kind="repo", action="delete_image", target=fn,
+                          detail="удалён образ из панели",
+                          user=(getattr(request.user, "username", "") or ""))
+                    messages.success(request, f"Удалён образ {fn}")
+                except OSError as e:
+                    messages.error(request, f"Не удалось удалить: {e}")
+            else:
+                messages.error(request, f"Файл не найден: {fn}")
+        return redirect("iso_page")
+
+    if request.method == "POST" and request.POST.get("action") == "build":
+        ver = (request.POST.get("version") or "10").strip()
+        edition = (request.POST.get("edition") or "server").strip()
+        if edition not in [e["id"] for e in editions]:
+            edition = "server"
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "95-build-edition.sh")
+        os.makedirs(ISO_DIR, exist_ok=True)
+
+        def _run():
+            started = time.time()
+            with open(log, "a") as f:
+                f.write("\n=== %s старт сборки: редакция %s, версия %s\n"
+                        % (time.strftime("%F %T"), edition, ver))
+                # podman и dnf --installroot требуют root
+                rc = subprocess.run(["sudo", "-S", "-p", "", script, edition, ver],
+                                    input=b"user\n", stdout=f, stderr=f).returncode
+                dur = int(time.time() - started)
+                if rc == 0:
+                    f.write("=== %s завершено: редакция %s, версия %s (%d c)\n"
+                            % (time.strftime("%F %T"), edition, ver, dur))
+                else:
+                    f.write("=== %s ОШИБКА: редакция %s, версия %s (rc=%d, %d c)\n"
+                            % (time.strftime("%F %T"), edition, ver, rc, dur))
+            audit(kind="build",
+                  action="build_image_done" if rc == 0 else "build_image_error",
+                  target="%s %s" % (edition, ver),
+                  detail="сборка образа %s %s: %s, %d c"
+                         % (edition, ver, "успех" if rc == 0 else "ошибка rc=%d" % rc, dur),
+                  level="info" if rc == 0 else "error",
+                  user=(getattr(request.user, "username", "") or ""))
+
+        threading.Thread(target=_run, daemon=True).start()
+        audit(kind="build", action="build_image",
+              target="%s %s" % (edition, ver),
+              detail="сборка образа из панели: редакция %s, версия %s" % (edition, ver),
+              user=(getattr(request.user, "username", "") or ""))
+        messages.success(request, f"Сборка ({edition} {ver}) запущена (фон)")
+        return redirect("iso_page")
+
+    return render(request, "repo/iso.html", {
+        "title": "ISO",
+        "images": _iso_list(),
+        "running": False,
+        "editions": editions,
+    })
 

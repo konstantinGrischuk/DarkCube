@@ -28,6 +28,7 @@ urlpatterns = [
     path("progress/", views.repo_progress, name="repo_progress"),
 
     # API
+    path("iso/", views.iso_page, name="iso_page"),
     path("api/status", views.api_status, name="repo_api_status"),
     path("api/repos", views.api_repos, name="repo_api_repos"),
     path("api/runs", views.api_runs, name="repo_api_runs"),

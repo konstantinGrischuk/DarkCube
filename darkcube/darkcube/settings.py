@@ -161,3 +161,7 @@ PACKAGES_REPO = "/home/user/PycharmProjects/DarkCube/darkcube-packages"
 # ── наши патчи ───────────────────────────────────────────────────────────
 DARKCUBE_PATCHES_ROOT = "/home/user/PycharmProjects/DarkCube/darkcube-patches"
 OUR_PATCHES_ROOT = DARKCUBE_PATCHES_ROOT
+
+
+# Автоустановка недостающих зависимостей панели при старте (кнопка в «Обзоре» тоже есть)
+AUTO_INSTALL_DEPS = True

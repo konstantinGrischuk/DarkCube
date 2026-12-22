@@ -94,6 +94,9 @@ def profile_text(local_repos=None):
 
     # макросы rpmbuild — ВАЖНО: путь /builddir/build
     out.append("config_opts[%smacros%s] = {" % (q, q))
+    # 10 потоков сборки (make -j10) — по просьбе: 1 воркер, 10 потоков
+    out.append("    %s%%_smp_mflags%s: %s-j10%s," % (q, q, q, q))
+    out.append("    %s%%_smp_build_ncpus%s: %s10%s," % (q, q, q, q))
     out.append("    %s%%_topdir%s: %s/builddir/build%s," % (q, q, q, q))
     out.append("    %s%%_builddir%s: %s/builddir/build/BUILD%s,"
                % (q, q, q, q))

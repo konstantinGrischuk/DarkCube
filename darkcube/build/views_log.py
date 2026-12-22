@@ -11,6 +11,7 @@ from django.utils import timezone
 from .models import AuditLog, BuildTask, BuildRun
 
 LOG_DIR = "/home/user/PycharmProjects/DarkCube/storage/build/logs"
+IMAGE_LOG_DIR = "/home/user/PycharmProjects/DarkCube/storage/dcrepo-data/iso"
 LOG_TAIL_LINES = 400
 
 
@@ -33,6 +34,23 @@ def log_page(request):
                 "size": st.st_size,
                 "mtime": timezone.datetime.fromtimestamp(st.st_mtime),
             })
+    # логи сборки образов (ISO/контейнер/ВМ/десктоп)
+    if os.path.isdir(IMAGE_LOG_DIR):
+        for name in os.listdir(IMAGE_LOG_DIR):
+            if not name.endswith(".log"):
+                continue
+            path = os.path.join(IMAGE_LOG_DIR, name)
+            try:
+                st = os.stat(path)
+            except OSError:
+                continue
+            files.append({
+                "name": "iso/" + name,
+                "pkg": "iso/" + name[:-4],
+                "size": st.st_size,
+                "mtime": timezone.datetime.fromtimestamp(st.st_mtime),
+                "image": True,
+            })
     files.sort(key=lambda f: f["mtime"], reverse=True)
 
     # текущая сборка
@@ -43,7 +61,8 @@ def log_page(request):
     tail = ""
     if selected:
         safe = os.path.basename(selected)
-        path = os.path.join(LOG_DIR, safe)
+        base = IMAGE_LOG_DIR if selected.startswith("iso/") else LOG_DIR
+        path = os.path.join(base, safe)
         if os.path.isfile(path):
             try:
                 size = os.path.getsize(path)
@@ -76,10 +95,12 @@ def log_page(request):
 @login_required
 def log_raw(request):
     """Отдаёт хвост лога в JSON (для автообновления)."""
-    name = os.path.basename(request.GET.get("f", ""))
+    sel = request.GET.get("f", "")
+    name = os.path.basename(sel)
     if not name:
         return JsonResponse({"ok": False, "error": "нет имени"}, status=400)
-    path = os.path.join(LOG_DIR, name)
+    base = IMAGE_LOG_DIR if sel.startswith("iso/") else LOG_DIR
+    path = os.path.join(base, name)
     if not os.path.isfile(path):
         return JsonResponse({"ok": False, "error": "нет файла"}, status=404)
     try:

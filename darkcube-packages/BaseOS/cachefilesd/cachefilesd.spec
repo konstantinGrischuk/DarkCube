@@ -4,8 +4,8 @@ Version:	0.10.10
 Release:	20%{?dist}%{?buildid}
 Summary:	CacheFiles user-space management daemon
 License:	GPL-2.0-or-later
-URL:		http://people.redhat.com/~dhowells/fscache/
-Source0:	http://people.redhat.com/dhowells/fscache/cachefilesd-%{version}.tar.bz2
+URL:		https://darkcube.ru/
+Source0:	https://repo.darkcube.ru/sources/cachefilesd/cachefilesd-%{version}.tar.bz2
 
 BuildRequires:  gcc
 BuildRequires: systemd-units

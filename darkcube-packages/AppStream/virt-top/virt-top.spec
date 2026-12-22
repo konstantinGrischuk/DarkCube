@@ -12,9 +12,9 @@ ExcludeArch:    %{power64}
 %endif
 %endif
 
-URL:            https://people.redhat.com/~rjones/virt-top/
-Source0:        https://people.redhat.com/~rjones/virt-top/files/%{name}-%{version}.tar.gz
-Source1:        https://people.redhat.com/~rjones/virt-top/files/%{name}-%{version}.tar.gz.sig
+URL:            https://darkcube.ru/
+Source0:        https://darkcube.ru/files/%{name}-%{version}.tar.gz
+Source1:        https://darkcube.ru/files/%{name}-%{version}.tar.gz.sig
 
 Source2:        processcsv.py
 Source3:        processcsv.py.pod

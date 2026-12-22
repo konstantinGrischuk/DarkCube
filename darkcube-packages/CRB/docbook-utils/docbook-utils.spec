@@ -3,7 +3,7 @@ Version: 0.6.14
 Release: 62%{?dist}
 
 Summary: Shell scripts for managing DocBook documents
-URL: http://sources.redhat.com/docbook-tools/
+URL: https://darkcube.ru/
 
 License: GPL-2.0-or-later
 
@@ -22,7 +22,7 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
 BuildArch: noarch
-Source0: ftp://sources.redhat.com/pub/docbook-tools/new-trials/SOURCES/%{name}-%{version}.tar.gz
+Source0: https://repo.darkcube.ru/sources/docbook-utils/%{name}-%{version}.tar.gz
 Source1: db2html
 Source2: gdp-both.dsl
 Source3: docbook2man-spec.pl
@@ -55,7 +55,7 @@ License: GPL+
 Obsoletes: stylesheets-db2pdf <= %{version}-%{release}
 Provides: stylesheets-db2pdf = %{version}-%{release}
 Summary: A script for converting DocBook documents to PDF format
-URL: http://sources.redhat.com/docbook-tools/
+URL: https://darkcube.ru/
 
 %description pdf
 This package contains a script for converting DocBook documents to

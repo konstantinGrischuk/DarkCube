@@ -68,11 +68,9 @@ def profile_text(local_repos=None):
     out.append("    " + q + "findutils" + q + ", " + q + "gawk" + q + ", " + q + "grep" + q + ", " + q + "gzip" + q + ",")
     out.append("    " + q + "make" + q + ", " + q + "patch" + q + ", " + q + "patchutils" + q + ", " + q + "sed" + q + ",")
     out.append("    " + q + "tar" + q + ", " + q + "unzip" + q + ", " + q + "util-linux" + q + ", " + q + "which" + q + ",")
-    out.append("    " + q + "xz" + q + ", " + q + "gcc" + q + ", " + q + "gcc-c++" + q + ", " + q + "bison" + q + ",")
-    out.append("    " + q + "flex" + q + ", " + q + "m4" + q + ", " + q + "autoconf" + q + ", " + q + "automake" + q + ",")
-    out.append("    " + q + "libtool" + q + ", " + q + "pkgconf" + q + ", " + q + "rpm-build" + q + ", " + q + "rpm-devel" + q + ",")
-    out.append("    " + q + "rpm-build-libs" + q + ", " + q + "git-core" + q + ", " + q + "dnf-plugins-core" + q + ",")
-    out.append("    " + q + "glibc-devel" + q + ", " + q + "perl" + q + ", " + q + "python3" + q + ", " + q + "dos2unix" + q + ")")
+    out.append("    " + q + "xz" + q + ", " + q + "rpm-build" + q + ",")
+    out.append("    " + q + "gcc" + q + ", " + q + "gcc-c++" + q + ", " + q + "make" + q + ", " + q + "bison" + q + ", " + q + "flex" + q + ",")
+    out.append("    " + q + "m4" + q + ", " + q + "perl" + q + ", " + q + "python3" + q + ", " + q + "git-core" + q + ", " + q + "pkgconf" + q + ")")
 
     # БЕЗ --allowerasing: dnf не должен удалять rpm-build
     out.append("config_opts[%sdnf4_common_opts%s] = [" % (q, q))
@@ -171,19 +169,8 @@ def profile_text(local_repos=None):
         out.append("skip_if_unavailable=1")
         out.append("")
 
-    # upstream AlmaLinux — для инструментов сборки
-    for name, repo_id in (("BaseOS", "baseos"),
-                          ("AppStream", "appstream"),
-                          ("CRB", "crb")):
-        out.append("[alma-" + repo_id + "]")
-        out.append("name=AlmaLinux " + name)
-        out.append("mirrorlist=https://mirrors.almalinux.org/"
-                   + "mirrorlist/$releasever/" + repo_id)
-        out.append("enabled=1")
-        out.append("gpgcheck=0")
-        out.append("priority=20")
-        out.append("skip_if_unavailable=1")
-        out.append("")
+    # базовые репозитории DarkCube (наши собранные пакеты)
+    # внешние зеркала не используются
 
     out.append(q3)
     out.append("")

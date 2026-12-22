@@ -9,16 +9,16 @@ Version:   10
 Release:   %{gitdate}.1%{?dist}
 BuildArch: noarch
 License:   CC0-1.0 AND CC-BY-1.0 AND CC-BY-SA-1.0 AND GFDL-1.1-or-later
-URL:       http://people.redhat.com/rhughes/metadata/
-Source1:   http://people.redhat.com/rhughes/metadata/rhel-%{version}-%{gitdate}.xml.gz
-Source2:   http://people.redhat.com/rhughes/metadata/rhel-%{version}-%{gitdate}-icons.tar.gz
+URL:       https://repo.darkcube.ru/sources/appstream-data/
+Source1:   https://repo.darkcube.ru/sources/appstream-data/rhel-%{version}-%{gitdate}.xml.gz
+Source2:   https://repo.darkcube.ru/sources/appstream-data/rhel-%{version}-%{gitdate}-icons.tar.gz
 Source3:   https://raw.githubusercontent.com/hughsie/fedora-appstream/master/appstream-extra/adobe-flash.xml
 Source4:   https://raw.githubusercontent.com/hughsie/fedora-appstream/master/appstream-extra/gstreamer-non-free.xml
 Source5:   https://raw.githubusercontent.com/hughsie/fedora-appstream/master/appstream-extra/other-repos.xml
 
 %if 0%{?enable_epel}
-Source9:   http://people.redhat.com/rhughes/metadata/epel-%{version}-%{gitdate}.xml.gz
-Source10:  http://people.redhat.com/rhughes/metadata/epel-%{version}-%{gitdate}-icons.tar.gz
+Source9:   https://repo.darkcube.ru/sources/appstream-data/epel-%{version}-%{gitdate}.xml.gz
+Source10:  https://repo.darkcube.ru/sources/appstream-data/epel-%{version}-%{gitdate}-icons.tar.gz
 %endif
 
 BuildRequires: libappstream-glib

@@ -26,6 +26,7 @@ functions for parsing arbitrary strings into argv[] arrays using
 shell-like rules.
 
 %package devel
+Provides:       pkgconfig(popt) = %{version}
 Summary:        Development files for the popt library
 License:        MIT
 Requires:       %{name}%{?_isa} = %{version}-%{release}, pkgconfig

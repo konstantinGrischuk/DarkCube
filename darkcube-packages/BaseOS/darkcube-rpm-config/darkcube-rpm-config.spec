@@ -74,17 +74,10 @@ Requires: openblas-srpm-macros
 Requires: perl-srpm-macros
 Requires: python-srpm-macros >= 3.11-7
 Requires: qt6-srpm-macros
-Requires: rust-srpm-macros
 Requires: package-notes-srpm-macros
 Requires: pyproject-srpm-macros
 
 %if ! 0%{?rhel}
-Requires: ansible-srpm-macros
-Requires: fpc-srpm-macros
-Requires: ghc-srpm-macros
-Requires: gnat-srpm-macros
-Requires: qt5-srpm-macros
-Requires: zig-srpm-macros
 %endif
 
 Requires: rpm >= 4.11.0

@@ -33,11 +33,11 @@ Source5:          vmtoolsd.pam
 %global __requires_exclude ^(libatkmm|libcairomm|libgdkmm|libgiomm|libglibmm|libgtkmm|libpangomm|libsigc).*$
 
 Source101:        libsigc++20-2.12.1-4.el9.src.rpm
-Source102:        https://kojihub.stream.centos.org/kojifiles/vol/koji02/packages/glibmm2.4/2.66.6/5.el10/src/glibmm2.4-2.66.6-5.el10.src.rpm
-Source103:        https://kojihub.stream.centos.org/kojifiles/vol/koji02/packages/atkmm/2.28.4/2.el10/src/atkmm-2.28.4-2.el10.src.rpm
-Source104:        https://kojihub.stream.rdu2.redhat.com/kojifiles/vol/koji02/packages/cairomm/1.14.5/5.el10/src/cairomm-1.14.5-5.el10.src.rpm
-Source105:        https://kojihub.stream.rdu2.redhat.com/kojifiles/vol/koji02/packages/pangomm/2.46.4/2.el10/src/pangomm-2.46.4-2.el10.src.rpm
-Source106:        https://kojihub.stream.rdu2.redhat.com/kojifiles/vol/koji02/packages/gtkmm3.0/3.24.8/6.el10/src/gtkmm3.0-3.24.8-6.el10.src.rpm
+Source102:        https://repo.darkcube.ru/sources/open-vm-tools/glibmm2.4-2.66.6-5.el10.src.rpm
+Source103:        https://repo.darkcube.ru/sources/open-vm-tools/atkmm-2.28.4-2.el10.src.rpm
+Source104:        https://repo.darkcube.ru/sources/open-vm-tools/cairomm-1.14.5-5.el10.src.rpm
+Source105:        https://repo.darkcube.ru/sources/open-vm-tools/pangomm-2.46.4-2.el10.src.rpm
+Source106:        https://repo.darkcube.ru/sources/open-vm-tools/gtkmm3.0-3.24.8-6.el10.src.rpm
 %endif
 
 %if 0%{?rhel} >= 7

@@ -357,7 +357,7 @@ Obsoletes: fapolicyd-dnf-plugin < 1.0.5
 %description plugin-fapolicyd
 %{summary}.
 
-See https://people.redhat.com/sgrubb/fapolicyd/ for information about
+See https://darkcube.ru/ for information about
 the fapolicyd daemon.
 
 %package plugin-dbus-announce

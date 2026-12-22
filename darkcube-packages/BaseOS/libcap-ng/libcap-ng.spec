@@ -3,8 +3,8 @@ Name: libcap-ng
 Version: 0.9.3
 Release: 2%{?dist}
 License: LGPL-2.0-or-later
-URL: https://people.redhat.com/sgrubb/libcap-ng/
-Source0: https://people.redhat.com/sgrubb/libcap-ng/%{name}-%{version}.tar.gz
+URL: https://darkcube.ru/
+Source0: https://darkcube.ru/%{name}-%{version}.tar.gz
 Patch1: libcap-ng-0.9.3-cap-audit-task-comm-len.patch
 %global bpf_arches aarch64 x86_64 ppc64le s390x
 %ifarch %{bpf_arches}

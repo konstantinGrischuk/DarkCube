@@ -4,9 +4,9 @@ Release:        3%{?dist}
 Summary:        Detect if we are running in a virtual machine
 License:        GPL-2.0-or-later
 
-URL:            http://people.redhat.com/~rjones/virt-what/
-Source0:        http://people.redhat.com/~rjones/virt-what/files/%{name}-%{version}.tar.gz
-Source1:        http://people.redhat.com/~rjones/virt-what/files/%{name}-%{version}.tar.gz.sig
+URL:            https://darkcube.ru/
+Source0:        https://darkcube.ru/files/%{name}-%{version}.tar.gz
+Source1:        https://darkcube.ru/files/%{name}-%{version}.tar.gz.sig
 
 Source2:       libguestfs.keyring
 

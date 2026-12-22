@@ -18,21 +18,16 @@ Summary:        %{distro} release files
 License:        GPL-2.0-or-later
 URL:            https://darkcube.org
 
-Provides:       centos-release = %{version}-%{release}
 Suggests:       lorax-templates-darkcube
 
 Requires:       darkcube-repos = %{version}-%{release}
-Provides:       centos-release-eula
-Provides:       redhat-release-eula
 
-Provides:       redhat-release = %{version}-%{release}
 
 Provides:       system-release = %{version}-%{release}
 Provides:       system-release(releasever) = %{major}
 Provides:       system-release(releasever_major) = %{major}
 Provides:       system-release(releasever_minor) = %{minor}
 
-Provides:       base-module(platform:el%{major})
 
 Source200:      EULA
 Source201:      LICENSE
@@ -66,19 +61,15 @@ Source700:      macros.x86_64_v2
 %package -n darkcube-sb-certs
 Summary: %{distro} public secureboot certificates
 Provides: system-sb-certs = %{version}-%{release}
-Provides: redhat-sb-certs = %{version}-%{release}
-Provides: centos-sb-certs = %{version}-%{release}
 Provides: darkcube-sb-certs = %{version}-%{release}
 
 %package -n darkcube-repos
 Summary:        %{distro} package repositories
 Requires:       darkcube-release = %{version}-%{release}
 Requires:       darkcube-gpg-keys = %{version}-%{release}
-Provides:       centos-stream-repos = %{version}-%{release}
 
 %package -n darkcube-gpg-keys
 Summary:        %{distro} RPM keys
-Provides:       centos-gpg-keys = %{version}-%{release}
 
 BuildRequires: darkcube-rpm-config
 %description

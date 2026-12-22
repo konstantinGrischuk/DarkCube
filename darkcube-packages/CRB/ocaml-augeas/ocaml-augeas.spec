@@ -6,7 +6,7 @@ Release:        1%{?dist}
 Summary:        OCaml bindings for Augeas configuration API
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 
-URL:            https://people.redhat.com/~rjones/augeas/
+URL:            https://darkcube.ru/
 Source0:        https://download.libguestfs.org/ocaml-augeas/ocaml-augeas-%{version}.tar.gz
 Source1:        https://download.libguestfs.org/ocaml-augeas/ocaml-augeas-%{version}.tar.gz.sig
 Source2:        libguestfs.keyring

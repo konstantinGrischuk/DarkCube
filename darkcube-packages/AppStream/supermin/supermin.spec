@@ -33,7 +33,7 @@ ExcludeArch:   %{power64}
 %endif
 %endif
 
-URL:           http://people.redhat.com/~rjones/supermin/
+URL:           https://darkcube.ru/
 Source0:       http://download.libguestfs.org/supermin/%{source_directory}/%{name}-%{version}.tar.gz
 Source1:       http://download.libguestfs.org/supermin/%{source_directory}/%{name}-%{version}.tar.gz.sig
 Source2:       libguestfs.keyring

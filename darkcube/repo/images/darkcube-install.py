@@ -55,6 +55,43 @@ STR = {
         "back_item": "< Back",
         "hint": "Arrows: move   Enter: select   Esc: back",
     },
+    "ru": {
+        "title": "DarkCube OS 10 - установка",
+        "language": "Язык",
+        "kbd": "Раскладка клавиатуры",
+        "network": "Сеть",
+        "disk": "Диск для установки",
+        "user": "Учётная запись",
+        "summary": "Сводка установки",
+        "install": "Установить",
+        "quit": "Выход",
+        "yes": "Да", "no": "Нет",
+        "next": "Далее", "back": "< Назад",
+        "dhcp": "DHCP (автоматически)",
+        "manual": "Вручную (статический IP)",
+        "hostname": "Имя компьютера",
+        "rootpw": "Пароль root",
+        "username": "Имя пользователя",
+        "userpw": "Пароль пользователя",
+        "sudo": "Добавить в группу sudo",
+        "confirm_disk": "ВСЕ ДАННЫЕ НА ДИСКЕ БУДУТ УНИЧТОЖЕНЫ. Продолжить?",
+        "partitioning": "Разметка диска",
+        "auto": "Автоматически (GPT: ESP 512M, /boot 1G, swap 1G, / остальное)",
+        "wipe": "Очистить диск перед разметкой",
+        "uefi": "UEFI",
+        "bios": "BIOS",
+        "installing": "Установка DarkCube OS. Подождите...",
+        "done": "Установка завершена!",
+        "reboot": "Перезагрузить",
+        "shell": "Открыть консоль",
+        "err": "ОШИБКА",
+        "warn": "ВНИМАНИЕ",
+        "press": "Нажмите Enter",
+        "no_disk": "Диски не найдены",
+        "iface": "Сетевой интерфейс",
+        "back_item": "< Назад",
+        "hint": "Стрелки: выбор   Enter: подтвердить   Esc: назад",
+    },
 }
 
 
@@ -457,7 +494,7 @@ def ask_edit(stdscr, prompt, default=""):
 
 def main():
     global LANG
-    LANG = "en"
+    LANG = "ru"
     stdscr = curses.initscr()
     _init()
     curses.noecho()
@@ -480,7 +517,11 @@ def main():
 
     while True:
         if step == 0:
-            i = choose(stdscr, t("language"), ["English"], 0)
+            i = choose(stdscr, t("language"), ["English", "Русский"], 0 if LANG == "en" else 1)
+            if i == BACK:
+                continue
+            LANG = "ru" if i == 1 else "en"
+            step = 1
             if i == BACK:
                 continue
             step = 1

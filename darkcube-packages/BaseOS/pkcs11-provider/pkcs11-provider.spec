@@ -10,7 +10,7 @@ URL:           https://github.com/latchset/pkcs11-provider
 Source0:       %{url}/releases/download/v%{version}/%{name}-%{version}.tar.xz
 %if %{with gpgcheck}
 Source1:       %{url}/releases/download/v%{version}/%{name}-%{version}.tar.xz.asc
-Source2:       https://people.redhat.com/~ssorce/simo_redhat.asc
+Source2:       https://repo.darkcube.ru/sources/pkcs11-provider/simo_redhat.asc
 %endif
 Source3:       pkcs11-provider.conf
 

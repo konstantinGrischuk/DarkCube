@@ -27,9 +27,9 @@ and designed by Jeremy Mickel / MCKL for the new Red Hat identity.
 Name:           %{fontname}-fonts
 Version:        4.1.0
 Release:        1%{?dist}
-Summary:        Red Hat Typeface fonts
+Summary:        DarkCube Typeface fonts
 License:        OFL-1.1-RFN AND CC-BY-SA-4.0
-URL:            https://github.com/RedHatOfficial/%{projname}
+URL:            https://github.com/darkcube/%{projname}
 
 Source0:        %{url}/archive/%{version}/%{projname}-%{version}.tar.gz
 Source1:        %{fontconf}-display-fontconfig.conf
@@ -48,7 +48,7 @@ BuildRequires: darkcube-release
 %description %{desc}
 
 %package -n %{fontname}-display-fonts
-Summary:        Red Hat Display fonts
+Summary:        DarkCube Display fonts
 Requires:       fontpackages-filesystem
 
 %description -n %{fontname}-display-fonts %{desc}
@@ -56,7 +56,7 @@ Requires:       fontpackages-filesystem
 This package provides the Display fonts variant.
 
 %package -n %{fontname}-text-fonts
-Summary:        Red Hat Text fonts
+Summary:        DarkCube Text fonts
 Requires:       fontpackages-filesystem
 
 %description -n %{fontname}-text-fonts %{desc}
@@ -64,7 +64,7 @@ Requires:       fontpackages-filesystem
 This package provides the Text fonts variant.
 
 %package -n %{fontname}-mono-fonts
-Summary:        Red Hat Mono fonts
+Summary:        DarkCube Mono fonts
 Requires:       fontpackages-filesystem
 
 %description -n %{fontname}-mono-fonts %{desc}
@@ -72,7 +72,7 @@ Requires:       fontpackages-filesystem
 This package provides the Monospace fonts variant.
 
 %package -n %{fontname}-display-vf-fonts
-Summary:        The variable font of Red Hat Display fonts
+Summary:        The variable font of DarkCube Display fonts
 Requires:       fontpackages-filesystem
 Provides:	font(redhatdisplayvf)
 
@@ -81,7 +81,7 @@ Provides:	font(redhatdisplayvf)
 This package provides the variable font version of the Display fonts variant.
 
 %package -n %{fontname}-text-vf-fonts
-Summary:        The variable font of Red Hat Text fonts
+Summary:        The variable font of DarkCube Text fonts
 Requires:       fontpackages-filesystem
 Provides:	font(redhattextvf)
 
@@ -90,7 +90,7 @@ Provides:	font(redhattextvf)
 This package provides the variable font version of the Text fonts variant.
 
 %package -n %{fontname}-mono-vf-fonts
-Summary:        The Variable font of Red Hat Mono fonts
+Summary:        The Variable font of DarkCube Mono fonts
 Requires:       fontpackages-filesystem
 Provides:	font(redhatmonovf)
 

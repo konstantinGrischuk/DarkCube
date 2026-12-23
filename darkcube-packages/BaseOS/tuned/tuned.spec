@@ -176,11 +176,11 @@ Requires: %{name} = %{version}
 Additional tuned profile(s) for MS SQL Server.
 
 %package profiles-oracle
-Summary: Additional tuned profile(s) targeted to Oracle loads
+Summary: Additional tuned profile(s) targeted to database loads
 Requires: %{name} = %{version}
 
 %description profiles-oracle
-Additional tuned profile(s) targeted to Oracle loads.
+Additional tuned profile(s) targeted to database loads.
 
 %package profiles-sap-hana
 Summary: Additional tuned profile(s) targeted to SAP HANA loads

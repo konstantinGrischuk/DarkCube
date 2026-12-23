@@ -185,7 +185,7 @@ BuildRequires: openssl-devel
 BuildRequires: pkgconfig
 BuildRequires: python-rpm-macros
 BuildRequires: readline-devel
-BuildRequires: redhat-rpm-config >= 127
+BuildRequires: darkcube-rpm-config
 BuildRequires: sqlite-devel
 BuildRequires: gdb
 

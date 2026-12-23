@@ -18,7 +18,7 @@ Source4: ima-setup.sh
 Source100: policy-01-appraise-executable-and-lib-signatures
 Source101: policy-02-keylime-remote-attestation
 Source200: policy_list
-Source300: redhatimarelease-10.der
+Source300: darkcubeimarelease-10.der
 Source301: centosimarelease-10.der
 
 %if 0%{bootstrap}

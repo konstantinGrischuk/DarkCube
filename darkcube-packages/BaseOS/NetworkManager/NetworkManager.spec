@@ -139,7 +139,7 @@ Release: 4%{?dist}
 Source: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/%{version_no_tilde}/downloads/%{name}-%{version_no_tilde}.tar.xz
 Source1: NetworkManager.conf
 Source2: 00-server.conf
-Source4: 20-connectivity-fedora.conf
+Source4: 20-connectivity-darkcube.conf
 Source5: 20-connectivity-darkcube.conf
 Source6: 22-wifi-mac-addr.conf
 Source7: 70-nm-connectivity.conf
@@ -397,7 +397,7 @@ applications using NetworkManager functionality from applications.
 
 %if %{with connectivity_fedora}
 %package config-connectivity-fedora
-Summary: NetworkManager config file for connectivity checking via Fedora servers
+Summary: NetworkManager config file for connectivity checking via DarkCube servers
 BuildArch: noarch
 Provides: NetworkManager-config-connectivity = %{epoch}:%{version}-%{release}
 
@@ -408,7 +408,7 @@ via Fedora infrastructure.
 
 %if %{with connectivity_redhat}
 %package config-connectivity-redhat
-Summary: NetworkManager config file for connectivity checking via Red Hat servers
+Summary: NetworkManager config file for connectivity checking via DarkCube servers
 BuildArch: noarch
 Provides: NetworkManager-config-connectivity = %{epoch}:%{version}-%{release}
 
@@ -904,7 +904,7 @@ fi
 %files config-connectivity-fedora
 %dir %{nmlibdir}
 %dir %{nmlibdir}/conf.d
-%{nmlibdir}/conf.d/20-connectivity-fedora.conf
+%{nmlibdir}/conf.d/20-connectivity-darkcube.conf
 %endif
 
 %if %{with connectivity_redhat}

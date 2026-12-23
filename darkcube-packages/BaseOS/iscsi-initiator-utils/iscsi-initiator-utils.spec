@@ -48,7 +48,6 @@ BuildRequires: systemd-devel
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 Requires: %{name}-iscsiuio >= %{version}-%{release}
-Requires: (fedora-release-common >= 38-0.23 if fedora-release-common)
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd

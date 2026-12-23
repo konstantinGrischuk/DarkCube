@@ -299,7 +299,7 @@ Requires: libverto-devel
 Requires: lmdb-devel
 Requires: openldap-devel
 Requires: pam-devel
-Requires: redhat-rpm-config
+Requires: darkcube-rpm-config
 %if 0%{?fedora} > 35 || 0%{?rhel} >= 9
 Requires: openssl-devel >= 1:3.0.0
 %else

@@ -45,7 +45,7 @@ Requires: curl
 Conflicts: systemd < 253.5-6
 Obsoletes: python2-rpm < %{version}-%{release}
 
-BuildRequires: redhat-rpm-config >= 94
+BuildRequires: darkcube-rpm-config
 BuildRequires: systemd-rpm-macros
 BuildRequires: gcc make
 BuildRequires: cmake >= 3.18

@@ -26,7 +26,7 @@ Release:        13%{?dist}
 Summary:        Module metadata manipulation library
 
 License:        MIT
-URL:            https://github.com/fedora-modularity/libmodulemd
+URL:            https://github.com/darkcube/libmodulemd
 Source0:        %{url}/releases/download/%{version}/modulemd-%{version}.tar.xz
 Source1:        %{url}/releases/download/%{version}/modulemd-%{version}.tar.xz.asc
 Source2:        gpgkey-E3F42FCE156830A80358E6E94FD1AEC3365AF7BF.gpg
@@ -63,7 +63,7 @@ BuildRequires:  python%{python3_pkgversion}-gobject-base
 
 %description
 C library for manipulating module metadata files.
-See https://github.com/fedora-modularity/libmodulemd/blob/main/README.md for
+See https://github.com/darkcube/libmodulemd/blob/main/README.md for
 more details.
 
 %if %{build_python2}

@@ -1113,7 +1113,6 @@ Obsoletes:      %{name} < 249~~
 Provides:       systemd-sysv = 206
 Conflicts:      initscripts < 9.56.1
 %if 0%{?fedora}
-Conflicts:      fedora-release < 23-0.12
 %endif
 %if 0%{?fedora} >= 41
 BuildRequires:  setup >= 2.15.0-3

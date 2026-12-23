@@ -52,7 +52,7 @@ will pull it in for fonts packages only.
 
 %package -n fonts-srpm-macros
 Summary:   Source-stage rpm automation for fonts packages
-Requires:  redhat-rpm-config
+Requires:  darkcube-rpm-config
 %if (0%{?fedora} >= 40 || 0%{?rhel} >= 10)
 Requires:  forge-srpm-macros
 %endif

@@ -3,8 +3,8 @@ Name: chkconfig
 Version: 1.30
 Release: 2%{?dist}
 License: GPL-2.0-only
-URL: https://github.com/fedora-sysv/chkconfig
-Source: https://github.com/fedora-sysv/chkconfig/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+URL: https://github.com/darkcube-sysv/chkconfig
+Source: https://github.com/darkcube-sysv/chkconfig/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires: gcc gettext libselinux-devel make newt-devel popt-devel pkgconfig(systemd)
 BuildRequires: darkcube-rpm-config

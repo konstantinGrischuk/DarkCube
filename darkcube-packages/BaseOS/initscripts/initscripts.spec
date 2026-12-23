@@ -14,8 +14,8 @@ Release:          2%{?dist}
 
 License:          GPL-2.0-only
 
-URL:              https://github.com/fedora-sysv/initscripts
-Source:           https://github.com/fedora-sysv/initscripts/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+URL:              https://github.com/darkcube-sysv/initscripts
+Source:           https://github.com/darkcube-sysv/initscripts/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 %shared_requirements
 

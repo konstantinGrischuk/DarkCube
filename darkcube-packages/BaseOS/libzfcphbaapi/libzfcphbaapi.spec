@@ -5,7 +5,7 @@ Release:        1%{?dist}
 License:        EPL-1.0
 URL:            https://github.com/ibm-s390-linux/libzfcphbaapi
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch1:         %{name}-3.0.2-fedora.patch
+Patch1:         %{name}-3.0.2-darkcube.patch
 
 ExclusiveArch:  s390 s390x
 

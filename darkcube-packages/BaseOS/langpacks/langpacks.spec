@@ -6,10 +6,10 @@ Summary:   Langpacks meta-package
 License:   GPL-2.0-or-later
 BuildArch: noarch
 BuildRequires: python3 fontconfig
-Source0:   org.fedoraproject.LangPacks.xml
-Source1:   org.fedoraproject.LangPacks-Core.xml
-Source2:   org.fedoraproject.default-fonts.xml
-Source3:   org.fedoraproject.langpacks-fonts.xml
+Source0:   org.darkcubeproject.LangPacks.xml
+Source1:   org.darkcubeproject.LangPacks-Core.xml
+Source2:   org.darkcubeproject.default-fonts.xml
+Source3:   org.darkcubeproject.langpacks-fonts.xml
 Source4:   normlang.py
 
 BuildRequires: libappstream-glib >= 0.5.10

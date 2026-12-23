@@ -77,7 +77,6 @@ per-user-login-session messaging facility.
 %package common
 Summary:        D-BUS message bus configuration
 BuildArch:      noarch
-Conflicts:      fedora-release < %{fedora_release_version}
 Conflicts:      generic-release < %{generic_release_version}
 
 %description common
@@ -86,7 +85,6 @@ implementations to provide a System and User Message Bus.
 
 %package daemon
 Summary:        D-BUS message bus
-Conflicts:      fedora-release < %{fedora_release_version}
 Conflicts:      generic-release < %{generic_release_version}
 Requires:       libselinux%{?_isa} >= %{libselinux_version}
 Requires:       dbus-common = %{epoch}:%{version}-%{release}

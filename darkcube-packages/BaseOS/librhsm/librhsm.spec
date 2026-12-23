@@ -1,7 +1,7 @@
 Name:           librhsm
 Version:        0.0.3
 Release:        16%{?dist}
-Summary:        Red Hat Subscription Manager library
+Summary:        DarkCube subscription manager library
 
 License:        LGPL-2.1-or-later
 URL:            https://github.com/rpm-software-management/librhsm

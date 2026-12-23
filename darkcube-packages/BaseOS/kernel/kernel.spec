@@ -534,7 +534,7 @@ Provides: installonlypkg(kernel)
 
 BuildRequires: kmod, bash, coreutils, tar, git-core, which
 BuildRequires: bzip2, xz, findutils, m4, perl-interpreter, perl-Carp, perl-devel, perl-generators, make, diffutils, gawk, %compression
-BuildRequires: gcc, binutils, redhat-rpm-config, hmaccalc, bison, flex, gcc-c++
+BuildRequires: gcc, binutils, darkcube-rpm-config, hmaccalc, bison, flex, gcc-c++
 %if 0%{?fedora}
 BuildRequires: rust, rust-src, bindgen
 %endif
@@ -679,9 +679,9 @@ BuildRequires: systemd-ukify
 BuildRequires: tpm2-tools
 %if 0%{?rhel}%{?centos} && !0%{?eln}
 %if 0%{?centos}
-BuildRequires: centos-sb-certs >= 9.0-23
+BuildRequires: darkcube-sb-certs
 %else
-BuildRequires: redhat-sb-certs >= 9.4-0.1
+
 %endif
 %endif
 %endif
@@ -724,21 +724,21 @@ Source22: filtermods.py
 %define modsign_cmd %{SOURCE21}
 
 %if 0%{?include_rhel}
-Source24: %{name}-aarch64-rhel.config
-Source25: %{name}-aarch64-debug-rhel.config
-Source27: %{name}-ppc64le-rhel.config
-Source28: %{name}-ppc64le-debug-rhel.config
-Source29: %{name}-s390x-rhel.config
-Source30: %{name}-s390x-debug-rhel.config
-Source31: %{name}-s390x-zfcpdump-rhel.config
-Source32: %{name}-x86_64-rhel.config
-Source33: %{name}-x86_64-debug-rhel.config
-Source10001: %{name}-x86_64_v2-rhel.config
-Source10002: %{name}-x86_64_v2-debug-rhel.config
-Source42: %{name}-aarch64-64k-rhel.config
-Source43: %{name}-aarch64-64k-debug-rhel.config
-Source44: %{name}-riscv64-rhel.config
-Source45: %{name}-riscv64-debug-rhel.config
+Source24: %{name}-aarch64-darkcube.config
+Source25: %{name}-aarch64-debug-darkcube.config
+Source27: %{name}-ppc64le-darkcube.config
+Source28: %{name}-ppc64le-debug-darkcube.config
+Source29: %{name}-s390x-darkcube.config
+Source30: %{name}-s390x-debug-darkcube.config
+Source31: %{name}-s390x-zfcpdump-darkcube.config
+Source32: %{name}-x86_64-darkcube.config
+Source33: %{name}-x86_64-debug-darkcube.config
+Source10001: %{name}-x86_64_v2-darkcube.config
+Source10002: %{name}-x86_64_v2-debug-darkcube.config
+Source42: %{name}-aarch64-64k-darkcube.config
+Source43: %{name}-aarch64-64k-debug-darkcube.config
+Source44: %{name}-riscv64-darkcube.config
+Source45: %{name}-riscv64-debug-darkcube.config
 %endif
 
 %if %{include_rhel} || %{include_automotive}
@@ -750,18 +750,18 @@ Source41: x509.genkey.centos
 %if 0%{?include_fedora}
 Source50: x509.genkey.darkcube
 
-Source52: %{name}-aarch64-fedora.config
-Source53: %{name}-aarch64-debug-fedora.config
-Source54: %{name}-aarch64-16k-fedora.config
-Source55: %{name}-aarch64-16k-debug-fedora.config
-Source56: %{name}-ppc64le-fedora.config
-Source57: %{name}-ppc64le-debug-fedora.config
-Source58: %{name}-s390x-fedora.config
-Source59: %{name}-s390x-debug-fedora.config
-Source60: %{name}-x86_64-fedora.config
-Source61: %{name}-x86_64-debug-fedora.config
-Source700: %{name}-riscv64-fedora.config
-Source701: %{name}-riscv64-debug-fedora.config
+Source52: %{name}-aarch64-darkcube.config
+Source53: %{name}-aarch64-debug-darkcube.config
+Source54: %{name}-aarch64-16k-darkcube.config
+Source55: %{name}-aarch64-16k-debug-darkcube.config
+Source56: %{name}-ppc64le-darkcube.config
+Source57: %{name}-ppc64le-debug-darkcube.config
+Source58: %{name}-s390x-darkcube.config
+Source59: %{name}-s390x-debug-darkcube.config
+Source60: %{name}-x86_64-darkcube.config
+Source61: %{name}-x86_64-debug-darkcube.config
+Source700: %{name}-riscv64-darkcube.config
+Source701: %{name}-riscv64-debug-darkcube.config
 
 Source62: def_variants.yaml.darkcube
 %endif
@@ -829,38 +829,38 @@ Source301: kernel-kabi-dw-%{kabiversion}.tar.xz
 
 %if 0%{include_rt}
 %if 0%{include_rhel}
-Source474: %{name}-aarch64-rt-rhel.config
-Source475: %{name}-aarch64-rt-debug-rhel.config
-Source476: %{name}-aarch64-rt-64k-rhel.config
-Source477: %{name}-aarch64-rt-64k-debug-rhel.config
-Source478: %{name}-x86_64-rt-rhel.config
-Source479: %{name}-x86_64-rt-debug-rhel.config
-Source480: %{name}-x86_64_v2-rt-rhel.config
-Source481: %{name}-x86_64_v2-rt-debug-rhel.config
+Source474: %{name}-aarch64-rt-darkcube.config
+Source475: %{name}-aarch64-rt-debug-darkcube.config
+Source476: %{name}-aarch64-rt-64k-darkcube.config
+Source477: %{name}-aarch64-rt-64k-debug-darkcube.config
+Source478: %{name}-x86_64-rt-darkcube.config
+Source479: %{name}-x86_64-rt-debug-darkcube.config
+Source480: %{name}-x86_64_v2-rt-darkcube.config
+Source481: %{name}-x86_64_v2-rt-debug-darkcube.config
 %endif
 %if 0%{include_fedora}
-Source478: %{name}-aarch64-rt-fedora.config
-Source479: %{name}-aarch64-rt-debug-fedora.config
-Source480: %{name}-aarch64-rt-64k-fedora.config
-Source481: %{name}-aarch64-rt-64k-debug-fedora.config
-Source482: %{name}-x86_64-rt-fedora.config
-Source483: %{name}-x86_64-rt-debug-fedora.config
-Source484: %{name}-riscv64-rt-fedora.config
-Source485: %{name}-riscv64-rt-debug-fedora.config
+Source478: %{name}-aarch64-rt-darkcube.config
+Source479: %{name}-aarch64-rt-debug-darkcube.config
+Source480: %{name}-aarch64-rt-64k-darkcube.config
+Source481: %{name}-aarch64-rt-64k-debug-darkcube.config
+Source482: %{name}-x86_64-rt-darkcube.config
+Source483: %{name}-x86_64-rt-debug-darkcube.config
+Source484: %{name}-riscv64-rt-darkcube.config
+Source485: %{name}-riscv64-rt-debug-darkcube.config
 %endif
 %endif
 
 %if %{include_automotive}
 %if %{with_automotive_build}
-Source486: %{name}-aarch64-rhel.config
-Source487: %{name}-aarch64-debug-rhel.config
-Source488: %{name}-x86_64-rhel.config
-Source489: %{name}-x86_64-debug-rhel.config
+Source486: %{name}-aarch64-darkcube.config
+Source487: %{name}-aarch64-debug-darkcube.config
+Source488: %{name}-x86_64-darkcube.config
+Source489: %{name}-x86_64-debug-darkcube.config
 %else
-Source486: %{name}-aarch64-automotive-rhel.config
-Source487: %{name}-aarch64-automotive-debug-rhel.config
-Source488: %{name}-x86_64-automotive-rhel.config
-Source489: %{name}-x86_64-automotive-debug-rhel.config
+Source486: %{name}-aarch64-automotive-darkcube.config
+Source487: %{name}-aarch64-automotive-debug-darkcube.config
+Source488: %{name}-x86_64-automotive-darkcube.config
+Source489: %{name}-x86_64-automotive-debug-darkcube.config
 %endif
 %endif
 
@@ -888,7 +888,7 @@ Source109: darkcubenvidia1.x509
 
 %if !%{nopatches}
 
-Patch1: patch-%{patchversion}-redhat.patch
+Patch1: patch-%{patchversion}-darkcube.patch
 %endif
 
 Patch999999: linux-kernel-test.patch
@@ -1705,7 +1705,7 @@ cp -a %{SOURCE1} .
 %{log_msg "Start of patch applications"}
 %if !%{nopatches}
 
-ApplyOptionalPatch patch-%{patchversion}-redhat.patch
+ApplyOptionalPatch patch-%{patchversion}-darkcube.patch
 %endif
 
 ApplyOptionalPatch linux-kernel-test.patch

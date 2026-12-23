@@ -108,7 +108,6 @@ VERSION="%{major}.%{minor} (%{release_name})"
 RELEASE_TYPE=%{release_type}
 ID="darkcube"
 VERSION_ID="%{major}.%{minor}"
-PLATFORM_ID="platform:el%{major}"
 PRETTY_NAME="%{distro} %{major}.%{minor}%{?beta: %{beta}} (%{release_name})"
 ANSI_COLOR="0;34"
 CPE_NAME="cpe:/o:darkcube:darkcube:%{major}.%{minor}"
@@ -118,10 +117,6 @@ VENDOR_NAME="DarkCube"
 VENDOR_URL="%{dist_home_url}"
 BUG_REPORT_URL="%{dist_bug_report_url}"
 
-DARKCUBE_MANTISBT_PROJECT="DarkCube-%{major}"
-DARKCUBE_MANTISBT_PROJECT_VERSION="%{major}.%{minor}"
-REDHAT_SUPPORT_PRODUCT="%{distro}"
-REDHAT_SUPPORT_PRODUCT_VERSION="%{major}.%{minor}%{?beta: %{beta}}"
 SUPPORT_END=%{eol_date}
 EOF
 

@@ -27,23 +27,6 @@ BuildRequires: darkcube-release
 RHEL-specific Lorax templates for creating the boot.iso and live isos are
 placed in %{templatedir}/80-rhel
 
-%package -n lorax-templates-darkcube
-Summary:        DarkCube build templates for lorax and livemedia-creator
-Requires:       lorax >= 34.9.1
-Provides:       lorax-templates = %{version}-%{release}
-
-%description -n lorax-templates-darkcube
-DarkCube-specific Lorax templates for creating the boot.iso and live isos are
-placed in %{templatedir}/%{almatemplate}
-
-%package -n lorax-templates-darkcube-64k
-Summary:        DarkCube build templates for lorax and livemedia-creator using the aarch64 64k kernel
-Requires:       lorax >= 40.5.16
-
-%description -n lorax-templates-darkcube-64k
-DarkCube-specific Lorax templates that install kernel-64k on aarch64. All other arches
-are identical to lorax-templates-darkcube. Templates are placed in %{templatedir}/%{alma64ktemplate}
-
 %prep
 %setup
 
@@ -77,27 +60,6 @@ mkdir -p $RPM_BUILD_ROOT/%{templatedir}/%{alma64ktemplate}
 cp -a %{alma64ktemplate}/* $RPM_BUILD_ROOT/%{templatedir}/%{alma64ktemplate}
 
 %files
-%dir %{templatedir}
-%dir %{templatedir}/80-rhel
-%{templatedir}/80-rhel/*
-
-%files -n lorax-templates-darkcube
 %dir %{templatedir}/%{almatemplate}
 %{templatedir}/%{almatemplate}/*
 
-%files -n lorax-templates-darkcube-64k
-%dir %{templatedir}/%{alma64ktemplate}
-%{templatedir}/%{alma64ktemplate}/*
-
-%package 64k
-Summary:        DarkCube build templates for lorax and livemedia-creator using the aarch64 64k kernel
-Requires:       lorax >= 40.5.16
-
-%description 64k
-Lorax templates that install kernel-64k on aarch64. All other arches are identical to
-lorax-templates-darkcube. Templates are placed in %{templatedir}/70-64k
-
-%files 64k
-%dir %{templatedir}
-%dir %{templatedir}/70-64k
-%{templatedir}/70-64k/*

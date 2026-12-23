@@ -39,7 +39,7 @@ Requires:       openssl-devel zlib-devel
 BuildRequires:  multilib-rpm-config
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-Conflicts:      %{?fedora:community-}mysql-devel
+Conflicts:      mysql-devel
 
 %description devel
 Development files for mariadb-connector-c.

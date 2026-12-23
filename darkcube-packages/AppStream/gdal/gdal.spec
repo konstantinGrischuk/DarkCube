@@ -45,11 +45,11 @@ Summary:       GIS file format library
 License:       MIT
 URL:           http://www.gdal.org
 
-Source0:       %{name}-%{version}%{?pre:%pre}-fedora.tar.xz
+Source0:       %{name}-%{version}%{?pre:%pre}-darkcube.tar.xz
 Source1:       http://download.osgeo.org/%{name}/%{version}/%{name}autotest-%{version}%{?pre:%pre}.tar.gz
 Source2:       cpl-config.h
 Source3:       gdal-config
-Source4:       PROVENANCE.TXT-fedora
+Source4:       PROVENANCE.TXT-darkcube
 
 Source5:       %{name}-cleaner.sh
 
@@ -512,7 +512,7 @@ done
 
 %files libs
 %license LICENSE.TXT
-%doc NEWS.md PROVENANCE.TXT COMMITTERS PROVENANCE.TXT-fedora
+%doc NEWS.md PROVENANCE.TXT COMMITTERS PROVENANCE.TXT-darkcube
 %{_libdir}/libgdal.so.36
 %{_libdir}/libgdal.so.36.*
 %{_datadir}/%{name}/

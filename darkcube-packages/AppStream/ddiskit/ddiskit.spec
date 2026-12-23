@@ -7,7 +7,7 @@ Version:        3.6
 %forgemeta
 
 Release:        28%{?dist}
-Summary:        Tool for Red Hat Enterprise Linux Driver Update Disk creation
+Summary:        Tool for DarkCube OS Driver Update Disk creation
 
 License:        GPL-3.0-only
 URL:            %{forgeurl}
@@ -25,7 +25,7 @@ BuildRequires: darkcube-release
 Requires:       rpm createrepo
 Requires:       /usr/bin/mkisofs
 Suggests:       quilt git
-Recommends:     kernel-devel redhat-rpm-config rpm-build
+Recommends:     kernel-devel darkcube-rpm-config rpm-build
 Recommends:     mock
 
 %description -n %{name}

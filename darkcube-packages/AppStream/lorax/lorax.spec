@@ -21,7 +21,7 @@ BuildRequires: darkcube-release
 
 Requires:       lorax-templates
 %if 0%{?rhel} >= 9
-Requires:       lorax-templates-rhel >= 10.0-45
+Requires:       lorax-templates-darkcube >= 10.0-45
 %endif
 
 Requires:       cpio

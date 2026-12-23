@@ -6,10 +6,10 @@ Version:        1.2.2
 Release:        8%{?dist}
 Summary:        RPM dependency generator for Java
 License:        Apache-2.0
-URL:            https://github.com/fedora-java/xmvn-generator
+URL:            https://github.com/darkcube-java/xmvn-generator
 ExclusiveArch:  %{java_arches}
 
-Source0:        https://github.com/fedora-java/xmvn-generator/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://github.com/darkcube-java/xmvn-generator/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 Patch:          0001-Use-OpenJDK-21.patch
 Patch:          0002-Enable-JPMS-provides-and-JAR-transformer.patch

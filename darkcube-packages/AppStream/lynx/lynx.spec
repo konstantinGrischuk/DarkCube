@@ -38,7 +38,7 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
 %if 0%{?rhel} && !0%{?eln}
-Requires: redhat-indexhtml
+Requires: darkcube-indexhtml
 %endif
 
 %description

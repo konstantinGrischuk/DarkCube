@@ -7,7 +7,7 @@ Summary:        Tool for checking common errors in RPM packages
 License:        GPL-2.0-or-later
 URL:            https://github.com/rpm-software-management/rpmlint
 Source0:        %{url}/archive/%{version}/rpmlint-%{version}.tar.gz
-Source1:        fedora.toml
+Source1:        darkcube.toml
 Source3:        scoring.toml
 Source4:        users-groups.toml
 Source5:        warn-on-functions.toml
@@ -42,7 +42,7 @@ Requires:       rpm-build
 Requires:       /usr/bin/appstream-util
 Requires:       /usr/bin/desktop-file-validate
 %if 0%{?fedora}
-Requires:       rpmlint-fedora-license-data
+Requires:       rpmlint-darkcube-license-data
 %endif
 
 %description

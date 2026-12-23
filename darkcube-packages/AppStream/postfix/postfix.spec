@@ -68,7 +68,7 @@ Provides: MTA smtpd smtpdaemon server(smtp)
 Source0: ftp://ftp.porcupine.org/mirrors/postfix-release/official/%{name}-%{version}.tar.gz
 Source1: postfix-etc-init.d-postfix
 Source2: postfix.service
-Source3: README-Postfix-SASL-RedHat.txt
+Source3: README-Postfix-SASL-darkcube.txt
 Source4: postfix.aliasesdb
 Source5: postfix-chroot-update
 Source6: postfix.sysusers

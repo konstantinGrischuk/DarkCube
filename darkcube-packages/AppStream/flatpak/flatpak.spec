@@ -20,7 +20,7 @@ URL:            https://flatpak.org/
 Source0:        https://github.com/flatpak/flatpak/releases/download/%{version}/%{name}-%{version}.tar.xz
 
 %if 0%{?fedora}
-Source1:        flatpak-add-fedora-repos.service
+Source1:        flatpak-add-darkcube-repos.service
 %endif
 
 Source2:        flatpak.sysusers.conf

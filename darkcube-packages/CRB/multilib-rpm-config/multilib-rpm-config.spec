@@ -25,7 +25,7 @@ Source5: multilib-info
 
 BuildArch: noarch
 
-Requires: redhat-rpm-config
+Requires: darkcube-rpm-config
 
 %description
 Set of tools (shell scripts, RPM macro files) to help with multilib packaging

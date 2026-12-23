@@ -46,9 +46,9 @@ Requires:   /usr/bin/bc
 Requires:   /usr/bin/time
 %if 0%{?rhel} < 8
 %else
-Recommends: beakerlib-redhat
+Recommends: beakerlib-darkcube
 %endif
-Conflicts:  beakerlib-redhat < 1-30
+Conflicts:  beakerlib-darkcube < 1-30
 
 BuildRequires: /usr/bin/pod2man
 BuildRequires: perl-generators

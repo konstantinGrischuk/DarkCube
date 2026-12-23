@@ -53,7 +53,7 @@ Release: %autorelease
 %endif
 Summary: Package and CLI tool to generate release fields and changelogs
 License: MIT AND GPL-2.0-only WITH GCC-exception-2.0 AND (MIT OR GPL-2.0-or-later WITH GCC-exception-2.0)
-URL: https://github.com/fedora-infra/%{srcname}
+URL: https://github.com/darkcube-infra/%{srcname}
 Source0: %{pypi_source %{srcname}}
 Source1: rpmautospec.in
 

@@ -38,7 +38,7 @@ BuildRequires: darkcube-release
 %if %{with perl_Devel_CheckLib_enables_optional_test}
 BuildRequires:  perl(Mock::Config)
 %endif
-Requires:       redhat-rpm-config
+Requires:       darkcube-rpm-config
 
 %global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}
 

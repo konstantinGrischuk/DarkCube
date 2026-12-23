@@ -148,7 +148,7 @@ Source1:        thunderbird-langpacks-%{version}%{?pre_version}-20261029.tar.xz
 Source2:        cbindgen-vendor.tar.xz
 Source3:        process-official-tarball
 Source10:       thunderbird-mozconfig
-Source12:       thunderbird-redhat-default-prefs.js
+Source12:       thunderbird-darkcube-default-prefs.js
 Source20:       thunderbird.desktop
 Source21:       thunderbird.sh.in
 Source24:       mozilla-api-key

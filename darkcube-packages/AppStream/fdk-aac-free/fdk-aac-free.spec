@@ -4,7 +4,7 @@ Release:        15%{?dist}
 Summary:        Third-Party Modified Version of the Fraunhofer FDK AAC Codec Library for Android
 
 License:        FDK-AAC
-URL:            https://cgit.freedesktop.org/~wtay/fdk-aac/log/?h=fedora
+URL:            https://cgit.freedesktop.org/~wtay/fdk-aac/log/
 Source0:        https://people.freedesktop.org/~wtay/fdk-aac-free-%{version}.tar.gz
 
 BuildRequires:  gcc gcc-c++

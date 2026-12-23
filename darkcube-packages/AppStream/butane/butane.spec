@@ -25,8 +25,8 @@ License:        Apache-2.0
 URL:            %{gourl}
 Source0:        %{gosource}
 
-Provides:       fedora-coreos-config-transpiler = %{version}-%{release}
-Obsoletes:      fedora-coreos-config-transpiler < 0.10.0-2
+Provides:       darkcube-coreos-config-transpiler = %{version}-%{release}
+Obsoletes:      darkcube-coreos-config-transpiler < 0.10.0-2
 Provides:       fcct = %{version}-%{release}
 
 Provides: bundled(golang(github.com/clarketm/json)) = 1.17.1

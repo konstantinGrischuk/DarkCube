@@ -1,10 +1,10 @@
-Name:           perl-Fedora-VSP
+Name:           perl-DarkCube-VSP
 Version:        0.001
 Release:        36%{?dist}
 Summary:        Perl version normalization for RPM
 License:        GPL-3.0-or-later
-URL:            https://ppisar.fedorapeople.org/Fedora-VSP/
-Source0:        %{url}Fedora-VSP-%{version}.tar.gz
+URL:            https://darkcube.ru/VSP/
+Source0:        %{url}darkcube-VSP-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  findutils
 BuildRequires:  make
@@ -24,7 +24,7 @@ BuildRequires: darkcube-release
 %if %{defined perl_bootstrap}
 Requires:       perl(strict)
 Requires:       perl(warnings)
-Provides:       perl(Fedora::VSP) = %{version}
+Provides:       perl(DarkCube::VSP) = %{version}
 %endif
 
 %description
@@ -41,7 +41,7 @@ Tests from %{name}. Execute them
 with "%{_libexecdir}/%{name}/test".
 
 %prep
-%setup -q -n Fedora-VSP-%{version}
+%setup -q -n darkcube-VSP-%{version}
 for F in $(find t/ -name '*.t'); do
     perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!\s*perl}{$Config{startperl}}' "$F"
     chmod +x "$F"

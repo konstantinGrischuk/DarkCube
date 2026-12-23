@@ -5,7 +5,7 @@ Release:        5%{?dist}
 Summary:        Parser for Python internal Marshal format
 
 License:        MIT
-URL:            https://github.com/fedora-python/%{name}
+URL:            https://github.com/darkcube-python/%{name}
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 

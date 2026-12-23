@@ -97,7 +97,7 @@ Patch75: hplip-osh-fixes-3.26.6.patch
 Patch76: hplip-scan-exceed-buf.patch
 
 %if 0%{?fedora} || 0%{?rhel} <= 8
-Patch1000: hplip-fedora-gui.patch
+Patch1000: hplip-darkcube-gui.patch
 %endif
 
 BuildRequires: autoconf

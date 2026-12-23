@@ -21,8 +21,8 @@ BuildRequires: darkcube-release
 Provides:       bundled(patternfly) = 4
 
 Requires:       python3-lxml
-Recommends:     redhat-display-fonts
-Recommends:     redhat-text-fonts
+Recommends:     darkcube-display-fonts
+Recommends:     darkcube-text-fonts
 
 %global _description %{expand:
 This package provides a command-line tool for generating

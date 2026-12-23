@@ -7,7 +7,7 @@ License:          GPL-2.0-or-later
 URL:              http://sourceforge.net/projects/watchdog/
 Source0:          http://downloads.sourceforge.net/watchdog/watchdog-%{version}.tar.gz
 Source2:          README.watchdog.ipmi
-Source3:          README.Fedora
+Source3:          README.darkcube
 Source4:          watchdog.service
 Source5:          watchdog-ping.service
 
@@ -55,7 +55,7 @@ autoreconf -i
 cp %{SOURCE2} .
 cp %{SOURCE3} .
 %if 0%{?rhel}
-mv README.Fedora README.RHEL
+mv README.darkcube README.RHEL
 %endif
 
 mv README README.orig
@@ -99,7 +99,7 @@ rm %{name}.sysconfig
 %if 0%{?rhel}
 %doc README.RHEL
 %else
-%doc README.Fedora
+%doc README.darkcube
 %endif
 %config(noreplace) %{_sysconfdir}/watchdog.conf
 %{_sysconfdir}/watchdog.d

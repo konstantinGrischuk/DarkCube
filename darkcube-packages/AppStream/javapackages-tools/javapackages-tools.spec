@@ -18,10 +18,10 @@ Version:        6.4.0
 Release:        1%{?dist}
 Summary:        Macros and scripts for Java packaging support
 License:        BSD-3-Clause
-URL:            https://github.com/fedora-java/javapackages
+URL:            https://github.com/darkcube-java/javapackages
 BuildArch:      noarch
 
-Source:         https://github.com/fedora-java/javapackages/archive/%{version}.tar.gz
+Source:         https://github.com/darkcube-java/javapackages/archive/%{version}.tar.gz
 Source3:        javapackages-config.json
 
 BuildRequires:  coreutils

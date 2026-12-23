@@ -8,7 +8,7 @@
 %global collection_name_sap_infrastructure sap_infrastructure
 
 %if 0%{?rhel}
-%global package_name rhel-system-roles-sap
+%global package_name darkcube-system-roles-sap
 %global collection_namespace redhat
 %else
 %global package_name linux-system-roles-sap
@@ -41,26 +41,26 @@
 %endif
 %global rolename22 sap_vm_provision
 %global src_owner linux-system-roles
-%global github_repo_sap_install redhat.sap_install
-%global github_repo_sap_infrastructure redhat.sap_infrastructure
+%global github_repo_sap_install darkcube.sap_install
+%global github_repo_sap_infrastructure darkcube.sap_infrastructure
 %global rolename_sap_install %{rolename1} %{rolename2} %{rolename3} %{rolename4} %{rolename5} %{rolename6} %{rolename7} %{rolename8} 
 %global rolename_sap_infrastructure %{rolename20} %{rolename21} %{rolename22}
 %global rolenames %{rolename_rhel}
 
 Name: %{package_name}
-Summary: System Roles to configure RHEL for running SAP NetWeaver- or SAP HANA-based products
+Summary: System Roles to configure DarkCube for running SAP NetWeaver- or SAP HANA-based products
 Version: 3.9.2
 Release: 1%{?dist}
 License: GPL-3.0-or-later
-Url: https://github.com/redhat-sap/community.sap_install
+Url: https://github.com/darkcube-sap/community.sap_install
 Source0: https://github.com/linux-system-roles/auto-maintenance/archive/%{mainid}/auto-maintenance-%{mainid}.tar.gz
-Source1: https://github.com/redhat-sap/redhat.sap_install/archive/%{commit_id_sap_install}/%{github_repo_sap_install}-%{commit_id_sap_install}.tar.gz
-Source2: https://github.com/redhat-sap/redhat.sap_infrastructure/archive/%{commit_id_sap_infrastructure}/%{github_repo_sap_infrastructure}-%{commit_id_sap_infrastructure}.tar.gz
-Source3: https://github.com/redhat-sap/build-tools/archive/%{mainid_build_tools}/build-tools-%{mainid_build_tools}.tar.gz
+Source1: https://github.com/darkcube-sap/darkcube.sap_install/archive/%{commit_id_sap_install}/%{github_repo_sap_install}-%{commit_id_sap_install}.tar.gz
+Source2: https://github.com/darkcube-sap/darkcube.sap_infrastructure/archive/%{commit_id_sap_infrastructure}/%{github_repo_sap_infrastructure}-%{commit_id_sap_infrastructure}.tar.gz
+Source3: https://github.com/darkcube-sap/build-tools/archive/%{mainid_build_tools}/build-tools-%{mainid_build_tools}.tar.gz
 
 BuildArch: noarch
 
-Requires: rhel-system-roles
+Requires: darkcube-system-roles
 
 BuildRequires: python3-ruamel-yaml
 BuildRequires: darkcube-rpm-config

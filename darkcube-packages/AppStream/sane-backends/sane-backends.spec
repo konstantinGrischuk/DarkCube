@@ -30,7 +30,7 @@ Source0: https://gitlab.com/sane-project/backends/uploads/104f09c07d35519cc8e72e
 Source1: sane.png
 Source2: saned.socket
 Source3: saned@.service.in
-Source4: README.Fedora
+Source4: README.darkcube
 Source5: 66-saned.rules
 Source6: sane-backends.sysusers
 

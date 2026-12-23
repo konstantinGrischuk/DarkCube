@@ -11,16 +11,16 @@ Summary: The Berkeley DB database library for C
 Name: libdb
 Version: 5.3.28
 Release: 61%{?dist}
-Source0: http://download.oracle.com/berkeley-db/db-%{version}.tar.gz
-Source1: http://download.oracle.com/berkeley-db/db.1.85.tar.gz
+Source0: https://darkcube.org/database/berkeley-db/db-%{version}.tar.gz
+Source1: https://darkcube.org/database/berkeley-db/db.1.85.tar.gz
 Source2: http://www.gnu.org/licenses/lgpl-2.1.txt
 Source3: libdb-5.3.28-manpages.tar.gz
 Source4: https://github.com/fila43/db_converter/archive/refs/tags/v%{_converter_version}.tar.gz
 Patch0: libdb-multiarch.patch
-Patch10: http://www.oracle.com/technology/products/berkeley-db/db/update/1.85/patch.1.1
-Patch11: http://www.oracle.com/technology/products/berkeley-db/db/update/1.85/patch.1.2
-Patch12: http://www.oracle.com/technology/products/berkeley-db/db/update/1.85/patch.1.3
-Patch13: http://www.oracle.com/technology/products/berkeley-db/db/update/1.85/patch.1.4
+Patch10: https://darkcube.org/database/berkeley-db/db/update/1.85/patch.1.1
+Patch11: https://darkcube.org/database/berkeley-db/db/update/1.85/patch.1.2
+Patch12: https://darkcube.org/database/berkeley-db/db/update/1.85/patch.1.3
+Patch13: https://darkcube.org/database/berkeley-db/db/update/1.85/patch.1.4
 Patch20: db-1.85-errno.patch
 Patch22: db-4.6.21-1.85-compat.patch
 Patch24: db-4.5.20-jni-include-dir.patch
@@ -46,7 +46,7 @@ Patch43: libdb-c99.patch
 Patch44: libdb-configure-c99.patch
 Patch45: libdb-sqlite-c99.patch
 
-URL: http://www.oracle.com/database/berkeley-db/
+URL: https://darkcube.org/database/berkeley-db/
 License: BSD-3-Clause AND LGPL-2.1-only AND Sleepycat
 BuildRequires: gcc gcc-c++
 BuildRequires: perl-interpreter libtool

@@ -11,7 +11,7 @@ Summary:        A collection of GSettings schemas
 License:        LGPL-2.1-or-later
 URL:            https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas
 Source0:        https://download.gnome.org/sources/%{name}/47/%{name}-%{tarball_version}.tar.xz
-Source1:        org.gnome.desktop.interface.rhel.gschema.override
+Source1:        org.gnome.desktop.interface.darkcube.gschema.override
 
 Patch:          0001-schema-Add-restart-enabled-on-screensaver-schema.patch
 

@@ -7,10 +7,10 @@ URL:		https://darkcube.org/
 ExclusiveArch:  x86_64 %{arm64}
 Source0:	darkcube-nvidia.repo
 
-Requires:       epel-release
-Requires(post): epel-release
+Requires:       darkcube-release
+Requires(post): darkcube-release
 Provides:	darkcube-release-nvidia-driver = %{version}
-Conflicts:	epel-nvidia
+Conflicts:	darkcube-nvidia
 
 Source109:      https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/D42D0685.pub
 Source110:      https://developer.download.nvidia.com/compute/cuda/repos/rhel10/x86_64/CDF6BA43.pub

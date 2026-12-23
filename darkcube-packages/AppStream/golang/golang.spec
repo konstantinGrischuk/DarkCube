@@ -112,7 +112,7 @@ License:        BSD-3-Clause AND Public-Domain
 URL:            https://go.dev
 Source0:        https://go.dev/dl/go%{go_source}.src.tar.gz
 Source1:        https://github.com/golang-fips/go/archive/refs/tags/go%{go_source}-%{pkg_release}-hostfips-release.tar.gz
-Source2:        fedora.go
+Source2:        darkcube.go
 Source3:       https://github.com/llvm/llvm-project/releases/download/llvmorg-%{llvm_compiler_rt_version}/compiler-rt-%{llvm_compiler_rt_version}.src.tar.xz
 
 Source4: 	fips140-inprocess-snap.patch

@@ -27,7 +27,7 @@ Summary:        First boot installer and configuration tool
 License:        Apache-2.0 AND GPL-2.0-or-later
 URL:            %{gourl}
 Source0:        %{gosource}
-Source1:        https://github.com/fedora-iot/ignition-edge/archive/%{ignedgecommit}/ignition-edge-%{ignedgeshortcommit}.tar.gz
+Source1:        https://github.com/darkcube-iot/ignition-edge/archive/%{ignedgecommit}/ignition-edge-%{ignedgeshortcommit}.tar.gz
 Source2:        http://downloads.sourceforge.net/gptfdisk/gptfdisk-%{gdiskversion}.tar.gz
 
 BuildRequires: libblkid-devel

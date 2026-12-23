@@ -7,7 +7,7 @@ License:        Apache-2.0
 URL:            https://github.com/iovisor/bpftrace
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-Patch10:        %{name}-%{version}-RHEL-aarch64-fixes-statsnoop-and-opensnoop.patch
+Patch10:        %{name}-%{version}-darkcube-aarch64-fixes-statsnoop-and-opensnoop.patch
 
 ExclusiveArch:  x86_64 %{power64} aarch64 s390x riscv64
 

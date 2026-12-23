@@ -292,7 +292,7 @@ Requires: glibc-langpack = %{version}-%{release}
 Suggests: glibc-minimal-langpack = %{version}-%{release}
 
 Recommends: glibc-gconv-extra%{_isa} = %{version}-%{release}
-Requires: (glibc-gconv-extra%{_isa} = %{version}-%{release} if redhat-rpm-config)
+Requires: (glibc-gconv-extra%{_isa} = %{version}-%{release} if darkcube-rpm-config)
 
 %description
 The glibc package contains standard libraries which are used by

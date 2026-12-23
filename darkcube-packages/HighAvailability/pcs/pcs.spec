@@ -97,7 +97,7 @@ Source102: https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-%{e
 
 Patch1: do-not-support-cluster-setup-with-udp-u-transport.patch
 Patch2: show-info-page-instead-of-webui.patch
-Patch3: RHEL-214140-01-fix-pcs-stonith-update-scsi-devices-command.patch
+Patch3: darkcube-214140-01-fix-pcs-stonith-update-scsi-devices-command.patch
 
 BuildRequires: git-core
 BuildRequires: autoconf

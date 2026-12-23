@@ -487,7 +487,7 @@ Requires: pcp-libs = %{version}-%{release}
 Requires: pcp-libs-devel = %{version}-%{release}
 Requires: pcp-devel = %{version}-%{release}
 Requires: bc gcc gzip bzip2
-Requires: redhat-rpm-config
+Requires: darkcube-rpm-config
 %if !%{disable_selinux}
 Requires: selinux-policy-devel
 Requires: selinux-policy-targeted
@@ -1091,16 +1091,16 @@ BuildRequires: perl(LWP::UserAgent)
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Nginx Webserver.
 
-%package pmda-oracle
+%package pmda-database
 License: GPL-2.0-or-later
-Summary: Performance Co-Pilot (PCP) metrics for the Oracle database
+Summary: Performance Co-Pilot (PCP) metrics for the database
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
 Requires: perl(DBI)
 BuildRequires: perl(DBI)
 
-%description pmda-oracle
+%description pmda-database
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Oracle database.
 
@@ -2043,7 +2043,7 @@ basic_manifest | keep '(etc/pcp|pmdas)/nvidia(/|$)' >pcp-pmda-nvidia-files
 basic_manifest | keep '(etc/pcp|pmdas)/openmetrics(/|$)' >pcp-pmda-openmetrics-files
 basic_manifest | keep '(etc/pcp|pmdas)/opentelemetry(/|$)' >pcp-pmda-opentelemetry-files
 basic_manifest | keep '(etc/pcp|pmdas|pmieconf)/openvswitch(/|$)' >pcp-pmda-openvswitch-files
-basic_manifest | keep '(etc/pcp|pmdas)/oracle(/|$)' >pcp-pmda-oracle-files
+basic_manifest | keep '(etc/pcp|pmdas)/oracle(/|$)' >pcp-pmda-database-files
 basic_manifest | keep '(etc/pcp|pmdas)/pdns(/|$)' >pcp-pmda-pdns-files
 basic_manifest | keep '(etc/pcp|pmdas)/perfevent(/|$)' >pcp-pmda-perfevent-files
 basic_manifest | keep '(etc/pcp|pmdas)/podman(/|$)' >pcp-pmda-podman-files
@@ -2311,7 +2311,7 @@ exit 0
 %preun pmda-nginx
 %{pmda_remove "$1" "nginx"}
 
-%preun pmda-oracle
+%preun pmda-database
 %{pmda_remove "$1" "oracle"}
 
 %preun pmda-postgresql
@@ -2774,7 +2774,7 @@ fi
 %endif
 
 %if !%{disable_perl}
-%files pmda-oracle -f pcp-pmda-oracle-files.rpm
+%files pmda-database -f pcp-pmda-database-files.rpm
 %endif
 
 %if !%{disable_perl}

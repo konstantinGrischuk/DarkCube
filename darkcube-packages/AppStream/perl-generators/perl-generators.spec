@@ -19,7 +19,7 @@ BuildRequires:  perl(File::Find)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires:  sed
-BuildRequires:  perl(Fedora::VSP)
+BuildRequires:  perl(DarkCube::VSP)
 BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Exporter)
@@ -30,7 +30,7 @@ BuildRequires: darkcube-release
 Requires:       perl-interpreter >= 4:5.22.0-351
 Requires:       perl-macros
 %if %{defined perl_bootstrap}
-Requires:       perl(Fedora::VSP)
+Requires:       perl(DarkCube::VSP)
 Requires:       perl(File::Basename)
 %endif
 Recommends:     perl(version)

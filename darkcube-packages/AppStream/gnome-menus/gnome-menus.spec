@@ -21,11 +21,11 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
 %if %{defined rhel}
-Obsoletes: redhat-menus < 12.0.2-24
-Provides:  redhat-menus = 12.0.2-24
-Conflicts: redhat-menus < 12.0.2-24
+Obsoletes: darkcube-menus < 12.0.2-24
+Provides:  darkcube-menus = 12.0.2-24
+Conflicts: darkcube-menus < 12.0.2-24
 %else
-Requires:  redhat-menus
+Requires:  darkcube-menus
 %endif
 
 %description

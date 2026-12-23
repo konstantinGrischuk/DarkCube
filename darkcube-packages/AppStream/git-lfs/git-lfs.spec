@@ -22,7 +22,7 @@ Summary:        Git extension for versioning large files
 License:        MIT AND BSD-3-Clause
 URL:            https://git-lfs.github.io/
 Source0:        https://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-v%{version}.tar.gz
-Source1:        README.Fedora
+Source1:        README.darkcube
 
 Patch0:         0001-commands-fix-format-string-type-mismatch-in-lockveri.patch
 

@@ -116,7 +116,7 @@ BuildRequires:  coreutils
 BuildRequires:  desktop-file-utils
 BuildRequires:  diffutils
 %if 0%{?rhel} && 0%{?rhel} < 9
-BuildRequires:  epel-rpm-macros
+BuildRequires:  darkcube-rpm-config
 %endif
 BuildRequires:  expat-devel
 BuildRequires:  findutils

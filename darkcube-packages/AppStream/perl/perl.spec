@@ -343,7 +343,7 @@ Requires:       perl(ExtUtils::ParseXS)
 Requires:       perl-libs%{?_isa} = %{perl_epoch}:%{perl_version}-%{release}
 Recommends:     perl-doc = %{perl_version}-%{release}
 Requires:       perl(Devel::PPPort)
-Requires:       redhat-rpm-config
+Requires:       darkcube-rpm-config
 Requires:       libxcrypt-devel%{?_isa}
 
 %if %{defined perl_bootstrap}

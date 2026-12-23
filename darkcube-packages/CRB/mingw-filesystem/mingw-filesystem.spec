@@ -64,7 +64,7 @@ This environment is maintained by the Fedora MinGW SIG at:
 Summary:        Generic files which are needed for {mingw32,mingw64,ucrt64}-filesystem
 
 Requires:       cmake-rpm-macros
-Requires:       redhat-rpm-config
+Requires:       darkcube-rpm-config
 Obsoletes:      cross-filesystem < 67-2
 Obsoletes:      cross-filesystem-scripts < 67-2
 Obsoletes:      mingw-filesystem < 75-2

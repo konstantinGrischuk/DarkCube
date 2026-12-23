@@ -5,7 +5,7 @@ Summary:        RPM macros that list arches the full kernel is built on
 License:        MIT
 URL:            https://src.fedoraproject.org/rpms/kernel-srpm-macros
 BuildArch:      noarch
-Conflicts:      redhat-rpm-config < 205
+Conflicts:      darkcube-rpm-config < 205
 Conflicts:      kernel-rpm-macros < 205
 
 Source0:        macros.kernel-srpm
@@ -44,7 +44,7 @@ The variable to use is kernel_arches.
 Version: 206
 Summary: Macros and scripts for building kernel module packages
 License:        MIT AND GPL-2.0-or-later
-Requires: redhat-rpm-config >= 205
+Requires: darkcube-rpm-config >= 205
 
 Requires: %{_bindir}/xz
 Requires: %{_bindir}/find

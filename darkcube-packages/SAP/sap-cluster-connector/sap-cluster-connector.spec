@@ -8,7 +8,7 @@ Summary:    SAP cluster connector script
 Version:    3.0.1
 Release:    10%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.1
 License:    GPLv2+
-URL:        https://github.com/redhat-sap/sap_cluster_connector
+URL:        https://github.com/darkcube-sap/sap_cluster_connector
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
 %else
 %endif

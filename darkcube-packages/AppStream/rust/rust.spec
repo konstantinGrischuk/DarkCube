@@ -330,7 +330,6 @@ Obsoletes:      %{name}-analysis < 1.69.0~
 )
 %ifnarch %{bootstrap_arches}
 %{?fedora:BuildRequires: cargo-rpm-macros}
-%{?rhel:BuildRequires: rust-toolset}
 %endif
 
 %description

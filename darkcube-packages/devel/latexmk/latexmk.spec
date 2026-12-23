@@ -9,7 +9,7 @@ License:        GPL-2.0-or-later
 URL:            https://www.cantab.net/users/johncollins/latexmk/
 Source0:        %{url}%{name}-%{upstreamver}.zip
 Source1:        latexmkrc
-Source2:        latexmk-README.fedora
+Source2:        latexmk-README.darkcube
 
 BuildArch:      noarch
 BuildRequires:  perl-generators

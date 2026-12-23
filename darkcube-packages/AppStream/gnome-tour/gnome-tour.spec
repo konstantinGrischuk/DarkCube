@@ -14,10 +14,10 @@ Summary:        GNOME Tour and Greeter
 License:        (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND CC-BY-SA-3.0 AND GPL-3.0-or-later AND MIT AND (MIT OR Apache-2.0) AND Unicode-DFS-2016 AND (Unlicense OR MIT)
 URL:            https://gitlab.gnome.org/GNOME/gnome-tour
 Source0:        https://download.gnome.org/sources/%{name}/46/%{name}-%{tarball_version}.tar.xz
-Source1:        welcome-fedora.svg
+Source1:        welcome-darkcube.svg
 
 %if 0%{!?darkcube}
-Patch:          0001-RHEL-style-illustrations.patch
+Patch:          0001-darkcube-style-illustrations.patch
 %endif
 Patch:          drop-help-reference-as-no-yelp-in-c10s.patch
 

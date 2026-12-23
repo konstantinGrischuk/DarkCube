@@ -11,10 +11,10 @@ Source105:      macros.pybytecompile
 Source201:      python.lua
 
 %global compileall2_version 0.7.1
-Source301:      https://github.com/fedora-python/compileall2/raw/v%{compileall2_version}/compileall2.py
+Source301:      https://github.com/darkcube-python/compileall2/raw/v%{compileall2_version}/compileall2.py
 Source302:      import_all_modules.py
 %global pathfix_version 1.0.0
-Source303:      https://github.com/fedora-python/pathfix/raw/v%{pathfix_version}/pathfix.py
+Source303:      https://github.com/darkcube-python/pathfix/raw/v%{pathfix_version}/pathfix.py
 Source304:      clamp_source_mtime.py
 
 Source401:      brp-python-bytecompile
@@ -54,7 +54,7 @@ python?-devel packages require it. So install a python-devel package instead.
 %package -n python-srpm-macros
 Summary:        RPM macros for building Python source packages
 
-Requires:       redhat-rpm-config >= 190
+Requires:       darkcube-rpm-config >= 190
 
 Provides:       bundled(python3dist(compileall2)) = %{compileall2_version}
 

@@ -132,7 +132,7 @@ BuildRequires:     zlib-ng-compat-devel
 
 Requires:          nginx-filesystem = %{epoch}:%{version}-%{release}
 %if 0%{?el7}
-Requires:          system-logos redhat-indexhtml
+Requires:          system-logos darkcube-indexhtml
 Obsoletes:         nginx-mod-http-geoip <= 1:1.16
 %else
 Requires:          system-logos-httpd

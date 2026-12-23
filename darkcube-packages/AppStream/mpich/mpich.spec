@@ -96,7 +96,7 @@ Requires:       %{name} = %{version}-%{release}
 Requires:       pkgconfig
 Requires:       gcc-gfortran
 Requires:       rpm-mpi-hooks
-Requires:       redhat-rpm-config
+Requires:       darkcube-rpm-config
 Provides:       mpich2-devel = 3.0.1
 Obsoletes:      mpich2-devel < 3.0
 

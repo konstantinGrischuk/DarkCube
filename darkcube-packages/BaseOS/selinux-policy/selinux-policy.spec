@@ -90,8 +90,8 @@ the policy has been adjusted to provide support for Fedora.
 Summary: SELinux policy - extra modules
 Requires: (selinux-policy-targeted-extra if selinux-policy-targeted)
 Requires: (selinux-policy-mls-extra if selinux-policy-mls)
-Provides: selinux-policy-epel = %{version}-%{release}
-Obsoletes: selinux-policy-epel < 40.13.31-2
+Provides: selinux-policy-darkcube = %{version}-%{release}
+Obsoletes: selinux-policy-darkcube < 40.13.31-2
 
 %description extra
 SELinux policy - extra modules
@@ -545,7 +545,7 @@ Obsoletes: cachefilesd-selinux <= 0.10-1
 Conflicts:  seedit
 Conflicts:  389-ds-base < 1.2.7, 389-admin < 1.1.12
 Conflicts: container-selinux < 2:1.12.1-22
-Recommends: (selinux-policy-epel-targeted if epel-release)
+Recommends: (selinux-policy-darkcube-targeted if darkcube-release)
 
 %description targeted
 SELinux targeted policy package.
@@ -676,8 +676,8 @@ exit 0
 %package targeted-extra
 Summary: SELinux targeted policy - extra modules
 Requires: selinux-policy-targeted = %{version}-%{release}
-Provides: selinux-policy-epel-targeted = %{version}-%{release}
-Obsoletes: selinux-policy-epel-targeted < 40.13.31-2
+Provides: selinux-policy-darkcube-targeted = %{version}-%{release}
+Obsoletes: selinux-policy-darkcube-targeted < 40.13.31-2
 
 %description targeted-extra
 SELinux targeted policy package - extra modules
@@ -934,8 +934,8 @@ exit 0
 %package mls-extra
 Summary: SELinux mls policy - extra modules
 Requires: selinux-policy-mls = %{version}-%{release}
-Provides: selinux-policy-epel-mls = %{version}-%{release}
-Obsoletes: selinux-policy-epel-mls < 40.13.31-2
+Provides: selinux-policy-darkcube-mls = %{version}-%{release}
+Obsoletes: selinux-policy-darkcube-mls < 40.13.31-2
 
 %description mls-extra
 SELinux mls policy package - extra modules

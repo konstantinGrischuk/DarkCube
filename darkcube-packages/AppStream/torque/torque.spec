@@ -57,7 +57,7 @@ Source2:     xpbs.desktop
 Source3:     xpbsmon.desktop
 Source4:     xpbs.png
 Source5:     xpbsmon.png
-Source6:     README.Fedora
+Source6:     README.darkcube
 Source8:     config
 Source20:    pbs_mom.service
 Source21:    pbs_sched.service
@@ -602,7 +602,7 @@ fi
 
 %files
 %doc               README.torque torque.setup Release_Notes 
-%doc               CHANGELOG PBS_License.txt README.Fedora contrib/PBS_License_2.3.txt
+%doc               CHANGELOG PBS_License.txt README.darkcube contrib/PBS_License_2.3.txt
 %dir %{torquehomedir} 
 %dir %{torquehomedir}/aux
 %attr (1755,root,root) %{torquehomedir}/spool

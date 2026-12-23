@@ -115,7 +115,7 @@ Requires: gcc
 Requires: logrotate
 Requires: ncurses
 Requires: pcre2
-Requires: redhat-rpm-config
+Requires: darkcube-rpm-config
 Requires(pre): shadow-utils
 Requires(post): /usr/bin/uuidgen
 Requires(post): systemd-units

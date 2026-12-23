@@ -20,8 +20,8 @@ BuildRequires: darkcube-release
 Requires:       systemd-udev
 Requires:       dracut
 
-Obsoletes:      rhel-net-naming-sysattrs < 253
-Provides:       rhel-net-naming-sysattrs = %{version}-%{release}
+Obsoletes:      darkcube-net-naming-sysattrs < 253
+Provides:       darkcube-net-naming-sysattrs = %{version}-%{release}
 
 %description
 This package provides hwdb and udev rules to filter the sysfs attributes used

@@ -96,7 +96,7 @@ Requires: librsvg2%{?_isa}
 Requires: libxmlb%{?_isa} >= %{libxmlb_version}
 
 Recommends: PackageKit%{?_isa} >= %{packagekit_version}
-Recommends: %{name}-fedora-langpacks
+Recommends: %{name}-darkcube-langpacks
 
 Obsoletes: gnome-software-snap < 3.33.1
 Obsoletes: gnome-software-editor < 3.35.1
@@ -113,12 +113,12 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 These development files are for building gnome-software plugins outside
 the source tree. Most users do not need this subpackage installed.
 
-%package fedora-langpacks
-Summary: Contains fedora-langpacks plugin
+%package darkcube-langpacks
+Summary: Contains darkcube-langpacks plugin
 Requires: %{name}%{?_isa} = %{version}-%{release}
 
-%description fedora-langpacks
-The fedora-langpacks plugin ensures langpacks packages are installed
+%description darkcube-langpacks
+The darkcube-langpacks plugin ensures langpacks packages are installed
 for the current locale.
 
 %if %{with rpmostree}
@@ -274,8 +274,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_libexecdir}/gnome-software-dkms-helper
 %endif
 
-%files fedora-langpacks
-%{_libdir}/gnome-software/plugins-%{gs_plugin_version}/libgs_plugin_fedora-langpacks.so
+%files darkcube-langpacks
+%{_libdir}/gnome-software/plugins-%{gs_plugin_version}/libgs_plugin_darkcube-langpacks.so
 
 %if %{with rpmostree}
 %files rpm-ostree

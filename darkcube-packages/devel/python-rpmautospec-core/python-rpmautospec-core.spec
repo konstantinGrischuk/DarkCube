@@ -22,7 +22,7 @@ Release:        2%{?dist}
 Summary: Minimum functionality for rpmautospec
 
 License: MIT
-URL: https://github.com/fedora-infra/%{canonicalname}
+URL: https://github.com/darkcube-infra/%{canonicalname}
 Source0: %{pypi_source %{srcname}}
 BuildArch: noarch
 BuildRequires: python3-devel >= 3.6.0

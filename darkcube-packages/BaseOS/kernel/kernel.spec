@@ -743,8 +743,8 @@ Source45: %{name}-riscv64-debug-darkcube.config
 
 %if %{include_rhel} || %{include_automotive}
 Source23: x509.genkey.darkcube
-Source34: def_variants.yaml.rhel
-Source41: x509.genkey.centos
+Source34: def_variants.yaml.darkcube
+Source41: x509.genkey.darkcube
 %endif
 
 %if 0%{?include_fedora}

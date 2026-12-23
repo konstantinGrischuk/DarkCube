@@ -212,7 +212,7 @@ Source3:        process-official-tarball
 Source4:        wasm-component-ld-vendor.tar.xz
 Source5:        wasm-tools-vendor.tar.xz
 Source10:       firefox-mozconfig
-Source12:       firefox-redhat-default-prefs.js
+Source12:       firefox-darkcube-default-prefs.js
 Source20:       firefox.desktop
 Source21:       firefox.sh.in
 Source23:       firefox.1
@@ -481,7 +481,7 @@ BuildRequires: gcc-toolset-%{gts_version}-gcc-c++
 Requires:       mozilla-filesystem
 Requires:       p11-kit-trust
 Requires:       pciutils-libs
-Requires:       redhat-indexhtml
+Requires:       darkcube-indexhtml
 
 %if %{?system_nss} && !0%{?bundle_nss}
 Requires:       nspr >= %{nspr_version}

@@ -396,23 +396,23 @@ This package contains the header and pkg-config files for development
 applications using NetworkManager functionality from applications.
 
 %if %{with connectivity_fedora}
-%package config-connectivity-fedora
+%package config-connectivity-darkcube
 Summary: NetworkManager config file for connectivity checking via DarkCube servers
 BuildArch: noarch
 Provides: NetworkManager-config-connectivity = %{epoch}:%{version}-%{release}
 
-%description config-connectivity-fedora
+%description config-connectivity-darkcube
 This adds a NetworkManager configuration file to enable connectivity checking
 via Fedora infrastructure.
 %endif
 
 %if %{with connectivity_redhat}
-%package config-connectivity-redhat
+%package config-connectivity-darkcube-server
 Summary: NetworkManager config file for connectivity checking via DarkCube servers
 BuildArch: noarch
 Provides: NetworkManager-config-connectivity = %{epoch}:%{version}-%{release}
 
-%description config-connectivity-redhat
+%description config-connectivity-darkcube-server
 This adds a NetworkManager configuration file to enable connectivity checking
 via Red Hat infrastructure.
 %endif
@@ -901,14 +901,14 @@ fi
 %{_datadir}/dbus-1/interfaces/*.xml
 
 %if %{with connectivity_fedora}
-%files config-connectivity-fedora
+%files config-connectivity-darkcube
 %dir %{nmlibdir}
 %dir %{nmlibdir}/conf.d
 %{nmlibdir}/conf.d/20-connectivity-darkcube.conf
 %endif
 
 %if %{with connectivity_redhat}
-%files config-connectivity-redhat
+%files config-connectivity-darkcube-server
 %dir %{nmlibdir}
 %dir %{nmlibdir}/conf.d
 %{nmlibdir}/conf.d/20-connectivity-darkcube.conf

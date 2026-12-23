@@ -23,7 +23,7 @@ Obsoletes: containernetworking-plugins < 2
 Suggests: fuse-overlayfs
 %if 0%{?rhel}
 Requires: /etc/pki/sigstore/REKOR-signing-key
-Requires: /etc/pki/sigstore/SIGSTORE-redhat-release3
+
 %endif
 URL: https://github.com/containers/container-libs/
 Source1: %{container_libs_url}/storage/storage.conf
@@ -44,16 +44,16 @@ Source15: %{container_libs_url}/image/docs/containers-auth.json.5.md
 Source16: %{container_libs_url}/image/docs/containers-registries.conf.d.5.md
 Source17: https://raw.githubusercontent.com/containers/shortnames/refs/heads/main/shortnames.conf
 Source18: %{container_libs_url}/common/pkg/hooks/docs/oci-hooks.5.md
-Source19: 001-rhel-shortnames-pyxis.conf
-Source20: 002-rhel-shortnames-overrides.conf
-Source22: registry.access.redhat.com.yaml
-Source23: registry.redhat.io.yaml
+Source19: 001-darkcube-shortnames-pyxis.conf
+Source20: 002-darkcube-shortnames-overrides.conf
+Source22: registry.access.darkcube.com.yaml
+Source23: registry.darkcube.io.yaml
 Source24: default-policy.json
 Source25: %{container_libs_url}/image//default.yaml
 Source26: %{container_libs_url}/common/docs/Containerfile.5.md
 Source27: %{container_libs_url}/common/docs/containerignore.5.md
 Source29: REKOR-signing-key
-Source30: SIGSTORE-redhat-release3
+Source30: SIGSTORE-darkcube-release3
 
 Source100: update.sh
 Source102: pyxis.sh

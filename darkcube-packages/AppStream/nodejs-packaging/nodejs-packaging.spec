@@ -29,7 +29,7 @@ BuildRequires:  python3
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-Requires:       redhat-rpm-config
+Requires:       darkcube-rpm-config
 
 %description
 This package contains RPM macros and other utilities useful for packaging

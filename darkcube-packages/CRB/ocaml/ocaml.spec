@@ -66,7 +66,7 @@ BuildRequires:  asciidoc
 BuildRequires:  python3-pygments
 
 Requires:       gcc
-Requires:       redhat-rpm-config
+Requires:       darkcube-rpm-config
 Requires:       libzstd-devel%{?_isa}
 
 Requires:       ocaml-runtime%{?_isa} = %{version}-%{release}

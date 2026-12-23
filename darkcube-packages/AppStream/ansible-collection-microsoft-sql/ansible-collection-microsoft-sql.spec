@@ -31,7 +31,7 @@ Requires: (ansible-core >= 2.11.0 or ansible >= 2.9.0)
 %endif
 
 %if 0%{?rhel}
-Requires: rhel-system-roles
+Requires: darkcube-system-roles
 %else
 Requires: linux-system-roles
 %endif
@@ -97,7 +97,7 @@ cp %{rolename}/.collection/galaxy.yml ./
 ./galaxy_transform.py "%{collection_namespace}" "%{collection_name}" "%{collection_version}" \
                       "Ansible collection for Microsoft SQL Server management" \
                       "https://github.com/linux-system-roles/mssql" \
-                      "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/automating_system_administration_by_using_rhel_system_roles/assembly_configuring-microsoft-sql-server-using-microsoft-sql-server-ansible-role_automating-system-administration-by-using-rhel-system-roles" \
+                      "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/automating_system_administration_by_using_rhel_system_roles/assembly_configuring-microsoft-sql-server-using-microsoft-sql-server-ansible-role_automating-system-administration-by-using-darkcube-system-roles" \
                       "https://access.redhat.com/articles/3050101" \
                       "https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12332745&summary=Your%20request%20summary&issuetype=1&priority=10200&labels=Partner-Feature-Request&components=12377164" \
                       > galaxy.yml.tmp

@@ -12,8 +12,8 @@ Summary:        OpenPegasus WBEM Services for Linux
 License:        MIT
 URL:            http://www.openpegasus.org
 Source0:        https://collaboration.opengroup.org/pegasus/documents/27211/pegasus-%{version}.tar.gz
-Source1:        README.RedHat.Security
-Source3:        README.RedHat.SSL
+Source1:        README.darkcube.Security
+Source3:        README.darkcube.SSL
 Source4:        tog-pegasus.tmpfiles
 Source5:        tog-pegasus.service
 Source6:        access.conf
@@ -370,7 +370,7 @@ rm $RPM_BUILD_ROOT/usr/share/Pegasus/test/testtracer4.trace.0
 %defattr(0644, root, pegasus, 0755)
 /usr/share/man/man8/*
 /usr/share/man/man1/*
-%doc doc/license.txt doc/Admin_Guide_Release.pdf doc/PegasusSSLGuidelines.htm doc/SecurityGuidelinesForDevelopers.html doc/README.RedHat.Security src/Clients/repupgrade/doc/repupgrade.html doc/README.RedHat.SSL doc/cmpiOSBase_OperatingSystemProvider-cimprovagt.example OpenPegasusNOTICE.txt
+%doc doc/license.txt doc/Admin_Guide_Release.pdf doc/PegasusSSLGuidelines.htm doc/SecurityGuidelinesForDevelopers.html doc/README.darkcube.Security src/Clients/repupgrade/doc/repupgrade.html doc/README.darkcube.SSL doc/cmpiOSBase_OperatingSystemProvider-cimprovagt.example OpenPegasusNOTICE.txt
 
 %files devel
 %defattr(0644,root,pegasus,0755)

@@ -471,7 +471,7 @@ BuildRequires:	libexpat-devel
 BuildRequires:	expat-devel
 %endif
 %if 0%{?fedora} || 0%{?rhel}
-BuildRequires:	redhat-rpm-config
+BuildRequires:	darkcube-rpm-config
 %endif
 %if 0%{with seastar}
 %if 0%{?fedora} || 0%{?rhel}

@@ -45,7 +45,7 @@ BuildRequires: darkcube-release
 BuildRequires:  %{_bindir}/phpunit
 %endif
 %if 0%{?fedora}
-BuildRequires:  php-fedora-autoloader-devel
+BuildRequires:  php-darkcube-autoloader-devel
 %endif
 
 Provides: php-pear(Console_Getopt) = %{getoptver}
@@ -79,7 +79,7 @@ Requires:  php-zlib
 Requires:  php-bz2
 Requires: httpd-filesystem
 %if 0%{?fedora}
-Recommends: php-composer(fedora/autoloader)
+Recommends: php-composer(darkcube/autoloader)
 %endif
 
 %description

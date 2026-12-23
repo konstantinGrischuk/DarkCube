@@ -20,7 +20,7 @@ BuildRequires:  gcc
 BuildRequires:  bison
 BuildRequires:  flex
 BuildRequires:  glib2-devel
-BuildRequires:  redhat-rpm-config
+BuildRequires:  darkcube-rpm-config
 BuildRequires: make
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release

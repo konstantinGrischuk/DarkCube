@@ -1,7 +1,7 @@
 
 %global container_libs_version 6.1
 %global container_libs_branch v%{container_libs_version}-rhel
-%global container_libs_url https://gitlab.cee.redhat.com/sustaining-engineering/container-tools/src-git/container-libs/-/raw/%{container_libs_branch}
+%global container_libs_url https://gitlab.com/darkcube/container-libs/-/raw/%{container_libs_branch}
 
 Name: containers-common
 Epoch: 6
@@ -24,12 +24,12 @@ Conflicts: buildah < 2:1.44
 Conflicts: skopeo < 1:1.23
 %if 0%{?rhel}
 Requires: /etc/pki/sigstore/REKOR-signing-key
-Requires: /etc/pki/sigstore/SIGSTORE-redhat-release3
+
 %endif
-URL: https://gitlab.cee.redhat.com/sustaining-engineering/container-tools/src-git/container-libs/
+URL: https://gitlab.com/darkcube/container-libs/
 Source1: %{container_libs_url}/storage/storage.conf
 Source2: %{container_libs_url}/storage/docs/containers-storage.conf.5.md
-Source3: %{container_libs_url}/common/contrib/redhat/mounts.conf
+Source3: %{container_libs_url}/common/contrib/darkcube/mounts.conf
 Source4: %{container_libs_url}/image/docs/containers-registries.conf.5.md
 Source5: %{container_libs_url}/image/registries.conf
 Source6: %{container_libs_url}/image/docs/containers-policy.json.5.md
@@ -45,20 +45,20 @@ Source15: %{container_libs_url}/image/docs/containers-auth.json.5.md
 Source16: %{container_libs_url}/image/docs/containers-registries.conf.d.5
 Source17: https://raw.githubusercontent.com/containers/shortnames/refs/heads/main/shortnames.conf
 Source18: %{container_libs_url}/common/pkg/hooks/docs/oci-hooks.5.md
-Source19: 001-rhel-shortnames-pyxis.conf
-Source20: 002-rhel-shortnames-overrides.conf
-Source22: registry.access.redhat.com.yaml
-Source23: registry.redhat.io.yaml
+Source19: 001-darkcube-shortnames-pyxis.conf
+Source20: 002-darkcube-shortnames-overrides.conf
+Source22: registry.access.darkcube.com.yaml
+Source23: registry.darkcube.io.yaml
 Source24: default-policy.json
 Source25: %{container_libs_url}/image//default.yaml
 Source26: %{container_libs_url}/common/docs/Containerfile.5.md
 Source27: %{container_libs_url}/common/docs/containerignore.5.md
 Source29: REKOR-signing-key
-Source30: SIGSTORE-redhat-release3
+Source30: SIGSTORE-darkcube-release3
 Source31: %{container_libs_url}/common/rpm/00-containers.conf
 Source32: %{container_libs_url}/common/rpm/00-storage.conf
 Source33: %{container_libs_url}/common/rpm/00-storage-rootful.conf
-Source34: %{container_libs_url}/common/rpm/00-rhel-registries.conf
+Source34: %{container_libs_url}/common/rpm/00-darkcube-registries.conf
 Source35: %{container_libs_url}/common/rpm/00-storage-rootless.conf
 
 Source100: update.sh
@@ -103,13 +103,13 @@ install -m0644 %{SOURCE5} %{buildroot}%{_datadir}/containers/registries.conf
 install -Dp -m0644 %{SOURCE17} %{buildroot}%{_datadir}/containers/registries.conf.d/000-shortnames.conf
 %if 0%{?fedora} == 0 && 0%{?centos} == 0
     install -m0644 %{SOURCE19} %{buildroot}%{_datadir}/containers/registries.conf.d/001-rhel-shortnames.conf
-    install -m0644 %{SOURCE20} %{buildroot}%{_datadir}/containers/registries.conf.d/002-rhel-shortnames-overrides.conf
+    install -m0644 %{SOURCE20} %{buildroot}%{_datadir}/containers/registries.conf.d/002-darkcube-shortnames-overrides.conf
 %endif
 
 install -Dp -m0644 %{SOURCE24} %{buildroot}%{_datadir}/containers/policy.json
 install -Dp -m0644 %{SOURCE25} %{buildroot}%{_datadir}/containers/registries.d/default.yaml
-install -Dp -m0644 %{SOURCE22} %{buildroot}%{_datadir}/containers/registries.d/registry.access.redhat.com.yaml
-install -Dp -m0644 %{SOURCE23} %{buildroot}%{_datadir}/containers/registries.d/registry.redhat.io.yaml
+install -Dp -m0644 %{SOURCE22} %{buildroot}%{_datadir}/containers/registries.d/registry.access.darkcube.com.yaml
+install -Dp -m0644 %{SOURCE23} %{buildroot}%{_datadir}/containers/registries.d/registry.darkcube.io.yaml
 install -dp %{buildroot}%{_sharedstatedir}/containers/sigstore
 
 install -Dp -m0644 %{SOURCE31} %{buildroot}%{_datadir}/containers/containers.conf.d/00-vendor.conf
@@ -159,10 +159,10 @@ ln -s ../../../..%{_sysconfdir}/yum.repos.d/redhat.repo %{buildroot}%{_datadir}/
       registries.conf \
       registries.conf.d/000-shortnames.conf \
       registries.conf.d/001-rhel-shortnames.conf \
-      registries.conf.d/002-rhel-shortnames-overrides.conf \
+      registries.conf.d/002-darkcube-shortnames-overrides.conf \
       registries.d/default.yaml \
-      registries.d/registry.redhat.io.yaml \
-      registries.d/registry.access.redhat.com.yaml
+      registries.d/registry.darkcube.io.yaml \
+      registries.d/registry.access.darkcube.com.yaml
   do
       file="%{_sysconfdir}/containers/${file}"
       if [ -f "${file}.rpmsave" ]; then
@@ -188,7 +188,7 @@ ln -s ../../../..%{_sysconfdir}/yum.repos.d/redhat.repo %{buildroot}%{_datadir}/
 
 %if 0%{?fedora} || 0%{?centos}
 %{_sysconfdir}/pki/sigstore/REKOR-signing-key
-%{_sysconfdir}/pki/sigstore/SIGSTORE-redhat-release3
+%{_sysconfdir}/pki/sigstore/SIGSTORE-darkcube-release3
 %endif
 %ghost %{_sysconfdir}/containers/storage.conf
 %ghost %{_sysconfdir}/containers/containers.conf
@@ -210,13 +210,13 @@ ln -s ../../../..%{_sysconfdir}/yum.repos.d/redhat.repo %{buildroot}%{_datadir}/
 %{_datadir}/containers/registries.conf.d/000-shortnames.conf
 %if 0%{?fedora} == 0 && 0%{?centos} == 0
 %{_datadir}/containers/registries.conf.d/001-rhel-shortnames.conf
-%{_datadir}/containers/registries.conf.d/002-rhel-shortnames-overrides.conf
+%{_datadir}/containers/registries.conf.d/002-darkcube-shortnames-overrides.conf
 %endif
 %{_datadir}/containers/registries.conf.d/00-vendor.conf
 %dir %{_datadir}/containers/registries.d
 %{_datadir}/containers/registries.d/default.yaml
-%{_datadir}/containers/registries.d/registry.redhat.io.yaml
-%{_datadir}/containers/registries.d/registry.access.redhat.com.yaml
+%{_datadir}/containers/registries.d/registry.darkcube.io.yaml
+%{_datadir}/containers/registries.d/registry.access.darkcube.com.yaml
 %dir %{_datadir}/containers/containers.conf.d
 %{_datadir}/containers/containers.conf.d/00-vendor.conf
 %dir %{_datadir}/containers/storage.conf.d

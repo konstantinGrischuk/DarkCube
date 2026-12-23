@@ -5,7 +5,7 @@ Summary:	General purpose dynamic array
 License:	LGPL-2.0-or-later
 URL:		http://sourceforge.net/projects/judy/
 Source0:	http://downloads.sf.net/judy/Judy-%{version}.tar.gz
-Source1:	README.Fedora
+Source1:	README.darkcube
 Patch0:		Judy-1.0.4-test-shared.patch
 Patch1:		Judy-1.0.4-fix-Judy1-mans.patch
 Patch2:		04_fix_undefined_behavior_during_aggressive_loop_optimizations.patch
@@ -71,7 +71,7 @@ cd test
 cd -
 
 %files
-%license COPYING README.Fedora
+%license COPYING README.darkcube
 %doc AUTHORS ChangeLog README examples/
 %{_libdir}/libJudy.so.1
 %{_libdir}/libJudy.so.1.*

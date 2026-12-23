@@ -10,7 +10,7 @@ ExcludeArch:	i686 armv7hl s390x
 
 Source0:        https://acpica.org/sites/acpica/files/acpica-unix2-%{version}.tar.gz
 Source1:        https://acpica.org/sites/acpica/files/acpitests-unix-%{version}.tar.gz
-Source2:        README.Fedora
+Source2:        README.darkcube
 Source3:        iasl.1
 Source4:        acpibin.1
 Source5:        acpidump.1
@@ -83,7 +83,7 @@ gzip -dc %{SOURCE1} | tar -x --strip-components=1 -f -
 
 %autopatch -p1
 
-cp -p %{SOURCE2} README.Fedora
+cp -p %{SOURCE2} README.darkcube
 cp -p %{SOURCE3} iasl.1
 cp -p %{SOURCE4} acpibin.1
 cp -p %{SOURCE5} acpidump.1
@@ -181,7 +181,7 @@ fi
 
 %files
 %doc changes.txt source/compiler/new_table.txt
-%doc README.Fedora COPYING
+%doc README.darkcube COPYING
 %{_bindir}/*
 %{_mandir}/*/*
 %{_docdir}/*/*

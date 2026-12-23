@@ -10,7 +10,7 @@ Summary:        Udev helper utility that provides network interface naming using
 
 License:        MIT
 URL:            https://crates.io/crates/prefixdevname
-Source:         %{crates_source}
+Source:         prefixdevname-0.2.0.crate
 Source:         %{crate}-%{version}-vendor.tar.gz
 Patch0001:      0001-Drop-unnecessary-cast.patch
 

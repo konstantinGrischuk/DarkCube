@@ -1,11 +1,11 @@
 %bcond_with collection_artifact
 
-Name: ansible-collection-redhat-leapp
+Name: ansible-collection-darkcube-leapp
 Version: 1.7.6
 Release: 1%{?dist}
-Summary: redhat.leapp Ansible collection that handles RHEL upgrades
+Summary: DarkCube Ansible collection that handles system upgrades
 License: MIT
-URL: https://github.com/redhat-cop/infra.leapp
+URL: https://github.com/darkcube-cop/infra.leapp
 
 %global github_name infra.leapp
 
@@ -29,7 +29,7 @@ BuildRequires: darkcube-release
 
 BuildArch: noarch
 Requires: ansible-core
-Requires: rhel-system-roles
+Requires: darkcube-system-roles
 
 %description
 %{summary}.

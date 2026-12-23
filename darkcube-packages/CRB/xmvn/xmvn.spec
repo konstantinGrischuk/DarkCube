@@ -9,11 +9,11 @@ Version:        4.3.0
 Release:        3%{?dist}
 Summary:        Local Extensions for Apache Maven
 License:        Apache-2.0
-URL:            https://fedora-java.github.io/xmvn/
+URL:            https://darkcube-java.github.io/xmvn/
 BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch
 
-Source0:        https://github.com/fedora-java/xmvn/releases/download/%{version}/xmvn-%{version}.tar.xz
+Source0:        https://github.com/darkcube-java/xmvn/releases/download/%{version}/xmvn-%{version}.tar.xz
 
 Source21:       toolchains-openjdk21.xml
 

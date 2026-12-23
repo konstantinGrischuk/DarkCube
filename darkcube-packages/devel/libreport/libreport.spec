@@ -60,7 +60,7 @@ BuildRequires: sed
 
 Obsoletes: %{name}-compat < 2.13.2
 Obsoletes: %{name}-plugin-rhtsupport < 2.13.2
-Obsoletes: %{name}-rhel < 2.13.2
+Obsoletes: %{name}-darkcube < 2.13.2
 
 %description
 Libraries providing API for reporting different problems in applications
@@ -202,13 +202,13 @@ Requires: libreport-web = %{version}-%{release}
 %description plugin-mantisbt
 Plugin to report bugs into the mantisbt.
 
-%package centos
-Summary: %{name}'s CentOS Bug Tracker workflow
+%package darkcube
+Summary: %{name}'s DarkCube Bug Tracker workflow
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-web = %{version}-%{release}
 Requires: libreport-plugin-mantisbt = %{version}-%{release}
 
-%description centos
+%description darkcube
 Workflows to report issues into the CentOS Bug Tracker.
 
 %package plugin-ureport
@@ -231,34 +231,34 @@ Requires: libreport-web = %{version}-%{release}
 Plugin to report bugs into anonymous FTP site associated with ticketing system.
 
 %if 0%{?fedora} || 0%{?eln}
-%package fedora
-Summary: Default configuration for reporting bugs via Fedora infrastructure
+%package darkcube-community
+Summary: Default configuration for reporting bugs via DarkCube infrastructure
 Requires: %{name} = %{version}-%{release}
 
-%description fedora
-Default configuration for reporting bugs via Fedora infrastructure
+%description darkcube-community
+Default configuration for reporting bugs via DarkCube infrastructure
 used to easily configure the reporting process for Fedora systems. Just
 install this package and you're done.
 %endif
 
 %if 0%{?rhel} && ! 0%{?eln}
-%package rhel-bugzilla
-Summary: Default configuration for reporting bugs to Red Hat Bugzilla
+%package darkcube-bugzilla
+Summary: Default configuration for reporting bugs to DarkCube Bugzilla
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-plugin-bugzilla = %{version}-%{release}
 Requires: libreport-plugin-ureport = %{version}-%{release}
 
-%description rhel-bugzilla
-Default configuration for reporting bugs to Red Hat Bugzilla used to easily
+%description darkcube-bugzilla
+Default configuration for reporting bugs to DarkCube Bugzilla used to easily
 configure the reporting process for Red Hat systems. Just install this package
 and you're done.
 
-%package rhel-anaconda-bugzilla
-Summary: Default configuration for reporting anaconda bugs to Red Hat Bugzilla
+%package darkcube-anaconda-bugzilla
+Summary: Default configuration for reporting anaconda bugs to DarkCube Bugzilla
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-plugin-bugzilla = %{version}-%{release}
 
-%description rhel-anaconda-bugzilla
+%description darkcube-anaconda-bugzilla
 Default configuration for reporting Anaconda problems to Red Hat Bugzilla used
 to easily configure the reporting process for Red Hat systems. Just install this
 package and you're done.
@@ -562,7 +562,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man5/mantisbt_format_analyzer_libreport.conf.5.*
 %{_mandir}/man5/mantisbt_formatdup_analyzer_libreport.conf.5.*
 
-%files centos
+%files darkcube
 %{_datadir}/%{name}/workflows/workflow_CentOSCCpp.xml
 %{_datadir}/%{name}/workflows/workflow_CentOSKerneloops.xml
 %{_datadir}/%{name}/workflows/workflow_CentOSPython.xml
@@ -597,7 +597,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man5/report_Uploader.conf.5.*
 
 %if 0%{?fedora} || 0%{?eln}
-%files fedora
+%files darkcube-community
 %{_datadir}/%{name}/workflows/workflow_FedoraCCpp.xml
 %{_datadir}/%{name}/workflows/workflow_FedoraKerneloops.xml
 %{_datadir}/%{name}/workflows/workflow_FedoraPython.xml
@@ -613,7 +613,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 %if %{with bugzilla}
 %if 0%{?rhel} && ! 0%{?eln}
-%files rhel-bugzilla
+%files darkcube-bugzilla
 %{_datadir}/%{name}/workflows/workflow_RHELBugzillaCCpp.xml
 %{_datadir}/%{name}/workflows/workflow_RHELBugzillaKerneloops.xml
 %{_datadir}/%{name}/workflows/workflow_RHELBugzillaPython.xml
@@ -625,7 +625,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_rhel_bugzilla.conf
 %{_mandir}/man5/report_rhel_bugzilla.conf.5.*
 
-%files rhel-anaconda-bugzilla
+%files darkcube-anaconda-bugzilla
 %{_datadir}/%{name}/workflows/workflow_AnacondaRHELBugzilla.xml
 %endif
 

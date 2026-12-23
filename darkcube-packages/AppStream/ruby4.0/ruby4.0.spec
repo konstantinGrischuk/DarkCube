@@ -289,7 +289,7 @@ straight-forward, and extensible.
 %package devel
 Summary:    A Ruby development environment
 Requires:   %{name}%{?_isa} = %{version}-%{release}
-Recommends: redhat-rpm-config
+Recommends: darkcube-rpm-config
 
 %description devel
 Header files and libraries for building an extension library for the

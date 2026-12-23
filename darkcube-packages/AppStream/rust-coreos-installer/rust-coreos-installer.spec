@@ -11,7 +11,7 @@
 Name:           rust-%{crate}
 Version:        0.27.0
 Release:        1%{?dist}
-Summary:        Installer for Fedora CoreOS and RHEL CoreOS
+Summary:        Installer for DarkCube CoreOS
 
 License:        ASL 2.0
 URL:            https://crates.io/crates/coreos-installer
@@ -97,7 +97,7 @@ mv %{buildroot}%{_bindir}/rdcore %{buildroot}%{dracutlibdir}/modules.d/50rdcore/
 %endif
 
 %package     -n %{crate}-bootinfra
-Summary:     %{crate} boot-time infrastructure for use on Fedora/RHEL CoreOS
+Summary:     %{crate} boot-time infrastructure for use on DarkCube CoreOS
 Requires:    %{crate}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 License:     ASL 2.0 and MIT and zlib
 

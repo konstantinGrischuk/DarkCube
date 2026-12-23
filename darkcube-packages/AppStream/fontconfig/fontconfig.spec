@@ -7,7 +7,7 @@ Release:	7%{?dist}
 License:	HPND AND Public-Domain AND Unicode-DFS-2016
 Source:		http://fontconfig.org/release/%{name}-%{version}.tar.xz
 URL:		http://fontconfig.org
-Source1:	25-no-bitmap-fedora.conf
+Source1:	25-no-bitmap-darkcube.conf
 Source2:	fc-cache
 
 Patch0:		%{name}-sleep-less.patch

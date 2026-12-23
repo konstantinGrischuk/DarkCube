@@ -32,7 +32,7 @@ URL:        http://www.tianocore.org
 
 Source0: edk2-%{GITCOMMIT}.tar.xz
 Source1: ovmf-whitepaper-c770f8c.txt
-Source2: openssl-rhel-%{OPENSSL_HASH}.tar.xz
+Source2: openssl-darkcube-%{OPENSSL_HASH}.tar.xz
 Source3: dtc-1.7.0.tar.xz
 
 Source10: 50-edk2-aarch64-qcow2.json
@@ -54,7 +54,7 @@ Source45: 60-edk2-ovmf-x64-inteltdx.json
 Source50: 50-edk2-riscv-qcow2.json
 
 Source80: edk2-build.py
-Source82: edk2-build.rhel-10
+Source82: edk2-build.darkcube-10
 
 Source90: DBXUpdate-%{DBXDATE_2011}.x64.bin
 Source91: DBXUpdate-%{DBXDATE_2011}.aa64.bin

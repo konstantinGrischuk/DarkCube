@@ -118,9 +118,9 @@ find %{buildroot} -type f -name "*.la" -delete
 %find_lang %{name}
 
 appstream-util replace-screenshots $RPM_BUILD_ROOT%{_datadir}/metainfo/brasero.appdata.xml \
-  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/brasero/a.png \
-  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/brasero/b.png \
-  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/brasero/c.png 
+  https://raw.githubusercontent.com/darkcube/darkcube-appstream/master/screenshots-extra/brasero/a.png \
+  https://raw.githubusercontent.com/darkcube/darkcube-appstream/master/screenshots-extra/brasero/b.png \
+  https://raw.githubusercontent.com/darkcube/darkcube-appstream/master/screenshots-extra/brasero/c.png 
 
 %check
 appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/%{name}.appdata.xml

@@ -14,7 +14,7 @@ Name: virtio-win
 Version: 1.9.45
 Release: 1%{?dist}
 License: Apache-2.0 AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later
-URL: http://www.redhat.com/
+URL: https://darkcube.org/
 BuildArch: noarch
 
 Source1: %{name}-%{version}-bin-for-rpm.tar.gz

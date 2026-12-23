@@ -6,8 +6,8 @@ License: GPLv2
 URL:     https://darkcube.org/
 Source0: darkcube-synergy.repo
 
-Requires:       epel-release
-Requires(post): epel-release
+Requires:       darkcube-release
+Requires(post): darkcube-release
 Provides: darkcube-release-synergy = 10
 
 BuildRequires: darkcube-rpm-config

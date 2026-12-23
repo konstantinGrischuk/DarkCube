@@ -240,7 +240,7 @@ straight-forward, and extensible.
 Summary:    A Ruby development environment
 Requires:   %{name}%{?_isa} = %{version}-%{release}
 Requires:   rubygems
-Recommends: redhat-rpm-config
+Recommends: darkcube-rpm-config
 
 %description devel
 Header files and libraries for building an extension library for the

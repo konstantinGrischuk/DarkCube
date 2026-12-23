@@ -492,7 +492,7 @@ Obsoletes: pcp-gui-testsuite < 3.9.5
 Requires: pcp-pmda-activemq pcp-pmda-bonding pcp-pmda-dbping pcp-pmda-ds389 pcp-pmda-ds389log
 Requires: pcp-pmda-elasticsearch pcp-pmda-gpfs pcp-pmda-gpsd pcp-pmda-lustre
 Requires: pcp-pmda-memcache pcp-pmda-mysql pcp-pmda-named pcp-pmda-netfilter pcp-pmda-news
-Requires: pcp-pmda-nginx pcp-pmda-nfsclient pcp-pmda-pdns pcp-pmda-postfix pcp-pmda-postgresql pcp-pmda-oracle
+Requires: pcp-pmda-nginx pcp-pmda-nfsclient pcp-pmda-pdns pcp-pmda-postfix pcp-pmda-postgresql pcp-pmda-database
 Requires: pcp-pmda-samba pcp-pmda-slurm pcp-pmda-zimbra
 Requires: pcp-pmda-dm pcp-pmda-apache
 Requires: pcp-pmda-bash pcp-pmda-cisco pcp-pmda-gfs2 pcp-pmda-mailq pcp-pmda-mounts
@@ -543,7 +543,7 @@ Requires: pcp-system-tools
 Requires: pcp-gui
 %endif
 Requires: bc gcc gzip bzip2
-Requires: redhat-rpm-config
+Requires: darkcube-rpm-config
 %if !%{disable_selinux}
 Requires: selinux-policy-devel
 Requires: selinux-policy-targeted
@@ -1161,16 +1161,16 @@ BuildRequires: perl(LWP::UserAgent)
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Nginx Webserver.
 
-%package pmda-oracle
+%package pmda-database
 License: GPL-2.0-or-later
-Summary: Performance Co-Pilot (PCP) metrics for the Oracle database
+Summary: Performance Co-Pilot (PCP) metrics for the database
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
 Requires: perl(DBI)
 BuildRequires: perl(DBI)
 
-%description pmda-oracle
+%description pmda-database
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics about the Oracle database.
 
@@ -2178,7 +2178,7 @@ basic_manifest | keep '(etc/pcp|pmdas)/nutcracker(/|$)' >pcp-pmda-nutcracker-fil
 basic_manifest | keep '(etc/pcp|pmdas)/nvidia(/|$)' >pcp-pmda-nvidia-files
 basic_manifest | keep '(etc/pcp|pmdas)/openmetrics(/|$)' >pcp-pmda-openmetrics-files
 basic_manifest | keep '(etc/pcp|pmdas|pmieconf)/openvswitch(/|$)' >pcp-pmda-openvswitch-files
-basic_manifest | keep '(etc/pcp|pmdas)/oracle(/|$)' >pcp-pmda-oracle-files
+basic_manifest | keep '(etc/pcp|pmdas)/oracle(/|$)' >pcp-pmda-database-files
 basic_manifest | keep '(etc/pcp|pmdas)/pdns(/|$)' >pcp-pmda-pdns-files
 basic_manifest | keep '(etc/pcp|pmdas)/perfevent(/|$)' >pcp-pmda-perfevent-files
 basic_manifest | keep '(etc/pcp|pmdas)/podman(/|$)' >pcp-pmda-podman-files
@@ -2437,7 +2437,7 @@ exit 0
 %preun pmda-nginx
 %{pmda_remove "$1" "nginx"}
 
-%preun pmda-oracle
+%preun pmda-database
 %{pmda_remove "$1" "oracle"}
 
 %preun pmda-postgresql
@@ -2876,7 +2876,7 @@ fi
 %endif
 
 %if !%{disable_perl}
-%files pmda-oracle -f pcp-pmda-oracle-files.rpm
+%files pmda-database -f pcp-pmda-database-files.rpm
 %endif
 
 %if !%{disable_perl}

@@ -32,7 +32,7 @@ URL:        http://www.tianocore.org
 
 Source0: edk2-%{GITCOMMIT}.tar.xz
 Source1: ovmf-whitepaper-c770f8c.txt
-Source2: openssl-rhel-%{OPENSSL_HASH}.tar.xz
+Source2: openssl-darkcube-%{OPENSSL_HASH}.tar.xz
 Source3: dtc-1.7.0.tar.xz
 
 Source10: 50-edk2-aarch64-qcow2.json
@@ -54,7 +54,7 @@ Source45: 60-edk2-ovmf-x64-inteltdx.json
 Source50: 50-edk2-riscv-qcow2.json
 
 Source80: edk2-build.py
-Source82: edk2-build.rhel-10
+Source82: edk2-build.darkcube-10
 
 Source90: DBXUpdate-%{DBXDATE_2011}.x64.bin
 Source91: DBXUpdate-%{DBXDATE_2011}.aa64.bin
@@ -246,7 +246,7 @@ mkdir -p CryptoPkg/Library/MbedTlsLib/mbedtls/library
 mkdir -p SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include
 
 %if %{build_ovmf}
-./edk2-build.py --config edk2-build.rhel-10 -m ovmf --release-date "$RELEASE_DATE"
+./edk2-build.py --config edk2-build.darkcube-10 -m ovmf --release-date "$RELEASE_DATE"
 build_iso RHEL-10/ovmf
 cp DBXUpdate-%{DBXDATE_2011}.x64.bin RHEL-10/ovmf
 virt-fw-vars --input   RHEL-10/ovmf/OVMF_VARS.fd \
@@ -268,7 +268,7 @@ virt-fw-vars --output-json RHEL-10/ovmf/vars.secboot.json \
 %endif
 
 %if %{build_aarch64}
-./edk2-build.py --config edk2-build.rhel-10 -m armvirt --release-date "$RELEASE_DATE"
+./edk2-build.py --config edk2-build.darkcube-10 -m armvirt --release-date "$RELEASE_DATE"
 cp DBXUpdate-%{DBXDATE_2011}.aa64.bin RHEL-10/aarch64
 for raw in */aarch64/*.raw; do
     qcow2="${raw%.raw}.qcow2"
@@ -282,7 +282,7 @@ virt-fw-vars --output-json RHEL-10/aarch64/vars.secboot.json \
 %endif
 
 %if %{build_riscv64}
-./edk2-build.py --config edk2-build.rhel-10 -m riscv --release-date "$RELEASE_DATE"
+./edk2-build.py --config edk2-build.darkcube-10 -m riscv --release-date "$RELEASE_DATE"
 for raw in */riscv/*.raw; do
     qcow2="${raw%.raw}.qcow2"
     qemu-img convert -f raw -O qcow2 -o cluster_size=4096 -S 4096 "$raw" "$qcow2"

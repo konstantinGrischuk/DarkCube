@@ -42,7 +42,7 @@ Name: tuned
 Version: 2.28.0
 Release: 1%{?prerel1}%{?dist}
 License: GPL-2.0-or-later AND CC-BY-SA-3.0
-Source0: https://github.com/redhat-performance/%{name}/archive/v%{version}%{?prerel2}/%{name}-%{version}%{?prerel2}.tar.gz
+Source0: https://github.com/darkcube-performance/%{name}/archive/v%{version}%{?prerel2}/%{name}-%{version}%{?prerel2}.tar.gz
 Source1: recommend.conf
 URL: http://www.tuned-project.org/
 BuildArch: noarch
@@ -175,11 +175,11 @@ Requires: %{name} = %{version}
 %description profiles-mssql
 Additional tuned profile(s) for MS SQL Server.
 
-%package profiles-oracle
+%package profiles-database
 Summary: Additional tuned profile(s) targeted to database loads
 Requires: %{name} = %{version}
 
-%description profiles-oracle
+%description profiles-database
 Additional tuned profile(s) targeted to database loads.
 
 %package profiles-sap-hana
@@ -518,9 +518,9 @@ fi
 %{system_profiles_dir}/mssql
 %{_mandir}/man7/tuned-profiles-mssql.7*
 
-%files profiles-oracle
+%files profiles-database
 %{system_profiles_dir}/oracle
-%{_mandir}/man7/tuned-profiles-oracle.7*
+%{_mandir}/man7/tuned-profiles-database.7*
 
 %files profiles-atomic
 %{system_profiles_dir}/atomic-host

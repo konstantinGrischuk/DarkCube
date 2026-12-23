@@ -30,7 +30,7 @@ Run-time utility for alternative packaging.
 %package build
 Summary:    RPM build macros for alternative packaging
 Requires:   iso-codes
-Requires:   redhat-rpm-config
+Requires:   darkcube-rpm-config
 
 %description build
 Essential RPM build macros for alternative packaging.

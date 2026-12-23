@@ -3,9 +3,9 @@ Version:        1.3.2
 Release:        5%{?dist}
 Summary:        A tool for manipulating Java symbols
 License:        Apache-2.0
-URL:            https://github.com/fedora-java/jurand
+URL:            https://github.com/darkcube-java/jurand
 
-Source0:        https://github.com/fedora-java/jurand/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://github.com/darkcube-java/jurand/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:  gcc-c++
 

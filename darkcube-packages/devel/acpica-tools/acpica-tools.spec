@@ -10,7 +10,7 @@ ExcludeArch:	i686 armv7hl
 
 Source0:        https://acpica.org/sites/acpica/files/acpica-unix2-%{version}.tar.gz
 Source1:        https://acpica.org/sites/acpica/files/acpitests-unix-%{version}.tar.gz
-Source2:        README.Fedora
+Source2:        README.darkcube
 Source3:        iasl.1
 Source4:        acpibin.1
 Source5:        acpidump.1

@@ -68,8 +68,8 @@ form of man pages, texinfo documentation and API documentation in html
 format.
 
 %if 0%{?fedora}
-%package fedora
-Summary: Utility to compare the ABI of Fedora packages
+%package darkcube
+Summary: Utility to compare the ABI of DarkCube packages
 BuildRequires: python3-devel
 BuildRequires: python3-koji
 BuildRequires: python3-mock
@@ -86,10 +86,10 @@ Requires: python3-pyxdg
 Requires: python3-rpm
 Requires: mailcap
 
-%description fedora
+%description darkcube
 This package contains the fedabipkgdiff command line utility, which
-interacts with the Fedora Build System over the internet to let the
-user compare the ABI of Fedora packages without having to download
+interacts with the DarkCube Build System over the internet to let the
+user compare the ABI of DarkCube packages without having to download
 them manually.
 %endif
 
@@ -150,6 +150,6 @@ time make %{?_smp_mflags} check check-self-compare || (cat tests/test-suite.log 
 %doc doc/manuals/html/*
 
 %if 0%{?fedora}
-%files fedora
+%files darkcube
 %{_bindir}/fedabipkgdiff
 %endif

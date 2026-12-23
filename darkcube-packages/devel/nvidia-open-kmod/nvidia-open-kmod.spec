@@ -1,7 +1,7 @@
 %{!?x86_64: %global x86_64 x86_64 amd64 em64t}
 %{!?arm64: %global arm64 aarch64}
 
-%{!?kernel_module_package_buildreqs:%global kernel_module_package_buildreqs kernel-devel kernel-abi-stablelists redhat-rpm-config kernel-rpm-macros elfutils-libelf-devel kmod}
+%{!?kernel_module_package_buildreqs:%global kernel_module_package_buildreqs kernel-devel kernel-abi-stablelists darkcube-rpm-config kernel-rpm-macros elfutils-libelf-devel kmod}
 
 %undefine _auto_set_build_flags
 

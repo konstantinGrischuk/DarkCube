@@ -6,7 +6,7 @@ Summary:        Generate LDFLAGS to insert .note.package section
 License:        0BSD
 URL:            https://github.com/systemd/package-notes
 
-Source0:        redhat-package-notes.in
+Source0:        darkcube-package-notes.in
 Source1:        macros.package-notes-srpm
 
 BuildArch:      noarch

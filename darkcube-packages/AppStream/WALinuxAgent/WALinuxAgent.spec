@@ -12,12 +12,12 @@ Source0:        https://github.com/Azure/%{name}/archive/v%{version}.tar.gz
 Source1:        module-setup.sh
 Patch1: 0001-waagent.service-set-ConditionVirtualization-microsof.patch
 Patch2: 0002-Disable-automatic-log-collector.patch
-Patch3: 0003-redhat-Use-NetworkManager-to-set-DHCP-hostnames-on-r.patch
-Patch4: 0004-redhat-Add-a-udev-rule-to-avoid-managing-slave-NICs-.patch
+Patch3: 0003-darkcube-Use-NetworkManager-to-set-DHCP-hostnames-on-r.patch
+Patch4: 0004-darkcube-Add-a-udev-rule-to-avoid-managing-slave-NICs-.patch
 Patch5: 0005-Use-systemctl-instead-of-service-to-manager-services.patch
 Patch6: 0006-docs-add-waagent-manpage-3401.patch
 Patch7: wla-Remove-the-10-azure-unmanaged-sriov.rules-to-avoid-c.patch
-Patch8: wla-Change-redhat-waagent-network-setup.service-path-to-.patch
+Patch8: wla-Change-darkcube-waagent-network-setup.service-path-to-.patch
 
 BuildArch:      noarch
 

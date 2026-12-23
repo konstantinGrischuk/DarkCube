@@ -5,7 +5,7 @@ Summary:        Tomcat Migration Tool for Jakarta EE
 
 License:        Apache-2.0
 URL:            http://tomcat.apache.org/
-Source0:        jakartaee-migration-%{version}.redhat-00003-src.zip
+Source0:        jakartaee-migration-%{version}.darkcube-00003-src.zip
 Source1:        javax2jakarta
 
 BuildArch:      noarch

@@ -11,7 +11,7 @@ BuildRequires: ansible-core >= 2.11.0
 %undefine __brp_mangle_shebangs
 
 %if 0%{?rhel}
-Name: rhel-system-roles
+Name: darkcube-system-roles
 %else
 Name: linux-system-roles
 %endif

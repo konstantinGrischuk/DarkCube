@@ -22,9 +22,9 @@ BuildRequires:  python3-rpm-macros
 %endif
 
 %if (0%{?fedora} >= 40 || 0%{?rhel} >= 10)
-Requires:       redhat-rpm-config >= 266-1
+Requires:       darkcube-rpm-config >= 266-1
 %else
-Requires:       redhat-rpm-config
+Requires:       darkcube-rpm-config
 %endif
 
 %description

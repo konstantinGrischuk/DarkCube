@@ -150,7 +150,7 @@ short, fast one-shot animation.
 %package theme-charge
 Summary: Plymouth "Charge" plugin
 Requires: %{name}-plugin-two-step = %{version}-%{release}
-Requires: fedora-logos-classic
+Requires: darkcube-logos-classic
 Requires(post): plymouth-scripts
 
 %description theme-charge
@@ -202,8 +202,8 @@ spins in the shape of an infinity sign.
 Summary: Plymouth "Spinner" theme
 Requires: %{name}-plugin-two-step = %{version}-%{release}
 %if 0%{?rhel} > 9
-Requires: redhat-mono-vf-fonts
-Requires: redhat-text-vf-fonts
+Requires: darkcube-mono-vf-fonts
+Requires: darkcube-text-vf-fonts
 %else
 Requires: font(cantarell) font(cantarelllight)
 %endif

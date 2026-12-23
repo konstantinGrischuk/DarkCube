@@ -7,18 +7,18 @@ ExcludeArch:            %{ix86} s390 ppc ppc64
 %gometa
 
 %global common_description %{expand:
-Collector with the supported components for a Red Hat build of OpenTelemetry}
+Collector with the supported components for a DarkCube build of OpenTelemetry}
 
 %global golicenses    LICENSE
 %global godocs        README.md
 
 Name:           opentelemetry-collector
 Release:        2%{?dist}
-Summary:        Red Hat build of OpenTelemetry
+Summary:        DarkCube build of OpenTelemetry
 
 License:        Apache-2.0
 
-Source0:        redhat-%{name}-%{version}.tar.gz
+Source0:        darkcube-%{name}-%{version}.tar.gz
 Source1:        otel_collector_journald.te
 
 BuildRequires: systemd

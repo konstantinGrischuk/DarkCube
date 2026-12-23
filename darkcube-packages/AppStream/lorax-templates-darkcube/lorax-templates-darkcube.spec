@@ -1,10 +1,10 @@
-Name:           lorax-templates-rhel
+Name:           lorax-templates-darkcube
 Version:        10.3
 Release:        4%{?dist}
-Summary:        RHEL build templates for lorax and livemedia-creator
+Summary:        DarkCube build templates for lorax and livemedia-creator
 
 License:        GPLv2+
-URL:            https://gitlab.com/redhat/centos-stream/rpms/lorax-templates-rhel/
+URL:            https://gitlab.com/darkcube/rpms/lorax-templates-darkcube/
 BuildArch:      noarch
 
 Source0:        lorax-templates-darkcube-10.3-4.tar.gz
@@ -90,12 +90,12 @@ cp -a %{alma64ktemplate}/* $RPM_BUILD_ROOT/%{templatedir}/%{alma64ktemplate}
 %{templatedir}/%{alma64ktemplate}/*
 
 %package 64k
-Summary:        RHEL build templates for lorax and livemedia-creator using the aarch64 64k kernel
+Summary:        DarkCube build templates for lorax and livemedia-creator using the aarch64 64k kernel
 Requires:       lorax >= 40.5.16
 
 %description 64k
 Lorax templates that install kernel-64k on aarch64. All other arches are identical to
-lorax-templates-rhel. Templates are placed in %{templatedir}/70-64k
+lorax-templates-darkcube. Templates are placed in %{templatedir}/70-64k
 
 %files 64k
 %dir %{templatedir}

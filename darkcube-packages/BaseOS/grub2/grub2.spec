@@ -553,6 +553,7 @@ grub_install || :
 %{_bindir}/grub2-mkimage
 %{_bindir}/grub2-mkrelpath
 %{_bindir}/grub2-script-check
+%{_bindir}/grub2-mount
 %{_libexecdir}/grub2
 %{_datadir}/man/man?/*
 

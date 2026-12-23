@@ -22,7 +22,6 @@ BuildRequires:  gtest-devel
 BuildRequires:  re2c >= 0.11.3
 %endif
 %if %{without bootstrap}
-Requires:       emacs-filesystem
 Requires:       vim-filesystem
 %endif
 
@@ -47,7 +46,6 @@ fast as possible.
 install -Dpm0755 ninja -t %{buildroot}%{_bindir}/
 %if %{without bootstrap}
 install -Dpm0644 misc/bash-completion %{buildroot}%{_datadir}/bash-completion/completions/ninja
-install -Dpm0644 misc/ninja-mode.el %{buildroot}%{_datadir}/emacs/site-lisp/ninja-mode.el
 install -Dpm0644 misc/ninja.vim %{buildroot}%{_datadir}/vim/vimfiles/syntax/ninja.vim
 install -Dpm0644 %{S:1} %{buildroot}%{_datadir}/vim/vimfiles/ftdetect/ninja.vim
 install -Dpm0644 misc/zsh-completion %{buildroot}%{_datadir}/zsh/site-functions/_ninja
@@ -74,7 +72,6 @@ ln -s ninja %{buildroot}%{_bindir}/ninja-build
 %{_bindir}/ninja-build
 %if %{without bootstrap}
 %{_datadir}/bash-completion/completions/ninja
-%{_datadir}/emacs/site-lisp/ninja-mode.el
 %{_datadir}/vim/vimfiles/syntax/ninja.vim
 %{_datadir}/vim/vimfiles/ftdetect/ninja.vim
 %dir %{_datadir}/zsh

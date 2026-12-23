@@ -31,6 +31,7 @@ fixing it up in the process.
 
 %install
 %meson_install
+rm -f %{buildroot}%{_datadir}/emacs/site-lisp/desktop-entry-mode.el
 
 %transfiletriggerin -- %{_datadir}/applications
 update-desktop-database &> /dev/null || :

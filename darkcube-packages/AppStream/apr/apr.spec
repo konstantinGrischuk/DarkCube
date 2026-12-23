@@ -19,7 +19,7 @@ Patch1: apr-1.7.2-libdir.patch
 Patch2: apr-1.2.7-pkgconf.patch
 Patch3: apr-1.7.0-deepbind.patch
 Patch4: apr-1.7.2-autoconf.patch
-Patch5: RHEL-107890.patch
+Patch5: darkcube-107890.patch
 BuildRequires: gcc, autoconf, libtool, libuuid-devel, python3
 BuildRequires: make
 BuildRequires: darkcube-rpm-config

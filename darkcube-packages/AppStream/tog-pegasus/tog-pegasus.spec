@@ -27,7 +27,7 @@ Source13:       tog-pegasus.sysusers
 
 Patch1:         pegasus-2.9.0-no-rpath.patch
 Patch2:         pegasus-2.7.0-PIE.patch
-Patch3:         pegasus-2.9.0-redhat-config.patch
+Patch3:         pegasus-2.9.0-darkcube-config.patch
 Patch4:         pegasus-2.9.0-cmpi-provider-lib.patch
 Patch5:         pegasus-2.9.0-local-or-remote-auth.patch
 Patch6:         pegasus-2.5.1-pam-wbem.patch

@@ -11,9 +11,9 @@ URL:       http://www.freedesktop.org/software/PackageKit/
 Source0:   http://www.freedesktop.org/software/PackageKit/releases/%{name}-%{version}.tar.xz
 
 %if 0%{?fedora}
-Patch0:    PackageKit-0.3.8-Fedora-Vendor.conf.patch
+Patch0:    PackageKit-0.3.8-darkcube-Vendor.conf.patch
 %elif 0%{?rhel}
-Patch0:    PackageKit-0.3.8-RHEL-Vendor.conf.patch
+Patch0:    PackageKit-0.3.8-darkcube-Vendor.conf.patch
 %endif
 
 Patch1:    package-remove-password-prompt.patch

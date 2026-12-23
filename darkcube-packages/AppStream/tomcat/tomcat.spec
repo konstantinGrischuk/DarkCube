@@ -49,7 +49,7 @@ Patch4:        %{name}-%{major_version}.%{minor_version}-bnd-annotation.patch
 Patch5:        %{name}-%{major_version}.%{minor_version}-JDTCompiler.patch
 Patch6:        rhbz-1857043.patch
 Patch7:        build-with-java-25.patch
-Patch8:        rhel-264918.patch
+Patch8:        darkcube-264918.patch
 
 BuildArch:     noarch
 

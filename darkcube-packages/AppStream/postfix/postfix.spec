@@ -90,7 +90,7 @@ Patch10: pflogsumm-1.1.5-ipv6-warnings-fix.patch
 Patch11: postfix-3.4.4-chroot-example-fix.patch
 Patch13: pflogsumm-1.1.5-syslog-name-underscore-fix.patch
 Patch14: postfix-3.8.5-openssl-no-engine.patch
-Patch15: postfix-3.8.5-rhel-remove-version-mismatch-warning.patch
+Patch15: postfix-3.8.5-darkcube-remove-version-mismatch-warning.patch
 Patch16: postfix-3.8.16-CVE-2026-43964.patch
 
 BuildRequires: make

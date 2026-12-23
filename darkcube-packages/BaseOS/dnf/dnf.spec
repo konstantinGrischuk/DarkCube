@@ -58,7 +58,7 @@ Summary:        %{pkg_summary}
 License:        GPL-2.0-or-later AND GPL-1.0-only
 URL:            https://github.com/rpm-software-management/dnf
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Patch1:         0001-man-Improve-upgrade-minimal-command-docs-RHEL-6417.patch
+Patch1:         0001-man-Improve-upgrade-minimal-command-docs-darkcube-6417.patch
 Patch2:         0002-Limit-queries-to-nevra-forms-when-provided-by-comman.patch
 Patch3:         0003-doc-Remove-provide-of-spec-definition-for-repoquery-.patch
 Patch4:         0004-Drop-collect-file-for-ABRT.patch
@@ -90,7 +90,7 @@ Patch29:        0029-spec-package-etc-dnf-usr_drift_protected_paths.d.patch
 Patch30:        0030-Support-globs-in-usr_drift_protected_paths.patch
 Patch31:        0031-doc-Document-usr_drift_protected_paths.patch
 Patch32:        0032-Load-filelists-if-there-are-any-usr_drift_protected_.patch
-Patch33:        0033-Obsolete-RHEL-9-only-multisig-DNF-plugin.patch
+Patch33:        0033-Obsolete-darkcube-9-only-multisig-DNF-plugin.patch
 Patch34:        0034-Add-deprecation-warning-for-module-commands.patch
 Patch35:        0035-Add-modularity-deprecation-warning-to-doc-pages.patch
 Patch36:        0036-automatic-Fix-detecting-releasever_minor.patch

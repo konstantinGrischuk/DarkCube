@@ -25,7 +25,7 @@ Source1:        flatpak-add-fedora-repos.service
 
 Source2:        flatpak.sysusers.conf
 
-Patch1:         flatpak-for-registry.redhat.io-get-certificates-from-etc-pki.patch
+Patch1:         flatpak-for-registry.darkcube.io-get-certificates-from-etc-pki.patch
 Patch2:         flatpak-run-Enable-FIPS-crypto-policy-if-it-is-enabled-on-th.patch
 Patch3:         flatpak-oci-Retry-on-401-with-FlatpakTokenProvider.patch
 Patch4:         flatpak-oci-registry-Check-signatures-from-mirrored-repo-in.patch

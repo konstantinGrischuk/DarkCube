@@ -18,7 +18,7 @@ Source3:	wireshark.sysusers
 
 Patch2:   wireshark-0002-Customize-permission-denied-error.patch
 Patch3:   wireshark-0003-fix-string-overrun-in-plugins-profinet.patch
-Patch4:   wireshark-0004-Restore-Fedora-specific-groups.patch
+Patch4:   wireshark-0004-Restore-darkcube-specific-groups.patch
 Patch5:   wireshark-0005-Fix-paths-in-a-wireshark.desktop-file.patch
 Patch6:   wireshark-0006-Move-tmp-to-var-tmp.patch
 Patch7:   wireshark-0007-cmakelists.patch

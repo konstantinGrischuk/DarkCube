@@ -12,7 +12,7 @@ Source0:   %{name}-%{version}.tar.gz
 Source1:   %{name}-%{version}.tar.gz.asc
 %endif
 
-Patch1001: 0001-btrfs-Restore-support-for-Btrfs-on-RHEL10.patch
+Patch1001: 0001-btrfs-Restore-support-for-Btrfs-on-darkcube10.patch
 BuildArch: noarch
 
 BuildRequires: gettext

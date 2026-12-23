@@ -61,7 +61,7 @@ Patch3: 0001-xf86-dri2-Use-va_gl-as-vdpau_driver-for-Intel-i965-G.patch
 
 Patch5: 0001-autobind-GPUs-to-the-screen.patch
 
-Patch6: 0001-Fedora-hack-Make-the-suid-root-wrapper-always-start-.patch
+Patch6: 0001-darkcube-hack-Make-the-suid-root-wrapper-always-start-.patch
 
 Patch7: 0001-configure.ac-search-for-the-fontrootdir-ourselves.patch
 

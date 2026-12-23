@@ -7,7 +7,7 @@ License:        GPLv2+
 URL:            https://gitlab.com/redhat/centos-stream/rpms/lorax-templates-rhel/
 BuildArch:      noarch
 
-Source0:        lorax-templates-rhel-10.3-4.tar.gz
+Source0:        lorax-templates-darkcube-10.3-4.tar.gz
 
 Requires:       lorax >= 34.9.1
 

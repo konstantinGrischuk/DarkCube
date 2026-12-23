@@ -36,14 +36,14 @@ Patch1: hpvd-Do-not-set-NM_CONTROLLED-no.patch
 Patch2: hpvd-Add-vmbus_testing-tool-build-files.patch
 Patch3: hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch
 Patch4: hpvd-Use-filename-for-connection-profile.patch
-Patch5: hpvd-redhat-hv_set_if_config-Workaround-for-gateway-numbe.patch
+Patch5: hpvd-darkcube-hv_set_if_config-Workaround-for-gateway-numbe.patch
 Patch6: hpvd-tools-hv-Remove-an-extraneous-the.patch
 Patch7: hpvd-tools-hv-kvp-remove-unnecessary-void-conversions.patch
 Patch8: hpvd-vmbus_testing-fix-wrong-python-syntax-for-integer-va.patch
 Patch9: hpvd-hv-hv_kvp_daemon-Support-for-keyfile-based-connectio.patch
 Patch10: hpvd-hv-hv_kvp_daemon-Some-small-fixes-for-handling-NM-ke.patch
 Patch11: hpvd-hv-hv_kvp_daemon-Handle-IPv4-and-Ipv6-combination-fo.patch
-Patch12: hpvd-Changes-for-adding-keyfile-support-in-RHEL-specific-.patch
+Patch12: hpvd-Changes-for-adding-keyfile-support-in-darkcube-specific-.patch
 Patch13: hpvd-Use-NetworkManager-information-to-report-DHCP-settin.patch
 Patch14: hpvd-Use-NetworkManager-information-to-report-DNS-setting.patch
 Patch15: hpvd-tools-hv-Enable-debug-logs-for-hv_kvp_daemon.patch

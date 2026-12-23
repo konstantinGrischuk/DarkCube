@@ -19,7 +19,7 @@ Source13: config-util.5
 Source15: pamtmp.conf
 Source17: postlogin.5
 Source18: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
-Patch1:  pam-1.6.0-redhat-modules.patch
+Patch1:  pam-1.6.0-darkcube-modules.patch
 Patch2:  pam-1.6.1-noflex.patch
 Patch3:  pam-1.5.3-unix-nomsg.patch
 Patch4:  pam-1.6.1-sast-fixes.patch

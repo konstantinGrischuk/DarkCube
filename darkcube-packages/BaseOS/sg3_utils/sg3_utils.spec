@@ -11,16 +11,16 @@ Source0: https://sg.danny.cz/sg/p/sg3_utils-%{version}.tar.xz
 Source1: scsi-rescan.8
 
 Patch0: udev_rules-avoid_spurious_warning_for_non-SCSI_devices.patch
-Patch1: RHEL-153277-rescan-scsi-bus.sh-Correctly-read-RMB-bit-on-enquiry.patch
-Patch2: RHEL-70693-PATCH-v2-rescan-scsi-bus.sh-Replace-which-with-build.patch
-Patch3: RHEL-125869-Update-sg_safte.c-to-update-short-option-of-version.patch
-Patch4: RHEL-69439-Update-sg_rdac.c-to-accept--help-or--h-without-erro.patch
-Patch5: RHEL-119246-1-sg_inq-fix-missing-output-fields-in--export-format.patch
-Patch6: RHEL-119246-2-sg_inq-re-add-Unit-serial-number-field.patch
-Patch7: RHEL-188083-sg_inq-export-output-conformance-for-SCSI-name-string-and-ATA-fields.patch
-Patch8: RHEL-261867-1-rescan-scsi-bus.sh.8-add-description-and-examples.patch
-Patch9: RHEL-261867-2-doc-remove-external-links-from-man-pages-and-test-da.patch
-Patch10: RHEL-261875-sg_inq-avoid-including-0-bytes-in-SCSI-name-strings.patch
+Patch1: darkcube-153277-rescan-scsi-bus.sh-Correctly-read-RMB-bit-on-enquiry.patch
+Patch2: darkcube-70693-PATCH-v2-rescan-scsi-bus.sh-Replace-which-with-build.patch
+Patch3: darkcube-125869-Update-sg_safte.c-to-update-short-option-of-version.patch
+Patch4: darkcube-69439-Update-sg_rdac.c-to-accept--help-or--h-without-erro.patch
+Patch5: darkcube-119246-1-sg_inq-fix-missing-output-fields-in--export-format.patch
+Patch6: darkcube-119246-2-sg_inq-re-add-Unit-serial-number-field.patch
+Patch7: darkcube-188083-sg_inq-export-output-conformance-for-SCSI-name-string-and-ATA-fields.patch
+Patch8: darkcube-261867-1-rescan-scsi-bus.sh.8-add-description-and-examples.patch
+Patch9: darkcube-261867-2-doc-remove-external-links-from-man-pages-and-test-da.patch
+Patch10: darkcube-261875-sg_inq-avoid-including-0-bytes-in-SCSI-name-strings.patch
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 BuildRequires: make

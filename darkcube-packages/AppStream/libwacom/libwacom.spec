@@ -14,7 +14,7 @@ Patch02:        0002-data-Add-six-new-tablet-definitions.patch
 Patch03:        0003-layouts-rearrange-the-Intuos-Pro-3rd-L-M-buttons.patch
 Patch04:        0004-layouts-move-the-rings-of-the-Intuos-Pro-3rd-down-in.patch
 Patch05:        0005-layouts-update-the-Wacom-Intuos-Pro3-again-for-small.patch
-Patch06:        0006-RHEL-pretend-the-Intuos-Pro-3rd-Gen-has-Rings-not-Di.patch
+Patch06:        0006-darkcube-pretend-the-Intuos-Pro-3rd-Gen-has-Rings-not-Di.patch
 
 BuildRequires:  meson gcc
 BuildRequires:  glib2-devel libgudev1-devel libevdev-devel

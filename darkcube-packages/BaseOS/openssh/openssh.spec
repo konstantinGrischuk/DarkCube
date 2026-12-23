@@ -69,7 +69,7 @@ Patch609: openssh-7.2p2-x11.patch
 Patch700: openssh-7.7p1-fips.patch
 Patch702: openssh-5.1p1-askpass-progress.patch
 Patch703: openssh-4.3p2-askpass-grab-info.patch
-Patch707: openssh-7.7p1-redhat.patch
+Patch707: openssh-7.7p1-darkcube.patch
 Patch711: openssh-7.8p1-UsePAM-warning.patch
 
 Patch800: openssh-9.6p1-gssapi-keyex.patch

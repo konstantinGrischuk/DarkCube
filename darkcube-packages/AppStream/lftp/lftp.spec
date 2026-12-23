@@ -20,7 +20,7 @@ BuildRequires: darkcube-release
 Patch1:	lftp-4.0.9-date_fmt.patch
 Patch2:	lftp-4.9.2-cdefs.patch
 Patch3:	lftp-4.9.2-gnutls-peers2.patch
-Patch4:	lftp-4.9.2-fedora-c99.patch
+Patch4:	lftp-4.9.2-darkcube-c99.patch
 Patch5:	lftp-4.9.2-tls-close.patch
 Patch6:	lftp-4.9.2-tls-close-timer.patch
 

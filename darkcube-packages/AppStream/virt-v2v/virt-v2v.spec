@@ -42,15 +42,15 @@ Source2:       libguestfs.keyring
 
 Source3:       copy-patches.sh
 
-Patch0001:     0001-RHEL-Fixes-for-libguestfs-winsupport.patch
-Patch0002:     0002-RHEL-v2v-Select-correct-qemu-binary-for-o-qemu-mode-.patch
-Patch0003:     0003-RHEL-v2v-Disable-the-qemu-boot-oo-qemu-boot-option-R.patch
-Patch0004:     0004-RHEL-Fix-list-of-supported-sound-cards-to-match-RHEL.patch
-Patch0005:     0005-RHEL-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0006:     0006-RHEL-point-to-KB-for-supported-v2v-hypervisors-guest.patch
-Patch0007:     0007-RHEL-tests-Remove-btrfs-test.patch
-Patch0008:     0008-RHEL-Add-warning-about-virt-v2v-in-place-not-being-s.patch
-Patch0009:     0009-RHEL-output-output.ml-Remove-reduce-memory-pressure-.patch
+Patch0001:     0001-darkcube-Fixes-for-libguestfs-winsupport.patch
+Patch0002:     0002-darkcube-v2v-Select-correct-qemu-binary-for-o-qemu-mode-.patch
+Patch0003:     0003-darkcube-v2v-Disable-the-qemu-boot-oo-qemu-boot-option-R.patch
+Patch0004:     0004-darkcube-Fix-list-of-supported-sound-cards-to-match-darkcube.patch
+Patch0005:     0005-darkcube-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0006:     0006-darkcube-point-to-KB-for-supported-v2v-hypervisors-guest.patch
+Patch0007:     0007-darkcube-tests-Remove-btrfs-test.patch
+Patch0008:     0008-darkcube-Add-warning-about-virt-v2v-in-place-not-being-s.patch
+Patch0009:     0009-darkcube-output-output.ml-Remove-reduce-memory-pressure-.patch
 
 BuildRequires: autoconf, automake, libtool
 BuildRequires: make

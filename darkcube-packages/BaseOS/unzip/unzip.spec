@@ -58,7 +58,7 @@ Patch36: unzip-6.0-fix-warning-messages-on-big-files.patch
 Patch37: unzip-zipbomb-part7.patch
 Patch38: unzip-6.0-sast.patch
 
-Patch39: unzip-6.0-RHEL-86228.patch
+Patch39: unzip-6.0-darkcube-86228.patch
 
 URL: http://infozip.sourceforge.net
 BuildRequires: make

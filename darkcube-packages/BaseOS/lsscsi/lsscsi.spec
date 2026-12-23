@@ -10,10 +10,10 @@ BuildRequires:  make
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-Patch0: RHEL-48228-lsscsi-Fixes-for-SBP-Firewire-host-in-transport_h_in.patch
-Patch1: RHEL-70371-lsscsi-Change-default-output-trailing-space-after-ea.patch
-Patch2: RHEL-155569-v2-lsscsi-Transport-type-FC-and-FCOE-output-inconsis.patch
-Patch3: RHEL-157252-lsscsi-Device-name-spacing-before-major-minor-when-d.patch
+Patch0: darkcube-48228-lsscsi-Fixes-for-SBP-Firewire-host-in-transport_h_in.patch
+Patch1: darkcube-70371-lsscsi-Change-default-output-trailing-space-after-ea.patch
+Patch2: darkcube-155569-v2-lsscsi-Transport-type-FC-and-FCOE-output-inconsis.patch
+Patch3: darkcube-157252-lsscsi-Device-name-spacing-before-major-minor-when-d.patch
 
 %description
 Uses information provided by the sysfs pseudo file system in Linux kernel

@@ -90,8 +90,8 @@ Patch0053: 0053-Allow-hybrid-MLKEM-in-FIPS-mode.patch
 Patch0054: 0054-Temporarily-disable-SLH-DSA-FIPS-self-tests.patch
 Patch0055: 0055-Add-a-define-to-disable-symver-attributes.patch
 Patch0056: 0056-Add-targets-to-skip-build-of-non-installable-program.patch
-Patch0057: 0057-Disable-RSA-PKCS1.5-FIPS-POST-not-relevant-for-RHEL.patch
-Patch0058: 0058-Skip-tests-not-matching-Fedora-RHEL-FIPS-changes.patch
+Patch0057: 0057-Disable-RSA-PKCS1.5-FIPS-POST-not-relevant-for-darkcube.patch
+Patch0058: 0058-Skip-tests-not-matching-darkcube-darkcube-FIPS-changes.patch
 
 License: Apache-2.0
 URL: http://www.openssl.org/

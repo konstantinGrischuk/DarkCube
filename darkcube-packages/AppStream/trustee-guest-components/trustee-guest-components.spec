@@ -13,21 +13,21 @@ URL:            https://github.com/confidential-containers/guest-components
 Source:         https://github.com/confidential-containers/%{projectname}/archive/refs/tags/v%{version}/%{projectname}-%{version}.tar.gz
 
 Source1:        %{name}-%{version}-vendor.tar.xz
-Patch1:         0001-Fedora-Remove-workspace-members-which-are-not-built.patch
-Patch2:         0002-Fedora-AA-deps-crypto-default-to-openssl.patch
-Patch3:         0003-Fedora-kbs_protocol-use-openssl-instead-of-rust-cryp.patch
-Patch4:         0004-Fedora-attester-pick-attesters-in-all-attesters.patch
-Patch5:         0005-Fedora-remove-ttrpc-dependency.patch
-Patch6:         0006-Fedora-remove-jwt-simple-dependency.patch
-Patch7:         0007-Fedora-remove-testcontainers-dependency.patch
-Patch8:         0008-Fedora-rstest-0.23.patch
-Patch9:         0009-Fedora-kbs-type-0.11.0.patch
-Patch10:         0010-Fedora-tempfile-3.20.patch
-Patch11:         0011-Fedora-tokio-1.45.patch
-Patch12:         0012-Fedora-zeroize-1.8.1.patch
-Patch13:         0013-Fedora-use-clap-4.2.7.patch
-Patch14:         0014-Fedora-sev-6.2.1.patch
-Patch15:         0015-Fedora-az-snp-vtpm-az-tdx-vtpm-0.7.4.patch
+Patch1:         0001-darkcube-Remove-workspace-members-which-are-not-built.patch
+Patch2:         0002-darkcube-AA-deps-crypto-default-to-openssl.patch
+Patch3:         0003-darkcube-kbs_protocol-use-openssl-instead-of-rust-cryp.patch
+Patch4:         0004-darkcube-attester-pick-attesters-in-all-attesters.patch
+Patch5:         0005-darkcube-remove-ttrpc-dependency.patch
+Patch6:         0006-darkcube-remove-jwt-simple-dependency.patch
+Patch7:         0007-darkcube-remove-testcontainers-dependency.patch
+Patch8:         0008-darkcube-rstest-0.23.patch
+Patch9:         0009-darkcube-kbs-type-0.11.0.patch
+Patch10:         0010-darkcube-tempfile-3.20.patch
+Patch11:         0011-darkcube-tokio-1.45.patch
+Patch12:         0012-darkcube-zeroize-1.8.1.patch
+Patch13:         0013-darkcube-use-clap-4.2.7.patch
+Patch14:         0014-darkcube-sev-6.2.1.patch
+Patch15:         0015-darkcube-az-snp-vtpm-az-tdx-vtpm-0.7.4.patch
 
 ExclusiveArch:  x86_64
 BuildRequires:  rust-toolset

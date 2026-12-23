@@ -33,7 +33,7 @@ Source3:        extract_opal_dump.8
 Source4:        extract_platdump.8
 Source5:        rtas_errd.8
 
-Patch0:         ppc64-diag-2.7.9-fedora.patch
+Patch0:         ppc64-diag-2.7.9-darkcube.patch
 
 %description
 This package contains various diagnostic tools for PowerLinux.

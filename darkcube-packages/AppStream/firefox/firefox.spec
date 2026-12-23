@@ -180,7 +180,7 @@ end}
 
 Summary:        Mozilla Firefox Web browser
 Name:           firefox
-Version:        153.6.0
+Version:        153.8.0
 Release:        1%{?dist}
 URL:            https://www.mozilla.org/firefox/
 License:        MPLv1.1 or GPLv2+ or LGPLv2+
@@ -238,9 +238,9 @@ Source404:      nss-3.124.0-5.el9_6.src.rpm
 
 Patch01:        build-disable-elfhack.patch
 Patch03:        build-big-endian-errors.patch
-Patch04:        build-rhel7-lower-node-min-version.patch
+Patch04:        build-darkcube7-lower-node-min-version.patch
 Patch05:        build-ppc64-abiv2.patch
-Patch06:        build-rhel7-nasm-dwarf.patch
+Patch06:        build-darkcube7-nasm-dwarf.patch
 Patch08:        rhbz-2131158-webrtc-nss-fix.patch
 Patch09:        build-ffvpx.patch
 Patch10:        build-disable-gamepad.patch

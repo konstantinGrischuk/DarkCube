@@ -1064,14 +1064,14 @@ Source19: README.md
 Source20: java-%{featurever}-openjdk-portable.specfile
 Source21: NEWS
 Source22: openjdk-devkit.specfile
-Source23: 0001-Allow-devkit-to-work-with-RHEL.patch
+Source23: 0001-Allow-devkit-to-work-with-darkcube.patch
 Source24: 0002-Disable-multilib-on-x86_64.patch
 Source25: 0003-Log-devkit-build-to-stdout.patch
 Source26: 0004-devkit-Remove-.comment-sections-from-sysroot-objects.patch
 Source27: 0005-Tools.gmk-Configure-binutils-with-enable-determinist.patch
 Source28: 0006-Tools.gmk-Add-enable-linker-build-id-to-gcc-build.patch
 Source29: 0007-Tools.gmk-Exclude-systemtap-sdt-devel-on-s390x-ppc64.patch
-Source30: 0008-Tools.gmk-Use-update-repository-on-RHEL-rather-than-.patch
+Source30: 0008-Tools.gmk-Use-update-repository-on-darkcube-rather-than-.patch
 
 Source31: https://github.com/rh-openjdk/nss-native-fips-key-import-export-adapter/releases/download/%{nssadapter_version}/%{nssadapter_name}.tar.xz
 Source32: create-redhat-properties-files.bash

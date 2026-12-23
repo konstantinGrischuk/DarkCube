@@ -101,7 +101,7 @@ BuildRequires:  zlib-devel
 
 Patch10:        gnome-shell-glthread-disable.patch
 
-Patch11:        RHEL-53423.patch
+Patch11:        darkcube-53423.patch
 
 Patch12:	32886.patch
 

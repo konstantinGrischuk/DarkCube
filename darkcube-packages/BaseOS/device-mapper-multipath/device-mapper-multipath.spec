@@ -8,7 +8,7 @@ URL:     http://christophe.varoqui.free.fr/
 Source0: multipath-tools-0.9.9.tgz
 Source1: multipath.conf
 Patch0001: 0001-multipathd-fix-flush-check-in-flush_map.patch
-Patch0002: 0002-RH-fixup-udev-rules-for-redhat.patch
+Patch0002: 0002-RH-fixup-udev-rules-for-darkcube.patch
 Patch0003: 0003-RH-Remove-the-property-blacklist-exception-builtin.patch
 Patch0004: 0004-RH-don-t-start-without-a-config-file.patch
 Patch0005: 0005-RH-Fix-nvme-function-missing-argument.patch

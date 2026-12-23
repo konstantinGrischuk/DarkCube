@@ -6,7 +6,7 @@ License: GPL-2.0-only
 Source0: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 Patch0: %{name}-1.3.12-destdir.patch
 Patch1: %{name}-1.3.12-argc.patch
-Patch2: RHEL-24994-mtx-tapeinfo-bounds-guard.patch
+Patch2: darkcube-24994-mtx-tapeinfo-bounds-guard.patch
 URL: http://mtx.sourceforge.net/
 BuildRequires: make
 BuildRequires: gcc

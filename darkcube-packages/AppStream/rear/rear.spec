@@ -20,45 +20,45 @@ BuildRequires: make
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
-Patch122: rear-skip-longhorn-iscsi-RHEL-83551.patch
+Patch122: rear-skip-longhorn-iscsi-darkcube-83551.patch
 
-Patch123: rear-detect-prep-boot-on-gpt-RHEL-82098.patch
+Patch123: rear-detect-prep-boot-on-gpt-darkcube-82098.patch
 
-Patch124: rear-support-multi-keyslot-luks-RHEL-83776.patch
+Patch124: rear-support-multi-keyslot-luks-darkcube-83776.patch
 
-Patch125: rear-rescue-ed25519-hostkey-support-RHEL-83479.patch
+Patch125: rear-rescue-ed25519-hostkey-support-darkcube-83479.patch
 
-Patch126: rear-print-disk-mapping-with-sizes-RHEL-83241.patch
+Patch126: rear-print-disk-mapping-with-sizes-darkcube-83241.patch
 
-Patch127: rear-support-aarch64-uefi-RHEL-56045.patch
+Patch127: rear-support-aarch64-uefi-darkcube-56045.patch
 
-Patch128: rear-sshd-el10-RHEL-109270.patch
+Patch128: rear-sshd-el10-darkcube-109270.patch
 
-Patch129: rear-fix-powerNV-support-RHEL-134218.patch
+Patch129: rear-fix-powerNV-support-darkcube-134218.patch
 
-Patch130: rear-fix-duplicate-auto-recovery-RHEL-110659.patch
+Patch130: rear-fix-duplicate-auto-recovery-darkcube-110659.patch
 
-Patch131: rear-fix-script-sorting-RHEL-132181.patch
+Patch131: rear-fix-script-sorting-darkcube-132181.patch
 
-Patch132: rear-dbus-broker-RHEL-134213.patch
+Patch132: rear-dbus-broker-darkcube-134213.patch
 
-Patch137: rear-respect-EXCLUDE_COMPONENTS-in-extract_partitions-RHEL-235767.patch
+Patch137: rear-respect-EXCLUDE_COMPONENTS-in-extract_partitions-darkcube-235767.patch
 
-Patch138: rear-mark-ISO-labels-write-protected-RHEL-143987.patch
+Patch138: rear-mark-ISO-labels-write-protected-darkcube-143987.patch
 
-Patch139: rear-fix-lftp-options-pass-RHEL-178087.patch
+Patch139: rear-fix-lftp-options-pass-darkcube-178087.patch
 
-Patch140: rear-add-squashfs-overlay-split-support-RHEL-192030.patch
+Patch140: rear-add-squashfs-overlay-split-support-darkcube-192030.patch
 
-Patch141: rear-add-lazy-unmounting-with-retry-RHEL-146134.patch
+Patch141: rear-add-lazy-unmounting-with-retry-darkcube-146134.patch
 
 Patch202: rear-bz1747468.patch
 
 Patch204: rear-bz2120736.patch
 Patch205: rear-bz2188593-nbu-systemd.patch
-Patch206: rear-nbu-RHEL-17390-RHEL-17393.patch
+Patch206: rear-nbu-darkcube-17390-darkcube-17393.patch
 
-Patch207: rear-restore-output-IPL-RHEL-102563.patch
+Patch207: rear-restore-output-IPL-darkcube-102563.patch
 
 ExclusiveArch: %ix86 x86_64 ppc ppc64 ppc64le ia64 s390x %arm aarch64
 %ifarch %ix86 x86_64

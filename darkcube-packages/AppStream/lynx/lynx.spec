@@ -12,7 +12,7 @@ Source2: https://invisible-island.net/public/dickey@invisible-island.net-rsa3072
 
 URL: https://lynx.invisible-island.net/
 
-Patch0: lynx-2.8.9-redhat.patch
+Patch0: lynx-2.8.9-darkcube.patch
 
 Patch1: lynx-2.8.9-build.patch
 

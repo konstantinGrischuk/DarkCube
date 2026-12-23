@@ -16,7 +16,7 @@ BuildRequires: pcp-libs-devel
 BuildRequires: pcp-libs-devel
 %endif
 
-Patch:  sysstat-12.7.6-RHEL-127493.patch
+Patch:  sysstat-12.7.6-darkcube-127493.patch
 
 BuildRequires: gcc
 BuildRequires: gettext

@@ -70,7 +70,7 @@ Source50: named.sysusers
 Source51: bind-chroot.tmpfiles.d
 
 Patch10: bind-9.5-PIE.patch
-Patch16: bind-9.16-redhat_doc.patch
+Patch16: bind-9.16-darkcube_doc.patch
 Patch26: bind-9.18-unittest-netmgr-unstable.patch
 Patch28: bind-9.20-nsupdate-tls.patch
 Patch29: bind-9.20-nsupdate-tls-doc.patch

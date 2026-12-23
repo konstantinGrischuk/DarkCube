@@ -13,10 +13,10 @@ Epoch:      1
 License:    MIT-CMU and BSD-3-Clause and MIT and OpenSSL
 URL:        http://net-snmp.sourceforge.net/
 Source0:    https://downloads.sourceforge.net/project/net-snmp/net-snmp/%{version}/net-snmp-%{version}.tar.gz
-Source1:    net-snmp.redhat.conf
+Source1:    net-snmp.darkcube.conf
 Source2:    net-snmp-config.h
 Source3:    net-snmp-config
-Source4:    net-snmp-trapd.redhat.conf
+Source4:    net-snmp-trapd.darkcube.conf
 Source5:    net-snmpd.sysconfig
 Source6:    net-snmptrapd.sysconfig
 Source7:    net-snmp-tmpfs.conf

@@ -19,7 +19,7 @@ Release:   2%{?dist}
 License:   GPL-2.0-or-later
 URL:       https://gitlab.gnome.org/GNOME/NetworkManager-libreswan
 Source0:   https://download.gnome.org/sources/NetworkManager-libreswan/1.2/%{name}-%{version}.tar.xz
-Patch0:    RHEL-155372-fix-leftsubnets-and-rightsubnets.patch
+Patch0:    darkcube-155372-fix-leftsubnets-and-rightsubnets.patch
 
 BuildRequires: make
 BuildRequires: gcc

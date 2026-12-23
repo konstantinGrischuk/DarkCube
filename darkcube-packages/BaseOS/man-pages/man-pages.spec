@@ -33,17 +33,17 @@ Patch27: 0000-sched.7-Clarifications-corrections.patch
 
 Patch28: additional-man-pages.patch
 
-Patch29: RHEL-87647-1.patch
-Patch30: RHEL-87647-3.patch
-Patch31: RHEL-87647-2.patch
-Patch32: RHEL-87647-4.patch
+Patch29: darkcube-87647-1.patch
+Patch30: darkcube-87647-3.patch
+Patch31: darkcube-87647-2.patch
+Patch32: darkcube-87647-4.patch
 
-Patch33: RHEL-115501.patch
+Patch33: darkcube-115501.patch
 
-Patch34: RHEL-86830.patch
+Patch34: darkcube-86830.patch
 
-Patch35: RHEL-174912-1.patch
-Patch36: RHEL-174912-2.patch
+Patch35: darkcube-174912-1.patch
+Patch36: darkcube-174912-2.patch
 
 %description
 A large collection of manual pages from the Linux Documentation Project (LDP).

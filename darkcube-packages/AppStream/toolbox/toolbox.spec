@@ -44,10 +44,10 @@ Source1:       %{name}.conf
 
 Patch0:        toolbox-Fall-back-to-getent-passwd-when-SHELL-is-unset.patch
 
-Patch100:      toolbox-Make-the-build-flags-match-Fedora.patch
+Patch100:      toolbox-Make-the-build-flags-match-darkcube.patch
 
-Patch200:      toolbox-Make-the-build-flags-match-RHEL-9.patch
-Patch201:      toolbox-Make-the-build-flags-match-RHEL-10.patch
+Patch200:      toolbox-Make-the-build-flags-match-darkcube-9.patch
+Patch201:      toolbox-Make-the-build-flags-match-darkcube-10.patch
 Patch202:      toolbox-Add-migration-paths-for-coreos-toolbox-users.patch
 
 BuildRequires: gcc

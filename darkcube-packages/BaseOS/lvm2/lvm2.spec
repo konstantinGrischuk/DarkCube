@@ -39,7 +39,7 @@ Release:        3%{?dist}
 License: GPL-2.0-only
 URL: https://sourceware.org/lvm2
 Source0: https://sourceware.org/pub/lvm2/releases/LVM2.%{version}.tgz
-Patch1: 0001-RHEL10.patch
+Patch1: 0001-darkcube10.patch
 Patch2: 0002-lvmlockd-fix-adopt-failure-when-gl-is-not-found.patch
 Patch3: 0003-udev-check-MD-array_state-value-instead-of-just-file.patch
 Patch4: 0004-udev-MD-and-loop-fallback-handling-for-synthetic-ADD.patch

@@ -748,7 +748,7 @@ Source41: x509.genkey.centos
 %endif
 
 %if 0%{?include_fedora}
-Source50: x509.genkey.fedora
+Source50: x509.genkey.darkcube
 
 Source52: %{name}-aarch64-fedora.config
 Source53: %{name}-aarch64-debug-fedora.config
@@ -763,7 +763,7 @@ Source61: %{name}-x86_64-debug-fedora.config
 Source700: %{name}-riscv64-fedora.config
 Source701: %{name}-riscv64-debug-fedora.config
 
-Source62: def_variants.yaml.fedora
+Source62: def_variants.yaml.darkcube
 %endif
 
 Source70: partial-kgcov-snip.config

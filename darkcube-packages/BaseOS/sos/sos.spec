@@ -29,7 +29,7 @@ Patch3: 0003-foreman-installer-Scrub-secrets-in-CLI-arg-dumps.patch
 Patch4: 0004-policies-Prefer-most-specific-policy-when-multiple-m.patch
 Patch5: 0005-processor-Limit-sys-devices-system-cpu-cpu-subdirs-c.patch
 Patch6: 0006-CVE-2026-79655.patch
-Patch7: 0007-update-upload-subsystem-for-the-new-RedHat-upload-API.patch
+Patch7: 0007-update-upload-subsystem-for-the-new-darkcube-upload-API.patch
 
 %description
 Sos is a set of tools that gathers information about system

@@ -20,7 +20,7 @@ Source:         https://download.gnome.org/sources/gnome-session/46/%{name}-%{ta
 Patch:          gnome-session-3.3.92-nv30.patch
 Patch:          gnome-session-3.6.2-swrast.patch
 Patch:          0001-check-accelerated-gles-Use-eglGetPlatformDisplay-EXT.patch
-Patch:          0001-Fedora-Set-grub-boot-flags-on-shutdown-reboot.patch
+Patch:          0001-darkcube-Set-grub-boot-flags-on-shutdown-reboot.patch
 Patch:          0001-systemd-Drop-blocking-inhibitors-before-shutdown.patch
 Patch:          0001-main-only-log-check-accelerated-errors-when-debuggin.patch
 Patch:          ignore-gnome-shell-client.patch

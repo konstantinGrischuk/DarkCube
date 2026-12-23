@@ -69,7 +69,7 @@ Source48: setup-named-softhsm.sh
 Source49: named-chroot.files
 
 Patch10: bind-9.5-PIE.patch
-Patch16: bind-9.16-redhat_doc.patch
+Patch16: bind-9.16-darkcube_doc.patch
 Patch26: bind-9.18-unittest-netmgr-unstable.patch
 
 %{?systemd_ordering}

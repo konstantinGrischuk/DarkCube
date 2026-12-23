@@ -6,7 +6,7 @@ License:        MIT
 URL:            https://github.com/christgau/wsdd 
 Source0:        https://github.com/christgau/wsdd/archive/v%{version}/wsdd-%{version}.tar.gz
 
-Patch:          Modify-systemd-service-for-Fedora.patch
+Patch:          Modify-systemd-service-for-darkcube.patch
 
 BuildArch:      noarch
 BuildRequires:  systemd

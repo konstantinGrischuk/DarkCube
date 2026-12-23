@@ -16,7 +16,7 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
 Patch0: 0001-Don-t-crash-on-unknown-command-line-options.patch
-Patch1: 0001-Resolve-RHELPLAN-170235-Fix-OpenScanHub-report.patch
+Patch1: 0001-Resolve-darkcubePLAN-170235-Fix-OpenScanHub-report.patch
 
 %description
 gnome-desktop-testing-runner is a basic runner for tests that are

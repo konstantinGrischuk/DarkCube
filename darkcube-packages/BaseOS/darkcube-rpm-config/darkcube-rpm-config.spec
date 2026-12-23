@@ -98,7 +98,7 @@ Obsoletes: rpmautospec-rpm-macros < 0.6.3-2
 
 Provides: system-rpm-config = %{version}-%{release}
 
-%global rrcdir /usr/lib/rpm/darkcube
+%global rrcdir /usr/lib/rpm/redhat
 
 %description
 DarkCube OS specific rpm configuration files.

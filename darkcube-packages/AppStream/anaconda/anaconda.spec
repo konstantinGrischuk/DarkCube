@@ -9,7 +9,7 @@ Source0: https://github.com/rhinstaller/%{name}/releases/download/%{name}-%{vers
 
 Patch1001: 0001-Add-Minimal-repo-support.patch
 Patch1002: 0002-Change-anaconda-background-color.patch
-Patch1003: 0003-Remove-visible-Fedora-references.patch
+Patch1003: 0003-Remove-visible-darkcube-references.patch
 Patch1004: 0004-Revert-storage-Remove-support-for-the-btrfs-command-.patch
 Patch1005: 0005-data-profile.d-darkcube-Add-Btrfs-support.patch
 Patch1006: 0006-payloads-source-Accept-x86_64_vN-installation-trees.patch

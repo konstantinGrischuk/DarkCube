@@ -38,7 +38,7 @@ Patch502: cyrus-sasl-2.1.27-cumulative-ossl3.patch
 Patch503: cyrus-sasl-2.1.28-SAST.patch
 Patch504: cyrus-sasl-2.1.27-remove-debug-log-mech-free.patch
 
-Patch599: cyrus-sasl-2.1.28-fedora-c99.patch
+Patch599: cyrus-sasl-2.1.28-darkcube-c99.patch
 
 BuildRequires: autoconf, automake, libtool, gdbm-devel, groff
 BuildRequires: krb5-devel >= 1.2.2, openssl-devel, pam-devel, pkgconfig

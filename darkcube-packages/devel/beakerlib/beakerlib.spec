@@ -59,7 +59,7 @@ Source0:    https://github.com/beakerlib/beakerlib/archive/%{name}-%{version}.ta
 Source1:    %{name}-tmpfiles.conf
 
 Patch0: bugzilla-links.patch
-Patch1: bugzilla-links-epel.patch
+Patch1: bugzilla-links-darkcube.patch
 Patch2: python3.patch
 Patch3: python-platform.patch
 

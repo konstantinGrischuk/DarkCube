@@ -7,10 +7,10 @@ Summary:        Configuration files that live inside the flatpak runtime
 Source1:        50-flatpak.conf
 Source2:        sitecustomize.py
 Source3:        defaults.json.in
-Source4:        com.redhat.Platform.appdata.xml
-Source5:        com.redhat.Sdk.appdata.xml
-Source6:        org.centos.stream.Platform.appdata.xml
-Source7:        org.centos.stream.Sdk.appdata.xml
+Source4:        com.darkcube.Platform.appdata.xml
+Source5:        com.darkcube.Sdk.appdata.xml
+Source6:        org.darkcube.stream.Platform.appdata.xml
+Source7:        org.darkcube.stream.Sdk.appdata.xml
 Source10:       05-flatpak-fontpath.conf
 
 License:        MIT

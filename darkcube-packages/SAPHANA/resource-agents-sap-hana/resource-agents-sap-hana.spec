@@ -23,7 +23,7 @@ URL:      https://github.com/SUSE/SAPHanaSR
 Source0:  %{upstream_prefix}-%{upstream_version}.tar.gz
 Source1:  %{saphana_prefix}-%{saphana_version}.tar.gz
 
-Patch0:   RHEL-59660-fix-SAPHanaTopology-regression.patch
+Patch0:   darkcube-59660-fix-SAPHanaTopology-regression.patch
 
 BuildArch:  noarch
 

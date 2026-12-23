@@ -83,7 +83,7 @@ Patch36: ltrace-0.7.91-ppc64le-scv.patch
 
 Patch37: ltrace-0.7.91-W-use-after-free.patch
 
-Patch38: ltrace-rhel68373.patch
+Patch38: ltrace-darkcube68373.patch
 
 Patch1001: 0001-riscv64-add-initial-riscv64-support.patch
 

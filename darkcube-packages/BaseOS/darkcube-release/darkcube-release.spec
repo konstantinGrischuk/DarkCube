@@ -36,7 +36,7 @@ Source300:      85-display-manager.preset
 Source301:      90-default.preset
 Source302:      90-default-user.preset
 Source303:      99-default-disable.preset
-Source304:      50-redhat.conf
+Source304:      50-darkcube.conf
 
 Source400:      darkcubesecurebootca1.cer
 Source401:      darkcubesecureboot1.cer
@@ -91,7 +91,6 @@ cp %{SOURCE201} ./docs
 install -d -m 0755 %{buildroot}%{_sysconfdir}
 echo "%{distro} release %{major}.%{minor}%{?beta: %{beta}} (%{release_name})" > %{buildroot}%{_sysconfdir}/darkcube-release
 ln -s darkcube-release %{buildroot}%{_sysconfdir}/system-release
-ln -s darkcube-release %{buildroot}%{_sysconfdir}/redhat-release
 
 %global dist_vendor DarkCube OS Foundation
 %global dist_name   %{distro}
@@ -108,12 +107,10 @@ NAME="%{dist_name}"
 VERSION="%{major}.%{minor} (%{release_name})"
 RELEASE_TYPE=%{release_type}
 ID="darkcube"
-ID_LIKE="rhel centos fedora"
 VERSION_ID="%{major}.%{minor}"
 PLATFORM_ID="platform:el%{major}"
 PRETTY_NAME="%{distro} %{major}.%{minor}%{?beta: %{beta}} (%{release_name})"
 ANSI_COLOR="0;34"
-LOGO="fedora-logo-icon"
 CPE_NAME="cpe:/o:darkcube:darkcube:%{major}.%{minor}"
 HOME_URL="%{dist_home_url}"
 DOCUMENTATION_URL="https://wiki.darkcube.org/"
@@ -168,7 +165,6 @@ install -p -c -m 0644 darkcube-release.conf %{buildroot}%{_sysconfdir}/dnf/prote
 rm -f darkcube-release.conf
 
 install -d -m 0755 %{buildroot}%{_datadir}/darkcube-release
-ln -s darkcube-release %{buildroot}%{_datadir}/redhat-release
 install -p -m 0644 %{SOURCE200} %{buildroot}%{_datadir}/darkcube-release/
 
 install -d -m 0755 %{buildroot}%{_prefix}/lib/systemd/system-preset/
@@ -184,7 +180,6 @@ mkdir -p %{buildroot}/%{_prefix}/lib/sysctl.d/
 install -m 0644 %{SOURCE304} %{buildroot}/%{_prefix}/lib/sysctl.d/
 
 mkdir %{buildroot}%{_sysconfdir}/yum.repos.d
-touch %{buildroot}%{_sysconfdir}/yum.repos.d/redhat.repo
 
 install -d -m 0755 %{buildroot}%{_sysconfdir}/pki/sb-certs/
 install -d -m 0755 %{buildroot}%{_datadir}/pki/sb-certs/
@@ -271,7 +266,6 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 
 %files
 %license docs/LICENSE
-%{_sysconfdir}/redhat-release
 %{_sysconfdir}/system-release
 %{_sysconfdir}/darkcube-release
 %config(noreplace) %{_sysconfdir}/os-release
@@ -281,14 +275,12 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %dir %{_sysconfdir}/issue.d
 %{_sysconfdir}/dnf/protected.d/darkcube-release.conf
 %dir %{_sysconfdir}/yum.repos.d
-%ghost %{_sysconfdir}/yum.repos.d/redhat.repo
 %{_rpmmacrodir}/macros.dist
-%{_datadir}/redhat-release
 %{_datadir}/darkcube-release
 %{_prefix}/lib/os-release
 %{_prefix}/lib/systemd/system-preset/*
 %{_prefix}/lib/systemd/user-preset/*
-%{_prefix}/lib/sysctl.d/50-redhat.conf
+%{_prefix}/lib/sysctl.d/50-darkcube.conf
 %ifarch x86_64_v2
 %config(noreplace) %{_sysconfdir}/rpm/macros.x86_64_v2
 %endif

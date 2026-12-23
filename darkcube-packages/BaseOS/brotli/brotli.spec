@@ -7,7 +7,7 @@ License:        MIT
 URL:            https://github.com/google/brotli
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-Patch1:         RHEL-32153-kBrotliBitMask-bounds.patch
+Patch1:         darkcube-32153-kBrotliBitMask-bounds.patch
 Patch2:          CVE-2025-6176-brotli-1234.patch
 Patch3:          output_buffer_limit-alias.patch
 Patch4:          CVE-2026-111497-detect-invalid-stream.patch

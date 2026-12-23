@@ -17,7 +17,7 @@ Source5: systemd-sysusers.conf
 Source6: systemd-tmpfiles.conf
 Source7: 99-prefixlen
 
-Patch1: dhcpcd-RHEL-72083.patch
+Patch1: dhcpcd-darkcube-72083.patch
 Patch2: dhcpcd-CVE-2026-14258.patch
 
 BuildRequires: gcc

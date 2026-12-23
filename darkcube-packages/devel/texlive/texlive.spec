@@ -768,7 +768,7 @@ Patch37: texlive-base-libpaperv2.patch
 
 Patch44: texlive-base-20220321-pdf-header-order-fix.patch
 
-Patch45: texlive-fedora-texmfcnf.lua.patch
+Patch45: texlive-darkcube-texmfcnf.lua.patch
 
 Patch46: texlive-base-20230311-fix-scripts.patch
 
@@ -24788,7 +24788,7 @@ xz -dc %{SOURCE5717} | tar x -C %{buildroot}%{_texdir}/texmf-dist
 pushd %{buildroot}%{_texdir}/texmf-dist
 patch -p1 < %{_sourcedir}/texlive-20190410-tlmgr-ignore-warning.patch
 
-patch -p1 < %{_sourcedir}/texlive-fedora-texmfcnf.lua.patch
+patch -p1 < %{_sourcedir}/texlive-darkcube-texmfcnf.lua.patch
 
 patch -p1 < %{_sourcedir}/texlive-base-20230311-fix-scripts.patch
 popd

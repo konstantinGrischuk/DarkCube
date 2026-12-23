@@ -17,9 +17,9 @@ License: BSD-3-Clause
 URL: http://corosync.github.io/corosync/
 Source0: https://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-%{version}%{?gittarver}.tar.gz
 
-Patch0: RHEL-163803-totemsrp-Return-error-if-sanity-check-fails.patch
-Patch1: RHEL-163824-totemsrp-Fix-integer-overflow-in-memb_join_sanity.patch
-Patch2: RHEL-251530-totempg-Replace-assert-with-check-in-deliver_fn.patch
+Patch0: darkcube-163803-totemsrp-Return-error-if-sanity-check-fails.patch
+Patch1: darkcube-163824-totemsrp-Fix-integer-overflow-in-memb_join_sanity.patch
+Patch2: darkcube-251530-totempg-Replace-assert-with-check-in-deliver_fn.patch
 
 Requires: corosynclib%{?_isa} = %{version}-%{release}
 

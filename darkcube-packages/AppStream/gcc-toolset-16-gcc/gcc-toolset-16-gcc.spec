@@ -322,7 +322,7 @@ Patch3014: gcc16-dg-ice-fixes.patch
 Patch3015: 0018-Use-CXX11-ABI.patch
 Patch3017: 0020-more-fixes.patch
 Patch3018: 0021-libstdc++-disable-tests.patch
-Patch3019: gcc16-RHEL-150603.patch
+Patch3019: gcc16-darkcube-150603.patch
 
 Patch9002: gcc16-nonshared-hidden.patch
 

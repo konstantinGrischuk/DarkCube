@@ -25,7 +25,7 @@ Patch03: 0003-Use-DBROOT-in-iscsi-starter.-Include-iscsi-starter-i.patch
 Patch04: 0004-fix-systemctl-path-in-iscsi-starter.service.patch
 
 Patch05: 0005-improved-onboot-and-shutdown-services.patch
-Patch06: 0006-iscsid.conf-Fedora-Red-Hat-defaults.patch
+Patch06: 0006-iscsid.conf-darkcube-Red-Hat-defaults.patch
 Patch07: 0007-Disable-Data-Digests.patch
 Patch08: 0008-Revert-iscsiadm-return-error-when-login-fails.patch
 Patch09: 0009-Coverity-scan-fixes.patch

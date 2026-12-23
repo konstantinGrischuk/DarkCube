@@ -14,7 +14,7 @@ URL:            http://www.mesa3d.org
 Source0:        https://archive.mesa3d.org/mesa-%{ver}.tar.xz
 Source1:        Mesa-MLAA-License-Clarification-Email.txt
 
-Patch01:        0001-c11-threads-fix-build-on-fedora-44.patch
+Patch01:        0001-c11-threads-fix-build-on-darkcube-44.patch
 
 Patch1001: cd129dbf8af2d16b1243f2ce287ff69c6a5dc557.patch
 

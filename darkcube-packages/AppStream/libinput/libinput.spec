@@ -17,7 +17,7 @@ Source2:        commitid
 Source0:        https://gitlab.freedesktop.org/libinput/libinput/-/archive/%{version}/libinput-%{version}.tar.bz2
 %endif
 
-Patch0002:      0001-RHEL-map-dials-to-rings-on-the-Intuos-Pro-3rd-Gen-de.patch
+Patch0002:      0001-darkcube-map-dials-to-rings-on-the-Intuos-Pro-3rd-Gen-de.patch
 Patch0003:      0001-util-sanitize-control-characters-in-str_sanitize.patch
 Patch0004:      0002-libinput-device-group-sanitize-phys-before-printing-.patch
 Patch0005:      0003-util-fix-possible-return-of-unsanitized-input-in-str.patch

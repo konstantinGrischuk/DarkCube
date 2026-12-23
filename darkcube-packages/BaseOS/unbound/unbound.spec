@@ -58,12 +58,12 @@ Source21: remote-control.conf
 Source22: unbound-as112-networks.conf
 Source23: unbound-local-root.conf
 Source24: remote-control-include.conf
-Source25: fedora-defaults.conf
+Source25: darkcube-defaults.conf
 Source26: module-setup.sh
 Source27: unbound-initrd.conf
 Source30: tmpfiles-unbound-libs.conf
 
-Patch1: unbound-fedora-config.patch
+Patch1: unbound-darkcube-config.patch
 Patch2: unbound-1.26.0-disabled-ipsecmod-fix.patch
 Patch3: unbound-1.26.1-CVE-2026-82717-test.patch
 

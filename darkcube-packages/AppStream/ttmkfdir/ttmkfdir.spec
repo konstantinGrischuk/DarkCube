@@ -15,7 +15,7 @@ Patch7: ttmkfdir-3.0.9-encoding-dir.patch
 Patch8: ttmkfdir-3.0.9-font-scale.patch
 Patch9: ttmkfdir-3.0.9-bug434301.patch
 Patch10:ttmkfdir-3.0.9-freetype-header-fix2.patch
-Patch11:ttmkfdir-3.0.9-fedora-ldflags.patch
+Patch11:ttmkfdir-3.0.9-darkcube-ldflags.patch
 Patch12:ttmkfdir-3.0.9-tag.patch
 Source10: ttmkfdir.1
 

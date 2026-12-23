@@ -12,7 +12,7 @@ License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Archive-Tar
 Source0:        https://cpan.metacpan.org/authors/id/B/BI/BINGOS/Archive-Tar-%{version}.tar.gz
 Patch0:         Archive-Tar-2.02-Do-not-sleep-in-Makefile.PL.patch
-Patch1:         RHEL-181651.patch
+Patch1:         darkcube-181651.patch
 Patch2:         perl-Archive-Tar-3.02-CVE-2026-9538.patch
 BuildArch:      noarch
 BuildRequires:  coreutils

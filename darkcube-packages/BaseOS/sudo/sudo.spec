@@ -26,7 +26,7 @@ Patch2: 0002-sudo-conf.patch
 Patch3: 0003-rebuild_env-Avoid-setting-SHELL-twice-for-sudo-i.patch
 Patch4: 0004-cve-2026-35535.patch
 Patch5: 0005-exec_pty-Treat-a-socketpair-for-stdin-stdout-same-as.patch
-Patch6: 0006-RHEL-215573-dot-dot.patch
+Patch6: 0006-darkcube-215573-dot-dot.patch
 Patch7: 0007-cve-2026-82474.patch
 Patch8: 0008-cve-2026-96512.patch
 

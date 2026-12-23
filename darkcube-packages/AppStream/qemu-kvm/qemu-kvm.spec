@@ -157,12 +157,12 @@ Source41: IORT.its_off
 Source42: IORT.smmuv3-dev
 Source43: IORT.smmuv3-legacy
 
-Patch0004: 0004-Initial-redhat-build.patch
-Patch0005: 0005-Enable-disable-devices-for-RHEL.patch
+Patch0004: 0004-Initial-darkcube-build.patch
+Patch0005: 0005-Enable-disable-devices-for-darkcube.patch
 Patch0006: 0006-Machine-type-related-general-changes.patch
 Patch0007: 0007-meson-temporarily-disable-Wunused-function.patch
 Patch0008: 0008-Remove-upstream-machine-types-for-aarch64-s390x-and-.patch
-Patch0009: 0009-Adapt-versioned-machine-type-macros-for-RHEL.patch
+Patch0009: 0009-Adapt-versioned-machine-type-macros-for-darkcube.patch
 Patch0010: 0010-Increase-deletion-schedule-to-4-releases.patch
 Patch0011: 0011-Add-downstream-aarch64-versioned-virt-machine-types.patch
 Patch0012: 0012-Add-downstream-s390x-versioned-s390-ccw-virtio-machi.patch
@@ -182,13 +182,13 @@ Patch25: kvm-target-i386-add-compatibility-property-for-arch_capa.patch
 Patch26: kvm-target-i386-add-compatibility-property-for-pdcm-feat.patch
 Patch27: kvm-qapi-machine-s390x-add-QAPI-event-SCLP_CPI_INFO_AVAI.patch
 Patch28: kvm-tests-functional-add-tests-for-SCLP-event-CPI.patch
-Patch29: kvm-redhat-Add-new-rhel9.8.0-and-rhel10.2.0-machine-type.patch
+Patch29: kvm-darkcube-Add-new-darkcube9.8.0-and-darkcube10.2.0-machine-type.patch
 Patch30: kvm-vfio-rename-field-to-num_initial_regions.patch
 Patch31: kvm-vfio-only-check-region-info-cache-for-initial-region.patch
-Patch32: kvm-arm-create-new-rhel-10.2-specific-virt-machine-type.patch
-Patch33: kvm-arm-create-new-rhel-9.8-specific-virt-machine-type.patch
-Patch34: kvm-x86-create-new-rhel-10.2-specific-pc-q35-machine-typ.patch
-Patch35: kvm-x86-create-new-rhel-9.8-specific-pc-q35-machine-type.patch
+Patch32: kvm-arm-create-new-darkcube-10.2-specific-virt-machine-type.patch
+Patch33: kvm-arm-create-new-darkcube-9.8-specific-virt-machine-type.patch
+Patch34: kvm-x86-create-new-darkcube-10.2-specific-pc-q35-machine-typ.patch
+Patch35: kvm-x86-create-new-darkcube-9.8-specific-pc-q35-machine-type.patch
 Patch36: kvm-rh-enable-CONFIG_USB_STORAGE_BOT.patch
 Patch37: kvm-io-move-websock-resource-release-to-close-method.patch
 Patch38: kvm-io-fix-use-after-free-in-websocket-handshake-code.patch
@@ -251,10 +251,10 @@ Patch94: kvm-qemu-img-info-Optionally-show-block-limits.patch
 Patch95: kvm-qemu-img-info-Add-cache-mode-option.patch
 Patch96: kvm-rh-configs-enable-CONFIG_TDX-for-x86_64.patch
 Patch97: kvm-block-Fix-BDS-use-after-free-during-shutdown.patch
-Patch98: kvm-fix-pc_rhel_10_2_compat_len.patch
+Patch98: kvm-fix-pc_darkcube_10_2_compat_len.patch
 Patch99: kvm-q35-increase-default-tseg-size.patch
 Patch100: kvm-hw-intc-ioapic-Fix-ACCEL_KERNEL_GSI_IRQFD_POSSIBLE-t.patch
-Patch101: kvm-redhat-allow-5-level-paging-for-TDX-VMs.patch
+Patch101: kvm-darkcube-allow-5-level-paging-for-TDX-VMs.patch
 Patch102: kvm-rbd-Run-co-BH-CB-in-the-coroutine-s-AioContext.patch
 Patch103: kvm-curl-Fix-coroutine-waking.patch
 Patch104: kvm-block-io-Take-reqs_lock-for-tracked_requests.patch

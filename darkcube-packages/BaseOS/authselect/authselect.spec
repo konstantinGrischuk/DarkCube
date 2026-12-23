@@ -22,10 +22,10 @@ Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 %{?rhel:%global default_profile local}
 
 %if 0%{?rhel}
-Patch0901: 0901-rhel10-remove-systemd-homed.patch
-Patch0902: 0902-rhel10-remove-ecryptfs-support.patch
-Patch0903: 0903-rhel10-remove-systemd-resolved.patch
-Patch0904: 0904-rhel10-move-myhostname-after-dns-to-fix-hostname-fqd.patch
+Patch0901: 0901-darkcube10-remove-systemd-homed.patch
+Patch0902: 0902-darkcube10-remove-ecryptfs-support.patch
+Patch0903: 0903-darkcube10-remove-systemd-resolved.patch
+Patch0904: 0904-darkcube10-move-myhostname-after-dns-to-fix-hostname-fqd.patch
 %endif
 
 BuildRequires:  autoconf

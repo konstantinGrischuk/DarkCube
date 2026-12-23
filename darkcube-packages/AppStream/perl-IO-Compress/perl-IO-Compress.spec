@@ -14,7 +14,7 @@ Summary:        Read and write compressed data
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/IO-Compress
 Source0:        https://cpan.metacpan.org/modules/by-module/IO/IO-Compress-%{version}.tar.gz
-Patch0:         RHEL-180415.patch
+Patch0:         darkcube-180415.patch
 BuildArch:      noarch
 BuildRequires:  coreutils
 BuildRequires:  findutils

@@ -5,7 +5,7 @@ Release:	28%{?dist}
 License:	LGPL-2.1-or-later
 URL:		http://fallabs.com/tokyocabinet/
 Source:		http://fallabs.com/%{name}/%{name}-%{version}.tar.gz
-Patch0:		tokyocabinet-fedora.patch
+Patch0:		tokyocabinet-darkcube.patch
 Patch1:		tokyocabinet-manhelp.patch
 BuildRequires: make
 BuildRequires:	pkgconfig zlib-devel bzip2-devel autoconf gcc

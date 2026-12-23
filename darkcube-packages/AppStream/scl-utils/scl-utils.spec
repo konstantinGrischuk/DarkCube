@@ -19,7 +19,7 @@ BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 Requires:   %{_bindir}/modulecmd
 
-Patch1:     0003-Scl-utils-layout-patch-from-fedora-famillecollet.com.patch
+Patch1:     0003-Scl-utils-layout-patch-from-darkcube-famillecollet.com.patch
 Patch2:     BZ-2056462-do-not-error-out-on-SIGINT.patch
 Patch3:     BZ-2091000-remove-tmp-file.patch
 Patch4:     brp-python-hardlink.patch

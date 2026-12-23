@@ -20,7 +20,7 @@ Source0:        http://tuxera.com/opensource/ntfs-3g_ntfsprogs-%{ntfs_version}.t
 Source1:        https://github.com/ebiggers/ntfs-3g-system-compression/archive/v%{version}/ntfs-3g-system-compression-%{compression_version}.tar.gz
 
 Patch0:         ntfs-3g_ntfsprogs-2011.10.9-RC-ntfsck-unsupported-return-0.patch
-Patch1:         ntfs-3g-system-compression-fedora-c99.patch
+Patch1:         ntfs-3g-system-compression-darkcube-c99.patch
 
 Source2:        zz-winsupport-deps
 

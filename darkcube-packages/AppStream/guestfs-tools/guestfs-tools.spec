@@ -31,8 +31,8 @@ Source2:       libguestfs.keyring
 
 Source3:       copy-patches.sh
 
-Patch0001:     0001-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
-Patch0002:     0002-RHEL-builder-Disable-opensuse-repository.patch
+Patch0001:     0001-darkcube-Reject-use-of-libguestfs-winsupport-features-ex.patch
+Patch0002:     0002-darkcube-builder-Disable-opensuse-repository.patch
 
 BuildRequires: autoconf, automake, libtool, gettext-devel
 BuildRequires: gcc, gcc-c++

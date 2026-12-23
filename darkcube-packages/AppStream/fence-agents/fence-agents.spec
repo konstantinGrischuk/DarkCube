@@ -65,7 +65,7 @@ Source1602: python-string-utils-1.0.0.tar.gz
 Source1603: websocket-client-1.7.0.tar.gz
 
 Patch0: build-pythonpath.patch
-Patch1: RHEL-76495-fence_azure_arm-use-azure-identity.patch
+Patch1: darkcube-76495-fence_azure_arm-use-azure-identity.patch
 Patch2: ha-cloud-support-aliyun.patch
 Patch3: ha-cloud-support-aws.patch
 Patch4: ha-cloud-support-azure.patch
@@ -73,25 +73,25 @@ Patch5: ha-cloud-support-google.patch
 Patch6: bundled-kubevirt.patch
 Patch7: bundled-pycurl.patch
 Patch8: bundled-suds.patch
-Patch9: RHEL-83520-fence_ibm_vpc-refresh-bearer-token.patch
-Patch10: RHEL-79799-fence_sbd-get-devices-from-SBD_DEVICE-if-devices-parameter-isnt-set.patch
-Patch11: RHEL-68322-1-fence_nutanix_ahv-handle-api-rate-limits.patch
-Patch12: RHEL-68322-2-fence_nutanix_ahv-update-metadata.patch
-Patch13: RHEL-88569-fence_ibm_powervs-fix-plaintext-token-file-support.patch
-Patch14: RHEL-95379-fence_kubevirt-force-off.patch
-Patch15: RHEL-107504-fence_ibm_vpc-add-apikey-file-support.patch
-Patch16: RHEL-78241-fence_aws-add-skipshutdown-parameter.patch
-Patch17: RHEL-114752-fence_ibm_powervs-update-api-type-description.patch
-Patch18: RHEL-128925-fence_gce-fix-node-list-limit.patch
-Patch19: RHEL-125959-fence_virt-print-errors-to-stderr.patch
-Patch20: RHEL-145086-fence_ibm_vpc-fix-missing-statuses.patch
-Patch21: RHEL-170614-fence_virtd-fix-discard-const-error-with-GCC-16.patch
-Patch22: RHEL-81658-fence_kubevirt-report-Succeeded-and-Failed-as-OFF.patch
-Patch23: RHEL-140160-fence_ibm_vpc-set-proxy-when-token-is-expired-as-well.patch
-Patch24: RHEL-155007-fence_openstack-fix-list-action-to-avoid-timeout-with-large-number-of-VMs.patch
-Patch25: RHEL-191488-1-fence_vmware_rest-add-token-based-authentication.patch
-Patch26: RHEL-191488-2-fence_vmware_rest-remove-static-token-option.patch
-Patch27: RHEL-219431-fence_gce-fail-immediately-with-import-error.patch
+Patch9: darkcube-83520-fence_ibm_vpc-refresh-bearer-token.patch
+Patch10: darkcube-79799-fence_sbd-get-devices-from-SBD_DEVICE-if-devices-parameter-isnt-set.patch
+Patch11: darkcube-68322-1-fence_nutanix_ahv-handle-api-rate-limits.patch
+Patch12: darkcube-68322-2-fence_nutanix_ahv-update-metadata.patch
+Patch13: darkcube-88569-fence_ibm_powervs-fix-plaintext-token-file-support.patch
+Patch14: darkcube-95379-fence_kubevirt-force-off.patch
+Patch15: darkcube-107504-fence_ibm_vpc-add-apikey-file-support.patch
+Patch16: darkcube-78241-fence_aws-add-skipshutdown-parameter.patch
+Patch17: darkcube-114752-fence_ibm_powervs-update-api-type-description.patch
+Patch18: darkcube-128925-fence_gce-fix-node-list-limit.patch
+Patch19: darkcube-125959-fence_virt-print-errors-to-stderr.patch
+Patch20: darkcube-145086-fence_ibm_vpc-fix-missing-statuses.patch
+Patch21: darkcube-170614-fence_virtd-fix-discard-const-error-with-GCC-16.patch
+Patch22: darkcube-81658-fence_kubevirt-report-Succeeded-and-Failed-as-OFF.patch
+Patch23: darkcube-140160-fence_ibm_vpc-set-proxy-when-token-is-expired-as-well.patch
+Patch24: darkcube-155007-fence_openstack-fix-list-action-to-avoid-timeout-with-large-number-of-VMs.patch
+Patch25: darkcube-191488-1-fence_vmware_rest-add-token-based-authentication.patch
+Patch26: darkcube-191488-2-fence_vmware_rest-remove-static-token-option.patch
+Patch27: darkcube-219431-fence_gce-fail-immediately-with-import-error.patch
 
 %global supportedagents amt_ws apc apc_snmp bladecenter brocade cisco_mds cisco_ucs drac5 eaton_snmp emerson eps hpblade ibmblade ibm_powervs ibm_vpc ifmib ilo ilo_moonshot ilo_mp ilo_ssh intelmodular ipdu ipmilan kdump kubevirt lpar mpath nutanix_ahv redfish rhevm rsa rsb sbd scsi vmware_rest vmware_soap wti
 %ifarch x86_64

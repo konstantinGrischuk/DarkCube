@@ -7,7 +7,7 @@ URL: http://sourceforge.net/projects/pnm2ppa
 Source: http://download.sourceforge.net/pnm2ppa/pnm2ppa-%{version}.tar.gz
 Source1: http://www.httptech.com/ppa/files/ppa-0.8.6.tar.gz
 Patch1: pbm2ppa-20000205.diff
-Patch2: pnm2ppa-redhat.patch
+Patch2: pnm2ppa-darkcube.patch
 Patch3: pnm2ppa-coverity-return-local.patch
 Patch4: pnm2ppa-gcc10.patch
 Patch5: pnm2ppa-ldflags.patch

@@ -49,9 +49,9 @@ URL:            https://github.com/rpm-software-management/dnf-plugins-core
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch1:         0001-needs-restarting-Revert-using-systemd-start-time.patch
 Patch2:         0002-spec-Fix-symbolic-links-to-packaged-files.patch
-Patch3:         0003-build-Disable-debug-plugin-on-Fedora-40-and-RHEL-9.patch
+Patch3:         0003-build-Disable-debug-plugin-on-darkcube-40-and-darkcube-9.patch
 Patch4:         0004-s-Differnt-Different.patch
-Patch5:         0005-Enable-leaves-and-show-leaves-plugins-for-RHEL.patch
+Patch5:         0005-Enable-leaves-and-show-leaves-plugins-for-darkcube.patch
 Patch6:         0006-needs-restarting-Add-exclude-services.patch
 Patch7:         0007-needs-restarting-Add-exclude-services-to-man-page.patch
 Patch8:         0008-needs-restarting-Get-boot-time-from-systemd-UnitsLoa.patch

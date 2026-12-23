@@ -38,7 +38,7 @@ Patch0: sane-backends-1.0.25-udev.patch
 Patch1: sane-backends-1.0.23-soname.patch
 Patch2: sane-backends-1.0.23-sane-config-multilib.patch
 Patch3: sane-genesys-plustek7600i-8100-support.patch
-Patch4: sane-backends-1.2.1-fedora-c99.patch
+Patch4: sane-backends-1.2.1-darkcube-c99.patch
 Patch5: sane-backends-1.2.1-libxml2-2.12.0.patch
 
 URL: http://www.sane-project.org

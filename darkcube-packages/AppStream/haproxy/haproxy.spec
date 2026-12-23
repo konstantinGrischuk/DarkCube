@@ -21,8 +21,8 @@ Source3:        %{name}.logrotate
 Source4:        %{name}.sysconfig
 Source5:        %{name}.sysusers
 Source6:        halog.1
-Patch0:         RHEL-126653-CVE-2025-11230-fix-denial-of-service-vulnerability-in-mjson-library.patch
-Patch1:         RHEL-170588-peers-fix-OOB-heap-write-in-dictionary-cache-update.patch
+Patch0:         darkcube-126653-CVE-2025-11230-fix-denial-of-service-vulnerability-in-mjson-library.patch
+Patch1:         darkcube-170588-peers-fix-OOB-heap-write-in-dictionary-cache-update.patch
 
 BuildRequires:  gcc
 BuildRequires:  lua-devel

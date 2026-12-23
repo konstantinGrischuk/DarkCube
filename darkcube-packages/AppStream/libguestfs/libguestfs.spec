@@ -48,10 +48,10 @@ Source8:       copy-patches.sh
 
 BuildRequires: git
 
-Patch0001:     0001-RHEL-Disable-unsupported-remote-drive-protocols-RHBZ.patch
-Patch0002:     0002-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
-Patch0003:     0003-RHEL-appliance-init-Run-depmod-a-to-rebuild-kernel-m.patch
-Patch0004:     0004-RHEL-Use-alternate-location-for-qemu-kvm-in-direct-b.patch
+Patch0001:     0001-darkcube-Disable-unsupported-remote-drive-protocols-RHBZ.patch
+Patch0002:     0002-darkcube-Reject-use-of-libguestfs-winsupport-features-ex.patch
+Patch0003:     0003-darkcube-appliance-init-Run-depmod-a-to-rebuild-kernel-m.patch
+Patch0004:     0004-darkcube-Use-alternate-location-for-qemu-kvm-in-direct-b.patch
 Patch0005:     0005-generator-Point-deprecated-SELinux-functions-to-gues.patch
 Patch0006:     0006-tests-relabel-Add-a-new-test-for-setfiles.patch
 Patch0007:     0007-tests-relabel-test-setfiles.py-Add-verbose-logging.patch

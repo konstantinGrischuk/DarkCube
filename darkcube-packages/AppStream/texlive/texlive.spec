@@ -820,7 +820,7 @@ Patch101: etex-addlanguage-fix-bz1215257.patch
 Patch108: texlive-2017-xepersian-python.patch
 Patch109: texlive-2021-py3-and-pep8.patch
 Patch110: tabu-update-to-git-930bc77.patch
-Patch111: texlive-2024-fedora-texmfcnf.lua.patch
+Patch111: texlive-2024-darkcube-texmfcnf.lua.patch
 
 %description
 The TeX Live software distribution offers a complete TeX system for a
@@ -24340,7 +24340,7 @@ done
 pushd %{buildroot}%{_texdir}/texmf-dist
 patch -p1 < %{_sourcedir}/texlive-20190410-tlmgr-ignore-warning.patch
 
-patch -p1 < %{_sourcedir}/texlive-2024-fedora-texmfcnf.lua.patch
+patch -p1 < %{_sourcedir}/texlive-2024-darkcube-texmfcnf.lua.patch
 
 patch -p1 < %{_sourcedir}/texlive-base-20230311-fix-scripts.patch
 popd

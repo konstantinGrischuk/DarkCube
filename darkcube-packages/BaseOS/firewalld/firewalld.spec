@@ -5,7 +5,7 @@ Release: 4%{?dist}
 URL:     http://www.firewalld.org
 License: GPL-2.0-or-later
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.bz2
-Patch1: 0001-RHEL-only-Add-cockpit-by-default-to-some-zones.patch
+Patch1: 0001-darkcube-only-Add-cockpit-by-default-to-some-zones.patch
 Patch2: 0002-v2.5.0-fix-firewall-cmd-handle-no-options-when-not-r.patch
 Patch3: 0003-v2.5.0-test-integration-podman-strict-forward-ports-.patch
 BuildArch: noarch

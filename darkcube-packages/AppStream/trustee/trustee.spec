@@ -31,7 +31,7 @@ Patch: 0001-restrict-workspace-members-to-kbs-only.patch
 Patch: 0002-kbs-remove-built-in-attestation-service-for-lightwei.patch
 Patch: 0003-kbs-replace-concat-kdf-dependency-with-internal-impl.patch
 Patch: 0004-Refactor-kbs-replace-jwt-simple-with-jsonwebtoken-in.patch
-Patch: 0005-Refactor-deps-align-crate-versions-with-Fedora-upstr.patch
+Patch: 0005-Refactor-deps-align-crate-versions-with-darkcube-upstr.patch
 Patch: 0006-replace-derivative-with-educe-for-debug-derivation.patch
 Patch: 0007-replace-git-dependencies-with-path-registry-deps-for.patch
 Patch: 0008-guard-RVPS-import-in-config-tests.patch

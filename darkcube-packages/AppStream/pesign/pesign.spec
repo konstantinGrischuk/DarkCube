@@ -57,6 +57,7 @@ well as other associated tools.
 
 %prep
 %setup -q -T -b 0
+sed -i 's/x86_64-redhat-linux/x86_64-darkcube-linux/g' Make.defaults
 %setup -q -T -D -c -n pesign-%{version}/ -a 1
 git init
 git config user.email "pesign-owner@fedoraproject.org"

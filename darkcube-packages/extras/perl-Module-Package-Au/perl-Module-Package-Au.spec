@@ -30,7 +30,7 @@ files based on Module::Package.
 %prep
 %setup -q -n Module-Package-Au-%{version}
 mkdir -p inc/Module/Package && cp lib/Module/Package/Au.pm inc/Module/Package/Au.pm
-sed -i '/Module::Install::ReadmeMarkdownFromPod/d; /Module::Install::GithubMeta/d; /Module::Install::ReadmeFromPod/d; /Pod::Markdown/d; /readme_markdown_from/d' lib/Module/Package/Au.pm
+sed -i '/Module::Install::ReadmeMarkdownFromPod/d; /Pod::Markdown/d; /readme_markdown_from/d' lib/Module/Package/Au.pm
 sed -i '/requires/d; /readme_markdown_from/d' Makefile.PL
 rm -rf inc/*
 perl -i -ne 'print $_ unless m{^inc/}' MANIFEST

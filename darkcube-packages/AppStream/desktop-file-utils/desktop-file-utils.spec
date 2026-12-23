@@ -4,18 +4,15 @@ Version: 0.26
 Release: 15%{?dist}
 URL: https://www.freedesktop.org/software/desktop-file-utils
 Source0: https://www.freedesktop.org/software/desktop-file-utils/releases/%{name}-%{version}.tar.xz
-Source1: desktop-entry-mode-init.el
 Patch0:  desktop-file-utils-0.26-support-1.5.patch
 Patch1:  desktop-file-utils-0.26-validate.patch
 License: GPL-2.0-or-later
 
 BuildRequires: gcc
 BuildRequires: glib2-devel
-BuildRequires: emacs
 BuildRequires: meson
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
-Requires: emacs-filesystem
 
 %description
 .desktop files are used to describe an application for inclusion in
@@ -35,11 +32,6 @@ fixing it up in the process.
 %install
 %meson_install
 
-mkdir -p $RPM_BUILD_ROOT%{_emacs_sitelispdir}/desktop-file-utils
-mv $RPM_BUILD_ROOT%{_emacs_sitelispdir}/*.el* $RPM_BUILD_ROOT%{_emacs_sitelispdir}/desktop-file-utils
-install -Dpm 644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/desktop-entry-mode-init.el
-touch $RPM_BUILD_ROOT%{_emacs_sitestartdir}/desktop-entry-mode-init.elc
-
 %transfiletriggerin -- %{_datadir}/applications
 update-desktop-database &> /dev/null || :
 
@@ -54,6 +46,3 @@ update-desktop-database &> /dev/null || :
 %{_mandir}/man1/desktop-file-validate.1*
 %{_mandir}/man1/update-desktop-database.1*
 %{_mandir}/man1/desktop-file-edit.1*
-%{_emacs_sitestartdir}/desktop-entry-mode-init.el
-%ghost %{_emacs_sitestartdir}/desktop-entry-mode-init.elc
-%{_emacs_sitelispdir}/desktop-file-utils/

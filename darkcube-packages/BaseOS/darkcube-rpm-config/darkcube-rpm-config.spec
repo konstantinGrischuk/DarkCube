@@ -3,7 +3,7 @@
 Summary: DarkCube OS specific rpm configuration files
 Name: darkcube-rpm-config
 Version: %{baserelease}
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPL-1.0-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic AND Boehm-GC
 URL: https://src.fedoraproject.org/rpms/darkcube-rpm-config
 
@@ -97,6 +97,8 @@ Conflicts: gcc < 8.0.1-0.22
 Obsoletes: rpmautospec-rpm-macros < 0.6.3-2
 
 Provides: system-rpm-config = %{version}-%{release}
+Obsoletes:      redhat-rpm-config
+Provides:       redhat-rpm-config = %{version}-%{release}
 
 %global rrcdir /usr/lib/rpm/redhat
 

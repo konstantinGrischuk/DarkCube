@@ -12,6 +12,9 @@ ExclusiveArch:  %{rust_arches}
 %global bootstrap_version 1.96.0
 %global bootstrap_channel 1.96.0
 %global bootstrap_date 2026-05-28
+%if ! %{defined bootstrap_arches}
+%global bootstrap_arches x86_64
+%endif
 
 %global wasi_libc_url https://github.com/WebAssembly/wasi-libc
 %global wasi_libc_ref wasi-sdk-32

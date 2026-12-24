@@ -1,8 +1,4 @@
-%define autorelease(e:s:pb:n) %{?-p:0.}%{lua:
-    release_number = 1;
-    base_release_number = tonumber(rpm.expand("%{?-b*}%{!?-b:1}"));
-    print(release_number + base_release_number - 1);
-}%{?-e:.%{-e*}}%{?-s:.%{-s*}}%{!?-n:%{?dist}}.alma.1
+%define autorelease(e:s:pb:n) 1%{?dist}
 
 %global maj_ver 22
 %global min_ver 1
@@ -188,7 +184,7 @@ end
 %if 0%{?rhel} == 8
 %bcond_with use_lld
 %else
-%bcond_without use_lld
+%bcond_with use_lld
 %endif
 
 %if %{with pgo} && %{without use_lld}
@@ -433,8 +429,6 @@ BuildRequires:	gcc
 BuildRequires:	gcc-c++
 %if %{defined host_clang_maj_ver}
 BuildRequires:	clang(major) = %{host_clang_maj_ver}
-%else
-BuildRequires:	clang
 %endif
 BuildRequires:	cmake
 BuildRequires:	chrpath

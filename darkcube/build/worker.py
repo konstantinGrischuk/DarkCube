@@ -958,6 +958,10 @@ def _ensure_chroot_for(profile=None):
     _clean_profile_mounts(profile, _log)
 
     if mocksetup.chroot_ready_for(profile):
+        try:
+            mocksetup.chroot_upgrade(profile, log=_log)
+        except Exception as e:
+            _log("chroot upgrade: " + str(e))
         return True
 
     # 2. chroot не готов — создаём

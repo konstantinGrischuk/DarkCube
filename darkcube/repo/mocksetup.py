@@ -493,6 +493,23 @@ def chroot_ready_for(profile=None):
     return os.path.isdir(root) and os.path.isdir(os.path.join(root, "usr"))
 
 
+def chroot_upgrade(profile=None, log=print, timeout=1800):
+    """Приводит chroot к нашим пакетам (dnf -y upgrade через mock --shell)."""
+    prof = profile or PROFILE_NAME
+    cmd = ["mock", "-r", prof, "--shell"]
+    env = dict(os.environ)
+    env["LANG"] = "C.UTF-8"
+    try:
+        pr = subprocess.run(cmd, input="dnf -y --setopt=best=0 upgrade --allowerasing\nexit\n", stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "таймаут upgrade", "profile": prof}
+    except OSError as e:
+        return {"ok": False, "error": str(e), "profile": prof}
+    out = pr.stdout or ""
+    return {"ok": pr.returncode == 0, "profile": prof, "tail": out[-400:]}
+
+
 def chroot_init(profile=None, log=print, timeout=3600):
     """Инициализирует chroot через mock --init.
 
@@ -501,6 +518,10 @@ def chroot_init(profile=None, log=print, timeout=3600):
     prof = profile or PROFILE_NAME
 
     if chroot_ready_for(prof):
+        try:
+            chroot_upgrade(prof, log=log)
+        except Exception as e:
+            log("upgrade chroot: " + str(e))
         return {"ok": True, "already": True, "profile": prof}
 
     log("инициализация chroot: " + prof)
@@ -531,4 +552,10 @@ def chroot_init(profile=None, log=print, timeout=3600):
 
     ok = chroot_ready_for(prof)
     log("chroot готов: " + prof if ok else "chroot не создан: " + prof)
+    if ok:
+        try:
+            res = chroot_upgrade(prof, log=log)
+            log("chroot upgrade: " + ("ok" if res.get("ok") else str(res.get("error"))))
+        except Exception as e:
+            log("chroot upgrade: " + str(e))
     return {"ok": ok, "profile": prof, "created": ok}

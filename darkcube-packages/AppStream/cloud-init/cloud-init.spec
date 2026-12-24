@@ -36,6 +36,14 @@ BuildArch:      noarch
 
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-setuptools
+BuildRequires:  python3-jinja2
+BuildRequires:  python3-markupsafe
+BuildRequires:  python3-pyyaml
+BuildRequires:  python3-requests
+BuildRequires:  python3-urllib3
+BuildRequires:  python3-idna
+BuildRequires:  python3-certifi
 BuildRequires:  pkgconfig(systemd)
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
@@ -89,8 +97,6 @@ sed -i -e 's|#!/usr/bin/python||' cloudinit/cmd/main.py
 find tests/ -type f | xargs sed -i s/unittest2/unittest/
 find tests/ -type f | xargs sed -i s/assertItemsEqual/assertCountEqual/
 
-%generate_buildrequires
-%pyproject_buildrequires
 
 %build
 %py3_build

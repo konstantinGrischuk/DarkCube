@@ -63,6 +63,7 @@ with "%{_libexecdir}/%{name}/test".
 
 %prep
 %setup -q -n generators-%{version}
+for F in Makefile.PL META.yml META.json template/bin/perl.req; do sed -i 's/Fedora::VSP/DarkCube::VSP/g' $F 2>/dev/null || true; done
 for F in t/*.t; do
     perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
     chmod +x "$F"

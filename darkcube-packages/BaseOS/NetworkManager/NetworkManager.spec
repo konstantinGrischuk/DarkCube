@@ -136,7 +136,7 @@ Release: 4%{?dist}
 
 %define _lto_cflags %{nil}
 
-Source: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/%{version_no_tilde}/downloads/%{name}-%{version_no_tilde}.tar.xz
+Source: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz
 Source1: NetworkManager.conf
 Source2: 00-server.conf
 Source4: 20-connectivity-darkcube.conf
@@ -500,7 +500,7 @@ Preferably use nmcli instead.
 %endif
 
 %prep
-%autosetup -p1 -n NetworkManager-%{version_no_tilde}
+%autosetup -p1 -n NetworkManager-%{version}
 
 %build
 %meson \
@@ -680,8 +680,8 @@ rm -f %{buildroot}%{_unitdir}/NetworkManager-wait-online-initrd.service
 find %{buildroot}%{_datadir}/gtk-doc -exec touch --reference meson.build '{}' \+
 
 %if 0%{?__debug_package} && ! 0%{?flatpak}
-mkdir -p %{buildroot}%{_prefix}/src/debug/NetworkManager-%{version_no_tilde}
-cp valgrind.suppressions %{buildroot}%{_prefix}/src/debug/NetworkManager-%{version_no_tilde}
+mkdir -p %{buildroot}%{_prefix}/src/debug/NetworkManager-%{version}
+cp valgrind.suppressions %{buildroot}%{_prefix}/src/debug/NetworkManager-%{version}
 %endif
 
 %if %{with ifcfg_rh}

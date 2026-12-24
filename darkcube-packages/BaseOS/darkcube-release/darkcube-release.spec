@@ -13,7 +13,7 @@
 
 Name:           darkcube-release
 Version:        %{major}.%{minor}
-Release:        15%{?dist}
+Release:        18%{?dist}
 Summary:        %{distro} release files
 License:        GPL-2.0-or-later
 URL:            https://darkcube.org
@@ -24,6 +24,8 @@ Requires:       darkcube-repos = %{version}-%{release}
 
 
 Provides:       system-release = %{version}-%{release}
+Obsoletes:      almalinux-release
+Provides:       almalinux-release = %{version}-%{release}
 Provides:       system-release(releasever) = %{major}
 Provides:       system-release(releasever_major) = %{major}
 Provides:       system-release(releasever_minor) = %{minor}
@@ -110,7 +112,7 @@ ID="darkcube"
 VERSION_ID="%{major}.%{minor}"
 PRETTY_NAME="%{distro} %{major}.%{minor}%{?beta: %{beta}} (%{release_name})"
 ANSI_COLOR="0;34"
-CPE_NAME="cpe:/o:darkcube:darkcube:%{major}.%{minor}"
+CPE_NAME="cpe:/o:darkcube:darkcube:%{major}.%{minor}::"
 HOME_URL="%{dist_home_url}"
 DOCUMENTATION_URL="https://wiki.darkcube.org/"
 VENDOR_NAME="DarkCube"
@@ -122,7 +124,7 @@ EOF
 
 ln -s ../usr/lib/os-release %{buildroot}%{_sysconfdir}/os-release
 
-echo "cpe:/o:darkcube:darkcube:%{major}.%{minor}" > %{buildroot}%{_sysconfdir}/system-release-cpe
+echo "cpe:/o:darkcube:darkcube:%{major}.%{minor}::" > %{buildroot}%{_sysconfdir}/system-release-cpe
 
 echo '\S' > %{buildroot}%{_sysconfdir}/issue
 echo 'Kernel \r on \m' >> %{buildroot}%{_sysconfdir}/issue

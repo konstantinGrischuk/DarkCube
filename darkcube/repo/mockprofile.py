@@ -36,6 +36,8 @@ def profile_text(local_repos=None):
     out.append("config_opts[%scleanup_on_success%s] = False" % (q, q))
     out.append("config_opts[%scleanup_on_failure%s] = False" % (q, q))
     out.append("config_opts[%suse_bootstrap%s] = False" % (q, q))
+    out.append("config_opts[%suse_bootstrap_image%s] = False" % (q, q))
+    out.append("config_opts[%sbootstrap_image_fallback%s] = False" % (q, q))
     out.append("config_opts[%suse_nspawn%s] = False" % (q, q))
 
     # ── ОТКЛЮЧАЕМ yum_cache ────────────────────────────────────
@@ -49,6 +51,7 @@ def profile_text(local_repos=None):
     # зато без падений.
     out.append("config_opts[%splugin_conf%s][%syum_cache_enable%s] = False"
                % (q, q, q, q))
+    out.append("config_opts['plugin_conf']['root_cache_enable'] = False")
     # сеть и DNS внутри chroot — иначе dnf не видит AlmaLinux-репо
     # ("Could not resolve host: mirrors.almalinux.org")
     out.append("config_opts[%senable_network%s] = True" % (q, q))
@@ -70,15 +73,13 @@ def profile_text(local_repos=None):
     out.append("    " + q + "tar" + q + ", " + q + "unzip" + q + ", " + q + "util-linux" + q + ", " + q + "which" + q + ",")
     out.append("    " + q + "xz" + q + ", " + q + "rpm-build" + q + ",")
     out.append("    " + q + "gcc" + q + ", " + q + "gcc-c++" + q + ", " + q + "make" + q + ", " + q + "bison" + q + ", " + q + "flex" + q + ",")
-    out.append("    " + q + "m4" + q + ", " + q + "perl" + q + ", " + q + "python3" + q + ", " + q + "git-core" + q + ", " + q + "pkgconf" + q + ")")
+    out.append("    " + q + "m4" + q + ", " + q + "perl" + q + ", " + q + "python3" + q + ", " + q + "git-core" + q + ", " + q + "pkgconf" + q + ",")
+    out.append("    " + q + "debugedit" + q + ", " + q + "python3-packaging" + q + ", " + q + "python3-setuptools" + q + ", " + q + "python3-wheel" + q + ")")
 
-    # БЕЗ --allowerasing: dnf не должен удалять rpm-build
     out.append("config_opts[%sdnf4_common_opts%s] = [" % (q, q))
     out.append("    %s--setopt=deltarpm=False%s," % (q, q))
     out.append("    %s--setopt=allow_vendor_change=yes%s," % (q, q))
-    out.append("    %s--setopt=protected_packages="
-               "rpm,rpm-build,rpm-libs,rpm-build-libs,"
-               "rpm-devel,rpm-sequoia%s," % (q, q))
+    out.append("    %s--allowerasing%s," % (q, q))
     out.append("]")
     out.append("config_opts[%sdnf5_common_opts%s] = "
                % (q, q) + "config_opts[%sdnf4_common_opts%s]" % (q, q))
@@ -147,7 +148,7 @@ def profile_text(local_repos=None):
     out.append("timeout=300")
     out.append("minrate=100")
     out.append("skip_if_unavailable=1")
-    out.append("best=0")
+    out.append("best=1")
     out.append("")
 
     # наши собранные пакеты — высший приоритет

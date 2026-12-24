@@ -75,7 +75,6 @@ BuildRequires: sqlite-devel
 %endif
 
 %if 0
-BuildRequires: pandoc
 BuildRequires: doxygen
 %endif
 
@@ -394,7 +393,7 @@ cmake \
       %{?with_sequoia:-DWITH_SEQUOIA=ON} \
       %{!?with_sequoia:-DWITH_INTERNAL_OPENPGP=ON} \
       %{!?with_sequoia:-DWITH_OPENSSL=ON } \
-      -DRPM_VENDOR=redhat \
+      -DRPM_VENDOR=darkcube \
   ..
 
 %make_build

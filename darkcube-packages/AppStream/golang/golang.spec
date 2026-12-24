@@ -95,7 +95,7 @@
 %endif
 
 %global go_api 1.27
-%global go_patch 3
+%global go_patch 4
 %global go_version %{go_api}%{?go_patch:.%{go_patch}}%{?go_prerelease:~%{go_prerelease}}
 %global go_source %{go_api}%{?go_patch:.%{go_patch}}%{?go_prerelease}
 %global pkg_release 1

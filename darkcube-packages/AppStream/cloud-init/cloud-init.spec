@@ -96,6 +96,7 @@ sed -i -e 's|#!/usr/bin/python||' cloudinit/cmd/main.py
 
 find tests/ -type f | xargs sed -i s/unittest2/unittest/
 find tests/ -type f | xargs sed -i s/assertItemsEqual/assertCountEqual/
+sed -i 's|/etc/redhat-release|/etc/system-release|g' setup.py
 
 
 %build

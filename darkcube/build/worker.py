@@ -1925,30 +1925,7 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
                 # пока лёгкие пакеты лежали в очереди без дела.
                 # Теперь: не удалось взять HEAVY -> вернуть задачу в
                 # очередь и взять следующую (лёгкую).
-                if task.package in HEAVY:
-                    _hl = _heavy_lock_get()
-                    if not _hl.acquire(blocking=False):
-                        # HEAVY-лок занят — НЕ возвращаем задачу в q
-                        # (иначе воркеры крутят спин-цикл: берут те же
-                        # HEAVY-задачи по кругу — 1.2 млн строк в логе).
-                        # Откладываем до конца батча: then взят взял
-                        # следующую (лёгкую), а HEAVY пойдут в след. батче.
-                        try:
-                            BuildTask.objects.filter(pk=task.pk).update(
-                                state="new")
-                        except Exception:
-                            pass
-                        with deferred_lock:
-                            deferred.append(task_id)
-                        log("тяжёлый пакет %s — занят, отложил"
-                            % task.package)
-                        continue
-                    try:
-                        ok, err = build_one(task, run=None, profile=prof)
-                    finally:
-                        _hl.release()
-                else:
-                    ok, err = build_one(task, run=None, profile=prof)
+                ok, err = build_one(task, run=None, profile=prof)
 
                 with lock:
                     stats["done"] += 1
@@ -1989,10 +1966,7 @@ def run_queue(limit=10, priority_max=1000, run_id=None, log=print,
             # thunderbird, llvm, gcc, kernel...), собираем ВСЁ в один
             # поток. Иначе 4 mock + тяжёлый rustc = 14 ГБ RAM и
             # OOM killer убивает rustc (signal 9) — сборка падает.
-            batch_is_heavy = any(t.package in HEAVY for t in cands)
-            run_jobs = 1 if batch_is_heavy else jobs
-            if batch_is_heavy and jobs > 1:
-                log("батч с HEAVY-пакетом — воркеров 1 (защита от OOM)")
+            run_jobs = jobs
 
             log("=== батч %d: %d пакетов, %d воркеров ==="
                 % (batch_no, len(cands), run_jobs))

@@ -1,8 +1,8 @@
-%global fontname redhat
+%global fontname darkcube
 %global fontconf 64-%{fontname}
-%global asfontname com.redhat.%{fontname}
+%global asfontname com.darkcube.%{fontname}
 
-%global projname RedHatFont
+%global projname darkcubeFont
 
 %global desc \
 Red Hat Typeface is a fresh take on the geometric sans genre, \
@@ -41,7 +41,7 @@ Source6:        %{fontconf}-mono-vf-fontconfig.conf
 
 BuildArch:      noarch
 BuildRequires:  %{_bindir}/appstream-util
-BuildRequires:  fontpackages-devel
+BuildRequires:  fonts-rpm-macros
 BuildRequires: darkcube-rpm-config
 BuildRequires: darkcube-release
 
@@ -74,7 +74,7 @@ This package provides the Monospace fonts variant.
 %package -n %{fontname}-display-vf-fonts
 Summary:        The variable font of DarkCube Display fonts
 Requires:       fontpackages-filesystem
-Provides:	font(redhatdisplayvf)
+Provides:	font(darkcubedisplayvf)
 
 %description -n %{fontname}-display-vf-fonts %{desc}
 
@@ -83,7 +83,7 @@ This package provides the variable font version of the Display fonts variant.
 %package -n %{fontname}-text-vf-fonts
 Summary:        The variable font of DarkCube Text fonts
 Requires:       fontpackages-filesystem
-Provides:	font(redhattextvf)
+Provides:	font(darkcubetextvf)
 
 %description -n %{fontname}-text-vf-fonts %{desc}
 
@@ -92,7 +92,7 @@ This package provides the variable font version of the Text fonts variant.
 %package -n %{fontname}-mono-vf-fonts
 Summary:        The Variable font of DarkCube Mono fonts
 Requires:       fontpackages-filesystem
-Provides:	font(redhatmonovf)
+Provides:	font(darkcubemonovf)
 
 %description -n %{fontname}-mono-vf-fonts %{desc}
 
@@ -139,7 +139,7 @@ done
 
 install -m 0755 -d %{buildroot}%{_datadir}/metainfo
 for f in metainfo/*.metainfo.xml; do
-    sed -e 's/\(com\.redhat\..*\)</\1-vf</' $f > ${f/.metainfo.xml/-vf.metainfo.xml}
+    sed -e 's/\(com\.darkcube\..*\)</\1-vf</' $f > ${f/.metainfo.xml/-vf.metainfo.xml}
     touch -r $f ${f/.metainfo.xml/-vf.metainfo.xml}
 done
 install -m 0644 -p metainfo/*.metainfo.xml %{buildroot}%{_datadir}/metainfo
@@ -148,16 +148,22 @@ install -m 0644 -p metainfo/*.metainfo.xml %{buildroot}%{_datadir}/metainfo
 appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainfo.xml
 
 %_font_pkg -n display -f %{fontconf}-display.conf RedHatDisplay*.otf
+%{_fontconfig_templatedir}/%{fontconf}-display.conf
+%config %{_fontconfig_confdir}/%{fontconf}-display.conf
 %license LICENSE metainfo/LICENSE-METAINFO
 %doc README.md CHANGELOG.md *.png
 %{_datadir}/metainfo/%{asfontname}-display.metainfo.xml
 
 %_font_pkg -n text -f %{fontconf}-text.conf RedHatText*.otf
+%{_fontconfig_templatedir}/%{fontconf}-text.conf
+%config %{_fontconfig_confdir}/%{fontconf}-text.conf
 %license LICENSE metainfo/LICENSE-METAINFO
 %doc README.md CHANGELOG.md *.png
 %{_datadir}/metainfo/%{asfontname}-text.metainfo.xml
 
 %_font_pkg -n mono -f %{fontconf}-mono.conf RedHatMono*.otf
+%{_fontconfig_templatedir}/%{fontconf}-mono.conf
+%config %{_fontconfig_confdir}/%{fontconf}-mono.conf
 %license LICENSE metainfo/LICENSE-METAINFO
 %doc README.md CHANGELOG.md *.png
 %{_datadir}/metainfo/%{asfontname}-mono.metainfo.xml
@@ -165,16 +171,22 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 %global _fontdir %{_fontdir}-vf
 
 %_font_pkg -n display-vf -f %{fontconf}-display-vf.conf RedHatDisplay*.ttf
+%{_fontconfig_templatedir}/%{fontconf}-display-vf.conf
+%config %{_fontconfig_confdir}/%{fontconf}-display-vf.conf
 %license LICENSE metainfo/LICENSE-METAINFO
 %doc README.md CHANGELOG.md *.png
 %{_datadir}/metainfo/%{asfontname}-display-vf.metainfo.xml
 
 %_font_pkg -n text-vf -f %{fontconf}-text-vf.conf RedHatText*.ttf
+%{_fontconfig_templatedir}/%{fontconf}-text-vf.conf
+%config %{_fontconfig_confdir}/%{fontconf}-text-vf.conf
 %license LICENSE metainfo/LICENSE-METAINFO
 %doc README.md CHANGELOG.md *.png
 %{_datadir}/metainfo/%{asfontname}-text-vf.metainfo.xml
 
 %_font_pkg -n mono-vf -f %{fontconf}-mono-vf.conf RedHatMono*.ttf
+%{_fontconfig_templatedir}/%{fontconf}-mono-vf.conf
+%config %{_fontconfig_confdir}/%{fontconf}-mono-vf.conf
 %license LICENSE metainfo/LICENSE-METAINFO
 %doc README.md CHANGELOG.md *.png
 %{_datadir}/metainfo/%{asfontname}-mono-vf.metainfo.xml

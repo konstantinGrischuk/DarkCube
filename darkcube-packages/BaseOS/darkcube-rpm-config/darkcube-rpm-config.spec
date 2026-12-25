@@ -100,7 +100,7 @@ Provides: system-rpm-config = %{version}-%{release}
 Obsoletes:      redhat-rpm-config
 Provides:       redhat-rpm-config = %{version}-%{release}
 
-%global rrcdir /usr/lib/rpm/redhat
+%global rrcdir /usr/lib/rpm/darkcube
 
 %description
 DarkCube OS specific rpm configuration files.

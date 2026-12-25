@@ -24,7 +24,7 @@ local core_font_package_list
 if tonumber(rpm.expand("0%{?rhel}")) ~= 0 and tonumber(rpm.expand("0%{?rhel}")) > 9 then
 core_font_package_list = {
   default={
-    sans={ "redhat-text-vf-fonts", "google-noto-sans-vf-fonts" },
+    sans={ "darkcube-text-vf-fonts", "google-noto-sans-vf-fonts" },
     serif={ "google-noto-serif-vf-fonts" },
     mono={ "redhat-mono-vf-fonts", "google-noto-sans-mono-vf-fonts" },
     emoji={ "google-noto-emoji-color-fonts" },

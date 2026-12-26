@@ -144,7 +144,7 @@ end}
 
 %if 0%{?rhel} > 7 && 0%{?rhel} < 10
   %global use_gcc_ts       1
-  %global gts_version      14
+  %global gts_version      16
 %endif
 
 %if 0%{?rhel} == 7

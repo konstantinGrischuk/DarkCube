@@ -162,11 +162,11 @@ Source1: https://gcc.gnu.org/pub/gcc/infrastructure/isl-%{isl_version}.tar.bz2
 Source4: nvptx-tools-%{nvptx_tools_gitrev}.tar.xz
 Source5: newlib-cygwin-%{newlib_cygwin_gitrev}.tar.xz
 URL: http://gcc.gnu.org
-BuildRequires: gcc-toolset-15-binutils >= 2.43
+BuildRequires: gcc-toolset-16-binutils >= 2.43
 %if 0%{?rhel} >= 9
 BuildRequires: gdb >= 7.4.50
 %else
-BuildRequires: gcc-toolset-15-gdb >= 7.4.50
+BuildRequires: gcc-toolset-16-gdb >= 7.4.50
 %endif
 BuildRequires: glibc-static
 BuildRequires: zlib-devel, gettext, dejagnu, bison, flex, sharutils

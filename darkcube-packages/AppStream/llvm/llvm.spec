@@ -213,7 +213,7 @@ end
 %endif
 
 %if %{defined rhel} && 0%{?rhel} <= 10
-%global gts_version 15
+%global gts_version 16
 %endif
 
 %if %{defined rhel} && 0%{?rhel} <= 8

@@ -277,7 +277,7 @@ def queue_missing_deps(task, missing, log=None):
             continue
         exists = BuildTask.objects.filter(package=pkg, component=comp).first()
         if exists:
-            if exists.state == "new":
+            if exists.state in ("new", "building"):
                 continue
             # перезапускаем
             exists.state = "new"

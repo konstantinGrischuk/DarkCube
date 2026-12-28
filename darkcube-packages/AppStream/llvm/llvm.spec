@@ -201,7 +201,7 @@ end
 %bcond_with libclc
 %endif
 
-%global toolchain clang
+%global toolchain gcc
 
 %if %{with compat_build}
 %global host_clang_maj_ver %{maj_ver}

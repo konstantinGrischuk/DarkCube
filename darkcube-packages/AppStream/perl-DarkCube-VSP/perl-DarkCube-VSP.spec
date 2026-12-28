@@ -24,8 +24,8 @@ BuildRequires: darkcube-release
 %if %{defined perl_bootstrap}
 Requires:       perl(strict)
 Requires:       perl(warnings)
-Provides:       perl(DarkCube::VSP) = %{version}
 %endif
+Provides:       perl(DarkCube::VSP) = %{version}
 
 %description
 This module provides functions for normalizing Perl version strings for

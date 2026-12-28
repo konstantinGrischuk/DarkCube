@@ -1,6 +1,6 @@
 Name:           perl-generators
 Version:        1.16
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        RPM Perl dependencies generators
 License:        GPL-1.0-or-later
 URL:            http://jplesnik.fedorapeople.org/generators

@@ -1256,7 +1256,7 @@ cd llvm/utils/lit
 %endif
 %endif
 
-%if %{defined gts_version} && 0%{?rhel} != 8
+%if %{defined gts_version} && 0%{?rhel} != 8 && "%{toolchain}" == "clang"
 echo "%{cfg_file_content}" > /tmp/clang.cfg
 %global optflags  %{optflags} --config /tmp/clang.cfg
 %endif

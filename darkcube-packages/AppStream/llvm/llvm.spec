@@ -177,7 +177,7 @@ end
 %if %{defined rhel} && 0%{?rhel} <= 8
 %bcond_with lto_build
 %else
-%bcond_without lto_build
+%bcond_with lto_build
 %endif
 %endif
 

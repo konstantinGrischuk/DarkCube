@@ -397,6 +397,43 @@ def serve_file(request, path):
     return resp
 
 
+# ── отчёт обновлений (update_check.py) ───────────────────────────────────
+UPDATE_REPORT = "/home/user/PycharmProjects/DarkCube/storage/build/update_report.json"
+
+
+def _update_report():
+    """Пакеты с доступным обновлением, по компонентам."""
+    import json
+    try:
+        with open(UPDATE_REPORT, "r", encoding="utf-8") as f:
+            rows = json.load(f)
+    except Exception:
+        return {}
+    out = {}
+    for r in rows:
+        if r.get("outdated") is True:
+            comp = (r.get("path") or "").split("/")[0]
+            out.setdefault(comp, []).append(r)
+    return out
+
+
+def _outdated_from_report():
+    """(component, package) с доступным обновлением по /tmp/update_report.json."""
+    import json
+    out = set()
+    try:
+        with open(UPDATE_REPORT, "r", encoding="utf-8") as f:
+            rows = json.load(f)
+    except Exception:
+        return out
+    for r in rows:
+        if r.get("outdated") is True:
+            parts = (r.get("path") or "").split("/")
+            if len(parts) >= 2:
+                out.add((parts[0], parts[1]))
+    return out
+
+
 def _dir_listing(request, path, full):
     """HTML-список каталога."""
     root = os.path.join(store_root(), "trees")
@@ -411,6 +448,7 @@ def _dir_listing(request, path, full):
     rpm_count = 0
     old_count = 0
     is_rpm_dir = bool(re.match(r"rpm/10/[^/]+/x86_64/os$", rel))
+    updates = _update_report() if rel == "srpm/10.3" else {}
     try:
         for name in sorted(os.listdir(full), key=lambda n: (
                 not os.path.isdir(os.path.join(full, n)), n.lower())):
@@ -425,24 +463,39 @@ def _dir_listing(request, path, full):
             # можно ли пересобрать этот RPM
             rebuild = False
             package = ""
-            if not is_dir and name.endswith(".rpm") and \
-                    not name.endswith(".src.rpm") and \
-                    "-debuginfo" not in name and "-debugsource" not in name:
-                parsed = _parse_rpm_name(name)
-                if parsed:
-                    package = parsed[0]
-                    rebuild = True
-                    rpm_count += 1
-
+            src_rpm = bool(not is_dir and name.endswith(".src.rpm"))
+            update_available = False
+            if src_rpm and rel.startswith("srpm/10.3/"):
+                try:
+                    import re as _re2
+                    _comp = rel.split("/")[2]
+                    _pkg_full = name[:-len(".src.rpm")]
+                    _m2 = _re2.match(r"^(.+?)-(\d[^-]*(?:-[^-]+)*)$", _pkg_full)
+                    _pv = _m2.group(1) if _m2 else None
+                    if _pv:
+                        update_available = (_comp, _pv) in _outdated_from_report()
+                except Exception:
+                    update_available = False
             # старый = RPM без .darkcube (заменён новой сборкой)
             old = bool(not is_dir and name.endswith(".rpm")
                        and "darkcube" not in name)
             if old:
                 old_count += 1
 
+            # можно ли пересобрать этот RPM
+            if not is_dir and name.endswith(".rpm") and                     not name.endswith(".src.rpm") and                     "-debuginfo" not in name and "-debugsource" not in name:
+                parsed = _parse_rpm_name(name)
+                if parsed:
+                    package = parsed[0]
+                    rebuild = True
+                    rpm_count += 1
+
             entries.append({"name": name, "dir": is_dir, "link": link,
                             "size": size, "rebuild": rebuild,
-                            "package": package, "old": old})
+                            "package": package, "old": old,
+                            "src_rpm": src_rpm,
+                            "update_available": update_available,
+                            "updates": len(updates.get(name, [])) if is_dir else 0})
     except OSError as e:
         return HttpResponseForbidden(f"не читается: {e}")
 
@@ -461,6 +514,64 @@ def _dir_listing(request, path, full):
 
 
 # ── API ──────────────────────────────────────────────────────────────────
+@login_required
+@require_http_methods(["POST"])
+def repo_update_component(request):
+    """Ставит в очередь пересборку пакетов компонента с новой версией."""
+    from build.models import BuildTask
+    rel = (request.POST.get("rel") or "").strip("/")
+    comp = rel.split("/")[-1] if rel else ""
+    updates = _update_report().get(comp, [])
+    added = 0
+    for r in updates:
+        pkg = r.get("name") or ""
+        if not pkg:
+            continue
+        _, created = BuildTask.objects.get_or_create(
+            package=pkg, component=comp,
+            defaults={"priority": 50, "state": "new", "user": request.user.username})
+        if created:
+            added += 1
+    messages.success(request, f"{comp}: новых версий {len(updates)}, в очередь поставлено {added}")
+    return redirect("repo_page")
+
+
+def _parse_srcrpm(name):
+    """acpid-2.0.34-10.p10.darkcube.1.src.rpm -> (acpid, ver)"""
+    import re as _re
+    base = name[:-len(".src.rpm")]
+    m = _re.match(r"^(.+?)-(\d[^-]*(?:-[^-]+)*)$", base)
+    if not m:
+        return None, None
+    return m.group(1), m.group(2)
+
+
+@login_required
+@require_http_methods(["POST"])
+def repo_update_package(request):
+    """Обновляет .src.rpm-пакет из git-апстрима и ставит сборку в очередь."""
+    from build.models import BuildTask
+    from . import updates as upd
+    name = (request.POST.get("name") or "").strip()
+    rel = (request.POST.get("rel") or "").strip()
+    back = (request.POST.get("back") or "/" + rel + "/").strip()
+    m = re.match(r"^srpm/10\.3/([^/]+)", rel)
+    comp = m.group(1) if m else ""
+    pkg, _ver = _parse_srcrpm(name)
+    if not pkg:
+        messages.error(request, "не разобрать имя: " + name)
+        return redirect(back)
+    ok, msg = upd.apply_update(comp, pkg)
+    if ok:
+        BuildTask.objects.update_or_create(
+            package=pkg, component=comp,
+            defaults={"state": "new", "priority": 5, "error": "", "percent": 0})
+        messages.success(request, pkg + ": " + msg)
+    else:
+        messages.info(request, pkg + ": " + msg)
+    return redirect(back)
+
+
 @csrf_exempt
 def api_status(request):
     st = store.stats()

@@ -17,7 +17,7 @@ from .models import BuildRun, BuildTask, AuditLog, audit
 BUILD_ROOT = "/home/user/PycharmProjects/DarkCube/storage/build"
 LOCK_FILE = "/home/user/PycharmProjects/DarkCube/storage/build/build.lock"
 # сколько минут без вывода считать зависанием
-STALL_MINUTES = 120
+STALL_MINUTES = 600
 
 
 def _log(msg):
@@ -1381,6 +1381,16 @@ def build_one(task, run=None, profile="darkcube-10-x86_64"):
                 else:
                     if 'idle_since' not in dir():
                         idle_since = time.time()
+
+                # активная компиляция (cc1plus) — не считаем зависанием
+                try:
+                    import subprocess as _sp
+                    out = _sp.run(["pgrep", "-c", "cc1plus"], stdout=_sp.PIPE,
+                                  stderr=_sp.DEVNULL, timeout=5, text=True).stdout.strip()
+                    if out and int(out) > 0:
+                        idle_since = time.time()
+                except Exception:
+                    pass
 
                 # тишина дольше STALL_MINUTES — считаем зависанием
                 if time.time() - idle_since > STALL_MINUTES * 60:

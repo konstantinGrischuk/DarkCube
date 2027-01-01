@@ -55,6 +55,7 @@
 %endif
 
 %bcond_without lldb
+%bcond_without runtimes
 
 %ifarch ppc64le
 %if %{defined rhel} && 0%{?rhel} < 10
@@ -284,7 +285,7 @@ end
 %global _dwz_low_mem_die_limit_s390x 1
 %global _dwz_max_die_limit_s390x 1000000
 
-%global llvm_triple %{_target_platform}
+%global llvm_triple %{_target_cpu}-darkcube-linux
 
 %undefine _py3_shebang_P
 
@@ -404,6 +405,7 @@ Patch502: 0001-BPF-Support-Jump-Table-149715.patch
 Patch503: 0002-BPF-Remove-unused-weak-symbol-__bpf_trap-166003.patch
 Patch504: 0003-BPF-Remove-dead-code-related-to-__bpf_trap-global-va.patch
 
+Patch2250: 0001-nsan-define-SANITIZER_COMMON_NO_REDEFINE_BUILTINS.patch
 Patch2101: 0001-clang-Add-a-hack-to-fix-the-offload-build-with-the-m.patch
 Patch2201: 0001-clang-Add-a-hack-to-fix-the-offload-build-with-the-m.patch
 
@@ -759,6 +761,7 @@ Obsoletes: python3-clang < 18.9
 %description -n python%{python3_pkgversion}-%{pkg_name_clang}
 Python3 bindings for clang.
 
+%if %{with runtimes}
 %package -n %{pkg_name_compiler_rt}
 Summary:	LLVM "compiler-rt" runtime libraries
 
@@ -800,6 +803,7 @@ Provides: libomp-devel(major) = %{maj_ver}
 OpenMP header files.
 URL: http://openmp.llvm.org
 
+%endif
 %package -n %{pkg_name_lld}
 Summary:	The LLVM Linker
 
@@ -1181,6 +1185,8 @@ cd llvm/utils/lit
 %endif
 
 %build
+# Bootstrap: clang (runtimes/builtins) rejects the gcc-only flag below.
+%global optflags %(echo %{optflags} | sed 's/ -Wno-complain-wrong-lang//')
 %global reduce_debuginfo 0
 %ifarch %ix86 riscv64
 %global reduce_debuginfo 1
@@ -1194,7 +1200,9 @@ cd llvm/utils/lit
 %endif
 
 %global projects clang;clang-tools-extra;lld
+%if %{with runtimes}
 %global runtimes compiler-rt;openmp
+%endif
 
 %global runtime_targets default
 
@@ -1289,6 +1297,9 @@ popd
 
 %global cmake_common_args \\\
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\
+    -DRUNTIMES_CMAKE_ARGS="-DCMAKE_POSITION_INDEPENDENT_CODE=ON;-DCMAKE_C_FLAGS=-DSANITIZER_COMMON_NO_REDEFINE_BUILTINS;-DCMAKE_CXX_FLAGS=-DSANITIZER_COMMON_NO_REDEFINE_BUILTINS;-DCMAKE_SHARED_LINKER_FLAGS=-lstdc++ -Wl,-Bsymbolic" \\\
+    -DCMAKE_C_COMPILER_LAUNCHER=ccache \\\
+    -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \\\
     -DLLVM_ENABLE_RTTI=ON \\\
     -DLLVM_USE_PERF=ON \\\
     -DLLVM_TARGETS_TO_BUILD=%{targets_to_build} \\\
@@ -1636,6 +1647,7 @@ cd $OLD_CWD
 %global extra_cmake_opts %{extra_cmake_opts} -DLLVM_USE_LINKER=lld
 %endif
 
+
 %cmake -G Ninja %{cmake_config_args} %{extra_cmake_opts} $extra_cmake_args
 
 %cmake_build --target LLVM
@@ -1701,6 +1713,20 @@ popd
 %endif
 
 %cmake_install
+# The runtimes' CMake install does not place license files; install them
+# where %license expects them.
+install -d %{buildroot}%{_datadir}/licenses/libomp
+install -m0644 ../openmp/LICENSE.TXT %{buildroot}%{_datadir}/licenses/libomp/LICENSE.TXT
+install -d %{buildroot}%{_datadir}/licenses/libomp-devel
+install -m0644 ../openmp/LICENSE.TXT %{buildroot}%{_datadir}/licenses/libomp-devel/LICENSE.TXT
+install -d %{buildroot}%{_datadir}/licenses/lld
+install -m0644 ../lld/LICENSE.TXT %{buildroot}%{_datadir}/licenses/lld/LICENSE.TXT
+install -d %{buildroot}%{_datadir}/licenses/lld-devel
+install -m0644 ../lld/LICENSE.TXT %{buildroot}%{_datadir}/licenses/lld-devel/LICENSE.TXT
+install -d %{buildroot}%{_datadir}/licenses/lld-libs
+install -m0644 ../lld/LICENSE.TXT %{buildroot}%{_datadir}/licenses/lld-libs/LICENSE.TXT
+install -d %{buildroot}%{_datadir}/licenses/llvm-toolset
+install -m0644 LICENSE.TXT %{buildroot}%{_datadir}/licenses/llvm-toolset/LICENSE.TXT
 
 %if %{with flang}
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
@@ -2876,6 +2902,7 @@ fi
 %license clang/LICENSE.TXT
 %{install_pythondir}/clang/
 
+%if %{with runtimes}
 %files -n %{pkg_name_compiler_rt}
 %license compiler-rt/LICENSE.TXT
 %ifarch x86_64 aarch64 riscv64
@@ -2937,6 +2964,7 @@ fi
 %expand_includes offload
 %endif
 
+%endif
 %files -n %{pkg_name_lld}
 %license lld/LICENSE.TXT
 %ghost %{_bindir}/ld
